@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vamo — Ensemble</title>
+<meta name="theme-color" content="#F6F5F1">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
+a{color:#16161A}a:hover{color:#000}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+</style>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="frame.css">
+</head>
+<body data-screen="Binome">
+<div class="stage">
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+</div>
+<button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
+<template id="dc-tpl">
+
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+
+<sc-if value="{{notVerified}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{vDoc}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; background: #16161A; color: #FFFFFF; display: flex; flex-direction: column; padding: 52px 22px 30px; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><button onClick="{{cancelVerif}}" aria-label="Annuler" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 20px">×</button><span style="font-size: 13px; color: #C9C9CF">Étape 1 sur 3</span></div>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1">Ta pièce d'identité</h2>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{docTypes}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex-grow: 1; border-radius: 22px; background: #2B2B31; position: relative; display: flex; align-items: center; justify-content: center">
+<div style="width: 290px; height: 184px; border-radius: 16px; border: 3px solid #FF5B2E; box-shadow: 0 0 0 999px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: #E4E4EA; padding: 20px; box-sizing: border-box">Place le recto de ta {{docLabel}} dans le cadre, sans reflet</div>
+</div>
+<button onClick="{{toSelfie}}" style="height: 60px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800">Prendre la photo</button>
+<span style="font-size: 12px; color: #9A9AA2; text-align: center">Vérification par un prestataire certifié. Document supprimé après le contrôle.</span>
+</div>
+</sc-if>
+<sc-if value="{{vSelfie}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; background: #16161A; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 52px 22px 30px; gap: 16px">
+<div style="align-self: stretch; display: flex; justify-content: space-between; align-items: center"><button onClick="{{cancelVerif}}" aria-label="Annuler" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 20px">×</button><span style="font-size: 13px; color: #C9C9CF">Étape 2 sur 3</span></div>
+<h2 style="margin: 0; align-self: stretch; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1">Un selfie vidéo de 3 secondes</h2>
+<span style="align-self: stretch; font-size: 14px; color: #C9C9CF">Regarde l'écran puis tourne doucement la tête vers la gauche. Ça prouve que c'est bien toi.</span>
+<div style="margin: auto 0; width: 250px; height: 320px; border-radius: 50%; border: 4px solid #FF5B2E; background: radial-gradient(circle at 50% 40%, #4A4A52 0, #2B2B31 70%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px; box-sizing: border-box; font-size: 13px; color: #E4E4EA">Visage dans l'ovale</div>
+<button onClick="{{toPending}}" style="align-self: stretch; height: 60px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800">Commencer l'enregistrement</button>
+</div>
+</sc-if>
+<sc-if value="{{vFail}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; background: #F6F5F1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 26px; gap: 14px; text-align: center">
+<div style="width: 90px; height: 90px; border-radius: 50%; background: #FFE6DD; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; color: #D9431A">!</div>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">On n'a pas pu vérifier</h2>
+<span style="font-size: 15px; color: #2B2B31; line-height: 1.45">La photo de ta pièce était floue ou avec des reflets. Rien n'a été conservé. Réessaie près d'une fenêtre, sans flash.</span>
+<button onClick="{{startVerif}}" style="margin-top: 10px; height: 56px; width: 100%; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Réessayer</button>
+<button onClick="{{cancelVerif}}" style="height: 44px; border: none; background: none; font-size: 14px; font-weight: 600; color: #5E5E66">Plus tard</button>
+</div>
+</sc-if>
+<div style="flex-grow: 1; overflow-y: auto; padding: 60px 24px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="width: 72px; height: 72px; border-radius: 24px; background: #16161A; display: flex; align-items: center; justify-content: center">
+<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FF8A66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -1px">Ensemble est réservé aux profils vérifiés</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B31">Tu vas sortir avec des personnes que tu ne connais pas encore. Pour que tout le monde soit serein, chacun vérifie son identité une seule fois.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 6px 16px">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEECE6">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #FF5B2E; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span>
+<span style="font-size: 14px; font-weight: 600">Photo de ta pièce d'identité</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEECE6">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #FF5B2E; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span>
+<span style="font-size: 14px; font-weight: 600">Un selfie vidéo de 3 secondes</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #FF5B2E; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span>
+<span style="font-size: 14px; font-weight: 600">Validation en quelques minutes</span>
+</div>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.45; color: #5E5E66">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>
+<span>Tes documents sont vérifiés par un prestataire certifié, ne sont jamais visibles par les autres membres et sont supprimés après la vérification.</span>
+</div>
+<sc-if value="{{vIdle}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{startVerif}}" style="height: 56px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Vérifier mon identité · 2 min</button>
+</sc-if>
+<sc-if value="{{vPending}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 56px; border-radius: 18px; background: #FFEBB8; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">Vérification en cours…</div>
+<div style="display: flex; justify-content: center; gap: 16px"><button onClick="{{finishVerif}}" style="height: 32px; border: none; background: transparent; font-size: 12px; font-weight: 600; color: #5E5E66; text-decoration: underline">Simuler la validation (démo)</button><button onClick="{{failVerif}}" style="height: 32px; border: none; background: transparent; font-size: 12px; font-weight: 600; color: #5E5E66; text-decoration: underline">Simuler un refus</button></div>
+</div>
+</sc-if>
+<span style="font-size: 12px; color: #5E5E66; text-align: center">Le reste de Vamo reste accessible sans vérification.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{verified}}" hint-placeholder-val="{{ true }}">
+<div style="flex-grow: 1; overflow-y: auto; padding: 54px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Ensemble</h1>
+<span style="font-size: 14px; color: #2B2B31">Les sorties qu'on n'ose pas faire seul.</span>
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 4px; background: #DDF2D8; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 800"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Identité vérifiée</span></span>
+</div>
+<button onClick="{{openPropose}}" style="flex-shrink: 0; height: 44px; padding: 0 14px; border-radius: 14px; border: none; background: #16161A; color: #FFFFFF; font-size: 14px; font-weight: 700">+ Proposer</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.3px">Comment ça marche</h2>
+<button onClick="{{toggleRules}}" aria-label="Voir les règles à respecter" style="{{rulesBtn}}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{rulesInk}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v5 M12 7.5h.01"></path></svg>
+<span>Règles</span>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+<span style="width: 24px; height: 24px; border-radius: 50%; background: #FF5B2E; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span>
+<span style="font-size: 12px; font-weight: 700; line-height: 1.3">Quelqu'un propose une sortie</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+<span style="width: 24px; height: 24px; border-radius: 50%; background: #FF5B2E; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>
+<span style="font-size: 12px; font-weight: 700; line-height: 1.3">Tu demandes à venir</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+<span style="width: 24px; height: 24px; border-radius: 50%; background: #FF5B2E; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>
+<span style="font-size: 12px; font-weight: 700; line-height: 1.3">Validé : l'adresse s'affiche</span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; border-radius: 16px; background: #16161A; color: #FFFFFF; padding: 10px 12px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#FF8A66" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
+<span style="font-size: 12px; line-height: 1.4">Proposer : <strong>+80 pts</strong> · Participer : <strong>+50 pts</strong>, crédités au scan du QR sur place · Trophée « Brise-glace » à 5 sorties</span>
+</div>
+<sc-if value="{{showRules}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border: 1.5px solid #16161A">
+<span style="font-size: 15px; font-weight: 800">Les règles d'Ensemble</span>
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #FF5B2E; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{r.n}}</span>
+<span style="font-size: 13px; line-height: 1.45"><strong>{{r.t}}</strong> {{r.d}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; gap: 6px; align-items: center">
+<button onClick="{{toggleFilters}}" aria-label="Filtres : qui propose et taille du groupe" style="{{filtBtn}}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{filtInk}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16 M7 12h10 M10 18h4"></path></svg>
+</button>
+<div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex-grow: 1">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{showFilters}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 700; color: #5E5E66; text-transform: uppercase; letter-spacing: 0.4px">Proposé par</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; background: #E9E6DE; border-radius: 12px; padding: 3px">
+<sc-for list="{{genders}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" style="{{g.style}}">{{g.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 700; color: #5E5E66; text-transform: uppercase; letter-spacing: 0.4px">Taille du groupe</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; background: #E9E6DE; border-radius: 12px; padding: 3px">
+<sc-for list="{{sizes}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" style="{{g.style}}">{{g.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<button onClick="{{toggleLgbtF}}" aria-pressed="{{lgbtOn}}" style="display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E4E2DB; text-align: left; color: #16161A">
+<span style="width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; background: conic-gradient(#E5484D, #F5A524, #F2D33B, #3FB58A, #4AA3DF, #7C6CFF, #E5484D); display: flex; align-items: center; justify-content: center"><span style="width: 20px; height: 20px; border-radius: 7px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#16161A" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.9 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.1 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"></path></svg></span></span>
+<span style="display: flex; flex-direction: column; gap: 1px; flex-grow: 1"><span style="font-size: 13px; font-weight: 700">Sorties LGBTQIA+ friendly</span><span style="font-size: 11px; color: #5E5E66; line-height: 1.3">Filtre facultatif, jamais enregistré sur ton profil</span></span>
+<span style="{{lgbtSwitch}}"><span style="{{knob}}"></span></span>
+</button>
+</sc-if>
+
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Ils proposent, tu viens&#160;?</h2>
+<span style="font-size: 13px; font-weight: 700; color: #5E5E66">{{count}} sorties</span>
+</div>
+
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 24px rgba(22,22,26,0.08); flex-shrink: 0">
+<div style="position: relative; height: 230px; background: #2B2B31">
+<img src="{{o.img}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(to top, rgba(10,10,12,0.9), rgba(10,10,12,0))"></div>
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(255,255,255,0.95); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700">{{o.cat}}</span>
+<sc-if value="{{o.lgbt}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; left: 14px; top: 52px; display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.95); border-radius: 999px; padding: 5px 10px 5px 6px; font-size: 11px; font-weight: 800"><span style="width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#E5484D, #F5A524, #F2D33B, #3FB58A, #4AA3DF, #7C6CFF, #E5484D)"></span>LGBTQIA+ friendly</span>
+</sc-if>
+<sc-if value="{{o.hasLevel}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; right: 14px; top: 14px; background: #FF5B2E; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">Niveau : {{o.level}}</span>
+</sc-if>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 5px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 23px; line-height: 1.08; letter-spacing: -0.5px; color: #FFFFFF">{{o.title}}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #EDEDF0">« {{o.desc}} »</span>
+</div>
+</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Quand</span><span style="font-size: 16px; font-weight: 800">{{o.when}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Prix</span><span style="font-size: 16px; font-weight: 800">{{o.price}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Où</span><span style="font-size: 16px; font-weight: 800">{{o.area}}</span></span>
+</div>
+<span style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700"><span>{{o.taken}} inscrit·e·s · plus que {{o.left}} place(s)</span><span style="color: #5E5E66; font-weight: 600">sur {{o.max}}</span></span>
+<span style="height: 6px; border-radius: 3px; background: #EEECE6; overflow: hidden; display: block"><span style="display: block; height: 6px; border-radius: 3px; background: #FF5B2E; width: {{o.fill}}"></span></span>
+</span>
+<div style="display: flex; align-items: center; gap: 10px; border-top: 1px solid #EEECE6; padding-top: 12px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: {{o.color}}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0">{{o.initial}}</span>
+<div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+<span style="font-size: 14px; font-weight: 700">Proposé par {{o.name}}</span>
+<span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #2B2B31">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3FB58A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+<span>{{o.nb}} sorties · recommandé·e par {{o.recos}} personnes</span>
+</span>
+</div>
+</div>
+<sc-if value="{{o.isNone}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{o.ask}}" style="height: 50px; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Demander à venir</button>
+</sc-if>
+<sc-if value="{{o.isPending}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 50px; border-radius: 16px; background: #FFEBB8; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">Demande envoyée · en attente de {{o.first}}</div>
+<button onClick="{{o.accept}}" style="height: 30px; border: none; background: transparent; font-size: 12px; font-weight: 600; color: #5E5E66; text-decoration: underline">Simuler la validation (démo)</button>
+</div>
+</sc-if>
+<sc-if value="{{o.isOk}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 16px; background: #DDF2D8; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 800">C'est validé, à {{o.when}} !</span>
+<span style="font-size: 14px">Adresse : {{o.address}}</span>
+<span style="font-size: 12px; color: #2B2B31">La discussion du groupe s'ouvre 48 h avant et se ferme 24 h après. +50 pts à valider sur place.</span>
+</div>
+</sc-if>
+</div>
+</article>
+</sc-for>
+
+<h2 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Tes sorties de groupe</h2>
+<div style="background: #FFFFFF; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #EEECE6">
+<img src="img/3b940c669f71f00e9cf7f09529436471.jpg" alt="" style="width: 40px; height: 40px; border-radius: 12px; object-fit: cover">
+<div style="display: flex; flex-direction: column; gap: 1px; flex-grow: 1; min-width: 0">
+<span style="font-size: 14px; font-weight: 800">Théâtre en appartement · 4 participants</span>
+<span style="font-size: 12px; color: #5E5E66">Discussion ouverte · se ferme dim. à 22h30</span>
+</div>
+<span style="background: #DDF2D8; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 800">Ouverte</span>
+</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: center; background: #F6F5F1; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #5E5E66">Ouverte jeudi 20h30 · 48 h avant la sortie</span>
+<div style="align-self: flex-start; max-width: 80%; background: #F6F5F1; border-radius: 16px 16px 16px 4px; padding: 8px 11px; font-size: 13px; line-height: 1.4"><strong>Camille</strong><br>On se retrouve à 20h15 devant le métro Bréguet-Sabin ?</div>
+<div style="align-self: flex-end; max-width: 80%; background: #16161A; color: #FFFFFF; border-radius: 16px 16px 4px 16px; padding: 8px 11px; font-size: 13px; line-height: 1.4">Parfait, j'y serai !</div>
+<span style="align-self: center; background: #F6F5F1; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #5E5E66">Après la sortie</span>
+<div style="align-self: flex-start; max-width: 85%; background: #F6F5F1; border-radius: 16px 16px 16px 4px; padding: 8px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; padding: 0 3px"><strong>Camille</strong> a partagé 3 photos</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+<img src="img/3b940c669f71f00e9cf7f09529436471.jpg" alt="Photo de la soirée" style="width: 100%; height: 60px; object-fit: cover; border-radius: 8px">
+<img src="img/28a9361d80e0ade60fc3ace34e7b1fce.jpg" alt="Photo du verre après la pièce" style="width: 100%; height: 60px; object-fit: cover; border-radius: 8px">
+<img src="img/2c80bd349b873b207c13277a3cd3f080.jpg" alt="Photo de la scène" style="width: 100%; height: 60px; object-fit: cover; border-radius: 8px">
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px; padding: 0 14px 14px">
+<span style="flex-grow: 1; height: 42px; border-radius: 12px; background: #F6F5F1; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: #5E5E66">Écrire au groupe…</span>
+<span style="width: 42px; height: 42px; border-radius: 12px; background: #16161A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></span>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #E8DDFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0">J</span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 800">Ta sortie avec Julie</span>
+<span style="font-size: 12px; color: #5E5E66">Ciné-club · sam. 15 nov.</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{recommend}}" style="{{recStyle}}">{{recLabel}}</button>
+<button onClick="{{report}}" style="height: 46px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; color: #16161A; font-size: 14px; font-weight: 700">Signaler</button>
+</div>
+<sc-if value="{{reporting}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 16px; background: #FFD9CC; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700">Que s'est-il passé&#160;?</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="4">
+<button onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{reportForm}}" hint-placeholder-val="{{ true }}">
+<textarea aria-label="Détails du signalement" rows="3" placeholder="Raconte ce qui s’est passé (facultatif)" style="border-radius: 12px; border: 1.5px solid #F2B8A6; background: #FFFFFF; padding: 10px; font-family: inherit; font-size: 14px; resize: none"></textarea>
+<button onClick="{{toggleBlock}}" aria-pressed="{{blockOn}}" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: none; background: #FFFFFF; text-align: left; font-size: 13px; font-weight: 700; color: #16161A">Bloquer cette personne<span style="{{blockSw}}"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; display: block"></span></span></button>
+<button onClick="{{sendReport}}" style="{{sendReportStyle}}">Envoyer le signalement</button>
+<span style="font-size: 12px; color: #2B2B31; line-height: 1.4">Confidentiel : la personne ne saura pas que ça vient de toi. En cas de danger, appelle le 112.</span>
+</sc-if>
+<sc-if value="{{reportSent}}" hint-placeholder-val="{{ false }}">
+<span role="status" style="font-size: 13px; color: #1F5B3A; background: #DDF2D8; border-radius: 10px; padding: 10px; line-height: 1.4; font-weight: 600">{{reportNote}}</span>
+</sc-if>
+</div>
+</sc-if>
+<span style="font-size: 12px; color: #5E5E66">Pas de note ni de commentaire : seulement une recommandation, ou un signalement traité par l'équipe. +20 pts après ta sortie.</span>
+</div>
+
+
+</div>
+</sc-if>
+
+<nav aria-label="Navigation principale" style="display: flex; justify-content: space-around; align-items: center; height: 84px; padding-bottom: 18px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #E4E2DB">
+<a href="Accueil.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M15.5 8.5l-2 5-5 2 2-5z"></path></svg>
+<span>Sorties</span>
+</a>
+<a href="Quartier.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+<span>Autour</span>
+</a>
+<a href="Binome.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #16161A; font-size: 11px; font-weight: 700; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="#FFD9CC" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg>
+<span>Ensemble</span>
+</a>
+<a href="Defis.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z M14 7v2 M14 11v2 M14 15v2"></path></svg>
+<span>Bons plans</span>
+</a>
+<a href="Profil.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>
+<span>Profil</span>
+</a>
+</nav>
+
+<sc-if value="{{propose}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Proposer une sortie" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 12px; max-height: 800px; overflow-y: auto; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Proposer une sortie</h2>
+<button onClick="{{closePropose}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<label for="p-title" style="display: flex; flex-direction: column; gap: 5px">
+<span style="font-size: 13px; font-weight: 700">Quoi&#160;?</span>
+<input id="p-title" type="text" placeholder="Ex. Pièce au théâtre de la Bastille" style="height: 46px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 12px; font-size: 14px; color: #16161A">
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700">Catégorie</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{pcats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{pIsSport}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700">Niveau requis</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+<button onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label for="p-date" style="display: flex; flex-direction: column; gap: 5px">
+<span style="font-size: 13px; font-weight: 700">Quand&#160;?</span>
+<input id="p-date" type="datetime-local" style="height: 46px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 10px; font-size: 13px; color: #16161A">
+</label>
+<label for="p-price" style="display: flex; flex-direction: column; gap: 5px">
+<span style="font-size: 13px; font-weight: 700">Prix / pers.</span>
+<input id="p-price" type="text" inputmode="decimal" placeholder="0 € si gratuit" style="height: 46px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 12px; font-size: 14px; color: #16161A">
+</label>
+</div>
+<label for="p-lieu" style="display: flex; flex-direction: column; gap: 5px">
+<span style="font-size: 13px; font-weight: 700">Lieu</span>
+<input id="p-lieu" type="text" placeholder="Adresse du lieu public" style="height: 46px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 12px; font-size: 14px; color: #16161A">
+<span style="font-size: 11px; color: #5E5E66">Seul le quartier est visible. L'adresse est envoyée aux personnes que tu valides.</span>
+</label>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 14px; font-weight: 700">Participants max (toi compris)</span>
+<div style="display: flex; align-items: center; gap: 10px">
+<button onClick="{{pMinus}}" aria-label="Moins" style="width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 20px">−</button>
+<span style="font-size: 18px; font-weight: 800; min-width: 18px; text-align: center">{{pMax}}</span>
+<button onClick="{{pPlus}}" aria-label="Plus" style="width: 40px; height: 40px; border-radius: 12px; border: none; background: #16161A; color: #FFFFFF; font-size: 20px">+</button>
+</div>
+</div>
+<label for="p-desc" style="display: flex; flex-direction: column; gap: 5px">
+<span style="font-size: 13px; font-weight: 700">Petit mot</span>
+<textarea id="p-desc" rows="2" maxlength="200" placeholder="Ex. J'ai 2 places, je cherche des curieux pour en parler autour d'un verre après." style="border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 10px 12px; font-size: 14px; resize: none; color: #16161A"></textarea>
+</label>
+<button onClick="{{togglePLgbt}}" aria-pressed="{{pLgbtOn}}" style="display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E4E2DB; text-align: left; color: #16161A">
+<span style="width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; background: conic-gradient(#E5484D, #F5A524, #F2D33B, #3FB58A, #4AA3DF, #7C6CFF, #E5484D); display: flex; align-items: center; justify-content: center"><span style="width: 20px; height: 20px; border-radius: 7px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#16161A" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.9 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.1 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"></path></svg></span></span>
+<span style="display: flex; flex-direction: column; gap: 1px; flex-grow: 1"><span style="font-size: 13px; font-weight: 700">Sortie LGBTQIA+ friendly</span><span style="font-size: 11px; color: #5E5E66; line-height: 1.3">Facultatif · affiché sur la sortie, jamais sur ton profil</span></span>
+<span style="{{pLgbtSwitch}}"><span style="{{knob}}"></span></span>
+</button>
+<button onClick="{{closePropose}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800">Publier ma sortie</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script type="text/x-dc" data-props='{"identiteVerifiee":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: 'Tout', g: 'all', size: 'all', req: {}, propose: false, pcat: 'Sport', level: 'Débutant', pMax: 4, rt: {}, rec: false, reporting: false, reason: null };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var B = 'img/';
+    var all = [
+      { id: 1, cat: 'Culture', title: 'Opéra Bastille, places de dernière minute', desc: 'L’opéra seul, c’est long à l’entracte. J’ai repéré des places à 35 €, on y va à 3 et on débriefe après ?', img: B + '3b940c669f71f00e9cf7f09529436471', when: 'Jeu. 19h30', price: '35 €', taken: 1, max: 3, area: '12e', address: 'Place de la Bastille, 75012', name: 'Camille, 29 ans', first: 'Camille', initial: 'C', color: '#E8DDFF', g: 'F', nb: 12 },
+      { id: 2, cat: 'Loisir', title: 'Escape game à 5, il nous manque 2 joueurs', desc: 'Salle « Le Cabinet du docteur », il faut être 5 minimum. Ambiance détendue, pas de pression.', img: B + '0e1f44bc44bbd40475106a5e63c5ea69', when: 'Ven. 20h', price: '28 €', taken: 3, max: 5, area: '11e', address: '14 rue Saint-Maur, 75011', name: 'Léo, 26 ans', first: 'Léo', initial: 'L', color: '#FFEBB8', g: 'H', nb: 7 },
+      { id: 3, lgbt: true, cat: 'Artistique', title: 'Milonga tango pour débutants', desc: 'Le tango se danse à deux et je n’ai pas de partenaire. Cours d’initiation puis bal, on change souvent.', img: B + '38b603699dc6d5ab7331dc8a3c86d613', when: 'Dim. 18h', price: '12 €', taken: 1, max: 6, area: '10e', address: '8 rue des Vinaigriers, 75010', name: 'Inès, 34 ans', first: 'Inès', initial: 'I', color: '#DDF2D8', g: 'F', nb: 3 },
+      { id: 4, cat: 'Sport', level: 'Intermédiaire', title: 'Futsal 5 contre 5', desc: 'Terrain réservé, on est 7, il en faut 10. Niveau correct mais zéro prise de tête.', img: B + 'd6cbaa970a6766fb18cb0f4653f765a7', when: 'Mar. 21h', price: '8 €', taken: 7, max: 10, area: '19e', address: 'Gymnase Jean-Jaurès, 75019', name: 'Karim, 31 ans', first: 'Karim', initial: 'K', color: '#D9E4FF', g: 'H', nb: 18 },
+      { id: 5, lgbt: true, cat: 'Culture', title: 'Stand-up dans une cave', desc: 'Scène ouverte de jeunes humoristes. Rire seul dans le noir, c’est bizarre : venez avec moi.', img: B + 'b7bf7d00b71048b2929e52dce0993c02', when: 'Mer. 20h30', price: '10 €', taken: 2, max: 4, area: '11e', address: '42 rue de Lappe, 75011', name: 'Nadia, 29 ans', first: 'Nadia', initial: 'N', color: '#FFEBB8', g: 'F', nb: 11 },
+      { id: 6, cat: 'Food', title: 'Dîner éthiopien à partager', desc: 'Ici tout se mange à plusieurs sur un grand plateau d’injera. Impossible seul, génial à 6.', img: B + 'c10b99f6ebaac07795bbf848ddba9ca8', when: 'Sam. 20h', price: '25 €', taken: 2, max: 6, area: '18e', address: '7 rue Doudeauville, 75018', name: 'Malik, 35 ans', first: 'Malik', initial: 'M', color: '#CFEDEA', g: 'H', nb: 5 },
+      { id: 7, cat: 'Nature', title: 'Rando nocturne à la frontale', desc: 'Fontainebleau de nuit, 8 km, retour en dernier train. Rassurant d’être un petit groupe.', img: B + 'a3c87bc99261fb61a9845f1790665b5d', when: 'Sam. 19h', price: '12 €', taken: 4, max: 8, area: 'Gare de Lyon', address: 'Hall 1, gare de Lyon, 75012', name: 'Tom, 33 ans', first: 'Tom', initial: 'T', color: '#DDF2D8', g: 'H', nb: 22 },
+      { id: 8, cat: 'Loisir', title: 'Blind test en équipe', desc: 'Il faut une équipe de 4 à 6 pour s’inscrire. Spécialiste rap français ou années 80 bienvenu.', img: B + '28a9361d80e0ade60fc3ace34e7b1fce', when: 'Jeu. 20h', price: '8 €', taken: 2, max: 6, area: '10e', address: '120 quai de Jemmapes, 75010', name: 'Sarah, 30 ans', first: 'Sarah', initial: 'S', color: '#FFD9CC', g: 'F', nb: 31 },
+      { id: 9, cat: 'Culture', title: 'Concert d’un groupe émergent', desc: 'Petite salle de 150 places, un groupe de post-rock que personne ne connaît encore. Qui est curieux ?', img: B + '2c80bd349b873b207c13277a3cd3f080', when: 'Ven. 21h', price: '14 €', taken: 1, max: 4, area: '20e', address: '24 rue Boyer, 75020', name: 'Romain, 38 ans', first: 'Romain', initial: 'R', color: '#D9E4FF', g: 'H', nb: 26 },
+      { id: 10, cat: 'Sport', level: 'Confirmé', title: 'Bloc en forêt de Fontainebleau', desc: 'Circuit bleu au Cuvier. On partage les crash pads, c’est plus sûr de grimper à plusieurs.', img: B + 'ad6f5594db082b8cc9e252f77445dec7', when: 'Dim. 8h', price: '10 €', taken: 2, max: 5, area: 'Gare de Lyon', address: 'Parking du Cuvier, Fontainebleau', name: 'Lina, 25 ans', first: 'Lina', initial: 'L', color: '#FFD9CC', g: 'F', nb: 9 },
+      { id: 11, cat: 'Culture', title: 'Ciné-club : film coréen et débat', desc: 'Séance unique en VO, suivie d’un débat. J’aime bien en reparler autour d’un verre après.', img: B + '550bc186db60e92a52b6c57fc786f5d8', when: 'Dim. 18h', price: '7 €', taken: 1, max: 4, area: '5e', address: '12 rue Christine, 75006', name: 'Julie, 27 ans', first: 'Julie', initial: 'J', color: '#E8DDFF', g: 'F', nb: 9 },
+      { id: 12, cat: 'Artistique', title: 'Atelier sérigraphie en petit groupe', desc: 'L’atelier ouvre seulement à partir de 4 inscrits. On crée nos affiches et on se les échange.', img: B + '8aede6808a2a43382242098b88d627f1', when: 'Sam. 14h', price: '30 €', taken: 2, max: 4, area: '11e', address: '17 rue Godefroy-Cavaignac, 75011', name: 'Emma, 31 ans', first: 'Emma', initial: 'E', color: '#E8DDFF', g: 'F', nb: 6 },
+      { id: 13, lgbt: true, cat: 'Loisir', title: 'Karaoké en cabine privée', desc: 'Cabine pour 8, on est 4. Même si tu chantes faux, tu es le bienvenu.', img: B + '335c569cc615e56e3a9c0faee823ac0b', when: 'Sam. 22h', price: '12 €', taken: 4, max: 8, area: '9e', address: '9 rue de Douai, 75009', name: 'Hugo, 28 ans', first: 'Hugo', initial: 'H', color: '#DDF2D8', g: 'H', nb: 14 },
+      { id: 14, cat: 'Culture', title: 'Nocturne au musée, puis un verre', desc: 'Le musée ouvre jusqu’à 22h le vendredi. Moins de monde, et c’est plus sympa de commenter à plusieurs.', img: B + '8aea54261e9d855a4184b34798eec67e', when: 'Ven. 19h', price: '15 €', taken: 1, max: 3, area: '16e', address: '13 avenue du Président-Wilson, 75116', name: 'Yanis, 33 ans', first: 'Yanis', initial: 'Y', color: '#CFEDEA', g: 'H', nb: 17 },
+      { id: 15, cat: 'Sport', level: 'Débutant', title: 'Initiation escalade en salle', desc: 'Jamais grimpé et je n’ose pas y aller seule. On s’assure mutuellement après la formation.', img: B + '95d22b7731d5da9e862886377ef61282', when: 'Mer. 19h', price: '18 €', taken: 1, max: 4, area: '11e', address: '21 rue de la Fontaine-au-Roi, 75011', name: 'Clara, 24 ans', first: 'Clara', initial: 'C', color: '#FFD9CC', g: 'F', nb: 2 }
+    ];
+    var chip = function (on) { return 'flex-shrink: 0; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC'); };
+    var seg = function (on) { return 'height: 32px; border-radius: 9px; border: none; font-size: 12px; font-weight: 700; ' + (on ? 'background: #FFFFFF; color: #16161A; box-shadow: 0 1px 3px rgba(22,22,26,0.12)' : 'background: transparent; color: #2B2B31'); };
+    var cats = ['Tout', 'Sport', 'Loisir', 'Artistique', 'Culture', 'Food', 'Nature'].map(function (k) { return { label: k, style: chip(st.cat === k), pick: function () { self.setState({ cat: k }); } }; });
+    var genders = [{ id: 'all', l: 'Tous' }, { id: 'F', l: 'Femmes' }, { id: 'H', l: 'Hommes' }].map(function (x) { return { label: x.l, style: seg(st.g === x.id), pick: function () { self.setState({ g: x.id }); } }; });
+    var sizes = [{ id: 'all', l: 'Tous' }, { id: 's', l: '≤ 4' }, { id: 'l', l: '5 +' }].map(function (x) { return { label: x.l, style: seg(st.size === x.id), pick: function () { self.setState({ size: x.id }); } }; });
+    var offers = all.filter(function (o) {
+      return (st.cat === 'Tout' || o.cat === st.cat) && (st.g === 'all' || o.g === st.g) && (st.size === 'all' || (st.size === 's' ? o.max <= 4 : o.max >= 5)) && (!st.lgbt || o.lgbt);
+    }).map(function (o) {
+      var r = st.req[o.id] || 'none';
+      var setR = function (v) { return function () { var n = Object.assign({}, st.req); n[o.id] = v; self.setState({ req: n }); }; };
+      var lab = ['Fiable', 'Sympa', 'Ponctuel', 'Pertinent'];
+      return Object.assign({}, o, {
+        hasLevel: !!o.level,
+        seats: o.taken + '/' + o.max,
+        recos: Math.round(o.nb * 2.6),
+        left: o.max - o.taken, fill: Math.round(o.taken / o.max * 100) + '%',
+        isNone: r === 'none', isPending: r === 'pending', isOk: r === 'ok',
+        ask: setR('pending'), accept: setR('ok')
+      });
+    });
+    var pcats = ['Sport', 'Loisir', 'Artistique', 'Culture', 'Food', 'Nature'].map(function (k) { return { label: k, style: chip(st.pcat === k), pick: function () { self.setState({ pcat: k }); } }; });
+    var levels = ['Débutant', 'Intermédiaire', 'Confirmé', 'Tous'].map(function (k) {
+      var on = st.level === k;
+      return { label: k, pick: function () { self.setState({ level: k }); }, style: 'height: 36px; border-radius: 10px; font-size: 11px; font-weight: 700; padding: 0 2px; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
+    });
+    var rate = ['Fiabilité', 'Sympathie', 'Ponctualité', 'Pertinence de la proposition'].map(function (lab, i) {
+      var v = st.rt[i] || 0;
+      return { label: lab, dots: [1, 2, 3, 4, 5].map(function (n) {
+        return { aria: lab + ' : ' + n + ' sur 5', pick: function () { var x = Object.assign({}, st.rt); x[i] = n; self.setState({ rt: x }); },
+          style: 'width: 26px; height: 26px; border-radius: 50%; padding: 0; border: 1.5px solid ' + (n <= v ? '#FF5B2E' : '#D7D4CC') + '; background: ' + (n <= v ? '#FF5B2E' : '#FFFFFF') };
+      }) };
+    });
+    return {
+      recommend: function () { self.setState({ rec: !st.rec, reporting: false }); },
+      recLabel: st.rec ? 'Recommandée ✓' : 'Je recommande',
+      recStyle: 'height: 46px; border-radius: 14px; border: none; font-size: 14px; font-weight: 700; ' + (st.rec ? 'background: #DDF2D8; color: #16161A' : 'background: #16161A; color: #FFFFFF'),
+      report: function () { self.setState({ reporting: !st.reporting, rec: false, rsent: false }); },
+      reporting: st.reporting,
+      reportForm: !st.rsent, reportSent: !!st.rsent,
+      blockOn: !!st.block,
+      toggleBlock: function () { self.setState({ block: !st.block }); },
+      blockSw: 'flex-shrink: 0; width: 40px; height: 24px; border-radius: 999px; padding: 3px; box-sizing: border-box; display: flex; ' + (st.block ? 'background: #16161A; justify-content: flex-end' : 'background: #D7D4CC; justify-content: flex-start'),
+      sendReportStyle: 'height: 46px; border-radius: 14px; border: none; font-size: 14px; font-weight: 700; ' + (st.reason ? 'background: #16161A; color: #FFFFFF' : 'background: #E9C9BE; color: #8A6A60'),
+      sendReport: function () { if (st.reason) { self.setState({ rsent: true }); } },
+      reasons: ['Absent·e sans prévenir', 'Comportement gênant', 'Proposition trompeuse', 'Autre'].map(function (x) { var on = st.reason === x; return { label: x, pick: function () { self.setState({ reason: x }); }, style: 'height: 34px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #FFFFFF') }; }),
+      reportNote: 'Merci. L’équipe examine ton signalement sous 24 h et te tient informé.' + (st.block ? ' Julie est bloquée : vous ne verrez plus vos sorties respectives.' : ''),
+      verified: !!(st.verified || (self.props.identiteVerifiee ?? true)),
+      notVerified: !(st.verified || (self.props.identiteVerifiee ?? true)),
+      vIdle: !st.vstep, vPending: st.vstep === 'pending',
+      startVerif: function () { self.setState({ vstep: 'doc' }); },
+      cancelVerif: function () { self.setState({ vstep: null }); },
+      toSelfie: function () { self.setState({ vstep: 'selfie' }); },
+      toPending: function () { self.setState({ vstep: 'pending' }); },
+      failVerif: function () { self.setState({ vstep: 'fail' }); },
+      vDoc: st.vstep === 'doc', vSelfie: st.vstep === 'selfie', vFail: st.vstep === 'fail',
+      docLabel: ({ cni: 'carte d’identité', pass: 'passeport', sejour: 'titre de séjour' })[st.doc || 'cni'],
+      docTypes: [['cni', 'Carte d’identité'], ['pass', 'Passeport'], ['sejour', 'Titre de séjour']].map(function (x) { var on = (st.doc || 'cni') === x[0]; return { label: x[1], pick: function () { self.setState({ doc: x[0] }); }, style: 'height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; border: none; ' + (on ? 'background: #FF5B2E; color: #16161A' : 'background: rgba(255,255,255,0.12); color: #FFFFFF') }; }),
+      finishVerif: function () { self.setState({ verified: true, vstep: null }); },
+      lgbtOn: !!st.lgbt,
+      toggleLgbtF: function () { self.setState({ lgbt: !st.lgbt }); },
+      lgbtSwitch: 'flex-shrink: 0; width: 42px; height: 26px; border-radius: 999px; padding: 3px; box-sizing: border-box; display: flex; ' + (st.lgbt ? 'background: #16161A; justify-content: flex-end' : 'background: #D7D4CC; justify-content: flex-start'),
+      pLgbtOn: !!st.plgbt,
+      togglePLgbt: function () { self.setState({ plgbt: !st.plgbt }); },
+      pLgbtSwitch: 'flex-shrink: 0; width: 42px; height: 26px; border-radius: 999px; padding: 3px; box-sizing: border-box; display: flex; ' + (st.plgbt ? 'background: #16161A; justify-content: flex-end' : 'background: #D7D4CC; justify-content: flex-start'),
+      knob: 'width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; display: block',
+      showFilters: !!st.showFilters,
+      toggleFilters: function () { self.setState({ showFilters: !st.showFilters }); },
+      filtBtn: 'flex-shrink: 0; width: 38px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; ' + ((st.showFilters || st.g !== 'all' || st.size !== 'all' || st.lgbt) ? 'background: #16161A; border: 1.5px solid #16161A' : 'background: #FFFFFF; border: 1.5px solid #D7D4CC'),
+      filtInk: (st.showFilters || st.g !== 'all' || st.size !== 'all' || st.lgbt) ? '#FFFFFF' : '#16161A',
+      showRules: !!st.showRules,
+      toggleRules: function () { self.setState({ showRules: !st.showRules }); },
+      rulesBtn: 'display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (st.showRules ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC'),
+      rulesInk: st.showRules ? '#FFFFFF' : '#16161A',
+      rules: [
+        { t: 'Une activité, pas un rencard.', d: 'On se retrouve pour la sortie proposée, rien d’autre.' },
+        { t: 'Toujours dans un lieu public.', d: 'Jamais de rendez-vous chez quelqu’un.' },
+        { t: 'Respect et bienveillance.', d: 'Aucun propos ou comportement déplacé, sous peine d’exclusion.' },
+        { t: 'Préviens si tu ne viens pas.', d: 'Annule au plus tard 24 h avant dans la discussion du groupe.' },
+        { t: 'L’adresse reste privée.', d: 'Elle n’est partagée qu’aux participants validés.' },
+        { t: 'Un doute ?', d: 'Signale la personne en 1 tap, l’équipe répond sous 24 h. En cas de danger : 112.' }
+      ].map(function (r, i) { return Object.assign({ n: i + 1 }, r); }),
+      cats: cats, genders: genders, sizes: sizes, offers: offers, count: offers.length, rate: rate,
+      propose: st.propose, openPropose: function () { self.setState({ propose: true }); }, closePropose: function () { self.setState({ propose: false }); },
+      pcats: pcats, pIsSport: st.pcat === 'Sport', levels: levels, pMax: st.pMax,
+      pPlus: function () { self.setState({ pMax: Math.min(st.pMax + 1, 12) }); },
+      pMinus: function () { self.setState({ pMax: Math.max(2, st.pMax - 1) }); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+<script src="frame.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vamo — Compte et données</title>
+<meta name="theme-color" content="#F6F5F1">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
+a{color:#16161A}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+</style>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="frame.css">
+</head>
+<body data-screen="Compte">
+<div class="stage">
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+</div>
+<button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
+<template id="dc-tpl">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: Inter, system-ui, sans-serif; color: #16161A">
+
+<div style="padding: 52px 20px 10px; display: flex; align-items: center; gap: 12px">
+<sc-if value="{{isMain}}" hint-placeholder-val="{{ true }}">
+<a href="Profil.html" aria-label="Retour au profil" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{isSub}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{back}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+</sc-if>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.5px">{{title}}</h1>
+</div>
+
+<div style="flex-grow: 1; overflow-y: auto; padding: 8px 20px 30px; display: flex; flex-direction: column; gap: 16px">
+
+<sc-if value="{{isMain}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5E66">{{s.title}}</span>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px">
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.go}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; border: none; border-bottom: 1px solid #EEECE6; background: none; text-align: left; color: #16161A">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{r.label}}</span><span style="font-size: 13px; color: #5E5E66">{{r.value}}</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<button onClick="{{goDelete}}" style="height: 50px; border-radius: 16px; border: 1.5px solid #F2B8A6; background: transparent; color: #B4321A; font-size: 15px; font-weight: 700">Supprimer mon compte</button>
+<span style="font-size: 12px; color: #5E5E66; text-align: center">Vamo · version 1.0 (bêta)</span>
+</sc-if>
+
+<sc-if value="{{isInfo}}" hint-placeholder-val="{{ false }}">
+<label for="c-prenom" style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Prénom</span><input id="c-prenom" value="Nicolas" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px"></label>
+<label for="c-mail" style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">E-mail</span><input id="c-mail" type="email" value="toi@exemple.fr" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px"><span style="font-size: 12px; color: #5E5E66">Un code de confirmation sera envoyé à la nouvelle adresse.</span></label>
+<label for="c-adr" style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Adresse de résidence</span><input id="c-adr" value="12 rue Oberkampf, 75011 Paris" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px"><span style="font-size: 12px; color: #5E5E66">Sert à calculer les distances et les balades depuis chez toi. Jamais visible.</span></label>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Date de naissance</span><span style="height: 50px; border-radius: 14px; background: #EEECE6; padding: 0 14px; font-size: 15px; display: flex; align-items: center; color: #5E5E66">Vérifiée · non modifiable</span></div>
+<button onClick="{{save}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">{{saveLabel}}</button>
+</sc-if>
+
+<sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+<div style="background: #16161A; color: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span>Carte par défaut</span><span>VISA</span></div>
+<span style="font-size: 18px; letter-spacing: 2px">•••• •••• •••• 4417</span>
+<span style="font-size: 13px; color: #C9C9CF">Expire 09/28</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 4px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #EEECE6"><span style="font-size: 15px; font-weight: 600">Apple Pay</span><span style="font-size: 13px; color: #1F5B3A; font-weight: 700">Activé</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0"><span style="font-size: 15px; font-weight: 600">Ajouter une carte</span><span style="font-size: 20px; color: #5E5E66">+</span></div>
+</div>
+<span style="font-size: 12px; color: #5E5E66; line-height: 1.45">Tes cartes sont enregistrées par Stripe, notre prestataire de paiement certifié. Vamo n'a jamais accès à ton numéro complet.</span>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Reçus et factures</span><span style="font-size: 13px; color: #5E5E66">12 paiements en 2026</span></span><span style="font-size: 13px; font-weight: 700">Voir</span></div>
+</sc-if>
+
+<sc-if value="{{isNotif}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px">
+<sc-for list="{{notifs}}" as="n" hint-placeholder-count="5">
+<button onClick="{{n.toggle}}" aria-pressed="{{n.on}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border: none; border-bottom: 1px solid #EEECE6; background: none; text-align: left; color: #16161A">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{n.label}}</span><span style="font-size: 12px; color: #5E5E66">{{n.sub}}</span></span>
+<span style="{{n.sw}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+</button>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Heures calmes</span><span style="font-size: 13px; color: #5E5E66">Aucune notification de 22:00 à 8:00</span></span><span style="font-size: 13px; font-weight: 700">Modifier</span></div>
+<span style="font-size: 12px; color: #5E5E66">3 notifications par semaine au maximum, hors rappels de tes réservations.</span>
+</sc-if>
+
+<sc-if value="{{isPrivacy}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px">
+<sc-for list="{{privacy}}" as="n" hint-placeholder-count="3">
+<button onClick="{{n.toggle}}" aria-pressed="{{n.on}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border: none; border-bottom: 1px solid #EEECE6; background: none; text-align: left; color: #16161A">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{n.label}}</span><span style="font-size: 12px; color: #5E5E66">{{n.sub}}</span></span>
+<span style="{{n.sw}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+</button>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700">Télécharger mes données</span>
+<span style="font-size: 13px; color: #2B2B31; line-height: 1.45">Profil, réservations, avis, photos et points, dans un fichier envoyé par e-mail sous 48 h.</span>
+<button onClick="{{exportData}}" style="height: 46px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700">{{exportLabel}}</button>
+</div>
+<span style="font-size: 12px; color: #5E5E66; line-height: 1.45">Données hébergées dans l'Union européenne. Contact du délégué à la protection des données : dpo@vamo.app (exemple).</span>
+</sc-if>
+
+<sc-if value="{{isDelete}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFE6DD; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #6B1F0C">
+<span style="font-size: 15px; font-weight: 800">Ce qui sera supprimé</span>
+<span style="font-size: 14px; line-height: 1.5">Ton profil, tes goûts, tes 1 240 points, tes souvenirs et ton historique. Tes avis restent visibles de façon anonyme. Tes réservations à venir seront annulées et remboursées selon les règles de chaque partenaire.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">Pourquoi pars-tu ? <span style="font-weight: 500; color: #5E5E66">(facultatif)</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="4">
+<button onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+<label for="confirm" style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Tape SUPPRIMER pour confirmer</span><input id="confirm" onInput="{{typeConfirm}}" autocomplete="off" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px"></label>
+<button onClick="{{doDelete}}" style="{{deleteStyle}}">Supprimer définitivement</button>
+<span style="font-size: 12px; color: #5E5E66; text-align: center">Tu as 30 jours pour changer d'avis en te reconnectant.</span>
+</sc-if>
+
+<sc-if value="{{isDeleted}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 60px 10px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800">Ton compte est supprimé</span>
+<span style="font-size: 15px; color: #5E5E66">Un e-mail de confirmation t'a été envoyé. Merci d'avoir testé Vamo.</span>
+<a href="Bienvenue.html" style="margin-top: 16px; height: 52px; padding: 0 24px; border-radius: 16px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; display: flex; align-items: center">Retour à l'accueil</a>
+</div>
+</sc-if>
+
+</div>
+</div>
+</template>
+<script type="text/x-dc" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { v: 'main', tg: { week: true, rappel: true, ens: true, plans: false, attente: true, loc: true, mesure: false, perso: true }, confirm: '', reason: null };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var tg = st.tg;
+    var go = function (v) { return function () { self.setState({ v: v, saved: false, exported: false }); }; };
+    var sw = function (on) { return 'flex-shrink: 0; width: 46px; height: 28px; border-radius: 999px; padding: 3px; box-sizing: border-box; display: flex; ' + (on ? 'background: #16161A; justify-content: flex-end' : 'background: #D7D4CC; justify-content: flex-start'); };
+    var toggles = function (defs) { return defs.map(function (d) { var on = !!tg[d[0]]; return { label: d[1], sub: d[2], on: on, sw: sw(on), toggle: function () { var n = Object.assign({}, tg); n[d[0]] = !on; self.setState({ tg: n }); } }; }); };
+    var titles = { main: 'Compte et données', info: 'Informations', pay: 'Paiement', notif: 'Notifications', privacy: 'Confidentialité', del: 'Supprimer mon compte', gone: '' };
+    var sections = [
+      { title: 'Mon compte', rows: [{ label: 'Informations personnelles', value: 'Prénom, e-mail, adresse', go: go('info') }, { label: 'Moyens de paiement', value: 'Visa •• 4417 · Apple Pay', go: go('pay') }] },
+      { title: 'Préférences', rows: [{ label: 'Notifications', value: tg.week ? 'Week-end, rappels, Ensemble' : 'Personnalisées', go: go('notif') }, { label: 'Confidentialité et données', value: 'Localisation, export de tes données', go: go('privacy') }] },
+      { title: 'Légal', rows: [{ label: 'Conditions d’utilisation', value: 'Version du 1er sept. 2027', go: function () {} }, { label: 'Politique de confidentialité', value: 'Ce que nous faisons de tes données', go: function () {} }] }
+    ];
+    var ok = (st.confirm || '').trim().toUpperCase() === 'SUPPRIMER';
+    return {
+      title: titles[st.v],
+      isMain: st.v === 'main', isSub: st.v !== 'main' && st.v !== 'gone',
+      isInfo: st.v === 'info', isPay: st.v === 'pay', isNotif: st.v === 'notif', isPrivacy: st.v === 'privacy', isDelete: st.v === 'del', isDeleted: st.v === 'gone',
+      back: go('main'), goDelete: go('del'),
+      sections: sections,
+      save: function () { self.setState({ saved: true }); },
+      saveLabel: st.saved ? 'Enregistré ✓' : 'Enregistrer',
+      notifs: toggles([['week', 'Ton week-end du jeudi', '3 idées de sorties pour toi'], ['rappel', 'Rappels de mes sorties', 'La veille et 2 h avant'], ['attente', 'Places libérées', 'Quand tu es sur liste d’attente'], ['ens', 'Ensemble', 'Demandes, validations et chat de groupe'], ['plans', 'Bons plans', 'Nouvelles réductions disponibles']]),
+      privacy: toggles([['loc', 'Localisation', 'Pour les sorties proches quand tu n’es pas chez toi'], ['perso', 'Recommandations personnalisées', 'Utiliser mes goûts et mes sorties'], ['mesure', 'Mesure d’audience', 'Statistiques anonymes pour améliorer l’app']]),
+      exportData: function () { self.setState({ exported: true }); },
+      exportLabel: st.exported ? 'Demande envoyée ✓' : 'Demander mon export',
+      reasons: ['Pas assez de sorties près de chez moi', 'Trop de notifications', 'Je déménage', 'Autre'].map(function (r) { var on = st.reason === r; return { label: r, pick: function () { self.setState({ reason: on ? null : r }); }, style: 'height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') }; }),
+      typeConfirm: function (e) { self.setState({ confirm: e.target.value }); },
+      deleteStyle: 'height: 54px; border-radius: 18px; border: none; font-size: 16px; font-weight: 700; ' + (ok ? 'background: #B4321A; color: #FFFFFF' : 'background: #D7D4CC; color: #5E5E66'),
+      doDelete: function () { if (ok) { self.setState({ v: 'gone' }); } }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+<script src="frame.js"></script>
+</body>
+</html>

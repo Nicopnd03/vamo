@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vamo — États particuliers</title>
+<meta name="theme-color" content="#F6F5F1">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
+a{color:#16161A}
+button{font-family:inherit;cursor:pointer}
+@keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.sk{background:linear-gradient(90deg,#E9E6DE 0,#F3F1EB 50%,#E9E6DE 100%);background-size:600px 100%;animation:shimmer 1.3s linear infinite}
+</style>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="frame.css">
+</head>
+<body data-screen="Etats">
+<div class="stage">
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+</div>
+<button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
+<template id="dc-tpl">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: Inter, system-ui, sans-serif; color: #16161A">
+
+<div style="padding: 48px 16px 10px; background: #16161A; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FF8A66">Référence · états particuliers</span>
+<div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px">
+<sc-for list="{{states}}" as="s" hint-placeholder-count="5">
+<button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="{{s.style}}">{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ true }}">
+<div style="flex-grow: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px" aria-busy="true" aria-label="Chargement des sorties">
+<div class="sk" style="width: 60%; height: 14px; border-radius: 8px"></div>
+<div class="sk" style="width: 75%; height: 30px; border-radius: 10px"></div>
+<div class="sk" style="height: 48px; border-radius: 16px"></div>
+<div style="display: flex; gap: 8px"><div class="sk" style="width: 80px; height: 36px; border-radius: 999px"></div><div class="sk" style="width: 90px; height: 36px; border-radius: 999px"></div><div class="sk" style="width: 70px; height: 36px; border-radius: 999px"></div></div>
+<div style="background: #FFFFFF; border-radius: 24px; overflow: hidden"><div class="sk" style="height: 170px"></div><div style="padding: 14px; display: flex; flex-direction: column; gap: 10px"><div class="sk" style="width: 70%; height: 18px; border-radius: 8px"></div><div class="sk" style="width: 90%; height: 12px; border-radius: 8px"></div><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><div class="sk" style="height: 40px; border-radius: 10px"></div><div class="sk" style="height: 40px; border-radius: 10px"></div><div class="sk" style="height: 40px; border-radius: 10px"></div><div class="sk" style="height: 40px; border-radius: 10px"></div></div></div></div>
+<div style="background: #FFFFFF; border-radius: 24px; overflow: hidden"><div class="sk" style="height: 110px"></div></div>
+<span style="font-size: 12px; color: #5E5E66; text-align: center">Squelettes affichés pendant le chargement, jamais d'écran blanc.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; padding: 40px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<div style="width: 120px; height: 120px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#FF5B2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4 M8.5 11h5"></path></svg>
+</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">Rien avec ces filtres, pour l'instant</h1>
+<p style="margin: 0; font-size: 15px; color: #5E5E66">Aucune sortie « Sport · jeudi 17 déc. · moins de 1 km ». Essaie plutôt :</p>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left">
+<a href="Quartier.html" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">Élargir à 5 km <span style="color: #5E5E66; font-weight: 600">4 sorties</span></a>
+<a href="Accueil.html" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">Tout le week-end <span style="color: #5E5E66; font-weight: 600">11 sorties</span></a>
+<a href="Accueil.html" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">Toutes les catégories <span style="color: #5E5E66; font-weight: 600">7 sorties</span></a>
+</div>
+<button style="margin-top: auto; height: 48px; padding: 0 18px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700">M'alerter quand une sortie correspond</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isOffline}}" hint-placeholder-val="{{ false }}">
+<div style="background: #16161A; color: #FFFFFF; padding: 10px 16px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: center" role="status">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0 M5 12a10 10 0 0 1 14 0 M8.5 15.5a5 5 0 0 1 7 0 M12 19h.01 M3 3l18 18"></path></svg>
+<span>Pas de connexion · affichage des dernières données</span>
+</div>
+<div style="flex-grow: 1; padding: 40px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<div style="width: 120px; height: 120px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0 M5 12a10 10 0 0 1 14 0 M8.5 15.5a5 5 0 0 1 7 0 M12 19h.01 M3 3l18 18"></path></svg>
+</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">Tu es hors connexion</h1>
+<p style="margin: 0; font-size: 15px; color: #5E5E66">Pas de panique : tes billets sont enregistrés sur ton téléphone et s'affichent sans réseau.</p>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: auto">
+<a href="Apres.html" style="display: flex; justify-content: center; align-items: center; height: 54px; border-radius: 18px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Voir mes billets</a>
+<button style="height: 48px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 15px; font-weight: 700">Réessayer</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; background: rgba(22,22,26,0.55); display: flex; flex-direction: column; justify-content: flex-end">
+<div style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 22px 22px 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px; font-weight: 800">Paiement</span><span style="font-size: 13px; font-weight: 700; color: #D9431A; background: #FFE6DD; padding: 5px 10px; border-radius: 999px">Places gardées {{timer}}</span></div>
+<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border-radius: 16px; padding: 12px"><img src="img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg" alt="" style="width: 52px; height: 52px; border-radius: 12px; object-fit: cover"><div style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Cours de cuisine libanaise</span><span style="font-size: 13px; color: #5E5E66">Sam. 14:00 · 2 places</span></div><span style="font-size: 16px; font-weight: 800">58 €</span></div>
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; background: #FFE6DD; border-radius: 14px; padding: 12px 14px; color: #8A2A0E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9431A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l10 18H2z M12 10v5 M12 18h.01"></path></svg>
+<span style="font-size: 14px; line-height: 1.4"><strong>Ta banque a refusé le paiement.</strong> Aucun montant n'a été prélevé. Vérifie ton plafond ou essaie un autre moyen.</span>
+</div>
+<button style="height: 52px; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; font-size: 15px; font-weight: 700">Payer avec Apple Pay</button>
+<button style="height: 52px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 15px; font-weight: 700">Utiliser une autre carte</button>
+<span style="font-size: 12px; color: #5E5E66; text-align: center">Paiement sécurisé par Stripe · tes places restent bloquées 10 minutes</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFull}}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column">
+<div style="position: relative; height: 260px; flex-shrink: 0">
+<img src="img/b7bf7d00b71048b2929e52dce0993c02.jpg" alt="Concert de jazz" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.4)">
+<span style="position: absolute; left: 16px; bottom: 16px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800">Complet</span>
+</div>
+<div style="padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">Concert jazz au Baiser Salé</h1>
+<span style="font-size: 14px; color: #5E5E66">Ce soir · 21:00 · Châtelet · 18 €</span>
+<sc-if value="{{notWaiting}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700">Toutes les places sont parties</span>
+<span style="font-size: 14px; color: #2B2B31; line-height: 1.4">Rejoins la liste d'attente : si une place se libère, tu es prévenu en premier et tu as 15 minutes pour la réserver.</span>
+<button onClick="{{join}}" style="height: 52px; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; font-size: 15px; font-weight: 700">Rejoindre la liste d'attente</button>
+</div>
+</sc-if>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #DDF2D8; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; font-weight: 800; color: #1F5B3A">Tu es 3e sur la liste d'attente</span>
+<span style="font-size: 14px; color: #1F5B3A; line-height: 1.4">On t'envoie une notification dès qu'une place se libère.</span>
+<button onClick="{{leave}}" style="align-self: flex-start; border: none; background: none; padding: 0; font-size: 13px; font-weight: 700; color: #1F5B3A; text-decoration: underline">Quitter la liste</button>
+</div>
+</sc-if>
+<span style="font-size: 14px; font-weight: 700; margin-top: 6px">Dans le même esprit, ce soir</span>
+<div style="display: flex; gap: 10px">
+<div style="flex: 1; background: #FFFFFF; border-radius: 16px; overflow: hidden"><img src="img/2c80bd349b873b207c13277a3cd3f080.jpg" alt="" style="width: 100%; height: 80px; object-fit: cover; display: block"><div style="padding: 8px 10px; font-size: 13px; font-weight: 700">Concert indé · 1,2 km</div></div>
+<div style="flex: 1; background: #FFFFFF; border-radius: 16px; overflow: hidden"><img src="img/28a9361d80e0ade60fc3ace34e7b1fce.jpg" alt="" style="width: 100%; height: 80px; object-fit: cover; display: block"><div style="padding: 8px 10px; font-size: 13px; font-weight: 700">Bar à vinyles · 600 m</div></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script type="text/x-dc" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { s: 'loading', waiting: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var states = [['loading', 'Chargement'], ['empty', 'Aucun résultat'], ['offline', 'Hors connexion'], ['pay', 'Paiement refusé'], ['full', 'Complet']].map(function (x) {
+      var on = st.s === x[0];
+      return { label: x[1], on: on, pick: function () { self.setState({ s: x[0] }); },
+        style: 'flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; border: none; ' + (on ? 'background: #FF5B2E; color: #16161A' : 'background: rgba(255,255,255,0.12); color: #FFFFFF') };
+    });
+    return {
+      states: states,
+      isLoading: st.s === 'loading', isEmpty: st.s === 'empty', isOffline: st.s === 'offline', isPay: st.s === 'pay', isFull: st.s === 'full',
+      timer: '9:42',
+      waiting: !!st.waiting, notWaiting: !st.waiting,
+      join: function () { self.setState({ waiting: true }); },
+      leave: function () { self.setState({ waiting: false }); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+<script src="frame.js"></script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vamo Pro · Remplissez vos créneaux avec les Parisiens qui vous cherchent</title>
+<meta name="description" content="Vamo Pro : publiez vos activités, recevez des réservations de Parisiens qui vous ressemblent, encaissez sans effort. Gratuit pour publier, 10 % seulement quand vous vendez.">
+<meta name="theme-color" content="#16161A">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--cream:#F6F5F1;--ink:#16161A;--coral:#FF5B2E;--coral-l:#FF8A66;--coral-d:#D9431A;--grey:#5E5E66;--line:#E4E2DB;--green:#3FB58A;--green-l:#DDF2D8;--white:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:16px;font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
+.btn.coral{background:var(--coral);color:var(--ink)}
+.btn.coral:hover{background:#FF7148}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.btn.light{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:rgba(22,22,26,.96);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-weight:800;font-size:24px;text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo .dot{color:var(--coral)}
+.logo .pro{font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--coral);color:var(--ink);padding:3px 7px;border-radius:6px;position:relative;top:-3px}
+.top nav{display:flex;gap:22px;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;color:#C9C9CF}
+.top nav a:hover{color:#fff}
+.top .btn{height:42px;font-size:14px;padding:0 16px;border-radius:12px}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px 6px 8px;font-size:13px;font-weight:600;color:#E8E8EC}
+.pill b{background:var(--coral);color:var(--ink);border-radius:999px;padding:2px 8px;font-size:11px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.02;font-weight:800;margin:20px 0 18px}
+.hero h1 span{color:var(--coral)}
+.hero p.lead{font-size:18px;color:#D6D6DB;max-width:520px;margin:0 0 28px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .fine{margin-top:18px;font-size:13px;color:#9A9AA2;display:flex;gap:18px;flex-wrap:wrap}
+.hero .fine span::before{content:"✓ ";color:var(--green)}
+
+/* dashboard mock */
+.dash{background:#fff;color:var(--ink);border-radius:24px;padding:20px;box-shadow:0 40px 80px rgba(0,0,0,.35);font-size:13px}
+.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dash-head b{font-family:'Bricolage Grotesque',sans-serif;font-size:17px}
+.dash-head span{font-size:12px;color:var(--grey);background:var(--cream);padding:4px 10px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpi{background:var(--cream);border-radius:14px;padding:12px}
+.kpi small{display:block;color:var(--grey);font-size:11px;font-weight:600}
+.kpi strong{font-family:'Bricolage Grotesque',sans-serif;font-size:22px}
+.kpi em{font-style:normal;font-size:11px;font-weight:700;color:#1F7A55}
+.slot{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.slot .t{width:52px;font-weight:700}
+.slot .n{flex:1}
+.slot .n b{display:block;font-size:13px}
+.slot .n small{color:var(--grey)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:99px}
+.tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
+.tag.ok{background:var(--green-l);color:#1F5B3A}
+.tag.hot{background:#FFE6DD;color:var(--coral-d)}
+
+/* sections */
+section{padding:88px 0}
+section.alt{background:#fff}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-d);margin-bottom:10px}
+section h2{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.05;margin-bottom:12px}
+.sub{color:var(--grey);font-size:17px;max-width:660px;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:#fff;border-radius:22px;padding:24px;border:1px solid var(--line)}
+section.alt .card{background:var(--cream);border-color:transparent}
+.card h3{font-size:20px;margin:0 0 8px}
+.card p{margin:0;color:#2B2B31;font-size:15px}
+.num{display:inline-flex;width:36px;height:36px;border-radius:12px;background:var(--coral);color:var(--ink);font-weight:800;align-items:center;justify-content:center;margin-bottom:16px;font-family:'Bricolage Grotesque',sans-serif}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.who span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+section.alt .who span{background:var(--cream);border-color:transparent}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{position:relative;background:var(--cream);border-radius:22px;padding:24px}
+.step .time{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:#1F5B3A;background:var(--green-l);padding:4px 10px;border-radius:999px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{margin:0;font-size:14px;color:#2B2B31}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;background:#fff;border-radius:28px;padding:36px;border:1px solid var(--line)}
+.panel.on{display:grid}
+.panel h3{font-size:28px;margin-bottom:12px}
+.panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.panel li{display:flex;gap:10px;font-size:15px}
+.panel li::before{content:"";flex-shrink:0;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.mock{background:var(--cream);border-radius:20px;padding:18px;font-size:13px}
+.mock .row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.mock .row:last-child{margin-bottom:0}
+.mock .row b{font-size:14px}
+.mock .row small{color:var(--grey);display:block}
+.mock .big{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800}
+.mock .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}
+.mock .chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff}
+.qr{width:44px;height:44px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,#fff 4px 7px),var(--ink);-webkit-mask:repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 6px);flex-shrink:0}
+.promo-price s{color:var(--grey);font-weight:500;margin-right:6px}
+.promo-price b{color:var(--coral-d)}
+.boost{display:flex;gap:10px;align-items:center}
+.boost i{width:40px;height:40px;border-radius:10px;background:var(--coral);flex-shrink:0;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{background:#fff;border-radius:26px;padding:28px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.plan.feat{background:var(--ink);color:#fff;border-color:var(--ink);position:relative}
+.plan .badge{position:absolute;top:-12px;left:28px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.plan h3{font-size:22px}
+.plan .price{font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;line-height:1}
+.plan .price small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--grey)}
+.plan.feat .price small{color:#9A9AA2}
+.plan .desc{font-size:14px;color:var(--grey);margin:0}
+.plan.feat .desc{color:#C9C9CF}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;flex-grow:1}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--green);font-weight:800}
+.plan .btn{width:100%}
+.oneshot{margin-top:16px;background:var(--coral);color:var(--ink);border:none;border-radius:26px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) auto;gap:28px;align-items:center}
+.oneshot h3{font-size:22px;margin:6px 0 4px}
+.oneshot .price{font-family:'Bricolage Grotesque',sans-serif;font-size:32px;font-weight:800;line-height:1}
+.oneshot .price small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--ink)}
+.oneshot p{margin:8px 0 0;font-size:14px;color:#2B1408}
+.os-tag{display:inline-block;font-size:12px;font-weight:800;background:var(--ink);color:#fff;padding:4px 10px;border-radius:999px}
+.oneshot ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.oneshot li{display:flex;gap:10px}
+.oneshot li::before{content:"✓";color:var(--ink);font-weight:800}
+.calc{margin-top:16px;background:#fff;border-radius:22px;padding:22px 26px;border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.calc h3{font-size:18px}
+.calc .eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.calc .eq span{background:var(--cream);border-radius:12px;padding:10px 14px}
+.calc .eq b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px}
+.calc .eq .res{background:var(--green-l)}
+.note{font-size:13px;color:var(--grey);margin-top:14px}
+
+/* faq */
+.faq details{max-width:820px}
+details{background:#fff;border-radius:16px;margin-bottom:10px;border:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--coral-d)}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 22px 18px;color:#2B2B31;font-size:15px}
+
+/* letter */
+.letter{background:var(--ink);color:#fff}
+.letter .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.letter h2{color:#fff}
+.letter .sub{color:#C9C9CF}
+.perks{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.perks li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:16px;padding:16px}
+.perks li i{width:36px;height:36px;border-radius:11px;background:var(--coral);color:var(--ink);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Bricolage Grotesque',sans-serif}
+.perks b{display:block;font-size:15px}
+.perks small{color:#B9B9C0;font-size:14px}
+.counter{margin-top:22px;font-size:14px;color:#C9C9CF}
+.counter .bar{background:rgba(255,255,255,.12);height:8px;margin-top:8px}
+form{background:#fff;color:var(--ink);border-radius:28px;padding:30px}
+form h3{font-size:24px;margin-bottom:4px}
+form .intro{margin:0 0 22px;color:var(--grey);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:13px;font-weight:700}
+.f label em,.f legend em{font-style:normal;color:var(--coral-d)}
+.f input,.f select,.f textarea{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font:15px Inter,sans-serif;color:var(--ink)}
+.f textarea{height:auto;min-height:110px;padding:12px;resize:vertical;line-height:1.45}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink)}
+.f .hint{font-size:12px;color:var(--grey)}
+fieldset.f{border:none;margin:0;padding:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.checks input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.checks label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#2B2B31;grid-column:1/-1}
+.agree input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--ink)}
+.err{display:none;grid-column:1/-1;background:#FFE6DD;color:#8A2A0E;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600}
+.err.on{display:block}
+.demo{background:#FFF4D6;color:#6B4E00;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:16px;display:none}
+.demo.on{display:block}
+form .btn{width:100%;margin-top:18px;height:56px;font-size:16px}
+form .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.thanks{display:none;background:#fff;color:var(--ink);border-radius:28px;padding:30px}
+.thanks.on{display:block}
+.thanks .ok{width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.thanks h3{font-size:26px;margin-bottom:8px}
+.thanks p{color:#2B2B31;font-size:15px}
+.paper{margin-top:18px;background:var(--cream);border-radius:18px;padding:22px;font-size:14px;line-height:1.6}
+.paper h4{margin:0 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-size:18px}
+.paper .sign{margin-top:14px;font-weight:700}
+
+footer{background:var(--ink);color:#9A9AA2;padding:36px 0 48px;font-size:13px;border-top:1px solid #2B2B31}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#C9C9CF}
+
+@media (max-width:920px){
+ .top nav{display:none}
+ .oneshot{grid-template-columns:1fr}
+ .hero .wrap,.letter .wrap{grid-template-columns:1fr}
+ .grid3,.grid4,.steps,.plans{grid-template-columns:1fr}
+ .panel{grid-template-columns:1fr;padding:24px}
+ .calc{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+@media (max-width:560px){
+ .fields{grid-template-columns:1fr}
+ form,.thanks{padding:22px}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kpi strong{font-size:18px}
+ .top .btn{display:none}
+}
+@media print{
+ body *{visibility:hidden}
+ #paper,#paper *{visibility:visible}
+ #paper{position:absolute;left:0;top:0;width:100%}
+}
+/* simulateur */
+.sim{margin-top:26px;background:#fff;border-radius:26px;padding:28px;border:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.sim h3{font-size:22px;margin-bottom:4px}
+.sim .ctl{display:flex;flex-direction:column;gap:16px}
+.sim label{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.sim label output{font-family:'Bricolage Grotesque',sans-serif;font-size:18px}
+.sim input[type=range]{width:100%;accent-color:var(--coral);height:28px}
+.sim .seg{display:flex;gap:6px;flex-wrap:wrap}
+.sim .seg button{height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 13px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.sim .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sim .out{background:var(--ink);color:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.sim .out .big{font-family:'Bricolage Grotesque',sans-serif;font-size:46px;font-weight:800;line-height:1;color:var(--coral)}
+.sim .out .line{display:flex;justify-content:space-between;font-size:14px;color:#C9C9CF;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+.sim .out .line b{color:#fff}
+.sim .out small{color:#9A9AA2;font-size:12px}
+/* exemple et témoignages */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:stretch}
+.case-photo{border-radius:26px;background:#ddd center/cover;min-height:320px;position:relative;overflow:hidden}
+.case-photo span{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.case-body{display:flex;flex-direction:column;gap:16px}
+.case-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.case-kpis div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.case-kpis strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;line-height:1.1}
+.case-kpis small{font-size:12px;color:var(--grey)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.quote{background:#fff;border:1.5px dashed #C9C6BE;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.quote p{margin:0;font-size:15px}
+.quote .who2{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--grey)}
+.quote .who2 i{width:34px;height:34px;border-radius:50%;background:#EEECE6;display:inline-block}
+.ph{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-d)}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.rdv{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.rdv small{color:#C9C9CF;font-size:13px}
+footer .legal a{margin-left:10px}
+@media (max-width:860px){.sim,.case{grid-template-columns:1fr}.quotes{grid-template-columns:1fr}.case-photo{min-height:220px}}
+@media (max-width:520px){.case-kpis{grid-template-columns:1fr 1fr 1fr}.case-kpis strong{font-size:22px}.sim{padding:20px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
+    <nav aria-label="Sections">
+      <a href="#concept">Le concept</a>
+      <a href="#compte">Créer un compte</a>
+      <a href="#outils">Vos outils</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#exemple">Exemple</a>
+      <a href="#faq">Questions</a>
+      <a href="espace/index.html">Espace partenaire</a>
+    </nav>
+    <a class="btn coral" href="#lettre">Devenir partenaire fondateur</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>Paris · 2027</b> 100 places de partenaires fondateurs</span>
+      <h1>Remplissez vos créneaux avec <span>les Parisiens qui vous cherchent.</span></h1>
+      <p class="lead">Vamo recommande votre activité aux habitants dont les goûts vous correspondent, près de chez vous. Ils réservent et paient dans l'app, vous scannez leur billet à l'entrée.</p>
+      <div class="btns">
+        <a class="btn coral" href="#lettre">Signer la lettre d'intention</a>
+        <a class="btn ghost" href="espace/index.html#tableau">Voir l'espace partenaire</a>
+      </div>
+      <div class="fine"><span>Publication gratuite</span><span>One shot pour vos événements</span><span>Abonnement pour les lieux</span></div>
+    </div>
+    <div class="dash" aria-label="Aperçu du tableau de bord partenaire">
+      <div class="dash-head"><b>Atelier Terre &amp; Feu</b><span>Samedi</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Réservations</small><strong>24</strong> <em>cette semaine</em></div>
+        <div class="kpi"><small>Remplissage</small><strong>86 %</strong></div>
+        <div class="kpi"><small>À recevoir</small><strong>412 €</strong></div>
+      </div>
+      <div class="slot"><span class="t">10:00</span><div class="n"><b>Tournage débutant</b><small>8 / 8 places</small><div class="bar"><i style="width:100%"></i></div></div><span class="tag ok">Complet</span></div>
+      <div class="slot"><span class="t">14:30</span><div class="n"><b>Émaillage en duo</b><small>5 / 6 places</small><div class="bar"><i style="width:83%"></i></div></div><span class="tag hot">1 place</span></div>
+      <div class="slot"><span class="t">18:00</span><div class="n"><b>Afterwork modelage</b><small>4 / 10 places</small><div class="bar"><i style="width:40%"></i></div></div><span class="tag hot">Promo −20 %</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="concept">
+  <div class="wrap">
+    <div class="eyebrow">Le concept</div>
+    <h2>Vos futurs clients sont à 2 km. Ils ne savent pas encore que vous existez.</h2>
+    <p class="sub">Les agendas listent tout pour tout le monde. Vamo part des goûts de chaque habitant et lui propose les activités qui lui ressemblent, près de chez lui, au bon moment.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">1</span><h3>Vamo apprend leurs goûts</h3><p>À l'inscription, chaque habitant indique ce qu'il aime en quelques gestes. Son profil s'affine à chaque sortie et chaque avis.</p></div>
+      <div class="card"><span class="num">2</span><h3>Votre activité leur est proposée</h3><p>Aux bonnes personnes, à 1, 3 ou 5 km, selon la météo, leur budget et le jour. Votre activité de niche trouve enfin son public.</p></div>
+      <div class="card"><span class="num">3</span><h3>Ils réservent, vous accueillez</h3><p>Paiement dans l'app ou sur votre billetterie. À l'entrée, vous scannez leur QR code depuis votre téléphone. C'est tout.</p></div>
+    </div>
+    <div class="who" aria-label="Pour qui">
+      <span>Ateliers créatifs</span><span>Clubs et salles de sport</span><span>Petites salles de concert</span><span>Lieux culturels</span><span>Cours et initiations</span><span>Balades guidées</span><span>Associations</span><span>Initiatives éco</span>
+    </div>
+  </div>
+</section>
+
+<section id="compte" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Créer votre compte</div>
+    <h2>En ligne en 4 étapes.</h2>
+    <p class="sub">Pas de logiciel à installer : tout se gère depuis un navigateur, sur ordinateur comme sur téléphone.</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Votre structure</h3><p>Nom, adresse, SIRET (ou numéro RNA pour les associations) et un contact.</p><span class="time">2 min</span></div>
+      <div class="step"><span class="num">2</span><h3>Vos paiements</h3><p>Ouverture de votre compte de paiement sécurisé via Stripe : pièce d'identité et IBAN.</p><span class="time">5 min</span></div>
+      <div class="step"><span class="num">3</span><h3>Votre première activité</h3><p>Photo, description, prix, durée, dates ou récurrence, nombre de places, pictogramme éco.</p><span class="time">5 min</span></div>
+      <div class="step"><span class="num">4</span><h3>Validation</h3><p>L'équipe Vamo vérifie votre fiche et la met en ligne, avec vous si besoin.</p><span class="time">Sous 48 h</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="outils">
+  <div class="wrap">
+    <div class="eyebrow">Vos outils</div>
+    <h2>Tout votre activité, au même endroit.</h2>
+    <p class="sub">Réservations, argent, promotions et visibilité : un seul espace, pensé pour les petites structures.</p>
+    <div class="tabs" role="tablist" aria-label="Fonctionnalités">
+      <button role="tab" aria-selected="true" aria-controls="p-resa" id="t-resa">Réservations</button>
+      <button role="tab" aria-selected="false" aria-controls="p-fin" id="t-fin">Finances</button>
+      <button role="tab" aria-selected="false" aria-controls="p-promo" id="t-promo">Promotions</button>
+      <button role="tab" aria-selected="false" aria-controls="p-boost" id="t-boost">Mise en avant</button>
+      <button role="tab" aria-selected="false" aria-controls="p-stats" id="t-stats">Statistiques et avis</button>
+    </div>
+
+    <div class="panel on" role="tabpanel" id="p-resa" aria-labelledby="t-resa">
+      <div>
+        <h3>Réservations</h3>
+        <ul>
+          <li>Agenda de vos créneaux, ponctuels ou récurrents</li>
+          <li>Places restantes mises à jour en temps réel, sans surréservation</li>
+          <li>Liste des participants pour chaque créneau</li>
+          <li>Scan du QR code à l'entrée depuis votre téléphone</li>
+          <li>Votre propre règle d'annulation, affichée sur la fiche</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="head"><span>Samedi 12 · Tournage débutant</span><span class="chip">8 / 8</span></div>
+        <div class="row"><div><b>Camille R.</b><small>2 places · payé</small></div><span class="tag ok">Scanné</span></div>
+        <div class="row"><div><b>Yanis B.</b><small>1 place · payé</small></div><span class="tag ok">Scanné</span></div>
+        <div class="row"><div><b>Léa M.</b><small>1 place · gratuit (invitation)</small></div><span class="tag hot">À l'heure ?</span></div>
+        <div class="row"><div style="display:flex;gap:12px;align-items:center"><span class="qr" aria-hidden="true"></span><div><b>Scanner un billet</b><small>Ouvre l'appareil photo</small></div></div><span class="chip">→</span></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-fin" aria-labelledby="t-fin" hidden>
+      <div>
+        <h3>Finances</h3>
+        <ul>
+          <li>Virement sur votre compte 2 jours après chaque activité</li>
+          <li>Remboursements automatiques si vous annulez un créneau</li>
+          <li>Factures de commission générées chaque mois</li>
+          <li>Export comptable en un clic</li>
+          <li>Paiements sécurisés par Stripe : Vamo ne touche jamais à vos fonds</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="head"><span>Novembre</span><span class="chip">Mis à jour à l'instant</span></div>
+        <div class="row"><div><small>Ventes dans l'app</small><span class="big">1 240 €</span></div><div style="text-align:right"><small>Vous recevez</small><b style="font-size:20px">1 116 €</b></div></div>
+        <div class="row"><div><b>Virement du 14 nov.</b><small>Atelier du 12 nov. · 9 participants</small></div><span class="tag ok">Envoyé</span></div>
+        <div class="row"><div><b>Virement du 18 nov.</b><small>Atelier du 16 nov. · 6 participants</small></div><span class="tag hot">Prévu</span></div>
+        <div class="row"><div><b>Facture d'octobre</b><small>PDF · commission Vamo</small></div><span class="chip">Télécharger</span></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-promo" aria-labelledby="t-promo" hidden>
+      <div>
+        <h3>Promotions</h3>
+        <ul>
+          <li>Prix barré sur un créneau ou toute une activité</li>
+          <li>Dernière minute : remplissez les places libres de la veille</li>
+          <li>Offre de bienvenue pour les nouveaux clients</li>
+          <li>Codes promo à partager sur vos réseaux</li>
+          <li>Participation aux « Bons plans » de Vamo, échangés contre les points des utilisateurs</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="head"><span>Nouvelle promotion</span><span class="chip">Brouillon</span></div>
+        <div class="row"><div><b>Afterwork modelage</b><small>Vendredi 18:00 · 6 places libres</small></div><span class="promo-price"><s>30 €</s><b>24 €</b></span></div>
+        <div class="row"><div><b>Type</b><small>Dernière minute, à partir de J-1</small></div><span class="chip">−20 %</span></div>
+        <div class="row"><div><b>Visible par</b><small>Utilisateurs à moins de 3 km qui aiment « Créatif »</small></div><span class="tag ok">≈ 1 800</span></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-boost" aria-labelledby="t-boost" hidden>
+      <div>
+        <h3>Mise en avant</h3>
+        <ul>
+          <li>Votre activité en tête de « Pour toi » auprès des profils qui vous correspondent</li>
+          <li>Présence dans l'onglet « Découverte », qui rapporte plus de points aux curieux</li>
+          <li>Une place dans la newsletter du jeudi « 3 sorties pour ce week-end »</li>
+          <li>Badge « Partenaire fondateur » sur votre fiche</li>
+          <li>À l'abonnement pour les lieux, ou à l'événement avec la formule One shot</li>
+          <li>Toujours signalé « Sponsorisé » : la confiance des utilisateurs reste intacte</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="head"><span>Campagne de mise en avant</span><span class="chip">Vamo Pro</span></div>
+        <div class="row boost"><i>1</i><div style="flex:1"><b>Pour toi</b><small>Créatif · 25-40 ans · 11e, 20e, 3e</small></div><span class="tag ok">Active</span></div>
+        <div class="row boost"><i>2</i><div style="flex:1"><b>Découverte</b><small>Profils « Musique » et « Culture »</small></div><span class="tag ok">Active</span></div>
+        <div class="row boost"><i>3</i><div style="flex:1"><b>Newsletter du jeudi</b><small>Prochain envoi : jeudi 8:00</small></div><span class="tag hot">Réservée</span></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-stats" aria-labelledby="t-stats" hidden>
+      <div>
+        <h3>Statistiques et avis</h3>
+        <ul>
+          <li>Vues de vos fiches, clics, réservations et taux de conversion</li>
+          <li>D'où viennent vos clients : quartiers, tranches d'âge, centres d'intérêt</li>
+          <li>Avis et photos des participants, avec possibilité de répondre</li>
+          <li>Pourcentage de recommandation sur 4 critères</li>
+          <li>Données agrégées et anonymes : jamais de fichier client revendu</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="head"><span>30 derniers jours</span><span class="chip">Toutes activités</span></div>
+        <div class="row"><div><small>Vues</small><span class="big">3 420</span></div><div><small>Réservations</small><span class="big">96</span></div><div><small>Conversion</small><span class="big">2,8 %</span></div></div>
+        <div class="row"><div><b>« Super accueil, on revient ! »</b><small>Sarah · Tournage débutant · 94 % recommandent</small></div><span class="chip">Répondre</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Tarifs</div>
+    <h2>Gratuit pour publier. Vous payez seulement quand vous vendez.</h2>
+    <p class="sub">Pas de frais d'inscription, pas d'engagement, pas de commission sur les réservations gratuites. Prix hors taxes.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Essentiel</h3>
+        <div class="price">0 € <small>/ mois</small></div>
+        <p class="desc">Pour publier vos activités et recevoir vos premières réservations.</p>
+        <ul>
+          <li>Activités, événements et créneaux illimités</li>
+          <li>Réservations gratuites et lien vers votre billetterie</li>
+          <li>Paiement dans l'app : 10 % de commission, frais bancaires inclus</li>
+          <li>Billets QR et scan à l'entrée</li>
+          <li>Virements et factures automatiques</li>
+          <li>Promotions simples</li>
+        </ul>
+        <a class="btn light" href="#lettre">Je suis intéressé</a>
+      </div>
+      <div class="plan feat">
+        <span class="badge">Offert aux partenaires fondateurs</span>
+        <h3>Vamo Pro</h3>
+        <div class="price">39 € <small>/ mois</small></div>
+        <p class="desc">Pour les lieux ouverts toute l'année : être vu en continu par les bons profils et piloter votre programmation.</p>
+        <ul>
+          <li>Tout Essentiel</li>
+          <li>Mise en avant permanente dans « Pour toi » et « Découverte »</li>
+          <li>Une place par mois dans la newsletter du jeudi</li>
+          <li>Statistiques détaillées et provenance des clients</li>
+          <li>Promotions avancées et dernière minute ciblée</li>
+          <li>Support prioritaire, sans engagement</li>
+        </ul>
+        <a class="btn coral" href="#lettre">Devenir partenaire fondateur</a>
+      </div>
+      <div class="plan">
+        <h3>Partenaire fondateur</h3>
+        <div class="price">100 <small>places</small></div>
+        <p class="desc">Pour les structures qui signent la lettre d'intention avant le lancement.</p>
+        <ul>
+          <li>Vamo Pro offert pendant 6 mois, ou une première campagne One shot offerte</li>
+          <li>Commission réduite à 7 % pendant 12 mois</li>
+          <li>Badge « Partenaire fondateur » permanent</li>
+          <li>Mise en avant au lancement de la rentrée 2027</li>
+          <li>Accès à la bêta et voix au chapitre sur les fonctionnalités</li>
+        </ul>
+        <a class="btn dark" href="#lettre">Signer la lettre</a>
+      </div>
+    </div>
+    <div class="oneshot">
+      <div class="os-price"><span class="os-tag">Événementiel</span><h3>One shot</h3><div class="price">Sur devis</div><p>Sans abonnement, pour un concert, une soirée, un festival, une expo temporaire ou un marché. Le prix dépend de la taille de l'événement, de votre objectif et du package choisi.</p></div>
+      <ul>
+        <li><span><b>Visibilité</b> · mise en avant dans « Pour toi » et « Découverte » pendant les jours qui précèdent la date</span></li>
+        <li><span><b>Remplissage</b> · relance « dernières places » aux profils intéressés et promotion de dernière minute</span></li>
+        <li><span><b>Lancement</b> · newsletter du jeudi, Bons plans sponsorisés et ciblage par quartier ou centre d'intérêt</span></li>
+        <li><span>Bilan après l'événement : vues, réservations, présents</span></li>
+      </ul>
+      <a class="btn dark" href="devis.html" id="quote">Demander un devis</a>
+    </div>
+    <div class="sim" id="simulateur">
+      <div class="ctl">
+        <div><h3>Combien pourriez-vous gagner ?</h3><p style="margin:0;font-size:14px;color:var(--grey)">Bougez les curseurs : le calcul se fait avec la commission réelle.</p></div>
+        <label for="s-price">Prix du billet <output id="o-price">25 €</output></label><input type="range" id="s-price" min="5" max="80" step="1" value="25">
+        <label for="s-seats">Places par créneau <output id="o-seats">10</output></label><input type="range" id="s-seats" min="2" max="40" step="1" value="10">
+        <label for="s-slots">Créneaux par semaine <output id="o-slots">3</output></label><input type="range" id="s-slots" min="1" max="14" step="1" value="3">
+        <label for="s-fill">Places vendues via Vamo <output id="o-fill">30 %</output></label><input type="range" id="s-fill" min="5" max="100" step="5" value="30">
+        <div><div style="font-size:14px;font-weight:700;margin-bottom:8px">Formule</div><div class="seg" id="s-plan"><button type="button" aria-pressed="true" data-c="0.10" data-sub="0">Essentiel</button><button type="button" aria-pressed="false" data-c="0.10" data-sub="39">Vamo Pro</button><button type="button" aria-pressed="false" data-c="0.07" data-sub="0">Fondateur</button></div></div>
+      </div>
+      <div class="out" aria-live="polite">
+        <small>Chaque mois, grâce à Vamo, vous recevez</small>
+        <div class="big" id="r-net">0 €</div>
+        <div class="line"><span>Billets vendus via Vamo</span><b id="r-tix">0</b></div>
+        <div class="line"><span>Ventes</span><b id="r-gross">0 €</b></div>
+        <div class="line"><span id="r-clab">Commission Vamo (10 %)</span><b id="r-com">0 €</b></div>
+        <div class="line"><span>Abonnement</span><b id="r-sub">0 €</b></div>
+        <small>Estimation hors taxes sur 4,3 semaines. Les réservations gratuites ou faites sur votre billetterie ne sont pas commissionnées.</small>
+      </div>
+    </div>
+    <p class="note">Les réservations gratuites et celles faites sur votre propre billetterie ne sont jamais commissionnées. Les points gagnés par les utilisateurs sont financés par Vamo, pas par vous.</p>
+  </div>
+</section>
+
+<section id="exemple" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Exemple</div>
+    <h2>Un atelier céramique, trois mois après son arrivée sur Vamo.</h2>
+    <p class="sub">Scénario illustratif construit à partir des hypothèses du business plan, pour montrer ce que l'outil mesure. Les premiers vrais résultats remplaceront cet exemple après la bêta.</p>
+    <div class="case">
+      <div class="case-photo" style="background-image:url('../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span>Atelier Terre &amp; Feu · Paris 11e · exemple</span></div>
+      <div class="case-body">
+        <div class="case-kpis"><div><strong>+32 %</strong><small>de remplissage sur les créneaux en semaine</small></div><div><strong>61 %</strong><small>de nouveaux clients venus par Vamo</small></div><div><strong>94 %</strong><small>des participants recommandent</small></div></div>
+        <div class="card" style="padding:20px"><b style="display:block;margin-bottom:6px">Ce qui a marché</b><ul style="margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px"><li>L'afterwork du vendredi, montré aux profils « Créatif » du 11e et du 20e.</li><li>Une promo −20 % la veille, déclenchée quand il restait plus de 4 places.</li><li>Les groupes « Ensemble » : 1 réservation sur 5 se fait à plusieurs.</li></ul></div>
+        <a class="btn light" href="espace/index.html#stats" style="align-self:flex-start">Voir les statistiques dans l'espace partenaire</a>
+      </div>
+    </div>
+    <div class="quotes">
+      <div class="quote"><span class="ph">Emplacement témoignage</span><p>« Votre futur partenaire fondateur racontera ici ce que Vamo a changé pour son lieu. »</p><div class="who2"><i></i><span>Prénom, structure, quartier</span></div></div>
+      <div class="quote"><span class="ph">Emplacement témoignage</span><p>« Un organisateur d'événements, après sa première campagne One shot. »</p><div class="who2"><i></i><span>Prénom, structure, quartier</span></div></div>
+      <div class="quote"><span class="ph">Emplacement logos</span><p>Les logos des premiers lieux qui ont signé la lettre d'intention, avec leur accord.</p><div class="who2"><i></i><span>Logo · Logo · Logo</span></div></div>
+    </div>
+    <div class="trust"><span>Paiements sécurisés par Stripe</span><span>Données hébergées en Europe</span><span>Sans engagement</span><span>Lettre d'intention non contraignante</span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="eyebrow">Questions fréquentes</div>
+    <h2 style="margin-bottom:28px">Les réponses, sans détour.</h2>
+    <details><summary>Qui fixe les prix ?</summary><p>Vous, toujours. Vamo ne modifie jamais vos tarifs. Les promotions sont proposées par vous, ou financées par des sponsors dans le cas des Bons plans.</p></details>
+    <details><summary>Quand suis-je payé ?</summary><p>Deux jours après chaque activité, par virement sur le compte que vous avez déclaré. Ce délai permet de rembourser automatiquement un client si le créneau est annulé.</p></details>
+    <details><summary>Que se passe-t-il en cas d'annulation ?</summary><p>Si un client annule, votre règle d'annulation s'applique et elle est affichée sur votre fiche. Si vous annulez un créneau, les participants sont remboursés automatiquement et prévenus par notification.</p></details>
+    <details><summary>Faut-il un SIRET ?</summary><p>Oui pour les entreprises et auto-entrepreneurs. Les associations s'inscrivent avec leur numéro RNA. Stripe vérifie votre identité pour sécuriser les paiements.</p></details>
+    <details><summary>Je n'organise que quelques événements par an. Dois-je m'abonner ?</summary><p>Non. Publiez gratuitement avec Essentiel, et demandez un devis One shot seulement pour les événements que vous voulez mettre en avant. Le prix dépend de la taille de l'événement, de votre objectif (visibilité, remplissage, lancement) et du package choisi. L'abonnement Vamo Pro est pensé pour les lieux qui ont une programmation toute l'année.</p></details>
+    <details><summary>Je vends déjà sur une billetterie. Dois-je changer ?</summary><p>Non. Vous pouvez simplement renvoyer vers votre billetterie existante : Vamo vous amène du public, sans commission sur ces ventes.</p></details>
+    <details><summary>Que deviennent les données de mes clients ?</summary><p>Vous voyez le prénom et le nombre de places pour accueillir vos participants. Les statistiques sont agrégées et anonymes. Les données sont hébergées en Europe et ne sont jamais revendues.</p></details>
+    <details><summary>La lettre d'intention m'engage-t-elle ?</summary><p>Non. Elle indique seulement que vous seriez prêt à publier vos activités sur Vamo à son lancement. Elle ne crée aucune obligation de paiement ni d'exclusivité.</p></details>
+  </div>
+</section>
+
+<section id="lettre" class="letter">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:var(--coral-l)">Lettre d'intention</div>
+      <h2>Devenez l'un des 100 partenaires fondateurs.</h2>
+      <p class="sub">Vamo se lance à Paris à la rentrée 2027. Votre lettre d'intention nous aide à construire l'outil avec vous, et vous réserve des conditions que personne n'aura après le lancement.</p>
+      <ul class="perks">
+        <li><i>1</i><div><b>Vamo Pro offert 6 mois, ou une campagne One shot</b><small>Selon que vous êtes un lieu ou un organisateur d'événements.</small></div></li>
+        <li><i>2</i><div><b>Commission réduite à 7 % pendant un an</b><small>Au lieu de 10 % sur les paiements dans l'app.</small></div></li>
+        <li><i>3</i><div><b>Votre avis compte</b><small>Vos remarques arrivent directement à l'équipe et orientent les fonctionnalités.</small></div></li>
+      </ul>
+      <p class="counter">Sans engagement · sans paiement · résiliable à tout moment</p>
+      <div class="rdv"><a class="btn coral" href="#lettre" id="rdv-btn">Prendre rendez-vous (20 min)</a><small id="rdv-note">Un appel ou un passage dans votre lieu pour vous présenter la maquette.</small></div>
+    </div>
+
+    <div>
+      <form id="loi" novalidate>
+        <h3>Ma lettre d'intention</h3>
+        <p class="intro">2 minutes. Les champs marqués <span style="color:var(--coral-d)">*</span> sont obligatoires.</p>
+        <div class="demo" id="demo">Mode démonstration : l'adresse d'envoi du formulaire n'est pas encore configurée. Les réponses ne sont pas transmises.</div>
+        <div class="fields">
+          <div class="f full"><label for="structure">Nom de la structure <em>*</em></label><input id="structure" name="structure" autocomplete="organization" required></div>
+          <div class="f"><label for="nom">Votre nom <em>*</em></label><input id="nom" name="nom" autocomplete="name" required></div>
+          <div class="f"><label for="fonction">Votre fonction</label><input id="fonction" name="fonction" autocomplete="organization-title" placeholder="Gérant, animateur, président…"></div>
+          <div class="f"><label for="email">E-mail <em>*</em></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="tel">Téléphone</label><input id="tel" name="telephone" type="tel" autocomplete="tel"></div>
+          <div class="f full"><label for="profil">Vous êtes <em>*</em></label>
+            <select id="profil" name="profil" required><option value="">Choisir…</option><option>Un lieu ouvert toute l'année</option><option>Un organisateur d'événements ponctuels</option><option>Les deux</option></select></div>
+          <div class="f"><label for="type">Type d'activité <em>*</em></label>
+            <select id="type" name="type_activite" required>
+              <option value="">Choisir…</option>
+              <option>Atelier créatif</option><option>Sport, club, salle</option><option>Musique, concert</option><option>Lieu culturel, exposition</option><option>Cours, initiation</option><option>Balade, visite guidée</option><option>Association</option><option>Initiative éco</option><option>Autre</option>
+            </select></div>
+          <div class="f"><label for="lieu">Arrondissement ou ville <em>*</em></label><input id="lieu" name="lieu" placeholder="Ex. Paris 11e" required></div>
+          <div class="f"><label for="volume">Créneaux par mois</label>
+            <select id="volume" name="creneaux_par_mois"><option value="">Choisir…</option><option>Moins de 1 (événements ponctuels)</option><option>1 à 5</option><option>5 à 20</option><option>20 à 50</option><option>Plus de 50</option></select></div>
+          <div class="f"><label for="prix">Prix moyen par personne</label>
+            <select id="prix" name="prix_moyen"><option value="">Choisir…</option><option>Gratuit</option><option>Moins de 15 €</option><option>15 à 30 €</option><option>30 à 60 €</option><option>Plus de 60 €</option></select></div>
+          <div class="f full"><label for="outil">Comment gérez-vous vos réservations aujourd'hui ?</label>
+            <select id="outil" name="gestion_actuelle"><option value="">Choisir…</option><option>Billetterie en ligne</option><option>Mon site internet</option><option>Téléphone ou e-mail</option><option>Réseaux sociaux</option><option>Pas de réservation</option></select></div>
+          <fieldset class="f full"><legend>Ce qui vous intéresse</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="interets" value="Nouveaux clients">Nouveaux clients</label>
+              <label><input type="checkbox" name="interets" value="Paiement dans l'app">Paiement dans l'app</label>
+              <label><input type="checkbox" name="interets" value="Remplir les créneaux vides">Remplir les créneaux vides</label>
+              <label><input type="checkbox" name="interets" value="Mise en avant">Mise en avant</label>
+              <label><input type="checkbox" name="interets" value="Promotions">Promotions</label>
+              <label><input type="checkbox" name="interets" value="Statistiques">Statistiques</label>
+              <label><input type="checkbox" name="interets" value="Devis événementiel" id="want-quote">Devis pour un événement</label>
+            </div>
+          </fieldset>
+          <div class="f full"><label for="remarques">Vos remarques, questions ou suggestions</label><textarea id="remarques" name="remarques" placeholder="Ce qui vous plaît, ce qui vous freine, ce qu'il manque, vos conditions pour rejoindre Vamo…"></textarea><span class="hint">Elles sont lues une par une par le fondateur.</span></div>
+          <label class="agree"><input type="checkbox" id="intention" name="intention" value="oui" required><span>Je déclare mon intention de publier les activités de ma structure sur Vamo lors de son lancement. Cette lettre n'est pas un contrat et n'engage à aucun paiement ni exclusivité. <em style="font-style:normal;color:var(--coral-d)">*</em></span></label>
+          <label class="agree"><input type="checkbox" id="rgpd" name="consentement_contact" value="oui" required><span>J'accepte que Vamo conserve ces informations pour me recontacter au sujet du lancement. Je peux demander leur suppression à tout moment. <em style="font-style:normal;color:var(--coral-d)">*</em></span></label>
+          <div class="hp" aria-hidden="true"><label for="site">Ne pas remplir</label><input id="site" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <div class="err" id="err" role="alert"></div>
+        </div>
+        <button class="btn coral" type="submit" id="send">Signer la lettre d'intention</button>
+      </form>
+
+      <div class="thanks" id="thanks" role="status" aria-live="polite">
+        <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Merci, c'est signé !</h3>
+        <p id="thanks-text">Votre lettre d'intention est bien arrivée. Nous vous recontactons avant la bêta pour préparer votre fiche.</p>
+        <div class="paper" id="paper">
+          <h4>Lettre d'intention · Vamo</h4>
+          <div id="paper-body"></div>
+          <div class="sign" id="paper-sign"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn dark" type="button" id="print">Imprimer ma lettre</button>
+          <button class="btn light" type="button" id="again">Envoyer une autre réponse</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>vamo<span style="color:var(--coral)">.</span> pro · concept en préparation, lancement à Paris en 2027. Les chiffres affichés sont des exemples.</span>
+    <span><a href="../index.html">Découvrir l'app Vamo</a> · <a href="../app/Bienvenue.html">Tester le prototype</a> · <a href="espace/index.html">Espace partenaire</a></span>
+    <span class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV partenaires</a><a href="confidentialite.html">Confidentialité</a><a href="devis.html">Devis événementiel</a></span>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+/* Réglages dans config.js (adresse d'envoi des formulaires, lien de rendez-vous). */
+var CFG = window.VAMO_CONFIG || {};
+var FORM_ENDPOINT = CFG.FORM_ENDPOINT || '';
+
+(function () {
+  // Tabs
+  var tabs = document.querySelectorAll('[role="tab"]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[n].focus(); select(tabs[n]);
+    });
+  });
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(x.getAttribute('aria-controls'));
+      p.hidden = !on; p.classList.toggle('on', on);
+    });
+  }
+  tabs.forEach(function (x, i) { x.tabIndex = i === 0 ? 0 : -1; });
+
+  // Letter of intent
+  var form = document.getElementById('loi');
+  var err = document.getElementById('err');
+  var send = document.getElementById('send');
+  var thanks = document.getElementById('thanks');
+  if (!FORM_ENDPOINT) document.getElementById('demo').classList.add('on');
+
+  function collect() {
+    var fd = new FormData(form);
+    var data = {};
+    fd.forEach(function (v, k) {
+      if (k === 'interets') data[k] = (data[k] ? data[k] + ', ' : '') + v;
+      else data[k] = v;
+    });
+    data._replyto = data.email;
+    data._subject = 'Lettre d’intention Vamo Pro : ' + (data.structure || '');
+    data.date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    return data;
+  }
+
+  function check() {
+    var missing = [];
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
+      if (el.type === 'email' && ok) ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      el.style.borderColor = ok ? '' : '#D9431A';
+      if (!ok) missing.push(el);
+    });
+    return missing;
+  }
+
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function done(data, sent) {
+    document.getElementById('paper-body').innerHTML =
+      '<p>Je soussigné·e <b>' + esc(data.nom) + '</b>' + (data.fonction ? ', ' + esc(data.fonction) : '') +
+      ', pour la structure <b>' + esc(data.structure) + '</b> (' + esc(data.type_activite) + ', ' + esc(data.lieu) + '), déclare mon intention de publier nos activités sur Vamo lors de son lancement à Paris.</p>' +
+      '<p>Cette lettre n’est pas un contrat et n’engage à aucun paiement ni exclusivité.</p>' +
+      (data.remarques ? '<p><b>Remarques :</b> ' + esc(data.remarques) + '</p>' : '');
+    document.getElementById('paper-sign').textContent = 'Fait le ' + data.date + ', ' + data.nom;
+    document.getElementById('thanks-text').textContent = sent
+      ? 'Votre lettre d’intention est bien arrivée. Nous vous recontactons avant la bêta pour préparer votre fiche.'
+      : 'Mode démonstration : voici la lettre telle qu’elle serait envoyée. Rien n’a été transmis.';
+    form.style.display = 'none';
+    thanks.classList.add('on');
+    thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.classList.remove('on');
+    var missing = check();
+    if (missing.length) {
+      err.textContent = 'Il manque ' + missing.length + (missing.length > 1 ? ' informations obligatoires.' : ' information obligatoire.');
+      err.classList.add('on');
+      missing[0].focus();
+      return;
+    }
+    var data = collect();
+    if (data._gotcha) return;
+    if (!FORM_ENDPOINT) { done(data, false); return; }
+    send.disabled = true; send.textContent = 'Envoi…';
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); done(data, true); })
+      .catch(function () {
+        err.textContent = 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.';
+        err.classList.add('on');
+      })
+      .then(function () { send.disabled = false; send.textContent = 'Signer la lettre d’intention'; });
+  });
+
+  // Rendez-vous
+  var rdv = document.getElementById('rdv-btn');
+  if (CFG.RDV_URL) { rdv.href = CFG.RDV_URL; rdv.target = '_blank'; rdv.rel = 'noopener'; }
+  else { rdv.href = '#loi'; document.getElementById('rdv-note').textContent = 'Indiquez « rendez-vous » dans vos remarques : nous vous proposons un créneau.'; }
+
+  // Simulateur
+  var fmt = function (n) { return Math.round(n).toLocaleString('fr-FR') + ' €'; };
+  var plan = document.getElementById('s-plan');
+  plan.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; plan.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); sim(); });
+  function sim() {
+    var v = function (id) { return +document.getElementById(id).value; };
+    var price = v('s-price'), seats = v('s-seats'), slots = v('s-slots'), fill = v('s-fill') / 100;
+    var b = plan.querySelector('[aria-pressed="true"]'), c = +b.dataset.c, sub = +b.dataset.sub;
+    var tix = Math.round(seats * slots * 4.3 * fill), gross = tix * price, com = gross * c;
+    document.getElementById('o-price').textContent = price + ' €';
+    document.getElementById('o-seats').textContent = seats;
+    document.getElementById('o-slots').textContent = slots;
+    document.getElementById('o-fill').textContent = Math.round(fill * 100) + ' %';
+    document.getElementById('r-tix').textContent = tix;
+    document.getElementById('r-gross').textContent = fmt(gross);
+    document.getElementById('r-clab').textContent = 'Commission Vamo (' + Math.round(c * 100) + ' %)';
+    document.getElementById('r-com').textContent = '−' + fmt(com);
+    document.getElementById('r-sub').textContent = sub ? '−' + fmt(sub) : (b.textContent === 'Fondateur' ? 'offert 6 mois' : '0 €');
+    document.getElementById('r-net').textContent = fmt(Math.max(0, gross - com - sub));
+  }
+  ['s-price', 's-seats', 's-slots', 's-fill'].forEach(function (id) { document.getElementById(id).addEventListener('input', sim); });
+  sim();
+
+  document.getElementById('print').addEventListener('click', function () { try { window.print(); } catch (e) {} });
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset(); form.style.display = ''; thanks.classList.remove('on');
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.style.borderColor = ''; el.removeAttribute('aria-invalid'); });
+  });
+})();
+</script>
+</body>
+</html>

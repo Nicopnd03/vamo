@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vamo Pro · Demande de devis événementiel</title>
+<meta name="description" content="Faites connaître votre événement à Paris avec Vamo : demande de devis One shot selon la taille, l'objectif et le package.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--cream:#F6F5F1;--ink:#16161A;--coral:#FF5B2E;--coral-d:#D9431A;--grey:#5E5E66;--line:#E4E2DB;--green:#3FB58A;--green-l:#DDF2D8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.top{background:var(--ink);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:baseline;gap:7px}
+.logo .dot{color:var(--coral)}
+.logo .pro{font:800 11px Inter,sans-serif;letter-spacing:.08em;background:var(--coral);color:var(--ink);padding:3px 6px;border-radius:6px;position:relative;top:-2px}
+.top a.back{color:#C9C9CF;font-size:14px;text-decoration:none}
+.hero{background:var(--coral);padding:48px 0 40px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin-bottom:12px}
+.hero p{max-width:640px;margin:0;font-size:17px}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.packs div{background:rgba(255,255,255,.9);border-radius:18px;padding:16px}
+.packs b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;margin-bottom:4px}
+.packs small{font-size:13px;color:#2B2B31}
+form{background:#fff;border-radius:28px;padding:30px;margin:32px 0 48px;border:1px solid var(--line)}
+fieldset{border:none;margin:0 0 26px;padding:0}
+legend{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;margin-bottom:14px;padding:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label,.f .lab{font-size:13px;font-weight:700}
+.f em{font-style:normal;color:var(--coral-d)}
+.f input,.f select,.f textarea{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font:15px Inter,sans-serif;color:var(--ink)}
+.f textarea{height:auto;min-height:110px;padding:12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink)}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.goal{position:relative}
+.goal input{position:absolute;opacity:0}
+.goal label{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;height:100%}
+.goal label b{font-size:16px}
+.goal label span{font-size:13px;color:var(--grey)}
+.goal input:checked+label{border-color:var(--ink);background:var(--ink);color:#fff}
+.goal input:checked+label span{color:#C9C9CF}
+.goal input:focus-visible+label{outline:3px solid var(--coral)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.checks input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.checks label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
+.agree input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 24px;border-radius:16px;font-weight:800;font-size:16px;border:none;cursor:pointer;background:var(--coral);color:var(--ink);width:100%;margin-top:18px}
+.btn[disabled]{opacity:.6}
+.err{display:none;background:#FFE6DD;color:#8A2A0E;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;margin-top:14px}
+.err.on{display:block}
+.demo{display:none;background:#FFF4D6;color:#6B4E00;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.demo.on{display:block}
+.thanks{display:none;background:#fff;border-radius:28px;padding:36px;margin:32px 0 48px;text-align:center;border:1px solid var(--line)}
+.thanks.on{display:block}
+.thanks h2{font-size:30px;margin:14px 0 8px}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--ink);color:#9A9AA2;font-size:13px;padding:28px 0}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#C9C9CF}
+@media (max-width:760px){.packs,.goals,.fields{grid-template-columns:1fr}form{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a><a class="back" href="index.html#tarifs">← Retour aux tarifs</a></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Faites connaître votre événement aux Parisiens qui l'attendent.</h1>
+  <p>Concert, soirée, festival, expo temporaire, marché : décrivez votre événement et votre objectif. Nous revenons vers vous sous 48 h avec une proposition chiffrée.</p>
+  <div class="packs">
+    <div><b>Visibilité</b><small>Mise en avant dans « Pour toi » et « Découverte » avant la date.</small></div>
+    <div><b>Remplissage</b><small>Relance « dernières places » et promo de dernière minute ciblée.</small></div>
+    <div><b>Lancement</b><small>Newsletter du jeudi, Bons plans sponsorisés, ciblage par quartier.</small></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <form id="devis" novalidate>
+    <div class="demo" id="demo">Mode démonstration : l'adresse d'envoi n'est pas encore configurée. La demande n'est pas transmise.</div>
+    <fieldset>
+      <legend>Votre événement</legend>
+      <div class="fields">
+        <div class="f full"><label for="ev">Nom de l'événement <em>*</em></label><input id="ev" name="evenement" required></div>
+        <div class="f"><label for="type">Type <em>*</em></label><select id="type" name="type" required><option value="">Choisir…</option><option>Concert</option><option>Soirée</option><option>Festival</option><option>Exposition temporaire</option><option>Marché, salon</option><option>Événement sportif</option><option>Autre</option></select></div>
+        <div class="f"><label for="date">Date(s) <em>*</em></label><input id="date" name="dates" placeholder="Ex. samedi 13 mars 2027" required></div>
+        <div class="f"><label for="lieu">Lieu ou arrondissement <em>*</em></label><input id="lieu" name="lieu" placeholder="Ex. Paris 11e" required></div>
+        <div class="f"><label for="jauge">Jauge attendue <em>*</em></label><select id="jauge" name="jauge" required><option value="">Choisir…</option><option>Moins de 50 personnes</option><option>50 à 200</option><option>200 à 1 000</option><option>Plus de 1 000</option></select></div>
+        <div class="f"><label for="billet">Billetterie</label><select id="billet" name="billetterie"><option value="">Choisir…</option><option>Paiement dans Vamo</option><option>Ma billetterie existante</option><option>Entrée libre</option></select></div>
+        <div class="f"><label for="prix">Prix moyen du billet</label><select id="prix" name="prix_moyen"><option value="">Choisir…</option><option>Gratuit</option><option>Moins de 15 €</option><option>15 à 30 €</option><option>30 à 60 €</option><option>Plus de 60 €</option></select></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Votre objectif</legend>
+      <div class="goals">
+        <div class="goal"><input type="checkbox" id="g1" name="objectif" value="Visibilité"><label for="g1"><b>Visibilité</b><span>Faire connaître l'événement à un nouveau public.</span></label></div>
+        <div class="goal"><input type="checkbox" id="g2" name="objectif" value="Remplissage"><label for="g2"><b>Remplissage</b><span>Vendre les places restantes à l'approche de la date.</span></label></div>
+        <div class="goal"><input type="checkbox" id="g3" name="objectif" value="Lancement"><label for="g3"><b>Lancement</b><span>Un coup d'éclat pour une première édition.</span></label></div>
+      </div>
+      <div style="height:16px"></div>
+      <div class="f"><span class="lab">Options qui vous intéressent</span>
+        <div class="checks">
+          <label><input type="checkbox" name="options" value="Pour toi">« Pour toi »</label>
+          <label><input type="checkbox" name="options" value="Découverte">« Découverte »</label>
+          <label><input type="checkbox" name="options" value="Newsletter du jeudi">Newsletter du jeudi</label>
+          <label><input type="checkbox" name="options" value="Relance dernières places">Relance dernières places</label>
+          <label><input type="checkbox" name="options" value="Bons plans sponsorisés">Bons plans sponsorisés</label>
+          <label><input type="checkbox" name="options" value="Ciblage quartier ou intérêt">Ciblage quartier ou intérêt</label>
+        </div>
+      </div>
+      <div style="height:14px"></div>
+      <div class="fields">
+        <div class="f"><label for="budget">Budget indicatif</label><select id="budget" name="budget"><option value="">Je ne sais pas encore</option><option>Moins de 100 €</option><option>100 à 300 €</option><option>300 à 1 000 €</option><option>Plus de 1 000 €</option></select></div>
+        <div class="f"><label for="debut">Début souhaité de la campagne</label><select id="debut" name="debut_campagne"><option value="">Choisir…</option><option>Dès que possible</option><option>3 semaines avant</option><option>2 semaines avant</option><option>La semaine de l'événement</option></select></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Vous</legend>
+      <div class="fields">
+        <div class="f"><label for="structure">Structure <em>*</em></label><input id="structure" name="structure" autocomplete="organization" required></div>
+        <div class="f"><label for="nom">Votre nom <em>*</em></label><input id="nom" name="nom" autocomplete="name" required></div>
+        <div class="f"><label for="email">E-mail <em>*</em></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="tel">Téléphone</label><input id="tel" name="telephone" type="tel" autocomplete="tel"></div>
+        <div class="f full"><label for="msg">Précisions</label><textarea id="msg" name="message" placeholder="Public visé, artistes, ce qui rend l'événement unique, contraintes…"></textarea></div>
+        <label class="agree full" style="grid-column:1/-1"><input type="checkbox" id="rgpd" name="consentement_contact" value="oui" required><span>J'accepte que Vamo utilise ces informations pour me faire une proposition. <a href="confidentialite.html">Politique de confidentialité</a> <em style="font-style:normal;color:var(--coral-d)">*</em></span></label>
+      </div>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label for="gotcha">Ne pas remplir</label><input id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit" id="send">Recevoir ma proposition</button>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--grey);text-align:center">Réponse sous 48 h ouvrées · sans engagement</p>
+  </form>
+  <div class="thanks" id="thanks" role="status" aria-live="polite">
+    <div style="width:64px;height:64px;border-radius:50%;background:var(--green);display:inline-flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>Demande reçue</h2>
+    <p id="thanks-text">Nous revenons vers vous sous 48 h avec une proposition adaptée à votre événement.</p>
+    <p><a href="index.html" style="font-weight:700">Retour au site Vamo Pro</a></p>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>vamo. pro · lancement à Paris en 2027</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV partenaires</a> · <a href="confidentialite.html">Confidentialité</a></span></div></footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var CFG = window.VAMO_CONFIG || {};
+  var form = document.getElementById('devis'), err = document.getElementById('err'), send = document.getElementById('send');
+  if (!CFG.FORM_ENDPOINT) document.getElementById('demo').classList.add('on');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); err.classList.remove('on');
+    var missing = [];
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
+      if (el.type === 'email' && ok) ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+      el.setAttribute('aria-invalid', !ok); el.style.borderColor = ok ? '' : '#D9431A';
+      if (!ok) missing.push(el);
+    });
+    if (!form.querySelector('[name="objectif"]:checked')) missing.push(document.getElementById('g1'));
+    if (missing.length) { err.textContent = 'Il manque ' + missing.length + (missing.length > 1 ? ' informations obligatoires' : ' information obligatoire') + ' (dont au moins un objectif).'; err.classList.add('on'); missing[0].focus(); return; }
+    var data = {}; new FormData(form).forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
+    if (data._gotcha) return;
+    data._replyto = data.email;
+    data._subject = 'Devis événementiel Vamo : ' + data.evenement + ' (' + data.structure + ')';
+    var done = function (sent) {
+      document.getElementById('thanks-text').textContent = sent ? 'Nous revenons vers vous sous 48 h avec une proposition adaptée à votre événement.' : 'Mode démonstration : la demande est valide mais n’a pas été transmise.';
+      form.style.display = 'none'; document.getElementById('thanks').classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    if (!CFG.FORM_ENDPOINT) { done(false); return; }
+    send.disabled = true; send.textContent = 'Envoi…';
+    fetch(CFG.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); done(true); })
+      .catch(function () { err.textContent = 'L’envoi n’a pas abouti. Réessayez dans un instant.'; err.classList.add('on'); })
+      .then(function () { send.disabled = false; send.textContent = 'Recevoir ma proposition'; });
+  });
+})();
+</script>
+</body>
+</html>

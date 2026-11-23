@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vamo — Sorties</title>
+<meta name="theme-color" content="#F6F5F1">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
+a{color:#16161A}a:hover{color:#000}
+button{font-family:inherit;cursor:pointer}
+</style>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="frame.css">
+</head>
+<body data-screen="Accueil">
+<div class="stage">
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+</div>
+<button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
+<template id="dc-tpl">
+
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+
+<div style="padding: 54px 20px 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #5E5E66; font-weight: 600">Depuis chez toi · Paris 11e · 11°</div>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -1px; line-height: 1.05">On fait quoi&#160;?</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="Notifications.html" aria-label="Notifications, 4 non lues" style="position: relative; width: 40px; height: 40px; border-radius: 13px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+<span style="position: absolute; top: 6px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #FF5B2E; border: 2px solid #FFFFFF"></span>
+</a>
+<div style="display: flex; align-items: center; gap: 6px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="#FF8A66" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
+<span>1 240 pts</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 8px">
+<label for="q" style="flex-grow: 1; display: flex; align-items: center; gap: 8px; height: 48px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #E4E2DB; padding: 0 14px; box-sizing: border-box">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"></path></svg>
+<input id="q" type="search" placeholder="Concert, atelier, basket…" style="border: none; outline: none; background: transparent; font-family: inherit; font-size: 15px; flex-grow: 1; min-width: 0; color: #16161A">
+</label>
+<button onClick="{{openSheet}}" aria-label="Filtres : invités et nombre de personnes" style="height: 48px; padding: 0 12px; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg>
+<span>{{groupLabel}}</span>
+</button>
+</div>
+
+<div style="display: flex; gap: 6px; background: #E9E6DE; border-radius: 16px; padding: 4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.pick}}" style="{{p.style}}">
+<sc-if value="{{p.isDate}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg></sc-if>
+<span>{{p.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex-grow: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+
+<sc-if value="{{isPourToi}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; gap: 12px; align-items: center">
+<div style="width: 46px; height: 46px; border-radius: 15px; background: #FFD9CC; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8 M15 7h6v6"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 700">Ton profil évolue avec tes sorties</span>
+<span style="font-size: 12px; color: #2B2B31; line-height: 1.4">Basé sur ton swipe et tes 23 sorties notées. Ce mois-ci : plus de musique live et d'ateliers créatifs.</span>
+</div>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isDecouverte}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 22px; background: #16161A; color: #FFFFFF; padding: 16px; display: flex; gap: 14px; align-items: center">
+<div style="width: 52px; height: 52px; border-radius: 16px; background: #FF5B2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #16161A">x3</div>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 700">Ouverture d'esprit</span>
+<span style="font-size: 13px; color: #CFCFD6; line-height: 1.4">Des activités hors de ton ADN. Tente-les : les points sont triplés.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMeteo}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{wxList}}" as="w" hint-placeholder-count="4">
+<button onClick="{{w.pick}}" style="{{w.style}}">{{w.label}}</button>
+</sc-for>
+</div>
+<div style="border-radius: 22px; background: {{wx.bg}}; padding: 16px; display: flex; gap: 14px; align-items: center">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{wx.icon}}"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 700">{{wx.title}}</span>
+<span style="font-size: 13px; color: #2B2B31; line-height: 1.4">{{wx.text}}</span>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{recos}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.open}}" aria-label="Voir le détail : {{r.title}}" style="display: flex; flex-direction: column; padding: 0; border: none; background: #FFFFFF; border-radius: 28px; overflow: hidden; text-align: left; color: #16161A; box-shadow: 0 10px 24px rgba(22,22,26,0.08); flex-shrink: 0">
+<div style="position: relative; width: 100%; height: 220px; background: #2B2B31">
+<img src="{{r.img}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to top, rgba(10,10,12,0.88), rgba(10,10,12,0))"></div>
+<span style="position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; align-items: center">
+<span style="background: rgba(255,255,255,0.95); color: #16161A; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700">{{r.cat}}</span>
+<sc-if value="{{r.eco}}" hint-placeholder-val="{{ false }}">
+<span aria-label="Activité éco-responsable" style="display: flex; align-items: center; gap: 4px; background: #3FB58A; color: #0E2A1F; border-radius: 999px; padding: 5px 10px 5px 7px; font-size: 12px; font-weight: 800">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="#0E2A1F" stroke="#0E2A1F" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"></path><path d="M5 19l8-8" stroke="#3FB58A" stroke-width="1.8" stroke-linecap="round"></path></svg>
+<span>Éco</span>
+</span>
+</sc-if>
+</span>
+<sc-if value="{{r.hasPromo}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; right: 14px; top: 14px; display: flex; align-items: center; gap: 5px; background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z M7.5 7.5h0"></path></svg>
+<span>{{r.promo}}</span>
+</span>
+</sc-if>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 23px; line-height: 1.08; letter-spacing: -0.5px; color: #FFFFFF">{{r.title}}</span>
+<span style="font-size: 13px; line-height: 1.35; color: #EDEDF0">{{r.desc}}</span>
+</div>
+</div>
+<div style="width: 100%; box-sizing: border-box; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+<span style="{{r.typeStyle}}">{{r.typeLabel}}</span>
+</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #5E5E66">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
+<span>{{r.why}}</span>
+</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Prix</span>
+<span style="display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap">
+<span style="font-size: 16px; font-weight: 800">{{r.priceNow}}</span>
+<sc-if value="{{r.hasNewPrice}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 12px; color: #5E5E66; text-decoration: line-through">{{r.price}}</span>
+</sc-if>
+</span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Durée</span>
+<span style="font-size: 16px; font-weight: 800">{{r.dur}}</span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">De chez toi</span>
+<span style="font-size: 16px; font-weight: 800">{{r.distLabel}}</span>
+</span>
+</div>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg>
+<sc-for list="{{r.dateChips}}" as="dc" hint-placeholder-count="2">
+<span style="{{dc.style}}">{{dc.label}}</span>
+</sc-for>
+</span>
+<sc-if value="{{r.limited}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700">
+<span>Plus que {{r.left}} places</span>
+<span style="color: #5E5E66; font-weight: 600">sur {{r.cap}}</span>
+</span>
+<span style="height: 6px; border-radius: 3px; background: #EEECE6; overflow: hidden; display: block">
+<span style="display: block; height: 6px; border-radius: 3px; background: #FF5B2E; width: {{r.fillPct}}"></span>
+</span>
+</span>
+</sc-if>
+</div>
+</button>
+</sc-for>
+</div>
+
+<nav aria-label="Navigation principale" style="display: flex; justify-content: space-around; align-items: center; height: 84px; padding-bottom: 18px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #E4E2DB">
+<a href="Accueil.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #16161A; font-size: 11px; font-weight: 700; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="#FFD9CC" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M15.5 8.5l-2 5-5 2 2-5z"></path></svg>
+<span>Sorties</span>
+</a>
+<a href="Quartier.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+<span>Autour</span>
+</a>
+<a href="Binome.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg>
+<span>Ensemble</span>
+</a>
+<a href="Defis.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z M14 7v2 M14 11v2 M14 15v2"></path></svg>
+<span>Bons plans</span>
+</a>
+<a href="Profil.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>
+<span>Profil</span>
+</a>
+</nav>
+
+<sc-if value="{{hasDetail}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #F6F5F1; display: flex; flex-direction: column">
+<sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeShare}}" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.5); z-index: 20"></div>
+<div role="dialog" aria-label="Partager cette sortie" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px; font-weight: 800">Partager cette sortie</span><button onClick="{{closeShare}}" aria-label="Fermer" style="width: 36px; height: 36px; border-radius: 12px; border: none; background: #FFFFFF; font-size: 18px">×</button></div>
+<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border-radius: 16px; padding: 10px"><img src="{{d.img}}" alt="" style="width: 52px; height: 52px; border-radius: 12px; object-fit: cover"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 15px; font-weight: 700">{{d.title}}</span><span style="font-size: 12px; color: #5E5E66">vamo.app/s/{{d.id}} · s'ouvre dans l'app ou sur le web</span></span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{shareOpts}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; border: none; background: none; padding: 0; font-size: 12px; font-weight: 600; color: #16161A"><span style="{{o.ico}}">{{o.short}}</span>{{o.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{copied}}" hint-placeholder-val="{{ false }}"><span role="status" style="align-self: center; font-size: 13px; font-weight: 700; color: #1F5B3A; background: #DDF2D8; padding: 6px 12px; border-radius: 999px">Lien copié</span></sc-if>
+<span style="font-size: 12px; color: #5E5E66; text-align: center">Ton ami s'inscrit avec ton lien ? Vous gagnez chacun +100 pts.</span>
+</div>
+</sc-if>
+<div style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column">
+<div style="position: relative; height: 300px; flex-shrink: 0; background: #E9E6DE">
+<img src="{{d.img}}" alt="{{d.title}}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<button onClick="{{close}}" aria-label="Retour" style="position: absolute; left: 16px; top: 52px; width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<button onClick="{{toggleFav}}" aria-label="{{favLabel}}" aria-pressed="{{favOn}}" style="position: absolute; right: 68px; top: 52px; width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{favFill}}" stroke="{{favStroke}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.9 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.1 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"></path></svg>
+</button>
+<button onClick="{{openShare}}" aria-label="Partager à des amis" style="position: absolute; right: 16px; top: 52px; width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 8l5-5 5 5 M5 14v6h14v-6"></path></svg>
+</button>
+<span style="position: absolute; left: 16px; bottom: 16px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">{{d.cat}}</span>
+</div>
+
+<div style="padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -0.8px">{{d.title}}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B31">{{d.long}}</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600">Quand</span><span style="font-size: 14px; font-weight: 700">{{d.when}}</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600">Durée</span><span style="font-size: 14px; font-weight: 700">{{d.dur}}</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600">Prix</span><span style="font-size: 14px; font-weight: 700">{{d.price}}</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600">De chez toi</span><span style="font-size: 14px; font-weight: 700">{{d.distLabel}}</span></div>
+<div style="{{d.spotsCellBig}}"><span style="font-size: 11px; color: #2B2B31; font-weight: 600">Places</span><span style="font-size: 14px; font-weight: 700">{{d.spots}}</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600">Points au scan</span><span style="font-size: 14px; font-weight: 700">+{{d.pts}}</span></div>
+</div>
+
+<sc-if value="{{d.booked}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; border-radius: 18px; background: #FFFFFF; padding: 12px 14px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+<span style="font-size: 12px; color: #5E5E66; font-weight: 600">Adresse</span>
+<span style="font-size: 15px; font-weight: 700">{{d.address}}</span>
+</span>
+<span style="font-size: 13px; font-weight: 700; text-decoration: underline">Itinéraire</span>
+</div>
+</sc-if>
+<sc-if value="{{d.notBooked}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; border-radius: 18px; border: 1.5px dashed #B9B6AE; padding: 12px 14px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0" aria-hidden="true"><path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>
+<span style="font-size: 13px; color: #2B2B31; line-height: 1.4">L'adresse exacte s'affiche dès que tu as cliqué sur « J'y vais ». Quartier : {{d.area}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{d.pmr}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; border-radius: 18px; background: #E3ECFF; padding: 12px 14px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #2F5BD3; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.6" fill="#FFFFFF"></circle><path d="M12 7.5v6h5l2 5"></path><path d="M12 10.5h4"></path><path d="M9.5 11a5 5 0 1 0 6.3 7"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700; color: #16233F">Accessible PMR</span><span style="font-size: 12px; color: #2B3A5C">Accès de plain-pied ou ascenseur, toilettes adaptées. Infos vérifiées par le partenaire.</span></span>
+</div>
+</sc-if>
+
+<sc-if value="{{d.eco}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; border-radius: 18px; background: #DDF2D8; padding: 12px 14px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #3FB58A; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#0E2A1F" stroke="#0E2A1F" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"></path><path d="M5 19l8-8" stroke="#3FB58A" stroke-width="1.8" stroke-linecap="round"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 800">Activité éco-responsable</span>
+<span style="font-size: 12px; color: #2B2B31; line-height: 1.35">Faible impact, réemploi ou action pour la ville. +20 pts bonus.</span>
+</span>
+</div>
+</sc-if>
+
+<sc-if value="{{d.isWalk}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 15px; font-weight: 700">Ton itinéraire</span>
+<span style="font-size: 13px; font-weight: 700; color: #5E5E66">{{d.km}} · {{d.dur}} · {{d.stops}} étapes</span>
+</div>
+<div style="position: relative; height: 170px; border-radius: 16px; background: #E9E6DE; overflow: hidden" role="img" aria-label="Carte de l'itinéraire en boucle">
+<div style="position: absolute; left: 14px; top: 14px; width: 80px; height: 56px; border-radius: 10px; background: #F6F5F1"></div>
+<div style="position: absolute; left: 110px; top: 10px; width: 96px; height: 40px; border-radius: 10px; background: #F6F5F1"></div>
+<div style="position: absolute; right: 14px; top: 16px; width: 90px; height: 80px; border-radius: 12px; background: #DDF2D8"></div>
+<div style="position: absolute; left: 18px; bottom: 14px; width: 110px; height: 50px; border-radius: 10px; background: #F6F5F1"></div>
+<div style="position: absolute; left: 150px; bottom: 30px; width: 70px; height: 34px; border-radius: 10px; background: #FFD9CC; border: 2px dashed #E5484D; box-sizing: border-box"></div>
+<svg width="100%" height="170" viewBox="0 0 310 170" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0" aria-hidden="true"><path d="M40 120 C 60 60, 120 50, 160 70 S 260 40, 270 90 S 200 150, 130 140 S 50 150, 40 120" fill="none" stroke="#16161A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"></path></svg>
+<span style="position: absolute; left: 30px; top: 108px; width: 24px; height: 24px; border-radius: 50%; background: #16161A; border: 3px solid #FFFFFF; box-sizing: border-box"></span>
+<span style="position: absolute; left: 112px; top: 46px; width: 22px; height: 22px; border-radius: 50%; background: #FF5B2E; color: #16161A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span>
+<span style="position: absolute; left: 196px; top: 48px; width: 22px; height: 22px; border-radius: 50%; background: #FF5B2E; color: #16161A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>
+<span style="position: absolute; left: 258px; top: 82px; width: 22px; height: 22px; border-radius: 50%; background: #FF5B2E; color: #16161A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>
+<span style="position: absolute; left: 160px; top: 128px; width: 22px; height: 22px; border-radius: 50%; background: #FF5B2E; color: #16161A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span>
+<span style="position: absolute; left: 8px; top: 8px; background: #FFFFFF; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700">Départ : {{d.start}} · {{d.distLabel}} de chez toi</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<span style="font-size: 13px; line-height: 1.4"><strong>Itinéraire recommandé</strong> : sélectionné et relu par l’équipe Vamo.</span>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0" aria-hidden="true"><path d="M12 5a1.5 1.5 0 1 0 0-.1 M8 8h8 M12 8v6 M9 21l3-7 3 7"></path></svg>
+<span style="font-size: 13px; line-height: 1.4"><strong>Accessible à tous</strong> : {{d.access}}</span>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0" aria-hidden="true"><path d="M12 9v4 M12 17h.01 M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span style="font-size: 13px; line-height: 1.4">Tu remarques un endroit qui craint&#160;? <strong>Signale-le en 1 tap</strong> pour faire évoluer l'itinéraire.</span>
+</div>
+</div>
+<button style="height: 48px; border-radius: 14px; border: none; background: #16161A; color: #FFFFFF; font-size: 15px; font-weight: 700">M’y emmener puis lancer la balade guidée</button>
+</div>
+</sc-if>
+
+<sc-if value="{{d.hasPromo}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; border-radius: 18px; background: #FF5B2E; padding: 12px 14px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z M7.5 7.5h0"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 15px; font-weight: 800">Promo en cours : {{d.promo}}</span>
+<span style="font-size: 12px; font-weight: 600; color: #16161A">Appliquée automatiquement en réservant via Vamo</span>
+</span>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700">Dates disponibles</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{d.dateChips}}" as="dc" hint-placeholder-count="2">
+<span style="{{dc.style}}">{{dc.label}}</span>
+</sc-for>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -1.5px; line-height: 1">{{d.reco}} %</span>
+<span style="font-size: 13px; line-height: 1.35; color: #2B2B31">recommandent cette activité<br><span style="color: #5E5E66">{{d.reviews}} avis notés après l'activité</span></span>
+</div>
+<sc-for list="{{d.crit}}" as="k" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span>{{k.label}}</span><span>{{k.v}} %</span></div>
+<div style="height: 8px; border-radius: 4px; background: #EEECE6; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: #16161A; width: {{k.pct}}"></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Ils l'ont fait</h2>
+<sc-for list="{{d.comments}}" as="c" hint-placeholder-count="2">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 12px; background: #FFD9CC; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{c.i}}</span>
+<div style="display: flex; flex-direction: column; gap: 1px; flex-grow: 1">
+<span style="font-size: 14px; font-weight: 700">{{c.n}}</span>
+<span style="font-size: 12px; color: #5E5E66">{{c.ago}} · fait sur place</span>
+</div>
+<span style="font-size: 13px; font-weight: 700">★ {{c.s}}</span>
+</div>
+<span style="font-size: 14px; line-height: 1.45; color: #2B2B31">{{c.t}}</span>
+</div>
+</sc-for>
+</div>
+
+<button onClick="{{openReview}}" style="display: flex; align-items: center; gap: 12px; border-radius: 22px; border: 2px dashed #16161A; background: transparent; padding: 14px 16px; text-align: left; color: #16161A">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+<span style="font-size: 15px; font-weight: 700">Tu l'as fait&#160;? Note, commente, ajoute tes photos</span>
+<span style="font-size: 13px; color: #2B2B31">Jusqu'à +30 pts · tes photos rejoignent tes Souvenirs</span>
+</span>
+</button>
+
+<a href="Binome.html" style="display: flex; align-items: center; gap: 12px; border-radius: 22px; background: #E8DDFF; padding: 14px 16px; text-decoration: none; color: #16161A">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+<span style="font-size: 15px; font-weight: 700">Pas envie d'y aller seul&#160;?</span>
+<span style="font-size: 13px; color: #2B2B31">{{d.buddies}} personnes y vont via Ensemble, rejoins-les</span>
+</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px 30px; background: #FFFFFF; border-top: 1px solid #E4E2DB">
+<div style="display: flex; flex-direction: column">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">{{d.priceNow}}</span>
+<span style="font-size: 12px; color: #5E5E66">par personne</span>
+</div>
+<button onClick="{{d.toggle}}" style="{{d.btnStyle}}">{{d.btnLabel}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{bk.show}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Réservation" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 790px; overflow-y: auto; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="{{bk.img}}" alt="" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; flex-shrink: 0">
+<div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0">
+<span style="font-size: 12px; font-weight: 700; color: #5E5E66; text-transform: uppercase; letter-spacing: 0.4px">Réservation</span>
+<span style="font-size: 16px; font-weight: 800; line-height: 1.2">{{bk.title}}</span>
+</div>
+<button onClick="{{bk.close}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+
+<sc-if value="{{bk.s1}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700">Choisis ta date</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{bk.dateChips}}" as="c" hint-placeholder-count="2">
+<button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 700">Nombre de places</span>
+<span style="font-size: 12px; color: #5E5E66">{{bk.unitLabel}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button onClick="{{bk.minus}}" aria-label="Une place de moins" style="width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 22px; font-weight: 600">−</button>
+<span style="font-size: 20px; font-weight: 800; min-width: 20px; text-align: center">{{bk.qty}}</span>
+<button onClick="{{bk.plus}}" aria-label="Une place de plus" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #16161A; color: #FFFFFF; font-size: 22px; font-weight: 600">+</button>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
+<span style="font-size: 15px; font-weight: 700">Total</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{bk.total}}</span>
+</div>
+<span style="font-size: 12px; color: #5E5E66; line-height: 1.45">{{bk.note}}</span>
+<button onClick="{{bk.next}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">{{bk.cta}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{bk.s2}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 700">{{bk.dateSel}} · {{bk.qty}} place(s)</span>
+<button onClick="{{bk.pay}}" style="height: 52px; border-radius: 16px; border: none; background: #000000; color: #FFFFFF; font-size: 16px; font-weight: 700">Payer avec Apple Pay</button>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5E5E66; font-weight: 600">
+<div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div><span>ou par carte</span><div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div>
+</div>
+<label for="cb-num" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700">Numéro de carte</span>
+<input id="cb-num" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; font-family: inherit; color: #16161A">
+</label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label for="cb-exp" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700">Expiration</span>
+<input id="cb-exp" type="text" autocomplete="cc-exp" placeholder="MM/AA" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; font-family: inherit; color: #16161A">
+</label>
+<label for="cb-cvc" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700">CVC</span>
+<input id="cb-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; font-family: inherit; color: #16161A">
+</label>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #5E5E66">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>
+<span>Paiement chiffré et sécurisé. Tu peux aussi utiliser tes bons Vamo.</span>
+</div>
+<button onClick="{{bk.pay}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">{{bk.payLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{bk.s3}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: stretch">
+<div style="display: flex; align-items: center; gap: 8px; background: #DDF2D8; border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+<span>C'est réservé ! +{{bk.pts}} pts crédités au scan de ton QR à l'entrée</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg width="190" height="190" viewBox="-2 -2 29 29" role="img" aria-label="QR code de ta réservation"><rect x="-2" y="-2" width="29" height="29" fill="#FFFFFF"></rect><path d="{{bk.qr}}" fill="#16161A" fill-rule="evenodd"></path></svg>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 1px">{{bk.code}}</span>
+<span style="font-size: 13px; color: #5E5E66; text-align: center">Présente ce QR code à l'entrée · {{bk.dateSel}} · {{bk.qty}} place(s)</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 18px; padding: 12px 14px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5E5E66; font-weight: 600">Adresse</span><span style="font-size: 14px; font-weight: 700">{{bk.address}}</span></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button style="height: 48px; border-radius: 14px; border: 1.5px solid #16161A; background: transparent; font-size: 14px; font-weight: 700; color: #16161A">Itinéraire</button>
+<button style="height: 48px; border-radius: 14px; border: 1.5px solid #16161A; background: transparent; font-size: 14px; font-weight: 700; color: #16161A">Ajouter à l'agenda</button>
+</div>
+<span style="font-size: 12px; color: #5E5E66; text-align: center">Retrouve ce billet dans Profil › Réservations. Annulation possible jusqu'à 24 h avant.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{bk.s4}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+<span style="font-size: 17px; font-weight: 800">Tu vas finaliser sur la billetterie du lieu</span>
+<span style="font-size: 13px; color: #2B2B31; line-height: 1.45">{{bk.dateSel}} · {{bk.qty}} place(s). Ta réservation est déjà ajoutée à ton Profil, en attente de confirmation du lieu.</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 18px; padding: 12px 14px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5E5E66; font-weight: 600">Adresse</span><span style="font-size: 14px; font-weight: 700">{{bk.address}}</span></span>
+</div>
+<span style="font-size: 12px; color: #5E5E66; line-height: 1.45">Lien partenaire : Vamo peut toucher une commission, sans aucun surcoût pour toi.</span>
+<button style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Ouvrir la billetterie officielle</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{cal}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Choisir une date" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Décembre 2026</h2>
+<button onClick="{{closeCal}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 12px; font-weight: 700; color: #5E5E66">
+<span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{calDays}}" as="c" hint-placeholder-count="31">
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{ false }}"><span style="{{c.style}}"></span></sc-if>
+<sc-if value="{{c.label}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{c.pick}}" style="{{c.style}}"><span>{{c.label}}</span><span style="{{c.dotStyle}}"></span></button>
+</sc-if>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #2B2B31">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #FF5B2E"></span>
+<span>Des événements ponctuels sont prévus ce jour-là. Réserve en avance pour être sûr d'avoir ta place.</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{review}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Donner ton avis" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 760px; overflow-y: auto; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 700; color: #5E5E66; text-transform: uppercase; letter-spacing: 0.4px">Ton avis</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.4px">{{d.title}}</h2>
+</div>
+<button onClick="{{closeReview}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 18px; padding: 6px 12px">
+<sc-for list="{{rvCrit}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0">
+<span style="font-size: 14px; font-weight: 600">{{c.label}}</span>
+<span style="display: flex; gap: 6px">
+<button onClick="{{c.up}}" style="{{c.upStyle}}">Top</button>
+<button onClick="{{c.down}}" style="{{c.downStyle}}">Bof</button>
+</span>
+</div>
+</sc-for>
+</div>
+
+<label for="rv-text" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700">Ton commentaire</span>
+<textarea id="rv-text" rows="3" placeholder="Ce qui t'a plu, un conseil pour les prochains…" style="font-family: inherit; font-size: 14px; border-radius: 14px; border: 1.5px solid #E4E2DB; padding: 10px 12px; resize: none; background: #FFFFFF; color: #16161A"></textarea>
+</label>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700">Tes photos</span>
+<div style="display: flex; gap: 8px">
+<img src="{{d.img}}" alt="Ta photo de l'activité" style="width: 76px; height: 76px; border-radius: 14px; object-fit: cover">
+<img src="img/0e1f44bc44bbd40475106a5e63c5ea69.jpg" alt="Ta deuxième photo" style="width: 76px; height: 76px; border-radius: 14px; object-fit: cover">
+<button style="width: 76px; height: 76px; border-radius: 14px; border: 1.5px dashed #B9B6AE; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; color: #16161A">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg>
+<span>Ajouter</span>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{visList}}" as="v" hint-placeholder-count="2">
+<button onClick="{{v.pick}}" style="{{v.style}}">
+<span style="font-size: 13px; font-weight: 700">{{v.label}}</span>
+<span style="font-size: 11px; font-weight: 500">{{v.sub}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700">Partager le souvenir avec</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{tagList}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.toggle}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5E5E66; line-height: 1.4">Chaque personne doit accepter avant d'apparaître. Une personne rencontrée via Ensemble n'est jamais affichée sans son accord.</span>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; background: #16161A; color: #FFFFFF; border-radius: 16px; padding: 12px 14px; font-size: 13px; font-weight: 600">
+<span>Note +10 · Commentaire +10 · Photo +10</span>
+<span style="color: #FF8A66; font-weight: 800">+30 pts</span>
+</div>
+<button onClick="{{closeReview}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800">Publier et ranger dans mes Souvenirs</button>
+<a href="Story.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 18px; border: 1.5px solid #16161A; text-decoration: none; color: #16161A; font-size: 15px; font-weight: 700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 M12 3a9 9 0 0 1 9 9 M12 8v8 M8 12h8"></path></svg>
+<span>Partager en story Instagram</span>
+</a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.4); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Avec qui tu sors" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Avec qui tu sors&#160;?</h2>
+<button onClick="{{closeSheet}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 700">Nombre de personnes</span>
+<span style="font-size: 12px; color: #5E5E66">Toi compris</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button onClick="{{minus}}" aria-label="Une personne de moins" style="width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 22px; font-weight: 600">−</button>
+<span style="font-size: 20px; font-weight: 800; min-width: 20px; text-align: center">{{size}}</span>
+<button onClick="{{plus}}" aria-label="Une personne de plus" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #16161A; color: #FFFFFF; font-size: 22px; font-weight: 600">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #5E5E66">Tes invités et leurs goûts</span>
+<sc-for list="{{guests}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.toggle}}" style="{{g.style}}">
+<span style="width: 40px; height: 40px; border-radius: 13px; background: {{g.color}}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #16161A; flex-shrink: 0">{{g.initial}}</span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex-grow: 1">
+<span style="font-size: 15px; font-weight: 700; color: #16161A">{{g.name}}</span>
+<span style="font-size: 12px; color: #5E5E66">{{g.likes}}</span>
+</span>
+<span style="font-size: 13px; font-weight: 700; color: #16161A">{{g.state}}</span>
+</button>
+</sc-for>
+<button style="height: 48px; border-radius: 16px; border: 1.5px dashed #B9B6AE; background: transparent; font-size: 14px; font-weight: 700; color: #16161A">+ Ajouter un invité et ses centres d'intérêt</button>
+</div>
+<button onClick="{{closeSheet}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Voir les sorties qui plaisent à tous</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script type="text/x-dc" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { booking: null, step: 1, qty: 1, dIdx: 0, period: 'weekend', day: null, cal: false, review: false, rv: {}, vis: 'ambiance', tags: { lea: true }, tab: 'pour', wx: 'pluie', cat: 'Tout', going: {}, sheet: false, size: 1, guests: {}, open: null };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var B = 'img/';
+    var data = [
+      { id: 1, cat: 'Sport', img: B + 'd6cbaa970a6766fb18cb0f4653f765a7', match: 96, reco: 94, title: 'Basket 3x3 au playground couvert', desc: 'Matchs improvisés, équipes faites sur place, tous niveaux.', long: 'Un terrain couvert, des équipes de 3 mélangées à chaque match et un organisateur qui gère les rotations. Viens seul ou à plusieurs : personne ne reste sur le banc.', when: 'Sam. 14h', dur: '2 h', price: '5 €', dist: 650, limited: true, left: 4, rating: '4,8', reviews: 37, pts: 40, indoor: true, disc: false, crit: [96, 92, 95, 89], buddies: 3, comments: [['K', 'Karim', 'il y a 3 j', 5, 'Ambiance cool, niveau mélangé, on m’a intégré direct.'], ['M', 'Maëlle', 'il y a 1 sem.', 4, 'Super orga. Prévoir de l’eau, ça transpire vite.']] },
+      { id: 2, pmr: true, cat: 'Culture', img: B + '3b940c669f71f00e9cf7f09529436471', match: 91, reco: 97, title: 'Théâtre en appartement', desc: '20 spectateurs dans un salon pour une pièce inédite.', long: 'Une troupe joue chez un habitant devant 20 personnes. L’adresse exacte est envoyée la veille. Un verre est partagé avec les comédiens après la pièce.', when: 'Sam. 20h30', dur: '1 h 30', price: '18 €', dist: 1400, limited: true, left: 3, rating: '4,9', reviews: 12, pts: 50, indoor: true, disc: false, crit: [98, 97, 90, 95], buddies: 1, comments: [['J', 'Julie', 'il y a 5 j', 5, 'Les comédiens à deux mètres de toi, une expérience à part.'], ['A', 'Adrien', 'il y a 2 sem.', 5, 'Original et intime. J’y retourne le mois prochain.']] },
+      { id: 3, pmr: true, cat: 'Créatif', img: B + 'f986b587676c3692ac938289fdf3c9e0', match: 88, reco: 92, title: 'Atelier céramique en duo', desc: 'Modelage et tour de potier, tu repars avec ta pièce.', long: 'Deux heures et demie pour apprendre les bases du modelage et tester le tour. Tes pièces sont cuites et prêtes à récupérer la semaine suivante.', when: 'Dim. 11h', dur: '2 h 30', price: '28 €', dist: 900, limited: true, left: 2, rating: '4,7', reviews: 54, pts: 40, indoor: true, disc: false, crit: [93, 96, 84, 97], buddies: 2, comments: [['S', 'Sofia', 'il y a 2 j', 5, 'Parfait à deux, la prof est super patiente.'], ['L', 'Lucas', 'il y a 3 sem.', 4, 'Un peu cher mais on repart vraiment avec un bel objet.']] },
+      { id: 4, cat: 'Visite', img: B + 'db38caa0f3d9f4b45d08f2680508472d', match: 85, reco: 89, title: 'Balade street art avec une habitante', desc: 'Les fresques du quartier, racontées par celle qui y vit.', long: 'Une balade à pied de 3 km pour découvrir les œuvres cachées du quartier et les histoires des artistes. Départ devant le métro.', when: 'Dim. 15h', dur: '1 h 30', price: 'Gratuit', dist: 1800, limited: false, left: 0, rating: '4,6', reviews: 89, pts: 30, indoor: false, disc: false, crit: [88, 93, 99, 96], buddies: 4, comments: [['T', 'Tom', 'il y a 4 j', 5, 'J’habite ici depuis 5 ans et j’ai découvert 10 fresques.'], ['N', 'Nadia', 'il y a 1 sem.', 4, 'Très bien racontée. Mettez de bonnes chaussures.']] },
+      { id: 5, cat: 'Loisir', img: B + '0b05ebf851c0715ce0d307ccee8efe22', match: 83, reco: 86, title: 'Tournoi esport au bar gaming', desc: 'FIFA et Mario Kart, en solo ou en duo, lots à gagner.', long: 'Un tournoi en élimination directe dans un bar gaming. Les manettes sont fournies. Le bar reste ouvert pour les spectateurs.', when: 'Ven. 21h', dur: '3 h', price: '10 €', dist: 450, limited: true, left: 5, rating: '4,5', reviews: 23, pts: 40, indoor: true, disc: false, crit: [90, 85, 88, 80], buddies: 2, comments: [['L', 'Léo', 'il y a 6 j', 5, 'Bien organisé, tu peux venir seul.'], ['I', 'Inès', 'il y a 2 sem.', 4, 'Niveau assez élevé sur FIFA, plus détendu sur Mario Kart.']] },
+      { id: 6, pmr: true, cat: 'Culture', img: B + 'fe290b56f82f0d945dcdcd13276b8275', match: 80, reco: 91, title: 'Ciné-club en VO + débat', desc: 'Un film culte en petite salle, suivi d’un débat.', long: 'Une salle de quartier de 60 places projette un classique en version originale. Le débat qui suit est animé par un critique.', when: 'Dim. 18h', dur: '2 h 30', price: '7 €', dist: 1100, limited: false, left: 0, rating: '4,7', reviews: 41, pts: 30, indoor: true, disc: false, crit: [91, 89, 97, 93], buddies: 1, comments: [['I', 'Inès', 'il y a 1 sem.', 5, 'Petite salle, public passionné.'], ['P', 'Paul', 'il y a 3 sem.', 4, 'Le débat vaut le détour.']] },
+      { id: 7, pmr: true, cat: 'Musique', img: B + 'b7bf7d00b71048b2929e52dce0993c02', match: 90, reco: 95, title: 'Jam jazz dans une cave voûtée', desc: 'Musiciens du coin, ambiance feutrée, scène ouverte.', long: 'Chaque samedi, un trio ouvre la soirée puis la scène s’ouvre aux musiciens présents. Ambiance intimiste, consommation sur place.', when: 'Sam. 22h', dur: '2 h', price: '12 €', dist: 350, limited: true, left: 8, rating: '4,8', reviews: 66, pts: 40, indoor: true, disc: false, crit: [97, 91, 90, 94], buddies: 2, comments: [['A', 'Amel', 'il y a 2 j', 5, 'Ambiance feutrée, musiciens incroyables.'], ['R', 'Romain', 'il y a 1 sem.', 5, 'Arriver tôt pour avoir une table.']] },
+      { id: 8, cat: 'Danse', img: B + '38b603699dc6d5ab7331dc8a3c86d613', match: 64, reco: 96, title: 'Initiation danse swing', desc: 'Cours débutant, pas besoin de venir accompagné.', long: 'Une heure de cours pour apprendre les pas de base, puis une demi-heure de bal. Les partenaires changent toutes les deux minutes.', when: 'Sam. 16h', dur: '1 h 30', price: '10 €', dist: 1600, limited: true, left: 6, rating: '4,9', reviews: 30, pts: 120, indoor: true, disc: true, crit: [98, 96, 94, 97], buddies: 5, comments: [['N', 'Noémie', 'il y a 4 j', 5, 'Je venais pour accompagner, je suis revenue 5 fois.'], ['B', 'Bastien', 'il y a 2 sem.', 5, 'Zéro jugement, tout le monde débute.']] },
+      { id: 9, cat: 'Créatif', img: B + '83bbd5a02c4259cd120513d48c5afe95', match: 58, reco: 90, title: 'Club tricot et café', desc: 'Laine fournie, café offert, on t’apprend tout.', long: 'Un café de quartier accueille un club de tricot tous les dimanches. Les habitués montrent les bases aux nouveaux venus.', when: 'Dim. 14h', dur: '2 h', price: 'Gratuit', dist: 800, limited: false, left: 0, rating: '4,6', reviews: 18, pts: 90, indoor: true, disc: true, crit: [94, 97, 99, 95], buddies: 1, comments: [['P', 'Pauline', 'il y a 1 sem.', 5, 'Hyper détendu, parfait pour décrocher des écrans.'], ['Y', 'Yanis', 'il y a 3 sem.', 4, 'Seul garçon du groupe, accueil top quand même.']] },
+      { id: 10, cat: 'Nature', img: B + 'a3c87bc99261fb61a9845f1790665b5d', match: 61, reco: 93, title: 'Trail à Fontainebleau, niveau débutant', desc: '10 km en groupe, rythme tranquille, départ en RER.', long: 'Rendez-vous gare de Lyon, puis 10 km de sentiers en forêt de Fontainebleau. Le rythme est débutant et un encadrant ferme la marche. Le retour se fait en RER.', when: 'Dim. 9h', dur: '3 h', price: '5 €', dist: 4200, limited: true, left: 4, rating: '4,7', reviews: 25, pts: 135, indoor: false, disc: true, crit: [92, 94, 98, 88], buddies: 3, comments: [['R', 'Rachid', 'il y a 6 j', 5, 'Étonnamment accessible, on y prend goût.'], ['C', 'Clara', 'il y a 2 sem.', 4, 'Boueux après la pluie, prévoir des chaussures de trail.']] },
+      { id: 11, cat: 'Food', img: B + '9768b1af83e0b4b5cf9b3cbd5a57533b', match: 55, reco: 91, title: 'Atelier fermentation', desc: 'Kimchi et kombucha, tu repars avec ton bocal.', long: 'Une cheffe explique les bases de la fermentation. Tu prépares ton kimchi et tu goûtes cinq produits maison.', when: 'Sam. 11h', dur: '2 h', price: '25 €', dist: 2600, limited: true, left: 3, rating: '4,8', reviews: 14, pts: 150, indoor: true, disc: true, crit: [93, 95, 86, 96], buddies: 2, comments: [['E', 'Emma', 'il y a 3 j', 5, 'On repart avec son bocal et plein d’idées.'], ['H', 'Hugo', 'il y a 1 sem.', 4, 'Très pédagogique, un peu court.']] },
+      { id: 12, pmr: true, cat: 'Balade', eco: true, walk: true, img: B + '4a479f73c3325fa90c171dd7e0be1875', match: 89, reco: 96, title: 'Coulée verte : de Bastille au bois de Vincennes', desc: 'Promenade plantée sur un ancien viaduc, plate et ombragée, accessible à tous.', long: 'Une randonnée urbaine sur l’ancienne voie ferrée de la Bastille : le Viaduc des Arts, le jardin de Reuilly, puis des tunnels et tranchées végétalisés jusqu’à la porte Dorée. Le parcours est plat, ombragé et ponctué de bancs.', when: 'Tous les jours', dur: '1 h 15', price: 'Gratuit', dist: 2300, limited: false, left: 0, rating: '4,8', reviews: 214, pts: 60, indoor: false, disc: false, crit: [95, 90, 99, 99], buddies: 3, km: '4,5 km', stops: 5, start: 'Opéra Bastille', access: 'Accessible en fauteuil par la rue Jacques-Hillairet. Parcours plat avec bancs réguliers.', comments: [['M', 'Mehdi', 'il y a 2 j', 5, 'On oublie complètement qu’on est en plein Paris.'], ['A', 'Anaïs', 'il y a 1 sem.', 5, 'Faite avec une poussette, aucun souci.']] },
+      { id: 13, cat: 'Balade', eco: true, walk: true, img: B + 'cf9e748dd065cd9ca5b63c5366a1e0f1', match: 86, reco: 93, title: 'De Belleville aux Buttes-Chaumont', desc: 'Street art, belvédère sur tout Paris et le plus beau parc de l’Est.', long: 'Une balade entre les ruelles street art de Belleville, le parc de Belleville et son belvédère, puis les Buttes-Chaumont et son temple. Une anecdote s’affiche à chaque étape.', when: 'Tous les jours', dur: '1 h', price: 'Gratuit', dist: 1200, limited: false, left: 0, rating: '4,7', reviews: 132, pts: 50, indoor: false, disc: false, crit: [96, 91, 99, 90], buddies: 2, km: '3,5 km', stops: 6, start: 'Métro Belleville', access: 'Quelques montées, des bancs à chaque étape. Variante sans escaliers disponible.', comments: [['C', 'Chloé', 'il y a 4 j', 5, 'Le belvédère au coucher du soleil, incroyable.'], ['T', 'Théo', 'il y a 2 sem.', 4, 'Ça grimpe un peu, mais ça vaut le coup.']] },
+      { id: 14, cat: 'Créatif', future: true, day: 12, img: B + '43d331e516e5da49b02e6fd78169fd82', match: 84, reco: 92, title: 'Expo-vente des créateurs du 11e', desc: '40 artisans du quartier, ateliers gratuits sur inscription.', long: 'Une seule journée pour rencontrer 40 créateurs du quartier : céramique, sérigraphie, bijoux. Les ateliers d’initiation sont gratuits mais limités : inscris-toi à l’avance.', when: 'Sam. 12 déc.', dur: '3 h', price: 'Gratuit', dist: 1500, limited: true, left: 18, rating: '4,8', reviews: 96, pts: 50, indoor: true, disc: false, crit: [95, 93, 99, 97], buddies: 2, comments: [['L', 'Lina', 'éd. 2025', 5, 'Parfait pour les cadeaux de Noël, et les ateliers sont top.'], ['J', 'Jules', 'éd. 2025', 4, 'Arrivez tôt pour les ateliers.']] },
+      { id: 15, cat: 'Musique', future: true, day: 19, img: B + '2c80bd349b873b207c13277a3cd3f080', match: 92, reco: 97, title: 'Concert jazz en appartement', desc: 'Un quartet dans un salon haussmannien, 30 places seulement.', long: 'Un concert unique dans un appartement du 11e. L’adresse est envoyée la veille aux personnes inscrites. Un verre est offert à l’entracte.', when: 'Sam. 19 déc.', dur: '2 h', price: '15 €', dist: 900, limited: true, left: 12, rating: '4,9', reviews: 41, pts: 60, indoor: true, disc: false, crit: [99, 96, 92, 95], buddies: 3, comments: [['S', 'Samir', 'éd. précédente', 5, 'Magique, on était à un mètre des musiciens.'], ['E', 'Elsa', 'éd. précédente', 5, 'Complet en 2 jours la dernière fois, réservez vite.']] },
+      { id: 16, cat: 'Loisir', future: true, day: 12, img: B + '28a9361d80e0ade60fc3ace34e7b1fce', match: 88, reco: 90, title: 'Blind test géant au bar du canal', desc: 'Équipes de 2 à 6, lots à gagner, ambiance assurée.', long: 'Un blind test géant en 5 manches : années 80, rap français, génériques… Inscris ton équipe à l’avance, les tables partent vite.', when: 'Sam. 12 déc.', dur: '3 h', price: '8 €', dist: 600, limited: true, left: 20, rating: '4,6', reviews: 77, pts: 40, indoor: true, disc: false, crit: [97, 88, 94, 96], buddies: 4, comments: [['K', 'Kevin', 'éd. précédente', 5, 'On a fini 3e, on revient pour gagner.'], ['N', 'Nora', 'éd. précédente', 4, 'Bruyant mais très fun.']] },
+      { id: 17, cat: 'Sport', img: B + '95d22b7731d5da9e862886377ef61282', match: 94, reco: 95, title: 'Escalade de bloc en salle', desc: 'Séance découverte, chaussons prêtés, coach sur place.', long: 'Une salle de bloc à 10 min de chez toi. Un coach t’explique les bases pendant 20 minutes, puis tu grimpes à ton rythme sur des voies de tous niveaux.', when: 'Sam. 10h', dur: '1 h 30', price: '14 €', dist: 1300, limited: true, left: 6, rating: '4,9', reviews: 188, pts: 40, indoor: true, disc: false, crit: [97, 95, 90, 96], buddies: 2, comments: [['R', 'Rayan', 'il y a 3 j', 5, 'Addictif, je suis revenu deux fois cette semaine.'], ['C', 'Claire', 'il y a 1 sem.', 5, 'Coach adorable avec les débutants.']] },
+      { id: 18, cat: 'Sport', img: B + 'ae8e8c5dfb62f42e82a758be5c99f2d2', match: 82, reco: 91, title: 'Running club du canal', desc: '8 km à allure tranquille, café offert à l’arrivée.', long: 'Un club de quartier gratuit : rendez-vous au bord du canal, 8 km à allure conversation, puis café offert par le bar partenaire.', when: 'Dim. 10h', dur: '1 h', price: 'Gratuit', dist: 700, limited: false, left: 0, rating: '4,7', reviews: 95, pts: 30, indoor: false, disc: false, crit: [94, 96, 99, 88], buddies: 2, comments: [['M', 'Marc', 'il y a 5 j', 5, 'Parfait pour rencontrer du monde en courant.'], ['S', 'Sana', 'il y a 2 sem.', 4, 'Allure vraiment cool, personne n’est lâché.']] },
+      { id: 19, pmr: true, cat: 'Loisir', img: B + '0e1f44bc44bbd40475106a5e63c5ea69', match: 86, reco: 93, title: 'Soirée jeux de société', desc: '300 jeux, un animateur pour t’expliquer les règles.', long: 'Un bar à jeux avec plus de 300 jeux. Un animateur te conseille selon le nombre de joueurs et l’ambiance que tu cherches.', when: 'Ven. 20h', dur: '3 h', price: '6 €', dist: 500, limited: false, left: 0, rating: '4,6', reviews: 142, pts: 30, indoor: true, disc: false, crit: [95, 93, 96, 97], buddies: 2, comments: [['L', 'Lou', 'il y a 2 j', 5, 'On a découvert 4 jeux en une soirée.'], ['B', 'Ben', 'il y a 1 sem.', 4, 'Bondé le vendredi, réserver une table.']] },
+      { id: 20, cat: 'Loisir', img: B + '335c569cc615e56e3a9c0faee823ac0b', match: 77, reco: 88, title: 'Karaoké en cabine privée', desc: 'Une cabine rien que pour ta bande, 4 à 10 personnes.', long: 'Des cabines privées insonorisées avec un catalogue de 30 000 titres. Idéal entre amis, sans le stress de chanter devant des inconnus.', when: 'Sam. 21h', dur: '2 h', price: '12 €', dist: 1100, limited: true, left: 3, rating: '4,5', reviews: 61, pts: 30, indoor: true, disc: false, crit: [96, 85, 82, 95], buddies: 2, comments: [['A', 'Assia', 'il y a 4 j', 5, 'Fou rire garanti.'], ['T', 'Tom', 'il y a 3 sem.', 4, 'Un peu cher, mais l’ambiance vaut le coup.']] },
+      { id: 21, pmr: true, cat: 'Culture', img: B + '8aea54261e9d855a4184b34798eec67e', match: 88, reco: 90, title: 'Expo photo dans une galerie de quartier', desc: 'Un photographe local, entrée libre, vernissage samedi.', long: 'Une petite galerie expose le travail d’un photographe du 11e sur les nuits parisiennes. Entrée libre, l’artiste est présent le samedi.', when: 'Sam. 15h', dur: '45 min', price: 'Gratuit', dist: 400, limited: false, left: 0, rating: '4,6', reviews: 27, pts: 30, indoor: true, disc: false, crit: [90, 94, 99, 97], buddies: 2, comments: [['I', 'Iris', 'il y a 6 j', 5, 'Petit lieu, grandes photos.'], ['G', 'Gabin', 'il y a 2 sem.', 4, 'Rapide à voir, parfait avant un verre.']] },
+      { id: 22, pmr: true, cat: 'Culture', img: B + '550bc186db60e92a52b6c57fc786f5d8', match: 84, reco: 92, title: 'Avant-première au cinéma de quartier', desc: 'Le film en avant-première, suivi d’un échange avec l’équipe.', long: 'Un cinéma indépendant projette un film avant sa sortie, en présence d’une partie de l’équipe pour un échange après la séance.', when: 'Ven. 20h', dur: '2 h 30', price: '9 €', dist: 1000, limited: true, left: 15, rating: '4,8', reviews: 52, pts: 40, indoor: true, disc: false, crit: [94, 90, 95, 96], buddies: 2, comments: [['H', 'Hana', 'il y a 1 sem.', 5, 'L’échange avec la réalisatrice était passionnant.'], ['V', 'Victor', 'il y a 3 sem.', 4, 'Salle un peu petite, venez tôt.']] },
+      { id: 23, cat: 'Créatif', img: B + '8aede6808a2a43382242098b88d627f1', match: 57, reco: 94, title: 'Atelier sérigraphie sur tote bag', desc: 'Tu choisis ton motif et tu l’imprimes toi-même.', long: 'Un atelier de 2 h pour apprendre la sérigraphie : choix du motif, préparation de l’écran, impression. Tu repars avec ton tote bag.', when: 'Dim. 14h', dur: '2 h', price: '30 €', dist: 1700, limited: true, left: 4, rating: '4,9', reviews: 38, pts: 120, indoor: true, disc: true, crit: [96, 97, 88, 98], buddies: 2, comments: [['N', 'Nina', 'il y a 5 j', 5, 'Jamais je n’aurais pensé aimer ça autant.'], ['O', 'Omar', 'il y a 2 sem.', 5, 'Super pédagogue, résultat bluffant.']] },
+      { id: 24, cat: 'Nature', eco: true, img: B + '91239d4c1dc6bbb28c11ecca561229b0', match: 52, reco: 91, title: 'Jardinage participatif au square', desc: 'Plante, arrose, papote : les voisins t’accueillent.', long: 'Le jardin partagé du quartier ouvre ses portes le samedi matin. Pas besoin de savoir jardiner, les habitués t’apprennent tout.', when: 'Sam. 10h', dur: '2 h', price: 'Gratuit', dist: 600, limited: false, left: 0, rating: '4,7', reviews: 22, pts: 90, indoor: false, disc: true, crit: [95, 98, 99, 99], buddies: 2, comments: [['J', 'Josette', 'il y a 1 sem.', 5, 'Les voisins sont adorables, on repart avec des herbes.'], ['Y', 'Yanis', 'il y a 1 mois', 4, 'Très calme, ça fait du bien.']] },
+      { id: 25, pmr: true, cat: 'Food', img: B + 'c10b99f6ebaac07795bbf848ddba9ca8', match: 54, reco: 93, title: 'Cours de cuisine libanaise', desc: 'Mezze maison avec une cheffe, puis on mange ensemble.', long: 'Une cheffe t’apprend 4 mezze libanais. Le cours se termine par un repas partagé autour de la grande table.', when: 'Ven. 19h', dur: '2 h 30', price: '35 €', dist: 2100, limited: true, left: 5, rating: '4,9', reviews: 73, pts: 135, indoor: true, disc: true, crit: [98, 97, 87, 96], buddies: 2, comments: [['F', 'Fatou', 'il y a 4 j', 5, 'Le houmous maison, je ne reviendrai jamais en arrière.'], ['P', 'Pierre', 'il y a 2 sem.', 5, 'Généreux et convivial.']] },
+      { id: 26, cat: 'Nature', img: B + 'ad6f5594db082b8cc9e252f77445dec7', match: 60, reco: 94, title: 'Randonnée en forêt de Fontainebleau', desc: '12 km en groupe, rochers et pins, départ en train.', long: 'Une randonnée encadrée de 12 km entre rochers et pinèdes. Départ en train depuis la gare de Lyon, retour en fin d’après-midi.', when: 'Dim. 9h', dur: '5 h', price: '12 €', dist: 2400, limited: true, left: 8, rating: '4,8', reviews: 64, pts: 150, indoor: false, disc: true, crit: [95, 96, 97, 85], buddies: 2, comments: [['A', 'Arthur', 'il y a 1 sem.', 5, 'On se croirait à 500 km de Paris.'], ['M', 'Mila', 'il y a 3 sem.', 4, 'Prévoir de bonnes chaussures.']] },
+      { id: 27, cat: 'Loisir', eco: true, img: B + '38e32df6be7625510a8cbe5e4a35c0d2', match: 79, reco: 95, title: 'Atelier vélo solidaire', desc: 'Apprends à réparer ton vélo avec des bénévoles, outils fournis.', long: 'Un atelier participatif où des bénévoles t’apprennent à régler tes freins, changer une chambre à air ou tes patins. Les pièces d’occasion sont à prix libre.', when: 'Sam. 14h', dur: '2 h', price: 'Prix libre', dist: 800, limited: false, left: 0, rating: '4,8', reviews: 66, pts: 40, indoor: true, disc: false, crit: [96, 98, 99, 97], buddies: 1, comments: [['F', 'Fred', 'il y a 3 j', 5, 'Je ne paierai plus jamais un réparateur pour une crevaison.'], ['L', 'Léna', 'il y a 2 sem.', 5, 'Bénévoles patients et passionnés.']] },
+      { id: 28, cat: 'Nature', eco: true, img: B + '954ca658fc3a8bc2d8b323c064e3dce6', match: 58, reco: 94, title: 'Clean walk le long du canal', desc: 'Une balade pour ramasser les déchets, gants et sacs fournis.', long: 'Une marche collective de 2 km le long du canal pour ramasser les déchets. L’association fournit gants, pinces et sacs, et pèse la collecte à la fin.', when: 'Dim. 10h', dur: '1 h 30', price: 'Gratuit', dist: 700, limited: false, left: 0, rating: '4,9', reviews: 48, pts: 120, indoor: false, disc: true, crit: [97, 99, 99, 99], buddies: 3, comments: [['A', 'Aya', 'il y a 1 sem.', 5, '42 kg ramassés en une matinée, ça fait réfléchir.'], ['P', 'Paul', 'il y a 3 sem.', 5, 'Bonne ambiance, et un café offert à la fin.']] },
+      { id: 29, pmr: true, cat: 'Créatif', eco: true, img: B + '462784c6dd0cdeea5a1882e7d728deb9', match: 56, reco: 92, title: 'Repair café du quartier', desc: 'Apporte un objet cassé, on le répare ensemble.', long: 'Grille-pain, lampe, vêtement, téléphone : des bénévoles bricoleurs t’aident à réparer tes objets au lieu de les jeter. Café et gâteaux offerts.', when: 'Sam. 10h', dur: '2 h', price: 'Gratuit', dist: 1200, limited: false, left: 0, rating: '4,7', reviews: 39, pts: 105, indoor: true, disc: true, crit: [94, 98, 99, 98], buddies: 1, comments: [['M', 'Marie', 'il y a 5 j', 5, 'Ma lampe vintage refonctionne, j’étais ravie.'], ['K', 'Karl', 'il y a 1 mois', 4, 'Venir tôt, il y a souvent la queue.']] },
+      { id: 30, cat: 'Loisir', eco: true, img: B + '23443c672f4fbbd426f92b1f42dedb3c', match: 74, reco: 90, title: 'Troc de vêtements et friperie', desc: 'Apporte 5 pièces, repars avec 5 autres. Zéro euro dépensé.', long: 'Une grande bourse d’échange de vêtements : tu déposes jusqu’à 5 pièces en bon état et tu en choisis autant. Les invendus sont donnés à une association.', when: 'Dim. 11h', dur: '2 h', price: 'Gratuit', dist: 1500, limited: false, left: 0, rating: '4,6', reviews: 57, pts: 40, indoor: true, disc: false, crit: [93, 95, 99, 98], buddies: 2, comments: [['S', 'Sofia', 'il y a 4 j', 5, 'Je suis repartie avec une veste en laine parfaite.'], ['N', 'Noah', 'il y a 2 sem.', 4, 'Plus de choix pour les femmes que pour les hommes.']] },
+      { id: 31, cat: 'Food', eco: true, img: B + 'f7cc951f8e4e3c8f1f6b4449a2f76e91', match: 53, reco: 93, title: 'Atelier cuisine anti-gaspi', desc: 'Cuisiner les invendus du marché avec une cheffe.', long: 'Une cheffe récupère les invendus du marché du matin et t’apprend à les cuisiner en 3 recettes simples. On déjeune ensemble à la fin.', when: 'Sam. 12h', dur: '2 h 30', price: '10 €', dist: 1000, limited: true, left: 6, rating: '4,8', reviews: 44, pts: 135, indoor: true, disc: true, crit: [96, 97, 98, 97], buddies: 2, comments: [['H', 'Hugo', 'il y a 6 j', 5, 'Le velouté de fanes de carottes, une révélation.'], ['I', 'Inès', 'il y a 3 sem.', 5, 'Très bon rapport qualité-prix.']] }
+    ];
+    var EXTRA = {
+      1: { dates: ['Sam. 14h', 'Dim. 10h', 'Mer. 19h'], cap: 12 },
+      2: { dates: ['Sam. 20h30', 'Ven. 20h30'], cap: 20, promo: '-10 % Vamo', newPrice: '16,20 €' },
+      3: { dates: ['Dim. 11h', 'Sam. 15h', 'Jeu. 19h'], cap: 8, promo: '-15 % ce week-end', newPrice: '23,80 €' },
+      4: { dates: ['Dim. 15h', 'Sam. 11h'] },
+      5: { dates: ['Ven. 21h'], cap: 16, promo: 'Boisson offerte' },
+      6: { dates: ['Dim. 18h', 'Mar. 20h'], promo: '2e place à 4 €' },
+      7: { dates: ['Sam. 22h', 'Ven. 22h'], cap: 40, promo: '-20 % avant 22h30', newPrice: '9,60 €' },
+      8: { dates: ['Sam. 16h', 'Mer. 20h'], cap: 16 },
+      9: { dates: ['Dim. 14h', 'Mer. 18h'] },
+      10: { dates: ['Dim. 9h'], cap: 15 },
+      11: { dates: ['Sam. 11h', 'Dim. 11h'], cap: 10, promo: '-20 % Découverte', newPrice: '20 €' },
+      12: { dates: ['Tous les jours', 'Idéal en journée'] },
+      13: { dates: ['Tous les jours', 'Au coucher du soleil'] },
+      27: { dates: ['Sam. 14h', 'Mer. 18h'] },
+      28: { dates: ['Dim. 10h'] },
+      29: { dates: ['Sam. 10h'] },
+      30: { dates: ['Dim. 11h'] },
+      31: { dates: ['Sam. 12h', 'Mer. 12h'], cap: 12 },
+      17: { dates: ['Sam. 10h', 'Mer. 19h', 'Dim. 11h'], cap: 12 },
+      18: { dates: ['Dim. 10h', 'Mer. 19h30'] },
+      19: { dates: ['Ven. 20h', 'Sam. 19h'], promo: '1 boisson offerte' },
+      20: { dates: ['Sam. 21h', 'Ven. 22h'], cap: 8 },
+      21: { dates: ['Sam. 15h', 'Dim. 15h'] },
+      22: { dates: ['Ven. 20h'], cap: 60 },
+      23: { dates: ['Dim. 14h', 'Sam. 10h'], cap: 8, promo: '-20 % Découverte', newPrice: '24 €' },
+      24: { dates: ['Sam. 10h'] },
+      25: { dates: ['Ven. 19h', 'Sam. 12h'], cap: 10 },
+      26: { dates: ['Dim. 9h'], cap: 20 },
+      14: { dates: ['Sam. 12 déc.'], cap: 60 },
+      15: { dates: ['Sam. 19 déc.'], cap: 30 },
+      16: { dates: ['Sam. 12 déc.'], cap: 80, promo: 'Early bird -30 %', newPrice: '5,60 €' }
+    };
+    var chipsFor = function (dates) {
+      var shown = dates.slice(0, 3);
+      return shown.map(function (t, i) {
+        return { label: t, style: 'border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; ' + (i === 0 ? 'background: #16161A; color: #FFFFFF' : 'background: #F6F5F1; color: #16161A') };
+      });
+    };
+    var extraFor = function (key, d) {
+      var e = EXTRA[key] || { dates: [d.when] };
+      var cap = e.cap || 0;
+      return {
+        dateChips: chipsFor(e.dates),
+        hasPromo: !!e.promo,
+        promo: e.promo || '',
+        hasNewPrice: !!e.newPrice,
+        priceNow: e.newPrice || d.price,
+        cap: cap,
+        fillPct: cap ? Math.round((cap - d.left) / cap * 100) + '%' : '0%'
+      };
+    };
+    var WX = { 27: ['pluie', 'froid'], 28: ['chaud', 'froid'], 29: ['pluie', 'froid', 'canicule'], 30: ['pluie', 'froid', 'canicule'], 31: ['pluie', 'froid'], 17: ['pluie', 'froid'], 18: ['chaud', 'froid'], 19: ['pluie', 'froid', 'canicule'], 20: ['pluie', 'froid', 'canicule'], 21: ['pluie', 'froid', 'canicule'], 22: ['pluie', 'froid', 'canicule'], 23: ['pluie', 'froid', 'canicule'], 24: ['chaud'], 25: ['pluie', 'froid'], 26: ['chaud'], 14: ['pluie', 'froid'], 15: ['pluie', 'froid', 'canicule'], 16: ['pluie', 'froid', 'canicule'], 12: ['chaud', 'froid'], 13: ['chaud'], 1: ['pluie', 'froid'], 2: ['pluie', 'froid'], 3: ['pluie', 'froid', 'canicule'], 4: ['chaud'], 5: ['pluie', 'froid', 'canicule'], 6: ['pluie', 'froid', 'canicule'], 7: ['pluie', 'froid', 'canicule'], 8: ['pluie', 'froid'], 9: ['pluie', 'froid'], 10: ['chaud'], 11: ['pluie', 'froid', 'canicule'] };
+    var WXDEF = {
+      pluie: { label: 'Pluie', title: 'Pluie jusqu’à 18h · 11°', text: 'Que du couvert, à moins de 15 min de chez toi.', bg: '#D9E4FF', icon: 'M7 15a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 7 4 4 0 0 1 18 15z M8 18l-1 2 M12 18l-1 2 M16 18l-1 2' },
+      froid: { label: 'Froid', title: 'Froid sec · 2°', text: 'Des lieux chauffés et des activités qui réchauffent.', bg: '#CFEDEA', icon: 'M12 2v20 M4.9 7l14.2 10 M4.9 17l14.2-10 M9 4l3 2 3-2 M9 20l3-2 3 2' },
+      chaud: { label: 'Soleil', title: 'Grand soleil · 24°', text: 'Profite du dehors : balades, sport en plein air, terrasses.', bg: '#FFEBB8', icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4' },
+      canicule: { label: 'Canicule', title: 'Canicule · 36°', text: 'Lieux climatisés ou frais, et sorties en soirée.', bg: '#FFD9CC', icon: 'M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z M12 9v7' }
+    };
+    var wxInfo = WXDEF[st.wx];
+    var wxList = ['pluie', 'froid', 'chaud', 'canicule'].map(function (k) {
+      var on = st.wx === k;
+      return { label: WXDEF[k].label + (k === 'pluie' ? ' · auj.' : ''), pick: function () { self.setState({ wx: k }); },
+        style: 'flex-shrink: 0; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
+    });
+    var TYPE = { 27: 'r', 28: 'r', 29: 'r', 30: 'p', 31: 'r', 17: 'r', 18: 'r', 19: 'r', 20: 'r', 21: 'p', 22: 'p', 23: 'r', 24: 'r', 25: 'r', 26: 'r', 1: 'r', 2: 'p', 3: 'r', 4: 'r', 5: 'p', 6: 'r', 7: 'r', 8: 'r', 9: 'r', 10: 'r', 11: 'p', 12: 'a', 13: 'a', 14: 'p', 15: 'p', 16: 'p' };
+    var WD = { 'Sam.': 'samedi', 'Dim.': 'dimanche', 'Ven.': 'vendredi' };
+    var typeOf = function (d) {
+      var t = TYPE[d.id] || 'r';
+      var wd = WD[d.when.split(' ')[0]] || '';
+      if (t === 'p') { return { k: 'p', label: 'Événement ponctuel · ' + d.when, style: 'background: #16161A; color: #FFFFFF' }; }
+      if (t === 'a') { return { k: 'a', label: 'Toute l’année', style: 'background: #DDF2D8; color: #16161A' }; }
+      return { k: 'r', label: 'Chaque ' + wd, style: 'background: #F6F5F1; color: #16161A' };
+    };
+    var MONTH = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+    var dow = function (day) { return (day + 1) % 7; };
+    var WHY = { Sport: '« Basketball » et « Escalade »', Musique: '« Jazz »', Culture: '« Art contemporain » et « Cinéma »', Loisir: '« Esport » et « Jeux de société »', Visite: '« Street art »', Balade: '« Street art » et « Randonnée »' };
+    var critLabels = ['Ambiance', 'Accueil', 'Rapport qualité-prix', 'Accessible aux débutants'];
+    var guestDefs = [
+      { id: 'lea', name: 'Léa', initial: 'L', color: '#E8DDFF', interests: ['Culture', 'Créatif', 'Food'] },
+      { id: 'karim', name: 'Karim', initial: 'K', color: '#D9E4FF', interests: ['Sport', 'Loisir', 'Musique'] },
+      { id: 'sam', name: 'Sam', initial: 'S', color: '#DDF2D8', interests: ['Visite', 'Culture', 'Danse'] }
+    ];
+    var chosen = guestDefs.filter(function (g) { return st.guests[g.id]; });
+    var size = Math.max(st.size, chosen.length + 1);
+    var tabs = [{ id: 'pour', label: 'Pour toi' }, { id: 'decouverte', label: 'Découverte' }, { id: 'meteo', label: 'Météo' }].map(function (t) {
+      var on = st.tab === t.id;
+      return { label: t.label, pick: function () { self.setState({ tab: t.id }); },
+        style: 'flex: 1; height: 40px; border-radius: 12px; border: none; font-size: 13px; font-weight: 700; ' + (on ? 'background: #FFFFFF; color: #16161A; box-shadow: 0 1px 3px rgba(22,22,26,0.12)' : 'background: transparent; color: #2B2B31') };
+    });
+    var chipBase = 'flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; ';
+    var cats = ['Tout', 'Éco', 'Accessible PMR', 'Balade', 'Sport', 'Musique', 'Culture', 'Créatif', 'Loisir', 'Visite'].map(function (k) {
+      var on = st.cat === k;
+      return { label: k, pick: function () { self.setState({ cat: k }); },
+        style: chipBase + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
+    });
+    var enrich = function (d) {
+      var g = !!st.going[d.id];
+      var fit = d.match + ' % pour toi';
+      if (chosen.length) {
+        var n = 1 + chosen.filter(function (c) { return c.interests.indexOf(d.cat) >= 0; }).length;
+        fit = 'Plaît à ' + n + '/' + (chosen.length + 1);
+      }
+      var cell = 'border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 2px; ';
+      return Object.assign({}, d, extraFor(d.id, d), {
+        fit: fit,
+        distLabel: d.dist < 1000 ? d.dist + ' m' : (d.dist / 1000).toFixed(1).replace('.', ',') + ' km',
+        spots: d.limited ? d.left + ' rest.' : 'Libre',
+        spotsBadge: 'Plus que ' + d.left + ' places',
+        isWalk: !!d.walk,
+        spotsCell: cell + (d.limited ? 'background: #FFD9CC' : 'background: #F6F5F1'),
+        spotsCellBig: 'border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px; ' + (d.limited ? 'background: #FFD9CC' : 'background: #FFFFFF'),
+        crit: d.crit.map(function (v, i) { return { label: critLabels[i], v: v, pct: v + '%' }; }),
+        comments: d.comments.map(function (c) { return { i: c[0], n: c[1], ago: c[2], s: c[3], t: c[4] }; }),
+        open: function () { self.setState({ open: d.id }); },
+        why: d.disc ? 'Hors de ton ADN · points x3' : (st.tab === 'meteo' ? 'Adapté à la météo : ' + WXDEF[st.wx].label.toLowerCase() : (WHY[d.cat] ? 'Parce que tu as aimé ' + WHY[d.cat] : 'Proche de tes goûts')),
+        typeLabel: typeOf(d).label,
+        typeStyle: 'align-self: flex-start; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; ' + typeOf(d).style,
+        booked: g, notBooked: !g, address: ADDR[d.id] || '', area: (ADDR[d.id] || '').slice(-5),
+        btnLabel: g ? 'Voir ma réservation' : (typeOf(d).k === 'p' ? 'Réserver ma place · ' + d.when : 'J’y vais'),
+        btnStyle: 'flex-grow: 1; height: 52px; border-radius: 16px; font-size: 16px; font-weight: 700; border: none; ' + (g ? 'background: #DDF2D8; color: #16161A' : 'background: #16161A; color: #FFFFFF'),
+        toggle: function () { self.setState({ booking: d.id, step: g ? 3 : 1, qty: 1, dIdx: 0 }); }
+      });
+    };
+    var ADDR = { 1: '8 rue Servan, 75011', 2: 'Adresse privée envoyée la veille, 75011', 3: '14 rue Keller, 75011', 4: 'Départ métro Belleville, 75020', 5: '27 rue Oberkampf, 75011', 6: '5 rue de la Roquette, 75011', 7: '42 rue de Lappe, 75011', 8: '3 passage Thiéré, 75011', 9: '19 rue Saint-Maur, 75011', 10: 'Départ gare de Lyon, hall 1', 11: '6 rue Ternaux, 75011', 12: 'Départ escaliers rue de Lyon, 75012', 13: 'Départ métro Belleville, 75020', 14: 'Halle du marché, 75011', 15: 'Adresse privée envoyée la veille, 75011', 16: '120 quai de Jemmapes, 75010', 17: '21 rue de la Fontaine-au-Roi, 75011', 18: 'Départ pont tournant, quai de Valmy, 75010', 19: '11 rue Jean-Pierre-Timbaud, 75011', 20: '9 rue Popincourt, 75011', 21: '33 rue Amelot, 75011', 22: '2 rue Sedaine, 75011', 23: '17 rue Godefroy-Cavaignac, 75011', 24: 'Square Maurice-Gardette, 75011', 25: '25 rue de Charonne, 75011', 26: 'Départ gare de Lyon, hall 1', 27: '4 cité Griset, 75011', 28: 'Départ écluse des Récollets, 75010', 29: '7 rue de la Folie-Méricourt, 75011', 30: '30 rue de Malte, 75011', 31: '12 rue Moret, 75011' };
+    var MODE = { 2: 'aff', 5: 'aff', 6: 'aff', 15: 'aff', 22: 'aff' };
+    var num = function (p) { var m = String(p).replace(',', '.').match(/[0-9]+(\.[0-9]+)?/); return m ? parseFloat(m[0]) : 0; };
+    var euro = function (v) { return v.toFixed(2).replace('.', ',').replace(',00', '') + ' €'; };
+    var qrPath = function (seed) {
+      var n = 25, out = '', x, y, v = seed * 9301 + 49297;
+      var finder = function (cx, cy) { return 'M' + cx + ' ' + cy + 'h7v7h-7z M' + (cx + 1) + ' ' + (cy + 1) + 'v5h5v-5z M' + (cx + 2) + ' ' + (cy + 2) + 'h3v3h-3z '; };
+      for (y = 0; y < n; y++) { for (x = 0; x < n; x++) {
+        var inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+        v = (v * 9301 + 49297) % 233280;
+        if (!inF && v / 233280 > 0.52) { out += 'M' + x + ' ' + y + 'h1v1h-1z '; }
+      } }
+      return finder(0, 0) + finder(18, 0) + finder(0, 18) + out;
+    };
+    var bk = { show: false };
+    var bkSel = data.filter(function (d) { return d.id === st.booking; })[0];
+    if (bkSel) {
+      var be = enrich(bkSel);
+      var unit = num(be.priceNow);
+      var free = unit === 0;
+      var mode = free ? 'free' : (MODE[bkSel.id] || 'pay');
+      var q = st.qty || 1;
+      var total = unit * q;
+      var bdates = (EXTRA[bkSel.id] || { dates: [bkSel.when] }).dates;
+      var setGoing = function (step) { var ng = Object.assign({}, st.going); ng[bkSel.id] = true; self.setState({ going: ng, step: step }); };
+      bk = {
+        show: true, title: be.title, img: be.img, pts: be.pts,
+        s1: st.step === 1, s2: st.step === 2, s3: st.step === 3, s4: st.step === 4,
+        qty: q, total: free ? (be.price === 'Prix libre' ? 'Prix libre' : 'Gratuit') : euro(total),
+        unitLabel: free ? (be.price === 'Prix libre' ? 'Prix libre, à régler sur place' : 'Gratuit, inscription obligatoire') : euro(unit) + ' par personne',
+        dateSel: bdates[st.dIdx || 0],
+        dateChips: bdates.map(function (t, i) { var on = (st.dIdx || 0) === i; return { label: t, pick: function () { self.setState({ dIdx: i }); }, style: 'height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 700; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') }; }),
+        address: ADDR[bkSel.id] || 'Adresse communiquée par le lieu',
+        qr: qrPath(bkSel.id), code: 'VAMO-' + (4800 + bkSel.id * 37),
+        isPay: mode === 'pay', isAff: mode === 'aff', isFree: mode === 'free',
+        cta: mode === 'pay' ? 'Continuer vers le paiement · ' + euro(total) : (mode === 'aff' ? 'Réserver sur le site du lieu' : 'Confirmer ma venue'),
+        note: mode === 'pay' ? 'Paiement sécurisé dans Vamo. Annulation gratuite jusqu’à 24 h avant.' : (mode === 'aff' ? 'La réservation se fait sur la billetterie officielle du lieu. Vamo peut toucher une commission, sans surcoût pour toi.' : 'Gratuit : ton QR code sert de preuve d’inscription à l’entrée.'),
+        payLabel: 'Payer ' + euro(total),
+        plus: function () { self.setState({ qty: Math.min(q + 1, 6) }); },
+        minus: function () { self.setState({ qty: Math.max(1, q - 1) }); },
+        next: function () { if (mode === 'pay') { self.setState({ step: 2 }); } else { setGoing(mode === 'aff' ? 4 : 3); } },
+        pay: function () { setGoing(3); },
+        close: function () { self.setState({ booking: null }); }
+      };
+    }
+    var list = data.filter(function (d) {
+      if (st.period === 'date' && st.day) {
+        var wdSel = dow(st.day);
+        var ok = d.future ? d.day === st.day : (TYPE[d.id] === 'a' || (TYPE[d.id] === 'r' && ((wdSel === 6 && d.when.indexOf('Sam.') === 0) || (wdSel === 0 && d.when.indexOf('Dim.') === 0) || (wdSel === 5 && d.when.indexOf('Ven.') === 0))));
+        if (!ok) { return false; }
+      } else if (d.future) { return false; }
+      if (st.tab === 'pour') { return (st.cat === 'Éco' ? d.eco : (st.cat === 'Accessible PMR' ? d.pmr : (!d.disc && (st.cat === 'Tout' || d.cat === st.cat)))); }
+      if (st.tab === 'decouverte') { return d.disc; }
+      return (WX[d.id] || []).indexOf(st.wx) >= 0;
+    }).sort(function (a, b) { return b.match - a.match; });
+    var recos = list.map(enrich);
+    var sel = data.filter(function (d) { return d.id === st.open; })[0];
+    var guests = guestDefs.map(function (g) {
+      var on = !!st.guests[g.id];
+      return { name: g.name, initial: g.initial, color: g.color, likes: g.interests.join(' · '), state: on ? 'Invité' : 'Ajouter',
+        style: 'display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 18px; text-align: left; ' + (on ? 'background: #FFFFFF; border: 2px solid #16161A' : 'background: #FFFFFF; border: 2px solid transparent'),
+        toggle: function () { var n3 = Object.assign({}, st.guests); n3[g.id] = !n3[g.id]; self.setState({ guests: n3 }); } };
+    });
+    return {
+      tabs: tabs, cats: cats, recos: recos, guests: guests,
+      periods: [{ id: 'weekend', l: 'Ce week-end' }, { id: 'semaine', l: 'Cette semaine' }, { id: 'date', l: st.day ? (MONTH[dow(st.day)] + ' ' + st.day + ' déc.') : 'Une date' }].map(function (p) {
+        var on = st.period === p.id;
+        return { label: p.l, isDate: p.id === 'date', pick: function () { if (p.id === 'date') { self.setState({ cal: true }); } else { self.setState({ period: p.id, day: null }); } },
+          style: 'display: flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 0 6px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; ' + (on ? 'background: #FF5B2E; color: #16161A; border: 1.5px solid #FF5B2E' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
+      }),
+      cal: st.cal,
+      closeCal: function () { self.setState({ cal: false }); },
+      calDays: (function () {
+        var out = [];
+        for (var b = 0; b < 1; b++) { out.push({ label: '', empty: true, style: 'height: 42px', pick: function () {} }); }
+        var EV = { 4: 1, 5: 1, 6: 1, 11: 1, 12: 3, 13: 1, 18: 1, 19: 2, 20: 1 };
+        for (var dd = 1; dd <= 31; dd++) {
+          (function (n) {
+            var on = st.day === n;
+            var past = false;
+            out.push({ label: String(n), dot: !!EV[n], empty: false,
+              style: 'height: 42px; border-radius: 12px; border: none; font-size: 14px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; ' + (on ? 'background: #16161A; color: #FFFFFF' : 'background: transparent; color: #16161A'),
+              dotStyle: 'width: 5px; height: 5px; border-radius: 50%; ' + (EV[n] ? (on ? 'background: #FF8A66' : 'background: #FF5B2E') : 'background: transparent'),
+              pick: function () { self.setState({ day: n, period: 'date', cal: false }); } });
+          })(dd);
+        }
+        return out;
+      })(),
+      isPourToi: st.tab === 'pour', isDecouverte: st.tab === 'decouverte', isMeteo: st.tab === 'meteo', wxList: wxList, wx: wxInfo,
+      hasDetail: !!sel,
+      favOn: !!(st.fav || {})[st.open],
+      favLabel: (st.fav || {})[st.open] ? 'Retirer des favoris' : 'Ajouter aux favoris',
+      favFill: (st.fav || {})[st.open] ? '#FF5B2E' : 'none',
+      favStroke: (st.fav || {})[st.open] ? '#FF5B2E' : '#16161A',
+      toggleFav: function () { var f = Object.assign({}, st.fav || {}); f[st.open] = !f[st.open]; self.setState({ fav: f }); },
+      shareOpen: !!st.share, copied: !!st.copied,
+      openShare: function () { self.setState({ share: true, copied: false }); },
+      closeShare: function () { self.setState({ share: false, copied: false }); },
+      shareOpts: [['Lien', 'Copier', '#16161A', '#FFFFFF'], ['W', 'WhatsApp', '#3FB58A', '#FFFFFF'], ['Sms', 'Messages', '#4AA3DF', '#FFFFFF'], ['v.', 'Un ami Vamo', '#FF5B2E', '#16161A']].map(function (o) { return { short: o[0], label: o[1], ico: 'width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; background: ' + o[2] + '; color: ' + o[3], pick: function () { self.setState({ copied: true }); } }; }),
+      bk: bk,
+      d: sel ? enrich(sel) : enrich(data[0]),
+      close: function () { self.setState({ open: null }); },
+      review: st.review,
+      openReview: function () { self.setState({ review: true }); },
+      closeReview: function () { self.setState({ review: false }); },
+      rvCrit: critLabels.map(function (lab, i) {
+        var v = st.rv[i];
+        var base = 'height: 36px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; ';
+        var set = function (val) { return function () { var n = Object.assign({}, st.rv); n[i] = val; self.setState({ rv: n }); }; };
+        return { label: lab, up: set('up'), down: set('down'),
+          upStyle: base + (v === 'up' ? 'background: #16161A; color: #FFFFFF; border: none' : 'background: #F6F5F1; color: #16161A; border: none'),
+          downStyle: base + (v === 'down' ? 'background: #16161A; color: #FFFFFF; border: none' : 'background: #F6F5F1; color: #16161A; border: none') };
+      }),
+      visList: [{ id: 'ambiance', l: 'Photo d’ambiance', sub: 'Peut illustrer la fiche publique' }, { id: 'visages', l: 'Avec des visages', sub: 'Privée, seulement dans tes Souvenirs' }].map(function (v) {
+        var on = st.vis === v.id;
+        return { label: v.l, sub: v.sub, pick: function () { self.setState({ vis: v.id }); },
+          style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px; border-radius: 14px; text-align: left; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB') };
+      }),
+      tagList: [{ id: 'lea', l: 'Léa' }, { id: 'karim', l: 'Karim' }, { id: 'binome', l: 'Camille (Ensemble)' }].map(function (t) {
+        var on = !!st.tags[t.id];
+        return { label: (on ? '✓ ' : '+ ') + t.l, toggle: function () { var n = Object.assign({}, st.tags); n[t.id] = !n[t.id]; self.setState({ tags: n }); },
+          style: 'height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
+      }),
+      groupLabel: size === 1 ? 'Solo' : size + ' pers.',
+      size: size,
+      sheet: st.sheet,
+      openSheet: function () { self.setState({ sheet: true }); },
+      closeSheet: function () { self.setState({ sheet: false }); },
+      plus: function () { self.setState({ size: Math.min(size + 1, 12) }); },
+      minus: function () { self.setState({ size: Math.max(chosen.length + 1, size - 1) }); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+<script src="frame.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vamo — Story à partager</title>
+<meta name="theme-color" content="#F6F5F1">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
+</style>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="frame.css">
+</head>
+<body data-screen="Story">
+<div class="stage">
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<div class="phone" style="--w:405px;--h:720px"><div class="screen"><div id="dc-root"></div></div></div>
+</div>
+<button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
+<template id="dc-tpl">
+
+<div style="position: relative; width: 405px; height: 720px; overflow: hidden; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16161A">
+
+<sc-if value="{{isPhoto}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; top: 0; width: 405px; height: 720px; background: #16161A">
+<img src="img/38b603699dc6d5ab7331dc8a3c86d613.jpg" alt="Initiation danse swing" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(to bottom, rgba(10,10,12,0.6), rgba(10,10,12,0))"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(to top, rgba(10,10,12,0.92) 45%, rgba(10,10,12,0))"></div>
+
+<div style="position: absolute; left: 28px; right: 28px; top: 32px; display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; color: #FFFFFF">vamo<span style="color: #FF5B2E">.</span></span>
+<span style="font-size: 13px; font-weight: 600; color: #FFFFFF">Sam. 22 nov. · Paris 11e</span>
+</div>
+
+<div style="position: absolute; left: 28px; right: 28px; bottom: 34px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{firstTime}}" hint-placeholder-val="{{ true }}">
+<span style="align-self: flex-start; background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800; transform: rotate(-3deg)">Première fois · hors de ma zone de confort</span>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: #FF8A66; text-transform: uppercase; letter-spacing: 1px">Danse</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 0.98; letter-spacing: -1.6px; color: #FFFFFF">Initiation danse swing</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 16px">
+<span style="display: flex; align-items: center; gap: 10px">
+<span style="display: flex">
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #DDF2D8; border: 2px solid #16161A; box-sizing: border-box; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">C</span>
+<span style="width: 30px; height: 30px; margin-left: -8px; border-radius: 50%; background: #E8DDFF; border: 2px solid #16161A; box-sizing: border-box; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">L</span>
+</span>
+<span style="font-size: 16px; color: #FFFFFF; font-weight: 700">Avec Camille et Léa</span>
+</span>
+<span style="font-size: 12px; color: #CFCFD6; font-weight: 600">vamo.app</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCarte}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 405px; height: 720px; background: #16161A; display: flex; flex-direction: column; padding: 30px 26px 30px; box-sizing: border-box; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -1px; color: #FFFFFF">vamo<span style="color: #FF5B2E">.</span></span>
+<span style="font-size: 13px; font-weight: 600; color: #CFCFD6">Sortie n° 24</span>
+</div>
+<div style="position: relative; height: 330px; border-radius: 28px; overflow: hidden; transform: rotate(-2deg); box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 6px solid #FFFFFF">
+<img src="img/38b603699dc6d5ab7331dc8a3c86d613.jpg" alt="Initiation danse swing" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{firstTime}}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; right: 12px; bottom: 12px; background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800">Première fois</span>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #FF8A66; text-transform: uppercase; letter-spacing: 1px">Danse · Paris 11e · 22 nov.</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -1.4px; color: #FFFFFF">Initiation danse swing</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">Durée</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #FFFFFF">1 h 30</span></div>
+<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">De chez moi</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #FFFFFF">1,6 km</span></div>
+<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">Recommandée par</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #FFFFFF">96 %</span></div>
+<div style="background: #FF5B2E; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #16161A; font-weight: 700">Points gagnés</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #16161A">+120</span></div>
+</div>
+<span style="margin-top: auto; text-align: center; font-size: 13px; color: #CFCFD6; font-weight: 600">Ta prochaine sortie t'attend sur vamo.app</span>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script type="text/x-dc" data-props='{"template":{"editor":"enum","options":["Photo","Carte"],"default":"Photo"},"firstTime":{"editor":"boolean","default":true},"$preview":{"width":405,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var t = this.props.template ?? 'Photo';
+    return { isPhoto: t === 'Photo', isCarte: t === 'Carte', firstTime: this.props.firstTime ?? true };
+  }
+}
+</script>
+<script src="dc.js"></script>
+<script src="frame.js"></script>
+</body>
+</html>

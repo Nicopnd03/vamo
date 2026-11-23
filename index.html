@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vamo · l'app des sorties qui te ressemblent</title>
+<meta name="description" content="Vamo, concept d'application de sorties personnalisées pour les habitants de Paris : prototype testable, modèle économique et plan de lancement.">
+<meta property="og:title" content="Vamo · Sors de ta routine, pas de ta ville">
+<meta property="og:description" content="Concept d'app de sorties personnalisées pour les Parisiens. Prototype de 9 écrans testable dans le navigateur.">
+<meta property="og:image" content="captures/sorties.jpg">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--cream:#F6F5F1;--ink:#16161A;--coral:#FF5B2E;--coral-dark:#D9431A;--grey:#5E5E66;--line:#E4E2DB;--green:#DDF2D8}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
+.logo{font-weight:800;font-size:26px;text-decoration:none}
+.logo span{color:var(--coral)}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header.top nav{display:flex;gap:22px;font-size:14px;font-weight:500}
+header.top nav a{text-decoration:none;color:var(--grey)}
+header.top nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:40px 0 72px}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--grey)}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1;font-weight:800;margin:18px 0}
+.hero p.lead{font-size:19px;color:#2B2B31;max-width:520px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:16px;font-weight:700;font-size:15px;text-decoration:none}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:#fff;border:1.5px solid var(--line)}
+.btn.dark:hover{background:#000}
+.note{font-size:13px;color:var(--grey);margin-top:14px}
+.phones{position:relative;height:560px}
+.phones img{position:absolute;width:250px;border-radius:32px;box-shadow:0 0 0 7px var(--ink),0 30px 60px rgba(22,22,26,.22)}
+.phones img:nth-child(1){left:0;top:60px;transform:rotate(-6deg)}
+.phones img:nth-child(2){left:150px;top:0;z-index:2}
+.phones img:nth-child(3){left:300px;top:70px;transform:rotate(6deg)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.05;margin-bottom:12px}
+section .sub{color:var(--grey);font-size:17px;max-width:640px;margin:0 0 36px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border-radius:22px;padding:24px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{margin:0;color:#2B2B31;font-size:15px}
+.num{display:inline-flex;width:34px;height:34px;border-radius:11px;background:var(--coral);color:var(--ink);font-weight:800;align-items:center;justify-content:center;margin-bottom:14px;font-family:'Bricolage Grotesque',sans-serif}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.screens a{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.screens img{width:100%;border-radius:24px;box-shadow:0 0 0 5px var(--ink);transition:transform .2s}
+.screens a:hover img{transform:translateY(-4px)}
+.screens b{font-size:15px}
+.screens span{font-size:13px;color:var(--grey);margin-top:-8px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--grey);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.phase{background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.phase.go{background:var(--ink);color:#fff}
+.phase .d{font-size:13px;color:var(--grey)}
+.phase.go .d{color:#C9C9CF}
+.phase h3{font-size:18px}
+.phase p{margin:0;font-size:14px}
+.phase .gate{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.phase.go .gate{border-color:#2B2B31;color:#FF8A66}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.method{background:var(--ink);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.method h2{color:#fff}
+.method p,.method li{color:#D6D6DB;font-size:16px}
+.method ul{margin:0;padding-left:18px}
+.probox{background:var(--ink);color:#fff;border-radius:28px;padding:36px 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.probox h2{color:#fff;margin-bottom:10px}
+.probox p{color:#C9C9CF;font-size:16px;margin:0 0 22px}
+.probox .tagpro{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--coral);color:var(--ink);padding:4px 9px;border-radius:7px;margin-bottom:14px}
+.probox ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.probox li{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;font-size:14px}
+.probox li b{color:#fff}
+.btn.coral{background:var(--coral);color:var(--ink)}
+@media (max-width:900px){.probox{grid-template-columns:1fr;padding:26px}}
+footer{padding:40px 0 60px;color:var(--grey);font-size:13px;border-top:1px solid var(--line)}
+footer p{margin:4px 0}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:16px}
+ .phones{height:360px;max-width:340px;margin:0 auto;width:100%}
+ .phones img{width:46%;border-radius:22px;box-shadow:0 0 0 5px var(--ink),0 20px 40px rgba(22,22,26,.2)}
+ .phones img:nth-child(1){left:0;top:40px}.phones img:nth-child(2){left:27%;top:0}.phones img:nth-child(3){left:54%;top:46px}
+ .cards,.steps,.two{grid-template-columns:1fr}
+ .road{grid-template-columns:1fr}
+ .method{grid-template-columns:1fr;padding:28px}
+ header.top nav{display:none}
+ table{font-size:13px}th,td{padding:10px}
+ .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="./">vamo<span>.</span></a>
+  <nav><a href="#idee">L'idée</a><a href="#ecrans">Les écrans</a><a href="#modele">Modèle économique</a><a href="#route">Feuille de route</a><a href="#methode">Méthode</a><a href="pro/index.html">Vamo Pro</a></nav>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="tag">Concept d'application · Paris · 2026</span>
+    <h1>Sors de ta routine, pas de ta ville.</h1>
+    <p class="lead">Vamo propose à chaque habitant les sorties qui lui ressemblent, près de chez lui : selon ses passions, la météo, son budget et les personnes avec qui il sort. Et il donne de la visibilité aux activités de niche que personne ne trouve.</p>
+    <div class="btns">
+      <a class="btn dark" href="app/Bienvenue.html">Tester le prototype →</a>
+      <a class="btn light" href="docs/plan-de-lancement.html">Lire le plan de lancement</a>
+    </div>
+    <p class="note">15 écrans cliquables, utilisables à la souris ou au doigt, sur ordinateur et sur mobile.</p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <img src="captures/swipe.jpg" alt="">
+    <img src="captures/sorties.jpg" alt="">
+    <img src="captures/ensemble.jpg" alt="">
+  </div>
+</div>
+</div>
+
+<section id="idee"><div class="wrap">
+  <h2>Trop de sorties, aucune pour toi.</h2>
+  <p class="sub">Les agendas et les comptes Instagram « que faire à Paris » listent tout, pour tout le monde. Vamo part de l'habitant, pas du catalogue.</p>
+  <div class="cards">
+    <div class="card"><h3>Des recommandations qui apprennent</h3><p>Un swipe de 16 activités au premier lancement, puis un profil qui évolue avec chaque sortie notée.</p></div>
+    <div class="card"><h3>Les activités de niche, enfin visibles</h3><p>Ateliers, clubs, petites salles et initiatives éco gagnent une vitrine à côté des grands événements.</p></div>
+    <div class="card"><h3>Ne plus renoncer faute de compagnie</h3><p>Ensemble réunit des habitants à l'identité vérifiée autour d'activités difficiles à faire seul. Sans notes ni drague.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <p class="sub">De la première ouverture à la sortie réservée, en moins d'une minute.</p>
+  <div class="steps">
+    <div class="card"><span class="num">1</span><h3>Swipe</h3><p>Pas intéressé, j'aime ou c'est une passion : trois gestes pour régler tes goûts.</p></div>
+    <div class="card"><span class="num">2</span><h3>Choisis</h3><p>Pour toi, Découverte (points x3) ou Météo, filtré par date, budget et invités.</p></div>
+    <div class="card"><span class="num">3</span><h3>Réserve</h3><p>Gratuit, billetterie partenaire ou paiement dans l'app. Le QR code arrive aussitôt.</p></div>
+    <div class="card"><span class="num">4</span><h3>Gagne</h3><p>Les points tombent quand ton QR est scanné à l'entrée, puis s'échangent contre des bons plans.</p></div>
+  </div>
+</div></section>
+
+<section id="ecrans"><div class="wrap">
+  <h2>Les écrans du prototype</h2>
+  <p class="sub">Clique sur un écran pour l'ouvrir. Le swipe fonctionne à la souris comme au doigt, les fiches s'ouvrent, la réservation va jusqu'au QR code.</p>
+  <div class="screens">
+    <a href="app/Bienvenue.html"><img src="captures/bienvenue.jpg" alt="Écran d'accueil de Vamo" loading="lazy"><b>Bienvenue</b><span>Première ouverture</span></a>
+    <a href="app/Connexion.html"><img src="captures/connexion.jpg" alt="Connexion et mot de passe oublié" loading="lazy"><b>Connexion</b><span>Connexion, mot de passe oublié</span></a>
+    <a href="app/Inscription.html"><img src="captures/inscription.jpg" alt="Création de compte" loading="lazy"><b>Inscription</b><span>Compte, adresse, âge</span></a>
+    <a href="app/Main.html"><img src="captures/swipe.jpg" alt="Swipe des activités" loading="lazy"><b>Swipe</b><span>16 activités pour apprendre tes goûts</span></a>
+    <a href="app/Accueil.html"><img src="captures/sorties.jpg" alt="Liste des sorties recommandées" loading="lazy"><b>Sorties</b><span>Pour toi, Découverte, Météo</span></a>
+    <a href="app/Quartier.html"><img src="captures/autour.jpg" alt="Activités autour de chez soi" loading="lazy"><b>Autour</b><span>À 1, 3 ou 5 km de chez toi</span></a>
+    <a href="app/Binome.html"><img src="captures/ensemble.jpg" alt="Sorties à plusieurs" loading="lazy"><b>Ensemble</b><span>Sortir à plusieurs, identité vérifiée</span></a>
+    <a href="app/Defis.html"><img src="captures/bons-plans.jpg" alt="Bons plans à points" loading="lazy"><b>Bons plans</b><span>Points, défis, réductions</span></a>
+    <a href="app/Profil.html"><img src="captures/profil.jpg" alt="Profil et réservations" loading="lazy"><b>Profil</b><span>Souvenirs, réservations, assistant Lou</span></a>
+    <a href="app/Story.html"><img src="captures/story.jpg" alt="Story à partager" loading="lazy"><b>Story</b><span>Partager sa sortie sur Instagram</span></a>
+    <a href="app/Permissions.html"><img src="captures/permissions.jpg" alt="Vérification de l'e-mail et autorisations" loading="lazy"><b>Autorisations</b><span>Code e-mail, localisation, notifications</span></a>
+    <a href="app/Notifications.html"><img src="captures/notifications.jpg" alt="Centre de notifications" loading="lazy"><b>Notifications</b><span>Places libérées, groupes, rappels</span></a>
+    <a href="app/Compte.html"><img src="captures/compte.jpg" alt="Compte et données personnelles" loading="lazy"><b>Compte</b><span>Paiement, RGPD, suppression</span></a>
+    <a href="app/Apres.html"><img src="captures/apres.jpg" alt="Billet scanné puis avis" loading="lazy"><b>Après la sortie</b><span>Scan du QR, points, avis</span></a>
+    <a href="app/Etats.html"><img src="captures/etats.jpg" alt="États particuliers" loading="lazy"><b>États</b><span>Chargement, hors connexion, erreurs</span></a>
+  </div>
+</div></section>
+
+<section id="pro"><div class="wrap">
+  <div class="probox">
+    <div>
+      <span class="tagpro">VAMO PRO</span>
+      <h2>Et pour les lieux et les organisateurs ?</h2>
+      <p>Vamo Pro, c'est l'espace partenaires : publier ses activités, gérer ses réservations et ses paiements, lancer des promotions et se faire mettre en avant. Les premiers partenaires peuvent déjà signer une lettre d'intention.</p>
+      <a class="btn coral" href="pro/index.html">Découvrir Vamo Pro →</a>
+      <a class="btn light" href="pro/espace/index.html#tableau" style="margin:8px 0 0 8px;color:#16161A">Voir l'espace partenaire</a>
+    </div>
+    <ul>
+      <li><b>Essentiel</b> · publication gratuite, 10 % seulement sur les ventes dans l'app</li>
+      <li><b>Vamo Pro</b> · 39 € par mois pour les lieux ouverts toute l'année</li>
+      <li><b>One shot</b> · sur devis pour les événements ponctuels</li>
+      <li><b>Partenaires fondateurs</b> · 100 places avant le lancement</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="modele"><div class="wrap">
+  <h2>Gratuit pour les habitants, payant pour les partenaires</h2>
+  <p class="sub">Quatre sources de revenus, activées dans l'ordre où la valeur apparaît. Ordres de grandeur à recalibrer après la bêta.</p>
+  <div class="two">
+    <div class="card"><h3>Commission de 10 %</h3><p>Sur les réservations payées dans l'app, via Stripe Connect. Sur une sortie à 20 €, Vamo garde 1,45 € après frais.</p></div>
+    <div class="card"><h3>Affiliation</h3><p>Commission versée par les billetteries partenaires quand l'utilisateur y réserve.</p></div>
+    <div class="card"><h3>Bons plans sponsorisés</h3><p>Des marques financent les réductions que les utilisateurs obtiennent avec leurs points.</p></div>
+    <div class="card"><h3>Vamo Pro</h3><p>Abonnement pour les partenaires : mise en avant, statistiques, campagnes. À partir de l'année 2.</p></div>
+  </div>
+  <div style="height:20px"></div>
+  <table>
+    <thead><tr><th>Année</th><th>Périmètre</th><th class="r">Inscrits</th><th class="r hide-m">Réservations payées par mois</th><th class="r">Revenu</th></tr></thead>
+    <tbody>
+      <tr><td>1 · 2027-28</td><td>Paris</td><td class="r">15 000</td><td class="r hide-m">1 200</td><td class="r">42 k€</td></tr>
+      <tr><td>2 · 2028-29</td><td>Île-de-France</td><td class="r">60 000</td><td class="r hide-m">5 000</td><td class="r">187 k€</td></tr>
+      <tr><td>3 · 2029-30</td><td>+ Lyon, Bordeaux</td><td class="r">150 000</td><td class="r hide-m">14 000</td><td class="r">552 k€</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="route"><div class="wrap">
+  <h2>Feuille de route jusqu'au lancement</h2>
+  <p class="sub">Cinq phases, chacune fermée par un critère chiffré. Budget estimé jusqu'au lancement : 2,5 à 4 k€ en version économe, puis 150 à 350 € par mois.</p>
+  <div class="road">
+    <div class="phase"><span class="d">déc. 2026 – janv. 2027</span><h3>0 · Valider</h3><p>Marque, 30 entretiens, liste d'attente.</p><span class="gate">500 inscrits, 10 partenaires</span></div>
+    <div class="phase"><span class="d">janv. – févr. 2027</span><h3>1 · Structurer</h3><p>Société, CGU, RGPD, périmètre du MVP.</p><span class="gate">CGU et analyse d'impact validées</span></div>
+    <div class="phase"><span class="d">févr. – mai 2027</span><h3>2 · Construire</h3><p>MVP iOS et Android en 12 semaines, 300 activités.</p><span class="gate">Parcours complet, revue de sécurité</span></div>
+    <div class="phase"><span class="d">mai – juin 2027</span><h3>3 · Bêta</h3><p>250 testeurs, 30 partenaires, 3 arrondissements.</p><span class="gate">25 % encore actifs à 4 semaines</span></div>
+    <div class="phase go"><span class="d">juill. – sept. 2027</span><h3>4 · Lancement</h3><p>Stores, 100 partenaires, rentrée parisienne.</p><span class="gate">5 000 inscrits en 8 semaines</span></div>
+  </div>
+  <div style="height:20px"></div>
+  <div class="two">
+    <div class="card"><h3>Sécurité et données</h3><p>Paiements chez Stripe, adresses révélées seulement après réservation, identité vérifiée pour Ensemble, données sensibles facultatives et chiffrées, hébergement en Europe.</p></div>
+    <div class="card"><h3>Portail partenaires</h3><p>Un site Vamo Pro permet aux lieux et organisateurs de publier leurs activités, gérer leurs places, scanner les QR et suivre leurs virements.</p></div>
+  </div>
+</div></section>
+
+<section id="methode"><div class="wrap">
+  <div class="method">
+    <div>
+      <h2>Un projet piloté avec l'IA</h2>
+      <p>Vamo a été conçu par Nicolas Pinaud en pilotant Claude, l'assistant IA d'Anthropic, de l'idée jusqu'au prototype. L'IA a produit la recherche, les maquettes et le code. Nicolas a fixé la vision, arbitré chaque choix et dirigé les itérations.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Business plan et plan de lancement détaillé</li>
+        <li>Des dizaines d'itérations sur la maquette, écran par écran</li>
+        <li>Arbitrages produit : swipe à trois émotions, Ensemble sans notation, points échangés contre des réductions</li>
+        <li>Prototype autonome publié sur GitHub Pages</li>
+      </ul>
+      <p style="margin-top:18px"><a href="https://github.com/Nicopnd03/vamo/issues" style="color:#FF8A66;font-weight:700">Donner un avis ou signaler un bug →</a></p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--ink)">vamo<span style="color:var(--coral)">.</span></b> · concept d'application, prototype non commercial. Les activités, prix et lieux affichés sont fictifs.</p>
+  <p>Vous organisez des activités à Paris ? <a href="pro/index.html">Découvrir Vamo Pro et devenir partenaire fondateur</a></p>
+  <p>Code source : <a href="https://github.com/Nicopnd03/vamo">github.com/Nicopnd03/vamo</a> · Photos : Unsplash · Polices Bricolage Grotesque et Inter, sous licence SIL Open Font License.</p>
+</div></footer>
+</body>
+</html>

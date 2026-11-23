@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vamo Pro · Espace partenaire (maquette)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{--cream:#F6F5F1;--ink:#16161A;--coral:#FF5B2E;--coral-l:#FF8A66;--coral-d:#D9431A;--grey:#5E5E66;--line:#E4E2DB;--green:#3FB58A;--green-l:#DDF2D8;--blue-l:#E3ECFF;--amber-l:#FFF1CC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:none;cursor:pointer;white-space:nowrap}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.coral{background:var(--coral);color:var(--ink)}
+.btn.light{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.demo-bar{background:#FFF4D6;color:#6B4E00;font-size:13px;text-align:center;padding:7px 12px}
+.demo-bar a{font-weight:700}
+
+/* auth */
+.auth{min-height:calc(100vh - 34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth-side{background:var(--ink);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-side h1{font-size:40px;line-height:1.05;margin:24px 0 12px}
+.auth-side p{color:#C9C9CF;max-width:420px}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-card{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
+.auth-card h2{font-size:30px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:baseline;gap:7px;text-decoration:none}
+.logo .dot{color:var(--coral)}
+.logo .pro{font:800 11px Inter,sans-serif;letter-spacing:.08em;background:var(--coral);color:var(--ink);padding:3px 6px;border-radius:6px;position:relative;top:-2px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.f .lab{font-size:13px;font-weight:700}
+.f input,.f select,.f textarea{height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;width:100%}
+.f textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+.f .hint{font-size:12px;color:var(--grey)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps-bar{display:flex;gap:6px}
+.steps-bar span{flex:1;height:5px;border-radius:99px;background:var(--line)}
+.steps-bar span.on{background:var(--ink)}
+.stripe-box{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:flex;gap:14px;align-items:center}
+.stripe-box b{display:block}
+.okline{display:flex;gap:8px;align-items:center;font-weight:700;color:#1F5B3A;font-size:14px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 34px)}
+.side{background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:calc(100vh - 34px);overflow-y:auto}
+.org{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:14px;padding:10px}
+.org i{width:36px;height:36px;border-radius:10px;background:var(--coral);color:var(--ink);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.org b{display:block;font-size:14px}
+.org small{color:#9A9AA2;font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#C9C9CF;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a.on{background:#fff;color:var(--ink)}
+.nav .badge{font-size:11px;font-weight:800;background:var(--coral);color:var(--ink);border-radius:999px;padding:1px 7px}
+.nav-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6E6E76;padding:8px 12px 2px}
+.side .plan{margin-top:auto;background:rgba(255,255,255,.06);border-radius:14px;padding:12px;font-size:13px;color:#C9C9CF}
+.side .plan b{color:#fff}
+.shell>div{min-width:0}
+.main{padding:28px 32px 60px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.topbar h1{font-size:30px}
+.topbar .sub{color:var(--grey);font-size:14px}
+.mobile-nav{display:none}
+.card{background:#fff;border-radius:20px;padding:20px;border:1px solid var(--line)}
+.card h3{font-size:18px;margin-bottom:12px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.kpi small{display:block;color:var(--grey);font-size:12px;font-weight:600}
+.kpi strong{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;line-height:1.1}
+.kpi em{font-style:normal;font-size:12px;font-weight:700;color:#1F7A55}
+.kpi em.down{color:var(--coral-d)}
+.list .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list .it:first-of-type{border-top:none}
+.it .t{width:58px;font-weight:700;font-size:14px}
+.it .n{flex:1;min-width:0}
+.it .n b{display:block;font-size:14px}
+.it .n small{color:var(--grey);font-size:12px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:99px}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--green-l);color:#1F5B3A}
+.tag.hot{background:#FFE6DD;color:var(--coral-d)}
+.tag.mute{background:#EEECE6;color:var(--grey)}
+.tag.blue{background:var(--blue-l);color:#23408E}
+.tag.amber{background:var(--amber-l);color:#6B4E00}
+.alert{display:flex;gap:12px;align-items:center;border-radius:16px;padding:14px 16px;background:#FFE6DD;color:#6B1F0C;font-size:14px}
+.alert.green{background:var(--green-l);color:#1F5B3A}
+.alert .btn{margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--grey);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.tablebox{overflow-x:auto}
+.thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#E9E6DE}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input{height:40px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;min-width:220px;background:#fff}
+/* form + preview */
+.editor{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:20px;align-items:start}
+.formcard{display:flex;flex-direction:column;gap:16px}
+.formcard h3{margin:6px 0 0}
+.preview{position:sticky;top:20px}
+.phone-card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(22,22,26,.12)}
+.phone-card .img{height:170px;background:#E9E6DE center/cover}
+.phone-card .body{padding:14px;display:flex;flex-direction:column;gap:8px}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cells div{background:var(--cream);border-radius:10px;padding:7px;display:flex;flex-direction:column}
+.cells small{font-size:10px;color:var(--grey);font-weight:600}
+.cells b{font-size:13px}
+.upload{border:1.5px dashed #B9B6AE;border-radius:14px;padding:18px;text-align:center;color:var(--grey);font-size:13px;background:#fff;cursor:pointer}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.switch:first-child{border-top:none}
+.switch b{display:block;font-size:14px}
+.switch small{color:var(--grey);font-size:12px}
+.sw{flex-shrink:0;width:46px;height:28px;border-radius:999px;border:none;padding:3px;display:flex;background:#D7D4CC;cursor:pointer;justify-content:flex-start}
+.sw[aria-pressed="true"]{background:var(--ink);justify-content:flex-end}
+.sw::after{content:"";width:22px;height:22px;border-radius:50%;background:#fff}
+/* agenda */
+.cal{display:grid;grid-template-columns:60px repeat(7,minmax(0,1fr));gap:4px;font-size:12px}
+.cal .h{font-weight:700;text-align:center;padding:6px 0;color:var(--grey)}
+.cal .h b{display:block;color:var(--ink);font-size:16px}
+.cal .hr{color:var(--grey);text-align:right;padding-right:6px;height:52px}
+.cal .cell{height:52px;border-radius:8px;background:#fff;border:1px solid var(--line);position:relative}
+.ev{position:absolute;inset:3px;border-radius:7px;padding:5px 7px;font-size:11px;font-weight:700;line-height:1.25;overflow:hidden;cursor:pointer}
+.ev.full{background:var(--ink);color:#fff}
+.ev.mid{background:#FFD9CC;color:#6B1F0C}
+.ev.low{background:#FFF1CC;color:#6B4E00}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--grey);margin-top:12px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* scan */
+.scanner{max-width:420px;margin:0 auto;background:var(--ink);color:#fff;border-radius:32px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.viewfinder{overflow:hidden;aspect-ratio:1;border-radius:22px;background:radial-gradient(circle at 50% 50%,#34343B,#1F1F24);position:relative;display:flex;align-items:center;justify-content:center}
+.viewfinder::before{content:"";width:62%;aspect-ratio:1;border-radius:18px;border:3px solid var(--coral);box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.result{border-radius:18px;padding:16px;display:none;flex-direction:column;gap:4px}
+.result.on{display:flex}
+.result.ok{background:var(--green);color:#fff}
+.result.warn{background:#FFD25E;color:#3A2A00}
+.result.bad{background:#E5484D;color:#fff}
+.result b{font-size:20px;font-family:'Bricolage Grotesque',sans-serif}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--grey)}
+.chart i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:#FFD9CC}
+.chart div.last i{background:var(--coral)}
+.funnel{display:flex;flex-direction:column;gap:8px}
+.funnel div{display:flex;align-items:center;gap:12px;font-size:13px}
+.funnel span{height:30px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:12px;white-space:nowrap}
+.funnel small{color:var(--grey)}
+.hbar{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0}
+.hbar span:first-child{width:110px;flex-shrink:0}
+.hbar .bar{flex:1;margin:0;height:10px}
+.hbar b{width:40px;text-align:right}
+/* reviews */
+.review{border-top:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column;gap:8px}
+.review:first-child{border-top:none}
+.review .who{display:flex;gap:10px;align-items:center}
+.review .av{width:36px;height:36px;border-radius:50%;background:#EEECE6;display:flex;align-items:center;justify-content:center;font-weight:800}
+.reply{background:var(--cream);border-radius:12px;padding:10px 12px;font-size:14px}
+.reply textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:70px;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;transition:transform .25s;z-index:50}
+.toast.on{transform:translateX(-50%) translateY(0)}
+section.view{display:none}
+section.view.on{display:block}
+@media (max-width:1080px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.editor{grid-template-columns:1fr}.preview{position:static}}
+@media (max-width:860px){
+ .shell{grid-template-columns:1fr}
+ .side{display:none}
+ .mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--ink);position:sticky;top:0;z-index:10}
+ .mobile-nav a{flex-shrink:0;color:#C9C9CF;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+ .mobile-nav a.on{background:#fff;color:var(--ink)}
+ .main{padding:20px 16px 60px}
+ .g3,.g2,.g21,.row3{grid-template-columns:1fr}
+ .auth{grid-template-columns:1fr}
+ .auth-side{display:none}
+ .cal{grid-template-columns:44px repeat(7,minmax(64px,1fr));overflow-x:auto}
+}
+@media (max-width:520px){.g4{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.kpi strong{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Maquette interactive de l'espace partenaire · données fictives · <a href="../index.html">retour au site Vamo Pro</a></div>
+
+<!-- ============ CONNEXION ============ -->
+<section class="view" id="v-connexion" data-auth>
+  <div class="auth">
+    <div class="auth-side">
+      <a class="logo" href="#connexion"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
+      <div><h1>Vos créneaux, vos clients, votre argent. Au même endroit.</h1><p>Publiez vos activités, suivez vos réservations et vos virements, lancez une promo en deux clics.</p></div>
+      <small style="color:#6E6E76">Paiements sécurisés par Stripe · données hébergées en Europe</small>
+    </div>
+    <div class="auth-main">
+      <form class="auth-card" onsubmit="event.preventDefault();go('tableau')">
+        <h2>Connexion</h2>
+        <div class="f"><label for="l-mail">E-mail professionnel</label><input id="l-mail" type="email" value="marie@terreetfeu.fr" autocomplete="email"></div>
+        <div class="f"><label for="l-pw">Mot de passe</label><input id="l-pw" type="password" value="motdepasse" autocomplete="current-password"></div>
+        <a href="#" onclick="toast('Lien de réinitialisation envoyé (démo)');return false" style="font-size:13px;font-weight:700;color:var(--coral-d);align-self:flex-end">Mot de passe oublié ?</a>
+        <button class="btn dark" type="submit" style="height:52px">Se connecter</button>
+        <p style="margin:0;font-size:14px;color:var(--grey);text-align:center">Pas encore partenaire ? <a href="#inscription" style="font-weight:700;color:var(--ink)">Créer mon espace</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSCRIPTION (ONBOARDING) ============ -->
+<section class="view" id="v-inscription" data-auth>
+  <div class="auth">
+    <div class="auth-side">
+      <a class="logo" href="#connexion"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
+      <div><h1>En ligne en 4 étapes, environ 15 minutes.</h1><p>Vous pouvez enregistrer et reprendre plus tard. L'équipe Vamo valide votre fiche sous 48 h.</p></div>
+      <small style="color:#6E6E76">Besoin d'aide ? partenaires@vamo.app (exemple)</small>
+    </div>
+    <div class="auth-main">
+      <div class="auth-card" style="max-width:520px">
+        <div class="steps-bar" id="ob-bar"><span class="on"></span><span></span><span></span><span></span></div>
+        <div data-step="1">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <span class="tag mute" style="align-self:flex-start">Étape 1 sur 4</span>
+            <h2>Votre structure</h2>
+            <div class="f"><label for="o-nom">Nom de la structure</label><input id="o-nom" value="Atelier Terre & Feu"></div>
+            <div class="f"><span class="lab">Vous êtes</span><div class="seg" data-seg><button type="button" aria-pressed="true">Entreprise</button><button type="button" aria-pressed="false">Auto-entrepreneur</button><button type="button" aria-pressed="false">Association</button></div></div>
+            <div class="row2"><div class="f"><label for="o-siret">SIRET ou RNA</label><input id="o-siret" value="912 345 678 00012"></div><div class="f"><label for="o-tel">Téléphone</label><input id="o-tel" value="06 12 34 56 78"></div></div>
+            <div class="f"><label for="o-adr">Adresse du lieu</label><input id="o-adr" value="12 rue Saint-Maur, 75011 Paris"></div>
+            <div class="f"><span class="lab">Votre activité</span><div class="seg" data-seg><button type="button" aria-pressed="true">Lieu ouvert toute l'année</button><button type="button" aria-pressed="false">Événements ponctuels</button><button type="button" aria-pressed="false">Les deux</button></div></div>
+          </div>
+        </div>
+        <div data-step="2" hidden>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <span class="tag mute" style="align-self:flex-start">Étape 2 sur 4</span>
+            <h2>Vos paiements</h2>
+            <p style="margin:0;color:var(--grey);font-size:14px">Pour recevoir l'argent des réservations, ouvrez votre compte de paiement chez Stripe. Vamo ne voit jamais vos coordonnées bancaires complètes.</p>
+            <div class="stripe-box"><span style="width:44px;height:44px;border-radius:12px;background:#635BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">S</span><div><b>Compte Stripe</b><small style="color:var(--grey)">Pièce d'identité du représentant et IBAN · 5 min</small></div><button class="btn sm dark" type="button" style="margin-left:auto" onclick="this.outerHTML='<span class=&quot;tag ok&quot;>Vérifié</span>';toast('Compte de paiement activé (démo)')">Ouvrir</button></div>
+            <div class="f"><span class="lab">Comment vos clients réservent-ils ?</span><div class="seg" data-seg><button type="button" aria-pressed="true">Paiement dans Vamo</button><button type="button" aria-pressed="false">Ma billetterie</button><button type="button" aria-pressed="false">Gratuit</button></div><span class="hint">Modifiable activité par activité.</span></div>
+          </div>
+        </div>
+        <div data-step="3" hidden>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <span class="tag mute" style="align-self:flex-start">Étape 3 sur 4</span>
+            <h2>Votre première activité</h2>
+            <div class="f"><label for="o-act">Titre</label><input id="o-act" value="Tournage débutant"></div>
+            <div class="row3"><div class="f"><label for="o-p">Prix</label><input id="o-p" value="35 €"></div><div class="f"><label for="o-d">Durée</label><input id="o-d" value="2 h"></div><div class="f"><label for="o-pl">Places</label><input id="o-pl" value="8"></div></div>
+            <div class="upload">Glissez 1 à 5 photos ou cliquez pour choisir · 1200 px minimum</div>
+            <p style="margin:0;font-size:13px;color:var(--grey)">Vous complèterez le reste (dates, description, accessibilité) dans « Activités ».</p>
+          </div>
+        </div>
+        <div data-step="4" hidden>
+          <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+            <span class="tag mute">Étape 4 sur 4</span>
+            <h2>C'est envoyé !</h2>
+            <p style="margin:0;color:var(--grey)">L'équipe Vamo relit votre fiche et la met en ligne sous 48 h. Vous recevrez un e-mail et une notification.</p>
+            <div class="alert green" style="width:100%">Partenaire fondateur : Vamo Pro offert 6 mois et commission à 7 % pendant un an.</div>
+            <button class="btn dark" type="button" onclick="go('tableau')">Découvrir mon espace</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px" id="ob-nav">
+          <button class="btn light" type="button" onclick="obStep(-1)">Retour</button>
+          <button class="btn dark" type="button" onclick="obStep(1)">Continuer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP SHELL ============ -->
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <a class="logo" href="#tableau" style="padding:0 6px"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
+    <div class="org"><i>TF</i><div><b>Atelier Terre &amp; Feu</b><small>Paris 11e · Marie D. (admin)</small></div></div>
+    <nav class="nav" aria-label="Espace partenaire">
+      <a href="#tableau" data-v="tableau">Tableau de bord</a>
+      <a href="#activites" data-v="activites">Activités</a>
+      <a href="#agenda" data-v="agenda">Agenda</a>
+      <a href="#reservations" data-v="reservations">Réservations <span class="badge">3</span></a>
+      <a href="#scan" data-v="scan">Scanner les billets</a>
+      <span class="nav-title">Argent et visibilité</span>
+      <a href="#finances" data-v="finances">Finances</a>
+      <a href="#promotions" data-v="promotions">Promotions</a>
+      <a href="#visibilite" data-v="visibilite">Mise en avant</a>
+      <span class="nav-title">Suivi</span>
+      <a href="#stats" data-v="stats">Statistiques</a>
+      <a href="#avis" data-v="avis">Avis <span class="badge">2</span></a>
+      <a href="#parametres" data-v="parametres">Paramètres</a>
+    </nav>
+    <div class="plan"><b>Vamo Pro · fondateur</b><br>Offert jusqu'au 1er mars 2028</div>
+    <a href="#connexion" style="font-size:13px;color:#9A9AA2;padding:0 6px">Se déconnecter</a>
+  </aside>
+  <div>
+    <nav class="mobile-nav" aria-label="Sections">
+      <a href="#tableau" data-v="tableau">Accueil</a><a href="#activites" data-v="activites">Activités</a><a href="#agenda" data-v="agenda">Agenda</a><a href="#reservations" data-v="reservations">Réservations</a><a href="#scan" data-v="scan">Scanner</a><a href="#finances" data-v="finances">Finances</a><a href="#promotions" data-v="promotions">Promos</a><a href="#visibilite" data-v="visibilite">Visibilité</a><a href="#stats" data-v="stats">Stats</a><a href="#avis" data-v="avis">Avis</a><a href="#parametres" data-v="parametres">Paramètres</a>
+    </nav>
+    <main class="main">
+
+<!-- TABLEAU DE BORD -->
+<section class="view" id="v-tableau">
+  <div class="topbar"><div><h1>Bonjour Marie</h1><div class="sub">Samedi 12 décembre · 3 créneaux aujourd'hui</div></div><a class="btn dark" href="#activite-new">+ Nouvelle activité</a></div>
+  <div class="grid g4">
+    <div class="card kpi"><small>Ventes ce mois</small><strong>1 240 €</strong> <em>+18 %</em></div>
+    <div class="card kpi"><small>Réservations cette semaine</small><strong>24</strong> <em>+6</em></div>
+    <div class="card kpi"><small>Remplissage moyen</small><strong>86 %</strong> <em>+4 pts</em></div>
+    <div class="card kpi"><small>Recommandation</small><strong>94 %</strong> <em>38 avis</em></div>
+  </div>
+  <div style="height:16px"></div>
+  <div class="alert"><span><b>Afterwork modelage, vendredi 18:00 :</b> 4 places sur 10. Une promo dernière minute remplit en moyenne 3 places.</span><a class="btn sm dark" href="#promotions">Lancer une promo</a></div>
+  <div style="height:16px"></div>
+  <div class="grid g21">
+    <div class="card"><h3>Aujourd'hui</h3><div class="list">
+      <div class="it"><span class="t">10:00</span><div class="n"><b>Tournage débutant</b><small>8 / 8 places · 6 scannés</small><div class="bar"><i style="width:100%"></i></div></div><span class="tag ok">Complet</span></div>
+      <div class="it"><span class="t">14:30</span><div class="n"><b>Émaillage en duo</b><small>5 / 6 places</small><div class="bar"><i style="width:83%"></i></div></div><span class="tag hot">1 place</span></div>
+      <div class="it"><span class="t">18:00</span><div class="n"><b>Afterwork modelage</b><small>4 / 10 places</small><div class="bar"><i style="width:40%"></i></div></div><span class="tag amber">À remplir</span></div>
+    </div><div style="margin-top:12px"><a class="btn sm light" href="#scan">Scanner les billets</a> <a class="btn sm light" href="#reservations">Voir les participants</a></div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h3>Prochain virement</h3><div class="kpi"><strong>412 €</strong></div><small style="color:var(--grey)">Lundi 14 déc. · 3 activités</small></div>
+      <div class="card"><h3>Derniers avis</h3><p style="margin:0 0 6px;font-size:14px">« Super accueil, on revient ! »</p><small style="color:var(--grey)">Sarah · Tournage débutant</small><div style="margin-top:10px"><a class="btn sm light" href="#avis">Répondre</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITES -->
+<section class="view" id="v-activites">
+  <div class="topbar"><div><h1>Activités</h1><div class="sub">4 activités · 3 en ligne</div></div><a class="btn dark" href="#activite-new">+ Nouvelle activité</a></div>
+  <div class="card tablebox"><table>
+    <thead><tr><th></th><th>Activité</th><th>Type</th><th>Prix</th><th>Prochain créneau</th><th>Remplissage</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><img class="thumb" src="../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg" alt=""></td><td><b>Tournage débutant</b><br><small style="color:var(--grey)">Créatif · 2 h · 8 places</small></td><td>Chaque samedi</td><td>35 €</td><td>Sam. 19 déc. 10:00</td><td>92 %</td><td><span class="tag ok">En ligne</span></td><td><a class="btn sm light" href="#activite-new">Modifier</a></td></tr>
+      <tr><td><img class="thumb" src="../../app/img/8aede6808a2a43382242098b88d627f1.jpg" alt=""></td><td><b>Émaillage en duo</b><br><small style="color:var(--grey)">Créatif · 2 h 30 · 6 places</small></td><td>Toute l'année</td><td>29 € / pers.</td><td>Aujourd'hui 14:30</td><td>83 %</td><td><span class="tag ok">En ligne</span></td><td><a class="btn sm light" href="#activite-new">Modifier</a></td></tr>
+      <tr><td><img class="thumb" src="../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg" alt=""></td><td><b>Afterwork modelage</b><br><small style="color:var(--grey)">Créatif · 1 h 30 · 10 places</small></td><td>Chaque vendredi</td><td>30 €</td><td>Ven. 18 déc. 18:00</td><td>40 %</td><td><span class="tag ok">En ligne</span></td><td><a class="btn sm light" href="#activite-new">Modifier</a></td></tr>
+      <tr><td><img class="thumb" src="../../app/img/43d331e516e5da49b02e6fd78169fd82.jpg" alt=""></td><td><b>Marché des céramistes</b><br><small style="color:var(--grey)">Événement · gratuit</small></td><td>Ponctuel</td><td>Gratuit</td><td>Dim. 20 déc. 10:00</td><td>–</td><td><span class="tag amber">En validation</span></td><td><a class="btn sm light" href="#activite-new">Modifier</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- NOUVELLE ACTIVITE -->
+<section class="view" id="v-activite-new">
+  <div class="topbar"><div><h1>Nouvelle activité</h1><div class="sub">Brouillon enregistré automatiquement</div></div><div style="display:flex;gap:8px"><a class="btn light" href="#activites">Annuler</a><button class="btn dark" type="button" onclick="toast('Envoyée en validation · réponse sous 48 h');go('activites')">Envoyer en validation</button></div></div>
+  <div class="editor">
+    <div class="card formcard">
+      <h3>L'essentiel</h3>
+      <div class="f"><label for="a-title">Titre</label><input id="a-title" value="Afterwork modelage" oninput="pv()"><span class="hint">Simple et concret : ce que les gens vont faire.</span></div>
+      <div class="row2"><div class="f"><label for="a-cat">Catégorie</label><select id="a-cat" oninput="pv()"><option>Créatif</option><option>Sport</option><option>Musique</option><option>Culture</option><option>Loisir</option><option>Visite</option><option>Balade</option><option>Food</option></select></div><div class="f"><label for="a-lvl">Niveau</label><select id="a-lvl"><option>Tous niveaux</option><option>Débutant</option><option>Intermédiaire</option><option>Confirmé</option></select></div></div>
+      <div class="f"><label for="a-desc">Description courte</label><textarea id="a-desc" oninput="pv()">Une heure et demie les mains dans la terre après le travail, verre offert. Tu repars avec ta pièce cuite la semaine suivante.</textarea><span class="hint">2 phrases. Elle apparaît sur la fiche.</span></div>
+      <div class="upload">Photos · glissez 1 à 5 images (la première sert de couverture)</div>
+      <h3>Prix et places</h3>
+      <div class="f"><span class="lab">Réservation</span><div class="seg" data-seg><button type="button" aria-pressed="true">Paiement dans Vamo</button><button type="button" aria-pressed="false">Ma billetterie (lien)</button><button type="button" aria-pressed="false">Gratuite</button></div></div>
+      <div class="row3"><div class="f"><label for="a-price">Prix par personne</label><input id="a-price" value="30" oninput="pv()"><span class="hint" id="a-net">Vous recevez 27,00 €</span></div><div class="f"><label for="a-dur">Durée</label><input id="a-dur" value="1 h 30" oninput="pv()"></div><div class="f"><label for="a-places">Places par créneau</label><input id="a-places" value="10" oninput="pv()"></div></div>
+      <h3>Dates</h3>
+      <div class="f"><span class="lab">Type</span><div class="seg" data-seg><button type="button" aria-pressed="false">Ponctuel</button><button type="button" aria-pressed="true">Récurrent</button><button type="button" aria-pressed="false">Toute l'année (sur créneaux)</button></div></div>
+      <div class="row3"><div class="f"><label for="a-day">Jour</label><select id="a-day"><option>Chaque vendredi</option><option>Chaque samedi</option><option>Chaque dimanche</option></select></div><div class="f"><label for="a-h">Heure</label><input id="a-h" value="18:00"></div><div class="f"><label for="a-until">Jusqu'au</label><input id="a-until" value="30 juin 2028"></div></div>
+      <h3>Lieu et accès</h3>
+      <div class="f"><label for="a-adr">Adresse</label><input id="a-adr" value="12 rue Saint-Maur, 75011 Paris"><span class="hint">Visible seulement après réservation. Le quartier est affiché sur la fiche.</span></div>
+      <div>
+        <div class="switch"><div><b>Accessible PMR</b><small>Plain-pied ou ascenseur, toilettes adaptées</small></div><button class="sw" type="button" aria-pressed="false" aria-label="Accessible PMR"></button></div>
+        <div class="switch"><div><b>Activité éco-responsable</b><small>Pictogramme vert, vérifié par l'équipe Vamo</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Activité éco-responsable"></button></div>
+        <div class="switch"><div><b>Ouverte à Ensemble</b><small>Les membres peuvent proposer d'y aller à plusieurs</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Ouverte à Ensemble"></button></div>
+      </div>
+      <div class="f"><label for="a-cancel">Règle d'annulation</label><select id="a-cancel"><option>Gratuite jusqu'à 48 h avant</option><option>Gratuite jusqu'à 24 h avant</option><option>Non remboursable</option></select></div>
+    </div>
+    <div class="preview">
+      <div style="font-size:13px;font-weight:700;color:var(--grey);margin-bottom:8px">Aperçu dans l'app</div>
+      <div class="phone-card">
+        <div class="img" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"></div>
+        <div class="body">
+          <span class="tag mute" id="pv-cat" style="align-self:flex-start">Créatif</span>
+          <b id="pv-title" style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px">Afterwork modelage</b>
+          <span id="pv-desc" style="font-size:13px;color:#2B2B31">…</span>
+          <div class="cells"><div><small>Prix</small><b id="pv-price">30 €</b></div><div><small>Durée</small><b id="pv-dur">1 h 30</b></div><div><small>Distance</small><b>800 m</b></div><div><small>Places</small><b id="pv-pl">10</b></div></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--grey)">L'aperçu suit vos modifications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="view" id="v-agenda">
+  <div class="topbar"><div><h1>Agenda</h1><div class="sub">Semaine du 14 au 20 décembre</div></div><div style="display:flex;gap:8px"><button class="btn light sm" type="button">← Semaine préc.</button><button class="btn light sm" type="button">Semaine suiv. →</button><button class="btn dark sm" type="button" onclick="toast('Créneau ajouté (démo)')">+ Créneau</button></div></div>
+  <div class="card"><div class="cal" id="cal"></div>
+  <div class="legend"><span style="--c:var(--ink)">Complet</span><span style="--c:#FFD9CC">Plus de la moitié</span><span style="--c:#FFF1CC">Moins de la moitié</span></div></div>
+</section>
+
+<!-- RESERVATIONS -->
+<section class="view" id="v-reservations">
+  <div class="topbar"><div><h1>Réservations</h1><div class="sub">3 nouvelles depuis hier</div></div><button class="btn light" type="button" onclick="toast('Export CSV téléchargé (démo)')">Exporter en CSV</button></div>
+  <div class="toolbar"><input type="search" placeholder="Rechercher un participant ou un billet" aria-label="Rechercher"><div class="seg" data-seg><button type="button" aria-pressed="true">À venir</button><button type="button" aria-pressed="false">Passées</button><button type="button" aria-pressed="false">Annulées</button></div></div>
+  <div class="card tablebox"><table>
+    <thead><tr><th>Participant</th><th>Activité</th><th>Créneau</th><th>Places</th><th>Montant</th><th>Paiement</th><th>Billet</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><b>Camille R.</b></td><td>Tournage débutant</td><td>Sam. 12 · 10:00</td><td>2</td><td>70 €</td><td><span class="tag ok">Payé</span></td><td><span class="tag ok">Scanné</span></td><td><button class="btn sm light" type="button">Détails</button></td></tr>
+      <tr><td><b>Yanis B.</b> <span class="tag blue">Nouveau</span></td><td>Émaillage en duo</td><td>Sam. 12 · 14:30</td><td>2</td><td>58 €</td><td><span class="tag ok">Payé</span></td><td><span class="tag mute">À scanner</span></td><td><button class="btn sm light" type="button">Détails</button></td></tr>
+      <tr><td><b>Léa M.</b> <span class="tag blue">Nouveau</span></td><td>Afterwork modelage</td><td>Ven. 18 · 18:00</td><td>1</td><td>24 €</td><td><span class="tag ok">Payé · promo</span></td><td><span class="tag mute">À scanner</span></td><td><button class="btn sm light" type="button">Détails</button></td></tr>
+      <tr><td><b>Sofiane K.</b> <span class="tag blue">Nouveau</span></td><td>Tournage débutant</td><td>Sam. 19 · 10:00</td><td>1</td><td>35 €</td><td><span class="tag ok">Payé</span></td><td><span class="tag mute">À scanner</span></td><td><button class="btn sm light" type="button">Détails</button></td></tr>
+      <tr><td><b>Groupe Ensemble (4)</b></td><td>Afterwork modelage</td><td>Ven. 18 · 18:00</td><td>4</td><td>120 €</td><td><span class="tag ok">Payé</span></td><td><span class="tag mute">À scanner</span></td><td><button class="btn sm light" type="button">Détails</button></td></tr>
+      <tr><td><b>Julien P.</b></td><td>Émaillage en duo</td><td>Sam. 5 · 14:30</td><td>2</td><td>58 €</td><td><span class="tag hot">Remboursé</span></td><td><span class="tag mute">Annulé</span></td><td><button class="btn sm light" type="button">Détails</button></td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:13px;color:var(--grey)">Vous voyez le prénom, l'initiale et le nombre de places. Les coordonnées des clients restent protégées : passez par la messagerie Vamo pour les prévenir d'un changement.</p>
+</section>
+
+<!-- SCAN -->
+<section class="view" id="v-scan">
+  <div class="topbar"><div><h1>Scanner les billets</h1><div class="sub">Ouvrez cette page sur votre téléphone à l'entrée. Accès possible pour un compte « Accueil ».</div></div></div>
+  <div class="scanner">
+    <div style="display:flex;justify-content:space-between;font-size:13px"><b>Tournage débutant · 10:00</b><span id="scan-count">6 / 8 présents</span></div>
+    <div class="viewfinder" aria-label="Viseur de l'appareil photo"></div>
+    <div class="result" id="scan-res"><b id="scan-title"></b><span id="scan-text"></span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <button class="btn sm coral" type="button" onclick="scan('ok')">Billet valide</button>
+      <button class="btn sm light" type="button" onclick="scan('warn')">Déjà scanné</button>
+      <button class="btn sm light" type="button" onclick="scan('bad')">Billet invalide</button>
+    </div>
+    <div style="display:flex;gap:8px"><input aria-label="Saisir un code de billet" placeholder="Saisir le code, ex. VAMO-7F3K" style="flex:1;height:44px;border-radius:12px;border:none;padding:0 12px"><button class="btn sm coral" type="button" onclick="scan('ok')">Valider</button></div>
+    <small style="color:#9A9AA2;text-align:center">Les points du participant sont crédités à l'instant du scan.</small>
+  </div>
+</section>
+
+<!-- FINANCES -->
+<section class="view" id="v-finances">
+  <div class="topbar"><div><h1>Finances</h1><div class="sub">Compte Stripe vérifié · IBAN FR76 •••• 4021</div></div><button class="btn light" type="button" onclick="toast('Export comptable téléchargé (démo)')">Export comptable</button></div>
+  <div class="grid g3">
+    <div class="card kpi"><small>Ventes de décembre</small><strong>1 240 €</strong><em>48 billets</em></div>
+    <div class="card kpi"><small>Vous recevez</small><strong>1 153 €</strong><em>après commission 7 % (fondateur)</em></div>
+    <div class="card kpi"><small>Prochain virement</small><strong>412 €</strong><em>lundi 14 déc.</em></div>
+  </div>
+  <div style="height:16px"></div>
+  <div class="grid g21">
+    <div class="card tablebox"><h3>Virements</h3><table>
+      <thead><tr><th>Date</th><th>Activités</th><th>Brut</th><th>Commission</th><th>Net</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr><td>14 déc.</td><td>3 créneaux du 12 déc.</td><td>443 €</td><td>−31 €</td><td><b>412 €</b></td><td><span class="tag amber">Prévu</span></td></tr>
+        <tr><td>9 déc.</td><td>2 créneaux du 7 déc.</td><td>325 €</td><td>−23 €</td><td><b>302 €</b></td><td><span class="tag ok">Envoyé</span></td></tr>
+        <tr><td>2 déc.</td><td>3 créneaux du 30 nov.</td><td>472 €</td><td>−33 €</td><td><b>439 €</b></td><td><span class="tag ok">Envoyé</span></td></tr>
+        <tr><td>28 nov.</td><td>Remboursement Julien P.</td><td>−58 €</td><td>+4 €</td><td><b>−54 €</b></td><td><span class="tag mute">Déduit</span></td></tr>
+      </tbody></table></div>
+    <div class="card"><h3>Factures Vamo</h3><div class="list">
+      <div class="it"><div class="n"><b>Novembre 2027</b><small>Commission · 87 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
+      <div class="it"><div class="n"><b>Octobre 2027</b><small>Commission · 64 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
+      <div class="it"><div class="n"><b>Septembre 2027</b><small>Commission · 41 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
+    </div><p style="font-size:12px;color:var(--grey);margin:12px 0 0">Virement 2 jours après chaque activité. Les remboursements sont déduits du virement suivant.</p></div>
+  </div>
+</section>
+
+<!-- PROMOTIONS -->
+<section class="view" id="v-promotions">
+  <div class="topbar"><div><h1>Promotions</h1><div class="sub">1 promotion active</div></div></div>
+  <div class="grid g21">
+    <div class="card formcard">
+      <h3>Nouvelle promotion</h3>
+      <div class="f"><span class="lab">Type</span><div class="seg" data-seg><button type="button" aria-pressed="true">Dernière minute</button><button type="button" aria-pressed="false">Prix barré</button><button type="button" aria-pressed="false">Code promo</button><button type="button" aria-pressed="false">Bienvenue (1re visite)</button></div></div>
+      <div class="row2"><div class="f"><label for="p-act">Activité</label><select id="p-act"><option>Afterwork modelage · ven. 18:00</option><option>Émaillage en duo</option><option>Tournage débutant</option></select></div><div class="f"><label for="p-red">Réduction</label><select id="p-red" onchange="reach()"><option value="10">−10 %</option><option value="20" selected>−20 %</option><option value="30">−30 %</option></select></div></div>
+      <div class="row2"><div class="f"><label for="p-start">Visible à partir de</label><select id="p-start"><option>J-1 à 18:00</option><option>J-2</option><option>Le jour même</option></select></div><div class="f"><label for="p-who">Montrée à</label><select id="p-who" onchange="reach()"><option value="1800">Profils « Créatif » à moins de 3 km</option><option value="4200">Tous les profils à moins de 5 km</option><option value="900">Personnes ayant mis l'activité en favori</option></select></div></div>
+      <div class="alert green" id="reach">≈ 1 800 personnes verront la promo · 3 places remplies en moyenne</div>
+      <button class="btn dark" type="button" onclick="toast('Promotion programmée')">Programmer la promotion</button>
+      <p style="margin:0;font-size:12px;color:var(--grey)">La réduction est à votre charge. La commission Vamo se calcule sur le prix payé.</p>
+    </div>
+    <div class="card"><h3>En cours et passées</h3><div class="list">
+      <div class="it"><div class="n"><b>−20 % dernière minute</b><small>Afterwork modelage · 4 réservations</small></div><span class="tag ok">Active</span></div>
+      <div class="it"><div class="n"><b>Code NOEL15</b><small>Toutes activités · 11 utilisations</small></div><span class="tag mute">Terminée</span></div>
+      <div class="it"><div class="n"><b>Bons plans Vamo</b><small>−15 % échangé contre 300 pts · 6 coupons</small></div><span class="tag blue">Sponsorisé</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- VISIBILITE -->
+<section class="view" id="v-visibilite">
+  <div class="topbar"><div><h1>Mise en avant</h1><div class="sub">Vamo Pro actif · offert (partenaire fondateur)</div></div></div>
+  <div class="grid g3">
+    <div class="card"><h3>Pour toi</h3><p style="margin:0 0 10px;font-size:14px">Vos activités en tête chez les profils qui vous correspondent.</p><div class="switch"><div><b>Actif</b><small>Créatif · 25-40 ans · 11e, 20e, 3e</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Pour toi actif"></button></div></div>
+    <div class="card"><h3>Découverte</h3><p style="margin:0 0 10px;font-size:14px">Montré aux curieux hors de leurs habitudes, qui gagnent des points x3.</p><div class="switch"><div><b>Actif</b><small>Profils Musique et Culture</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Découverte actif"></button></div></div>
+    <div class="card"><h3>Newsletter du jeudi</h3><p style="margin:0 0 10px;font-size:14px">Une place par mois dans « 3 sorties pour ce week-end ».</p><span class="tag amber">Réservée · jeudi 17 déc.</span></div>
+  </div>
+  <div style="height:16px"></div>
+  <div class="card" style="background:var(--coral);border-color:var(--coral)"><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h3 style="margin-bottom:6px">Un événement à faire connaître ?</h3><p style="margin:0;font-size:14px">Campagne One shot sur devis : visibilité, remplissage ou lancement, selon la taille de l'événement.</p></div><a class="btn dark" href="../devis.html">Demander un devis</a></div></div>
+  <div style="height:16px"></div>
+  <div class="card"><h3>Résultats de la mise en avant (30 jours)</h3><div class="grid g4"><div class="kpi"><small>Affichages</small><strong>12 400</strong></div><div class="kpi"><small>Clics</small><strong>3 420</strong></div><div class="kpi"><small>Réservations</small><strong>96</strong></div><div class="kpi"><small>Ventes générées</small><strong>2 870 €</strong></div></div></div>
+</section>
+
+<!-- STATS -->
+<section class="view" id="v-stats">
+  <div class="topbar"><div><h1>Statistiques</h1><div class="sub">8 dernières semaines · toutes activités</div></div></div>
+  <div class="grid g21">
+    <div class="card"><h3>Réservations par semaine</h3><div class="chart" id="chart"></div></div>
+    <div class="card"><h3>De la vue à la venue</h3><div class="funnel">
+      <div><span style="width:100%">3 420 vues</span></div>
+      <div><span style="width:46%">1 570 clics</span><small>46 %</small></div>
+      <div><span style="width:20%">96 réservations</span><small>6 %</small></div>
+      <div><span style="width:18%;background:var(--coral);color:var(--ink)">91 présents</span><small>95 %</small></div>
+    </div></div>
+  </div>
+  <div style="height:16px"></div>
+  <div class="grid g3">
+    <div class="card"><h3>D'où viennent vos clients</h3><div class="hbar"><span>Paris 11e</span><div class="bar"><i style="width:42%"></i></div><b>42 %</b></div><div class="hbar"><span>Paris 20e</span><div class="bar"><i style="width:21%"></i></div><b>21 %</b></div><div class="hbar"><span>Paris 3e</span><div class="bar"><i style="width:14%"></i></div><b>14 %</b></div><div class="hbar"><span>Autres</span><div class="bar"><i style="width:23%"></i></div><b>23 %</b></div></div>
+    <div class="card"><h3>Âges</h3><div class="hbar"><span>18-24 ans</span><div class="bar"><i style="width:12%"></i></div><b>12 %</b></div><div class="hbar"><span>25-34 ans</span><div class="bar"><i style="width:51%"></i></div><b>51 %</b></div><div class="hbar"><span>35-44 ans</span><div class="bar"><i style="width:26%"></i></div><b>26 %</b></div><div class="hbar"><span>45 ans et +</span><div class="bar"><i style="width:11%"></i></div><b>11 %</b></div></div>
+    <div class="card"><h3>Ils aiment aussi</h3><div class="hbar"><span>Musique</span><div class="bar"><i style="width:64%"></i></div><b>64 %</b></div><div class="hbar"><span>Food</span><div class="bar"><i style="width:48%"></i></div><b>48 %</b></div><div class="hbar"><span>Balade</span><div class="bar"><i style="width:37%"></i></div><b>37 %</b></div><div class="hbar"><span>Sport</span><div class="bar"><i style="width:19%"></i></div><b>19 %</b></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--grey)">Données agrégées et anonymes, affichées à partir de 10 participants.</p>
+</section>
+
+<!-- AVIS -->
+<section class="view" id="v-avis">
+  <div class="topbar"><div><h1>Avis</h1><div class="sub">94 % recommandent · 38 avis</div></div></div>
+  <div class="grid g21">
+    <div class="card">
+      <div class="review"><div class="who"><span class="av">S</span><div><b>Sarah</b><br><small style="color:var(--grey)">Tournage débutant · il y a 2 jours</small></div><span class="tag ok" style="margin-left:auto">Recommande</span></div><p style="margin:0">« Super accueil, Marie est hyper pédagogue. On revient pour l'émaillage ! »</p><div class="reply"><textarea aria-label="Répondre à Sarah" placeholder="Répondre publiquement…"></textarea><div style="margin-top:8px"><button class="btn sm dark" type="button" onclick="this.closest('.reply').innerHTML='<b>Votre réponse :</b> Merci Sarah, à très vite pour l\'émaillage !';toast('Réponse publiée')">Publier la réponse</button></div></div></div>
+      <div class="review"><div class="who"><span class="av">T</span><div><b>Thomas</b><br><small style="color:var(--grey)">Afterwork modelage · il y a 5 jours</small></div><span class="tag hot" style="margin-left:auto">Bof</span></div><p style="margin:0">« Sympa mais on était un peu serrés, et le verre n'était pas prévu pour tout le monde. »</p><div class="reply"><textarea aria-label="Répondre à Thomas" placeholder="Répondre publiquement…"></textarea><div style="margin-top:8px"><button class="btn sm dark" type="button" onclick="this.closest('.reply').innerHTML='<b>Votre réponse :</b> Merci pour ce retour, nous passons à 8 places le vendredi.';toast('Réponse publiée')">Publier la réponse</button></div></div></div>
+      <div class="review"><div class="who"><span class="av">N</span><div><b>Nadia</b><br><small style="color:var(--grey)">Émaillage en duo · il y a 1 semaine</small></div><span class="tag ok" style="margin-left:auto">Recommande</span></div><p style="margin:0">« Parfait pour une sortie à deux, on a adoré. »</p><div class="reply"><b>Votre réponse :</b> Merci Nadia !</div></div>
+    </div>
+    <div class="card"><h3>Ce qui ressort</h3><div class="hbar"><span>Accueil</span><div class="bar"><i style="width:97%"></i></div><b>97 %</b></div><div class="hbar"><span>Ambiance</span><div class="bar"><i style="width:94%"></i></div><b>94 %</b></div><div class="hbar"><span>Qualité-prix</span><div class="bar"><i style="width:88%"></i></div><b>88 %</b></div><div class="hbar"><span>Lieu</span><div class="bar"><i style="width:81%"></i></div><b>81 %</b></div><p style="font-size:12px;color:var(--grey);margin:12px 0 0">Un avis injurieux ou hors sujet ? Signalez-le : l'équipe le traite sous 48 h.</p></div>
+  </div>
+</section>
+
+<!-- PARAMETRES -->
+<section class="view" id="v-parametres">
+  <div class="topbar"><div><h1>Paramètres</h1></div></div>
+  <div class="grid g2">
+    <div class="card formcard"><h3>Structure</h3>
+      <div class="f"><label for="s-nom">Nom affiché</label><input id="s-nom" value="Atelier Terre & Feu"></div>
+      <div class="row2"><div class="f"><label for="s-siret">SIRET</label><input id="s-siret" value="912 345 678 00012" disabled></div><div class="f"><label for="s-tva">TVA intracom.</label><input id="s-tva" value="FR 12 912345678"></div></div>
+      <div class="f"><label for="s-adr">Adresse de facturation</label><input id="s-adr" value="12 rue Saint-Maur, 75011 Paris"></div>
+      <button class="btn dark" type="button" onclick="toast('Enregistré')" style="align-self:flex-start">Enregistrer</button>
+    </div>
+    <div class="card"><h3>Équipe</h3><div class="list">
+      <div class="it"><div class="n"><b>Marie Dupont</b><small>marie@terreetfeu.fr</small></div><span class="tag ok">Admin</span></div>
+      <div class="it"><div class="n"><b>Hugo L.</b><small>hugo@terreetfeu.fr</small></div><span class="tag blue">Gestion</span></div>
+      <div class="it"><div class="n"><b>Accueil atelier</b><small>Scan des billets uniquement</small></div><span class="tag mute">Accueil</span></div>
+    </div><button class="btn sm light" type="button" style="margin-top:12px" onclick="toast('Invitation envoyée (démo)')">+ Inviter un membre</button>
+    <p style="font-size:12px;color:var(--grey);margin:10px 0 0">Admin : tout. Gestion : activités, réservations, promos. Accueil : scanner les billets.</p></div>
+    <div class="card"><h3>Formule</h3><div class="list">
+      <div class="it"><div class="n"><b>Vamo Pro · partenaire fondateur</b><small>Offert jusqu'au 1er mars 2028, puis 39 € HT / mois</small></div><span class="tag ok">Actif</span></div>
+      <div class="it"><div class="n"><b>Commission</b><small>7 % jusqu'au 1er sept. 2028, puis 10 %</small></div></div>
+    </div><button class="btn sm light" type="button" style="margin-top:12px">Changer de formule</button></div>
+    <div class="card"><h3>Notifications et outils</h3>
+      <div class="switch"><div><b>Nouvelle réservation</b><small>E-mail et notification</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Nouvelle réservation"></button></div>
+      <div class="switch"><div><b>Récapitulatif du lundi</b><small>Semaine passée et à venir</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Récapitulatif du lundi"></button></div>
+      <div class="switch"><div><b>Synchronisation d'agenda</b><small>Google Agenda, Outlook (lien iCal)</small></div><button class="sw" type="button" aria-pressed="false" aria-label="Synchronisation d'agenda"></button></div>
+      <div class="switch"><div><b>Import OpenAgenda</b><small>Récupérer automatiquement vos événements</small></div><button class="sw" type="button" aria-pressed="false" aria-label="Import OpenAgenda"></button></div>
+    </div>
+  </div>
+</section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var AUTH = ['connexion', 'inscription'];
+  var shell = document.getElementById('shell');
+  window.go = function (v) { location.hash = v; };
+  function show() {
+    var v = (location.hash || '#connexion').slice(1) || 'connexion';
+    if (!document.getElementById('v-' + v)) v = 'connexion';
+    var isAuth = AUTH.indexOf(v) >= 0;
+    shell.hidden = isAuth;
+    document.querySelectorAll('section.view').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
+    var navKey = v === 'activite-new' ? 'activites' : v;
+    document.querySelectorAll('[data-v]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-v') === navKey); });
+    window.scrollTo(0, 0);
+    if (v === 'activite-new') pv();
+  }
+  window.addEventListener('hashchange', show);
+
+  // segmented controls and switches
+  document.querySelectorAll('[data-seg]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    });
+  });
+  document.querySelectorAll('.sw').forEach(function (s) {
+    s.addEventListener('click', function () { s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') !== 'true'); });
+  });
+
+  // toast
+  var t = document.getElementById('toast'), tm;
+  window.toast = function (msg) { t.textContent = msg; t.classList.add('on'); clearTimeout(tm); tm = setTimeout(function () { t.classList.remove('on'); }, 2200); };
+
+  // onboarding
+  var step = 1;
+  window.obStep = function (d) {
+    step = Math.max(1, Math.min(4, step + d));
+    document.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = +s.getAttribute('data-step') !== step; });
+    document.querySelectorAll('#ob-bar span').forEach(function (s, i) { s.classList.toggle('on', i < step); });
+    document.getElementById('ob-nav').style.display = step === 4 ? 'none' : 'flex';
+  };
+
+  // activity preview
+  window.pv = function () {
+    var $ = function (id) { return document.getElementById(id); };
+    $('pv-title').textContent = $('a-title').value || 'Titre de l’activité';
+    $('pv-desc').textContent = $('a-desc').value;
+    $('pv-cat').textContent = $('a-cat').value;
+    $('pv-dur').textContent = $('a-dur').value;
+    $('pv-pl').textContent = $('a-places').value;
+    var p = parseFloat(($('a-price').value || '0').replace(',', '.')) || 0;
+    $('pv-price').textContent = p ? p.toLocaleString('fr-FR') + ' €' : 'Gratuit';
+    $('a-net').textContent = 'Vous recevez ' + (p * 0.9).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  };
+
+  // promo reach
+  window.reach = function () {
+    var n = +document.getElementById('p-who').value, r = +document.getElementById('p-red').value;
+    document.getElementById('reach').textContent = '≈ ' + n.toLocaleString('fr-FR') + ' personnes verront la promo · ' + Math.max(1, Math.round(n / 600 * r / 20)) + ' places remplies en moyenne';
+  };
+
+  // scanner
+  var present = 6;
+  window.scan = function (kind) {
+    var res = document.getElementById('scan-res');
+    var map = { ok: ['Billet valide', 'Camille R. · 2 places · +40 pts crédités'], warn: ['Déjà scanné', 'Ce billet a été validé à 9:52'], bad: ['Billet invalide', 'Code inconnu ou autre créneau. Vérifiez la date.'] };
+    res.className = 'result on ' + kind;
+    document.getElementById('scan-title').textContent = map[kind][0];
+    document.getElementById('scan-text').textContent = map[kind][1];
+    if (kind === 'ok' && present < 8) { present++; document.getElementById('scan-count').textContent = present + ' / 8 présents'; }
+  };
+
+  // agenda
+  var cal = document.getElementById('cal');
+  var days = [['Lun.', 14], ['Mar.', 15], ['Mer.', 16], ['Jeu.', 17], ['Ven.', 18], ['Sam.', 19], ['Dim.', 20]];
+  var hours = ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00'];
+  var ev = { '2-14:00': ['Émaillage en duo', '3/6', 'mid'], '4-18:00': ['Afterwork modelage', '4/10', 'low'], '5-10:00': ['Tournage débutant', '8/8', 'full'], '5-14:00': ['Émaillage en duo', '6/6', 'full'], '6-10:00': ['Marché des céramistes', 'gratuit', 'low'], '3-18:00': ['Afterwork privé', '6/10', 'mid'], '0-18:00': ['Cours adultes', '7/8', 'mid'] };
+  var html = '<div></div>' + days.map(function (d) { return '<div class="h">' + d[0] + '<b>' + d[1] + '</b></div>'; }).join('');
+  hours.forEach(function (h) {
+    html += '<div class="hr">' + h + '</div>';
+    days.forEach(function (d, i) {
+      var e = ev[i + '-' + h];
+      html += '<div class="cell">' + (e ? '<div class="ev ' + e[2] + '" title="' + e[0] + '">' + e[0] + '<br>' + e[1] + '</div>' : '') + '</div>';
+    });
+  });
+  cal.innerHTML = html;
+
+  // chart
+  var data = [[ 'S43', 9 ], [ 'S44', 12 ], [ 'S45', 11 ], [ 'S46', 15 ], [ 'S47', 14 ], [ 'S48', 19 ], [ 'S49', 18 ], [ 'S50', 24 ]];
+  var max = Math.max.apply(null, data.map(function (d) { return d[1]; }));
+  document.getElementById('chart').innerHTML = data.map(function (d, i) {
+    return '<div class="' + (i === data.length - 1 ? 'last' : '') + '"><b style="color:var(--ink)">' + d[1] + '</b><i style="height:' + Math.round(d[1] / max * 130) + 'px"></i>' + d[0] + '</div>';
+  }).join('');
+
+  show();
+})();
+</script>
+</body>
+</html>
