@@ -60,7 +60,7 @@ Les retours des testeurs se déposent dans les [Issues](https://github.com/Nicop
 
 ## Méthode
 
-Projet conçu par Nicolas Pinaud en pilotant Claude, l'assistant IA d'Anthropic : business plan, plan de lancement, maquette de 15 écrans, site et espace partenaires et prototype. L'IA a produit la recherche, les maquettes et le code ; Nicolas a fixé la vision, tranché les choix produit et dirigé les itérations.
+Projet conçu par Nicolas Pinaud en pilotant Claude, l'assistant IA d'Anthropic : business plan, plan de lancement, maquette de 17 écrans, site et espace partenaires et prototype. L'IA a produit la recherche, les maquettes et le code ; Nicolas a fixé la vision, tranché les choix produit et dirigé les itérations.
 
 ## Crédits
 

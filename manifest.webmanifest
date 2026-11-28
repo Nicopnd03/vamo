@@ -1,0 +1,17 @@
+{
+  "name": "Vamo · sorties autour de toi",
+  "short_name": "Vamo",
+  "description": "Prototype de Vamo, l'app de sorties personnalisées à Paris.",
+  "lang": "fr",
+  "start_url": "./app/Bienvenue.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F5F1",
+  "theme_color": "#F6F5F1",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
