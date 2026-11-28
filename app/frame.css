@@ -15,13 +15,26 @@ body { background: #E9E6DE; overflow: hidden; -webkit-font-smoothing: antialiase
 .menu-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; padding: 0 12px 6px; }
 .mini { display: none; }
 
-/* Phone-sized screens: the prototype fills the window, the menu opens from a small button. */
-body.handheld { background: #F6F5F1; }
+/* Phone-sized screens: the prototype behaves like the real app. */
+body.handheld { background: #F6F5F1; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; touch-action: manipulation; }
 body.handheld .stage { display: block; }
 body.handheld .phone { position: absolute; left: 0; top: 0; }
 body.handheld .screen { border-radius: 0; box-shadow: none; }
+body.handheld #dc-root > div:first-child { overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+body.handheld #dc-root *::-webkit-scrollbar { display: none; }
+body.handheld #dc-root * { scrollbar-width: none; }
+body.handheld button, body.handheld a { -webkit-user-select: none; user-select: none; }
 body.handheld .menu { display: none; }
-body.handheld .mini { display: block; position: fixed; top: max(6px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 50;
-  border: none; border-radius: 999px; background: rgba(22, 22, 26, .78); color: #FFFFFF; font: 600 11px Inter, system-ui, sans-serif; padding: 5px 12px; }
-body.handheld.menu-open .menu { display: flex; position: fixed; inset: 0; z-index: 60; width: auto; padding: 60px 24px; background: #F6F5F1; overflow: auto; }
+/* Discreet handle at the top edge, like a system grabber: tap it to switch screens. */
+body.handheld .mini { display: block; position: fixed; top: calc(env(safe-area-inset-top) + 4px); left: 50%; transform: translateX(-50%); z-index: 50;
+  width: 64px; height: 22px; border: none; background: transparent; padding: 0; font-size: 0; color: transparent; }
+body.handheld .mini::before { content: ""; position: absolute; left: 14px; right: 14px; top: 8px; height: 5px; border-radius: 99px; background: rgba(22, 22, 26, .22); }
+body.handheld.dark-top .mini::before { background: rgba(255, 255, 255, .45); }
+body.handheld.menu-open .menu { display: flex; position: fixed; inset: 0; z-index: 60; width: auto; padding: calc(env(safe-area-inset-top) + 40px) 24px 40px; background: #F6F5F1; overflow: auto; }
 body.handheld.menu-open .menu a { font-size: 17px; padding: 12px 14px; }
+body.handheld .menu .install { display: none; }
+body.handheld.menu-open .menu .install { display: block; margin-top: 18px; padding: 14px; border-radius: 16px; background: #FFFFFF; font-size: 14px; line-height: 1.45; color: #2B2B31; }
+body.standalone .menu .install { display: none !important; }
+.hint-menu { position: fixed; top: calc(env(safe-area-inset-top) + 28px); left: 50%; transform: translateX(-50%); z-index: 55; background: #16161A; color: #FFFFFF; font: 600 12px Inter, system-ui, sans-serif;
+  padding: 7px 12px; border-radius: 999px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.hint-menu.on { opacity: 1; }

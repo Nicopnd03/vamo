@@ -2,20 +2,28 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Vamo — Sorties</title>
 <meta name="theme-color" content="#F6F5F1">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vamo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 a{color:#16161A}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
+.ns > *{flex-shrink:0}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Accueil">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
@@ -23,10 +31,10 @@ button{font-family:inherit;cursor:pointer}
 
 <div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
-<div style="padding: 54px 20px 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 54px 20px 10px; display: flex; flex-direction: column; gap: 12px; background: #F6F5F1">
 <div style="display: flex; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 13px; color: #5E5E66; font-weight: 600">Depuis chez toi · Paris 11e · 11°</div>
+<button onClick="{{openCities}}" style="align-self: flex-start; display: flex; align-items: center; gap: 4px; border: none; background: none; padding: 0; font-size: 13px; color: #5E5E66; font-weight: 600; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path></svg>{{whereLine}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -1px; line-height: 1.05">On fait quoi&#160;?</div>
 </div>
 <div style="display: flex; align-items: center; gap: 8px">
@@ -34,27 +42,39 @@ button{font-family:inherit;cursor:pointer}
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
 <span style="position: absolute; top: 6px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #FF5B2E; border: 2px solid #FFFFFF"></span>
 </a>
-<div style="display: flex; align-items: center; gap: 6px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700">
+<a href="Defis.html" aria-label="1 240 points : les utiliser dans les bons plans" style="display: flex; align-items: center; gap: 6px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 8px 10px 8px 12px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; flex-shrink: 0">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF8A66" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
 <span>1 240 pts</span>
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
 </div>
 </div>
 </div>
 
+<div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; gap: 8px">
-<label for="q" style="flex-grow: 1; display: flex; align-items: center; gap: 8px; height: 48px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #E4E2DB; padding: 0 14px; box-sizing: border-box">
+<label for="q" style="flex-grow: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 48px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #E4E2DB; padding: 0 14px; box-sizing: border-box">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"></path></svg>
-<input id="q" type="search" placeholder="Concert, atelier, basket…" style="border: none; outline: none; background: transparent; font-family: inherit; font-size: 15px; flex-grow: 1; min-width: 0; color: #16161A">
+<input id="q" type="search" placeholder="Une envie ? Jazz, padel…" style="border: none; outline: none; background: transparent; font-family: inherit; font-size: 15px; flex-grow: 1; min-width: 0; color: #16161A">
 </label>
-<button onClick="{{openSheet}}" aria-label="Filtres : invités et nombre de personnes" style="height: 48px; padding: 0 12px; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg>
-<span>{{groupLabel}}</span>
+<button onClick="{{toggleDuo}}" aria-pressed="{{duoOn}}" aria-label="En couple : activités romantiques à deux, avec au moins 2 places libres" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; border: 1.5px solid {{duoBorder}}; background: {{duoBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="{{duoFill}}" stroke="{{duoStroke}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18s-6-3.7-7.3-7.5C.8 7.9 2.6 5.5 5.1 5.5c1.6 0 2.7.9 3.9 2.4 1.2-1.5 2.3-2.4 3.9-2.4"></path><path d="M15 20s-6-3.7-7.3-7.5c-.9-2.6.9-5 3.4-5 1.6 0 2.7.9 3.9 2.4 1.2-1.5 2.3-2.4 3.9-2.4 2.5 0 4.3 2.4 3.4 5C20.9 16.3 15 20 15 20z"></path></svg>
+</button>
+<button onClick="{{openFilters}}" aria-label="Filtres" style="position: relative; height: 48px; padding: 0 12px; flex-shrink: 0; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10 M18 6h2 M4 12h4 M12 12h8 M4 18h12 M20 18h0 M16 4v4 M10 10v4 M18 16v4"></path></svg>
+<span>Filtres</span>
+<sc-if value="{{fCount}}" hint-placeholder-val="{{ 0 }}"><span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; border-radius: 999px; background: #FF5B2E; color: #16161A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #F6F5F1">{{fCount}}</span></sc-if>
 </button>
 </div>
 
 <div style="display: flex; gap: 6px; background: #E9E6DE; border-radius: 16px; padding: 4px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
 <button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
+<button onClick="{{k.pick}}" style="{{k.style}}">{{k.label}}</button>
 </sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
@@ -65,9 +85,27 @@ button{font-family:inherit;cursor:pointer}
 </button>
 </sc-for>
 </div>
-</div>
 
-<div style="flex-grow: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{duoOn}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: #FFE3D9">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="#FF5B2E" aria-hidden="true" style="flex-shrink: 0"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.9 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.1 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"></path></svg>
+<span style="font-size: 13px; line-height: 1.4"><b>Mode en couple</b><br>Des sorties pensées pour deux, avec au moins 2 places libres. Dîner-spectacle, atelier à deux, cave jazz…</span>
+</div>
+</sc-if>
+<sc-if value="{{tripOn}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: #E8DDFF">
+<span style="width: 40px; height: 40px; border-radius: 13px; background: #7B5CE0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg></span>
+<span style="flex-grow: 1; font-size: 13px; line-height: 1.4"><b>Mode escapade : {{tripCity}}</b><br>Les sorties du week-end là-bas. Tes points comptent pareil.</span>
+<button onClick="{{tripOff}}" style="border: none; background: #FFFFFF; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer">Retour à Paris</button>
+</div>
+</sc-if>
+<sc-if value="{{rainOn}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: #D9E4FF">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 15a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 7 4 4 0 0 1 18 15z M8 18l-1 2 M12 18l-1 2 M16 18l-1 2"></path></svg>
+<span style="flex-grow: 1; font-size: 13px; line-height: 1.4"><b>Pluie prévue jusqu'à 18h</b><br>{{rainText}}</span>
+<button onClick="{{toggleDry}}" aria-pressed="{{dryOn}}" style="border: none; background: {{dryBg}}; color: {{dryInk}}; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0">{{dryLabel}}</button>
+</div>
+</sc-if>
 
 <sc-if value="{{isPourToi}}" hint-placeholder-val="{{ true }}">
 <div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; gap: 12px; align-items: center">
@@ -96,20 +134,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 
-<sc-if value="{{isMeteo}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
-<sc-for list="{{wxList}}" as="w" hint-placeholder-count="4">
-<button onClick="{{w.pick}}" style="{{w.style}}">{{w.label}}</button>
-</sc-for>
-</div>
-<div style="border-radius: 22px; background: {{wx.bg}}; padding: 16px; display: flex; gap: 14px; align-items: center">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{wx.icon}}"></path></svg>
-<div style="display: flex; flex-direction: column; gap: 3px">
-<span style="font-size: 15px; font-weight: 700">{{wx.title}}</span>
-<span style="font-size: 13px; color: #2B2B31; line-height: 1.4">{{wx.text}}</span>
-</div>
-</div>
-</sc-if>
+
 
 <sc-for list="{{recos}}" as="r" hint-placeholder-count="3">
 <button onClick="{{r.open}}" aria-label="Voir le détail : {{r.title}}" style="display: flex; flex-direction: column; padding: 0; border: none; background: #FFFFFF; border-radius: 28px; overflow: hidden; text-align: left; color: #16161A; box-shadow: 0 10px 24px rgba(22,22,26,0.08); flex-shrink: 0">
@@ -123,6 +148,12 @@ button{font-family:inherit;cursor:pointer}
 <svg width="15" height="15" viewBox="0 0 24 24" fill="#0E2A1F" stroke="#0E2A1F" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"></path><path d="M5 19l8-8" stroke="#3FB58A" stroke-width="1.8" stroke-linecap="round"></path></svg>
 <span>Éco</span>
 </span>
+</sc-if>
+<sc-if value="{{r.duo}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; align-items: center; gap: 4px; background: #FFFFFF; color: #D9431A; border-radius: 999px; padding: 5px 10px 5px 8px; font-size: 12px; font-weight: 800"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF5B2E" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.9 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.1 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"></path></svg>En couple</span>
+</sc-if>
+<sc-if value="{{r.dry}}" hint-placeholder-val="{{ false }}">
+<span style="background: #D9E4FF; color: #16233F; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800">Au sec</span>
 </sc-if>
 </span>
 <sc-if value="{{r.hasPromo}}" hint-placeholder-val="{{ false }}">
@@ -191,8 +222,8 @@ button{font-family:inherit;cursor:pointer}
 <span>Sorties</span>
 </a>
 <a href="Quartier.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
-<span>Autour</span>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>
+<span>Maintenant</span>
 </a>
 <a href="Binome.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg>
@@ -225,8 +256,16 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 <div style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column">
-<div style="position: relative; height: 300px; flex-shrink: 0; background: #E9E6DE">
-<img src="{{d.img}}" alt="{{d.title}}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; height: 320px; flex-shrink: 0; background: #E9E6DE">
+<div onScroll="{{onGal}}" aria-label="Photos de l'activité" style="position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none">
+<sc-for list="{{d.gallery}}" as="gp" hint-placeholder-count="4">
+<img src="{{gp.src}}" alt="{{gp.alt}}" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start">
+</sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 6px; pointer-events: none">
+<sc-for list="{{d.galDots}}" as="gd" hint-placeholder-count="4"><span style="{{gd.style}}"></span></sc-for>
+</div>
+<span style="position: absolute; right: 16px; bottom: 14px; background: rgba(22,22,26,0.7); color: #FFFFFF; border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 700; pointer-events: none">{{d.galCount}}</span>
 <button onClick="{{close}}" aria-label="Retour" style="position: absolute; left: 16px; top: 52px; width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
 </button>
@@ -236,7 +275,7 @@ button{font-family:inherit;cursor:pointer}
 <button onClick="{{openShare}}" aria-label="Partager à des amis" style="position: absolute; right: 16px; top: 52px; width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 8l5-5 5 5 M5 14v6h14v-6"></path></svg>
 </button>
-<span style="position: absolute; left: 16px; bottom: 16px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">{{d.cat}}</span>
+<span style="position: absolute; left: 16px; bottom: 12px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">{{d.cat}}</span>
 </div>
 
 <div style="padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 18px">
@@ -339,13 +378,14 @@ button{font-family:inherit;cursor:pointer}
 </span>
 </div>
 </sc-if>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 13px; font-weight: 700">Dates disponibles</span>
-<div style="display: flex; gap: 6px; flex-wrap: wrap">
-<sc-for list="{{d.dateChips}}" as="dc" hint-placeholder-count="2">
-<span style="{{dc.style}}">{{dc.label}}</span>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 800">Prochaines dates</span><button onClick="{{openDcal}}" style="display: flex; align-items: center; gap: 6px; border: none; background: none; padding: 0; font-size: 13px; font-weight: 700; color: #D9431A; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D9431A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg>Calendrier</button></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{d.next3}}" as="nx" hint-placeholder-count="3">
+<button onClick="{{nx.pick}}" aria-pressed="{{nx.on}}" style="{{nx.style}}"><span style="font-size: 12px; font-weight: 700; opacity: 0.75">{{nx.dow}}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; line-height: 1">{{nx.day}}</span><span style="font-size: 12px; font-weight: 700">{{nx.hour}}</span><span style="{{nx.placesStyle}}">{{nx.places}}</span></button>
 </sc-for>
 </div>
+<sc-if value="{{d.pickedOther}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700; background: #16161A; color: #FFFFFF; border-radius: 12px; padding: 8px 12px; align-self: flex-start">Date choisie : {{d.pickedLabel}}</span></sc-if>
 </div>
 
 <div style="background: #FFFFFF; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
@@ -369,7 +409,7 @@ button{font-family:inherit;cursor:pointer}
 <span style="width: 34px; height: 34px; border-radius: 12px; background: #FFD9CC; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{c.i}}</span>
 <div style="display: flex; flex-direction: column; gap: 1px; flex-grow: 1">
 <span style="font-size: 14px; font-weight: 700">{{c.n}}</span>
-<span style="font-size: 12px; color: #5E5E66">{{c.ago}} · fait sur place</span>
+<span style="font-size: 12px; color: #5E5E66">{{c.ago}} · billet scanné sur place</span>
 </div>
 <span style="font-size: 13px; font-weight: 700">★ {{c.s}}</span>
 </div>
@@ -564,6 +604,23 @@ button{font-family:inherit;cursor:pointer}
 </button>
 </div>
 
+<div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 800">Alors, tu recommandes ?</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{recoYes}}" aria-pressed="{{recoIsYes}}" style="{{recoYesStyle}}">Oui, fonce !</button>
+<button onClick="{{recoNo}}" aria-pressed="{{recoIsNo}}" style="{{recoNoStyle}}">Pas vraiment</button>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 14px; font-weight: 700">Ta note</span>
+<span role="radiogroup" aria-label="Note sur 5" style="display: flex; gap: 4px">
+<sc-for list="{{stars}}" as="st" hint-placeholder-count="5">
+<button onClick="{{st.pick}}" role="radio" aria-checked="{{st.on}}" aria-label="{{st.aria}}" style="width: 38px; height: 38px; border: none; background: none; padding: 0; cursor: pointer"><svg width="32" height="32" viewBox="0 0 24 24" fill="{{st.fill}}" stroke="{{st.stroke}}" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg></button>
+</sc-for>
+</span>
+</div>
+<span style="font-size: 12px; color: #5E5E66; text-align: right; margin-top: -6px">{{starLabel}}</span>
+</div>
+
 <div style="background: #FFFFFF; border-radius: 18px; padding: 6px 12px">
 <sc-for list="{{rvCrit}}" as="c" hint-placeholder-count="4">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0">
@@ -611,15 +668,88 @@ button{font-family:inherit;cursor:pointer}
 <span style="font-size: 12px; color: #5E5E66; line-height: 1.4">Chaque personne doit accepter avant d'apparaître. Une personne rencontrée via Ensemble n'est jamais affichée sans son accord.</span>
 </div>
 
-<div style="display: flex; justify-content: space-between; align-items: center; background: #16161A; color: #FFFFFF; border-radius: 16px; padding: 12px 14px; font-size: 13px; font-weight: 600">
-<span>Note +10 · Commentaire +10 · Photo +10</span>
-<span style="color: #FF8A66; font-weight: 800">+30 pts</span>
-</div>
-<button onClick="{{closeReview}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800">Publier et ranger dans mes Souvenirs</button>
-<a href="Story.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 18px; border: 1.5px solid #16161A; text-decoration: none; color: #16161A; font-size: 15px; font-weight: 700">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 M12 3a9 9 0 0 1 9 9 M12 8v8 M8 12h8"></path></svg>
-<span>Partager en story Instagram</span>
+<a href="Story.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: #FFFFFF; text-decoration: none; color: #16161A">
+<span style="width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #FF5B2E, #B2449E); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M10 8.5v7l6-3.5z"></path></svg></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Partager sur mes réseaux</span><span style="font-size: 12px; color: #5E5E66">Story, Reel ou TikTok prêts à poster</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
 </a>
+
+<button onClick="{{closeReview}}" style="height: 56px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; flex-shrink: 0">Publier mon avis<span style="background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 4px 9px; font-size: 12px">+30 pts</span></button>
+<span style="font-size: 12px; color: #5E5E66; text-align: center; margin-top: -6px">Note +10 · commentaire +10 · photo +10 · rangé dans tes Souvenirs</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{fOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 12">
+<div role="dialog" aria-label="Filtres" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 16px; max-height: 790px; overflow-y: auto; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Tes filtres</h2>
+<span style="display: flex; gap: 8px; align-items: center"><button onClick="{{resetFilters}}" style="border: none; background: none; font-size: 14px; font-weight: 700; color: #D9431A; cursor: pointer">Tout effacer</button>
+<button onClick="{{closeFilters}}" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+</div>
+<sc-for list="{{fGroups}}" as="g" hint-placeholder-count="4">
+<div role="group" aria-label="{{g.label}}" style="display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; font-weight: 800">{{g.label}}</span><span style="font-size: 12px; color: #5E5E66">{{g.hint}}</span></span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<button onClick="{{openSheet}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; border: none; background: #FFFFFF; text-align: left; cursor: pointer">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: #FFE3D9; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Tu sors avec des potes ? ({{groupLabel}})</span><span style="font-size: 12px; color: #5E5E66">Ajoute-les : on trouve ce qui plaît à tout le monde</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+<button onClick="{{closeFilters}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700; flex-shrink: 0; cursor: pointer">Voir {{nResults}} sorties</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{citiesOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 12">
+<div class="ns" role="dialog" aria-label="Ta ville" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; max-height: 790px; overflow-y: auto; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Vamo te suit partout</h2>
+<button onClick="{{closeCities}}" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: #16161A; color: #FFFFFF">
+<span style="width: 40px; height: 40px; border-radius: 13px; background: #FF5B2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"></path></svg></span>
+<span style="font-size: 13px; line-height: 1.4"><b>Basé sur ta position</b><br>Tu changes de ville ? L'app s'adapte toute seule dès que Vamo y est.</span>
+</div>
+<sc-for list="{{cities}}" as="cg" hint-placeholder-count="3">
+<span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #5E5E66; margin-top: 4px">{{cg.label}}</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{cg.items}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}"><span style="font-size: 15px; font-weight: 800">{{c.name}}</span><span style="font-size: 12px; font-weight: 700; color: {{c.subInk}}">{{c.sub}}</span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{dcal}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 12">
+<div role="dialog" aria-label="Choisir une date pour cette sortie" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; color: #5E5E66; text-transform: uppercase; letter-spacing: 0.4px">{{d.title}}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Décembre 2026</h2></div>
+<button onClick="{{closeDcal}}" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 12px; font-weight: 700; color: #5E5E66"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{d.calCells}}" as="c" hint-placeholder-count="31">
+<button onClick="{{c.pick}}" aria-label="{{c.aria}}" style="{{c.style}}"><span>{{c.n}}</span><span style="font-size: 9px; font-weight: 800">{{c.sub}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #2B2B31">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #DDF2D8"></span>Places dispo</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #FFD9CC"></span>Presque complet</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #E9E6DE"></span>Complet ou fermé</span>
+</div>
+<span style="font-size: 12px; color: #5E5E66">Le chiffre sous chaque date = places restantes.</span>
 </div>
 </div>
 </sc-if>
@@ -669,7 +799,7 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { booking: null, step: 1, qty: 1, dIdx: 0, period: 'weekend', day: null, cal: false, review: false, rv: {}, vis: 'ambiance', tags: { lea: true }, tab: 'pour', wx: 'pluie', cat: 'Tout', going: {}, sheet: false, size: 1, guests: {}, open: null };
+    this.state = { booking: null, step: 1, qty: 1, dIdx: 0, period: 'weekend', day: null, cal: false, review: false, rv: {}, vis: 'ambiance', tags: { lea: true }, tab: 'pour', wx: 'pluie', cat: 'Tout', going: {}, sheet: false, size: 1, guests: {}, open: null, duo: false, kind: 'all', fOpen: false, f: { budget: 'all', dist: 'any', city: 'Paris', access: {} }, dry: true, ph: 0, dcal: false, pick: null, star: 0, rec: null };
   }
   renderVals() {
     var self = this;
@@ -706,8 +836,18 @@ class Component extends DCLogic {
       { id: 28, cat: 'Nature', eco: true, img: B + '954ca658fc3a8bc2d8b323c064e3dce6', match: 58, reco: 94, title: 'Clean walk le long du canal', desc: 'Une balade pour ramasser les déchets, gants et sacs fournis.', long: 'Une marche collective de 2 km le long du canal pour ramasser les déchets. L’association fournit gants, pinces et sacs, et pèse la collecte à la fin.', when: 'Dim. 10h', dur: '1 h 30', price: 'Gratuit', dist: 700, limited: false, left: 0, rating: '4,9', reviews: 48, pts: 120, indoor: false, disc: true, crit: [97, 99, 99, 99], buddies: 3, comments: [['A', 'Aya', 'il y a 1 sem.', 5, '42 kg ramassés en une matinée, ça fait réfléchir.'], ['P', 'Paul', 'il y a 3 sem.', 5, 'Bonne ambiance, et un café offert à la fin.']] },
       { id: 29, pmr: true, cat: 'Créatif', eco: true, img: B + '462784c6dd0cdeea5a1882e7d728deb9', match: 56, reco: 92, title: 'Repair café du quartier', desc: 'Apporte un objet cassé, on le répare ensemble.', long: 'Grille-pain, lampe, vêtement, téléphone : des bénévoles bricoleurs t’aident à réparer tes objets au lieu de les jeter. Café et gâteaux offerts.', when: 'Sam. 10h', dur: '2 h', price: 'Gratuit', dist: 1200, limited: false, left: 0, rating: '4,7', reviews: 39, pts: 105, indoor: true, disc: true, crit: [94, 98, 99, 98], buddies: 1, comments: [['M', 'Marie', 'il y a 5 j', 5, 'Ma lampe vintage refonctionne, j’étais ravie.'], ['K', 'Karl', 'il y a 1 mois', 4, 'Venir tôt, il y a souvent la queue.']] },
       { id: 30, cat: 'Loisir', eco: true, img: B + '23443c672f4fbbd426f92b1f42dedb3c', match: 74, reco: 90, title: 'Troc de vêtements et friperie', desc: 'Apporte 5 pièces, repars avec 5 autres. Zéro euro dépensé.', long: 'Une grande bourse d’échange de vêtements : tu déposes jusqu’à 5 pièces en bon état et tu en choisis autant. Les invendus sont donnés à une association.', when: 'Dim. 11h', dur: '2 h', price: 'Gratuit', dist: 1500, limited: false, left: 0, rating: '4,6', reviews: 57, pts: 40, indoor: true, disc: false, crit: [93, 95, 99, 98], buddies: 2, comments: [['S', 'Sofia', 'il y a 4 j', 5, 'Je suis repartie avec une veste en laine parfaite.'], ['N', 'Noah', 'il y a 2 sem.', 4, 'Plus de choix pour les femmes que pour les hommes.']] },
+      { id: 32, cat: 'Culture', duo: true, img: B + '2c80bd349b873b207c13277a3cd3f080', match: 87, reco: 95, title: 'Dîner-spectacle au cabaret', desc: 'Trois plats et une revue avec chanteurs et danseurs, à deux.', long: 'Un petit cabaret de quartier : dîner servi à table pendant une revue d’1 h 30 entre chanson, danse et humour. Les tables sont pensées pour deux.', when: 'Ven. 20h', dur: '3 h', price: '49 €', dist: 1900, limited: true, left: 6, rating: '4,8', reviews: 58, pts: 60, indoor: true, disc: false, crit: [98, 96, 85, 97], buddies: 0, comments: [['C', 'Clémence', 'il y a 5 j', 5, 'Parfait pour un anniversaire de couple, on a adoré.'], ['T', 'Thomas', 'il y a 2 sem.', 4, 'Spectacle top, le dessert un peu léger.']] },
+      { id: 33, cat: 'Créatif', duo: true, img: B + '0828231d2324b1de12dec873f2eb0e87', match: 81, reco: 94, title: 'Atelier peinture à deux sur une même toile', desc: 'Deux pinceaux, une grande toile, un verre de vin.', long: 'Un atelier de 2 h où chacun peint une moitié de la toile avant de tout relier ensemble. Matériel, tablier et verre inclus. Tu repars avec votre œuvre commune.', when: 'Sam. 18h', dur: '2 h', price: '32 €', dist: 1300, limited: true, left: 4, rating: '4,9', reviews: 33, pts: 50, indoor: true, disc: false, crit: [97, 98, 90, 99], buddies: 0, comments: [['L', 'Lisa', 'il y a 3 j', 5, 'Fous rires garantis, et la toile est accrochée dans le salon.'], ['M', 'Malik', 'il y a 1 sem.', 5, 'Animatrice géniale, zéro niveau requis.']] },
       { id: 31, cat: 'Food', eco: true, img: B + 'f7cc951f8e4e3c8f1f6b4449a2f76e91', match: 53, reco: 93, title: 'Atelier cuisine anti-gaspi', desc: 'Cuisiner les invendus du marché avec une cheffe.', long: 'Une cheffe récupère les invendus du marché du matin et t’apprend à les cuisiner en 3 recettes simples. On déjeune ensemble à la fin.', when: 'Sam. 12h', dur: '2 h 30', price: '10 €', dist: 1000, limited: true, left: 6, rating: '4,8', reviews: 44, pts: 135, indoor: true, disc: true, crit: [96, 97, 98, 97], buddies: 2, comments: [['H', 'Hugo', 'il y a 6 j', 5, 'Le velouté de fanes de carottes, une révélation.'], ['I', 'Inès', 'il y a 3 sem.', 5, 'Très bon rapport qualité-prix.']] }
     ];
+    var DUO = { 2: 1, 3: 1, 6: 1, 7: 1, 8: 1, 15: 1, 22: 1, 25: 1, 32: 1, 33: 1 };
+    data.forEach(function (d) { if (DUO[d.id]) { d.duo = true; } });
+    var CITY = {
+      Lyon: [['Traboules du Vieux-Lyon', 'Culture', 'db38caa0f3d9f4b45d08f2680508472d', 'Gratuit', 'Sam. 11h'], ['Bouchon et atelier quenelles', 'Food', '9768b1af83e0b4b5cf9b3cbd5a57533b', '38 €', 'Sam. 19h'], ['Jazz sur une péniche', 'Musique', 'b7bf7d00b71048b2929e52dce0993c02', '12 €', 'Ven. 21h']],
+      Bordeaux: [['Dégustation dans un chai', 'Food', '28a9361d80e0ade60fc3ace34e7b1fce', '25 €', 'Sam. 17h'], ['Vélo le long de la Garonne', 'Sport', '931fce23eff094f901771f84f3c4d8ec', 'Gratuit', 'Dim. 10h'], ['Expo aux Bassins des Lumières', 'Culture', '8aea54261e9d855a4184b34798eec67e', '17 €', 'Sam. 15h']],
+      Marseille: [['Calanques en randonnée', 'Sport', '13f13c5ac5783beedc5ddc3197860f3f', 'Gratuit', 'Dim. 9h'], ['Street art au Panier', 'Culture', 'cf9e748dd065cd9ca5b63c5366a1e0f1', 'Gratuit', 'Sam. 14h'], ['Marché de Noailles', 'Food', '43d331e516e5da49b02e6fd78169fd82', 'Gratuit', 'Sam. 10h']],
+      Lille: [['Brasserie artisanale', 'Food', '28a9361d80e0ade60fc3ace34e7b1fce', '15 €', 'Ven. 19h'], ['Concert au Splendid', 'Musique', '2c80bd349b873b207c13277a3cd3f080', '22 €', 'Sam. 20h'], ['Escape game du Vieux-Lille', 'Loisirs', '0e1f44bc44bbd40475106a5e63c5ea69', '20 €', 'Sam. 16h']]
+    };
     var EXTRA = {
       1: { dates: ['Sam. 14h', 'Dim. 10h', 'Mer. 19h'], cap: 12 },
       2: { dates: ['Sam. 20h30', 'Ven. 20h30'], cap: 20, promo: '-10 % Vamo', newPrice: '16,20 €' },
@@ -727,6 +867,8 @@ class Component extends DCLogic {
       29: { dates: ['Sam. 10h'] },
       30: { dates: ['Dim. 11h'] },
       31: { dates: ['Sam. 12h', 'Mer. 12h'], cap: 12 },
+      32: { dates: ['Ven. 20h', 'Sam. 20h'], cap: 40, promo: 'Coupe offerte' },
+      33: { dates: ['Sam. 18h', 'Jeu. 19h'], cap: 10 },
       17: { dates: ['Sam. 10h', 'Mer. 19h', 'Dim. 11h'], cap: 12 },
       18: { dates: ['Dim. 10h', 'Mer. 19h30'] },
       19: { dates: ['Ven. 20h', 'Sam. 19h'], promo: '1 boisson offerte' },
@@ -760,7 +902,7 @@ class Component extends DCLogic {
         fillPct: cap ? Math.round((cap - d.left) / cap * 100) + '%' : '0%'
       };
     };
-    var WX = { 27: ['pluie', 'froid'], 28: ['chaud', 'froid'], 29: ['pluie', 'froid', 'canicule'], 30: ['pluie', 'froid', 'canicule'], 31: ['pluie', 'froid'], 17: ['pluie', 'froid'], 18: ['chaud', 'froid'], 19: ['pluie', 'froid', 'canicule'], 20: ['pluie', 'froid', 'canicule'], 21: ['pluie', 'froid', 'canicule'], 22: ['pluie', 'froid', 'canicule'], 23: ['pluie', 'froid', 'canicule'], 24: ['chaud'], 25: ['pluie', 'froid'], 26: ['chaud'], 14: ['pluie', 'froid'], 15: ['pluie', 'froid', 'canicule'], 16: ['pluie', 'froid', 'canicule'], 12: ['chaud', 'froid'], 13: ['chaud'], 1: ['pluie', 'froid'], 2: ['pluie', 'froid'], 3: ['pluie', 'froid', 'canicule'], 4: ['chaud'], 5: ['pluie', 'froid', 'canicule'], 6: ['pluie', 'froid', 'canicule'], 7: ['pluie', 'froid', 'canicule'], 8: ['pluie', 'froid'], 9: ['pluie', 'froid'], 10: ['chaud'], 11: ['pluie', 'froid', 'canicule'] };
+    var WX = { 32: ['pluie', 'froid'], 33: ['pluie', 'froid'], 27: ['pluie', 'froid'], 28: ['chaud', 'froid'], 29: ['pluie', 'froid', 'canicule'], 30: ['pluie', 'froid', 'canicule'], 31: ['pluie', 'froid'], 17: ['pluie', 'froid'], 18: ['chaud', 'froid'], 19: ['pluie', 'froid', 'canicule'], 20: ['pluie', 'froid', 'canicule'], 21: ['pluie', 'froid', 'canicule'], 22: ['pluie', 'froid', 'canicule'], 23: ['pluie', 'froid', 'canicule'], 24: ['chaud'], 25: ['pluie', 'froid'], 26: ['chaud'], 14: ['pluie', 'froid'], 15: ['pluie', 'froid', 'canicule'], 16: ['pluie', 'froid', 'canicule'], 12: ['chaud', 'froid'], 13: ['chaud'], 1: ['pluie', 'froid'], 2: ['pluie', 'froid'], 3: ['pluie', 'froid', 'canicule'], 4: ['chaud'], 5: ['pluie', 'froid', 'canicule'], 6: ['pluie', 'froid', 'canicule'], 7: ['pluie', 'froid', 'canicule'], 8: ['pluie', 'froid'], 9: ['pluie', 'froid'], 10: ['chaud'], 11: ['pluie', 'froid', 'canicule'] };
     var WXDEF = {
       pluie: { label: 'Pluie', title: 'Pluie jusqu’à 18h · 11°', text: 'Que du couvert, à moins de 15 min de chez toi.', bg: '#D9E4FF', icon: 'M7 15a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 7 4 4 0 0 1 18 15z M8 18l-1 2 M12 18l-1 2 M16 18l-1 2' },
       froid: { label: 'Froid', title: 'Froid sec · 2°', text: 'Des lieux chauffés et des activités qui réchauffent.', bg: '#CFEDEA', icon: 'M12 2v20 M4.9 7l14.2 10 M4.9 17l14.2-10 M9 4l3 2 3-2 M9 20l3-2 3 2' },
@@ -773,7 +915,7 @@ class Component extends DCLogic {
       return { label: WXDEF[k].label + (k === 'pluie' ? ' · auj.' : ''), pick: function () { self.setState({ wx: k }); },
         style: 'flex-shrink: 0; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
     });
-    var TYPE = { 27: 'r', 28: 'r', 29: 'r', 30: 'p', 31: 'r', 17: 'r', 18: 'r', 19: 'r', 20: 'r', 21: 'p', 22: 'p', 23: 'r', 24: 'r', 25: 'r', 26: 'r', 1: 'r', 2: 'p', 3: 'r', 4: 'r', 5: 'p', 6: 'r', 7: 'r', 8: 'r', 9: 'r', 10: 'r', 11: 'p', 12: 'a', 13: 'a', 14: 'p', 15: 'p', 16: 'p' };
+    var TYPE = { 32: 'r', 33: 'r', 27: 'r', 28: 'r', 29: 'r', 30: 'p', 31: 'r', 17: 'r', 18: 'r', 19: 'r', 20: 'r', 21: 'p', 22: 'p', 23: 'r', 24: 'r', 25: 'r', 26: 'r', 1: 'r', 2: 'p', 3: 'r', 4: 'r', 5: 'p', 6: 'r', 7: 'r', 8: 'r', 9: 'r', 10: 'r', 11: 'p', 12: 'a', 13: 'a', 14: 'p', 15: 'p', 16: 'p' };
     var WD = { 'Sam.': 'samedi', 'Dim.': 'dimanche', 'Ven.': 'vendredi' };
     var typeOf = function (d) {
       var t = TYPE[d.id] || 'r';
@@ -793,17 +935,40 @@ class Component extends DCLogic {
     ];
     var chosen = guestDefs.filter(function (g) { return st.guests[g.id]; });
     var size = Math.max(st.size, chosen.length + 1);
-    var tabs = [{ id: 'pour', label: 'Pour toi' }, { id: 'decouverte', label: 'Découverte' }, { id: 'meteo', label: 'Météo' }].map(function (t) {
+    var tabs = [{ id: 'pour', label: 'Pour toi' }, { id: 'decouverte', label: 'Découverte' }].map(function (t) {
       var on = st.tab === t.id;
       return { label: t.label, pick: function () { self.setState({ tab: t.id }); },
         style: 'flex: 1; height: 40px; border-radius: 12px; border: none; font-size: 13px; font-weight: 700; ' + (on ? 'background: #FFFFFF; color: #16161A; box-shadow: 0 1px 3px rgba(22,22,26,0.12)' : 'background: transparent; color: #2B2B31') };
     });
     var chipBase = 'flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; ';
-    var cats = ['Tout', 'Éco', 'Accessible PMR', 'Balade', 'Sport', 'Musique', 'Culture', 'Créatif', 'Loisir', 'Visite'].map(function (k) {
+    var cats = ['Tout', 'Gratuit ou promo', 'Éco', 'Accessible PMR', 'Balade', 'Sport', 'Musique', 'Culture', 'Créatif', 'Loisir', 'Visite'].map(function (k) {
       var on = st.cat === k;
       return { label: k, pick: function () { self.setState({ cat: k }); },
         style: chipBase + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
     });
+    var WDN = { 'Dim.': 0, 'Lun.': 1, 'Mar.': 2, 'Mer.': 3, 'Jeu.': 4, 'Ven.': 5, 'Sam.': 6 };
+    var DOWS = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'];
+    var TODAY = 12;
+    var upcoming = function (d) {
+      var e = EXTRA[d.id] || { dates: [d.when] }; var cap = e.cap || 12; var out = [];
+      var every = TYPE[d.id] === 'a' || e.dates[0] === 'Tous les jours';
+      var slots = e.dates.map(function (t) { var parts = t.split(' '); return { wd: WDN[parts[0]], h: parts[1] || '' }; });
+      for (var day = TODAY; day <= 31; day++) {
+        var wd = dow(day);
+        slots.forEach(function (sl, si) {
+          var match = d.future ? (day === d.day && si === 0) : (every ? si === 0 : sl.wd === wd);
+          if (!match) { return; }
+          var hour = every ? 'Libre' : (d.future ? '' : sl.h);
+          var left = d.limited ? (out.length === 0 ? d.left : Math.max(0, ((d.id * 7 + day * 13) % (cap + 4)) - 3)) : null;
+          out.push({ day: day, wd: wd, hour: hour, left: left, label: DOWS[wd] + ' ' + day + ' déc.' + (hour ? ' · ' + hour : '') });
+        });
+      }
+      return out;
+    };
+    var GAL = { Sport: ['95d22b7731d5da9e862886377ef61282', 'ae8e8c5dfb62f42e82a758be5c99f2d2', '931fce23eff094f901771f84f3c4d8ec'], Culture: ['8aea54261e9d855a4184b34798eec67e', '61f07c80215d6e396b65dba65b6e957c', '550bc186db60e92a52b6c57fc786f5d8'], 'Créatif': ['f986b587676c3692ac938289fdf3c9e0', '0828231d2324b1de12dec873f2eb0e87', '462784c6dd0cdeea5a1882e7d728deb9'], Musique: ['b7bf7d00b71048b2929e52dce0993c02', '2c80bd349b873b207c13277a3cd3f080', '2f584781731b586cba6b2a50a8de41a3'], Loisir: ['0e1f44bc44bbd40475106a5e63c5ea69', '335c569cc615e56e3a9c0faee823ac0b', '28a9361d80e0ade60fc3ace34e7b1fce'], Food: ['9768b1af83e0b4b5cf9b3cbd5a57533b', 'f7cc951f8e4e3c8f1f6b4449a2f76e91', '43d331e516e5da49b02e6fd78169fd82'], Nature: ['ad6f5594db082b8cc9e252f77445dec7', 'a3c87bc99261fb61a9845f1790665b5d', '91239d4c1dc6bbb28c11ecca561229b0'], Balade: ['4a479f73c3325fa90c171dd7e0be1875', 'cf9e748dd065cd9ca5b63c5366a1e0f1', 'db38caa0f3d9f4b45d08f2680508472d'], Visite: ['db38caa0f3d9f4b45d08f2680508472d', 'cf9e748dd065cd9ca5b63c5366a1e0f1', '23053d17b04013683f7aea6eb96d85b5'], Danse: ['38b603699dc6d5ab7331dc8a3c86d613', '2f584781731b586cba6b2a50a8de41a3', 'b7bf7d00b71048b2929e52dce0993c02'] };
+    var SUF = ['DuCanal', '_75', 'Sunset', 'EnVadrouille', 'Matcha', 'Pixel', 'DeNuit', 'Groove', 'Lune', 'OnTheRoad'];
+    var pseudoOf = function (n) { var h = 0; for (var k = 0; k < n.length; k++) { h += n.charCodeAt(k); } return n.slice(0, 4).replace(/ë/g, 'e') + SUF[h % SUF.length]; };
+    var rain = st.f.city === 'Paris';
     var enrich = function (d) {
       var g = !!st.going[d.id];
       var fit = d.match + ' % pour toi';
@@ -821,18 +986,56 @@ class Component extends DCLogic {
         spotsCell: cell + (d.limited ? 'background: #FFD9CC' : 'background: #F6F5F1'),
         spotsCellBig: 'border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px; ' + (d.limited ? 'background: #FFD9CC' : 'background: #FFFFFF'),
         crit: d.crit.map(function (v, i) { return { label: critLabels[i], v: v, pct: v + '%' }; }),
-        comments: d.comments.map(function (c) { return { i: c[0], n: c[1], ago: c[2], s: c[3], t: c[4] }; }),
-        open: function () { self.setState({ open: d.id }); },
+        comments: d.comments.map(function (c) { return { i: c[0], n: pseudoOf(c[1]), ago: c[2], s: c[3], t: c[4] }; }),
+        open: function () { self.setState({ open: d.id, ph: 0, pick: null }); },
+        duo: !!d.duo,
+        dry: rain && st.dry && !!d.indoor,
+        gallery: [d.img.replace(B, '')].concat((GAL[d.cat] || []).filter(function (x) { return B + x !== d.img; })).slice(0, 4).map(function (x, k) { return { src: B + x, alt: d.title + ', photo ' + (k + 1) }; }),
+        galDots: [0, 1, 2, 3].slice(0, Math.min(4, 1 + (GAL[d.cat] || []).filter(function (x) { return B + x !== d.img; }).length)).map(function (k) { return { style: 'width: ' + (k === st.ph ? '18px' : '7px') + '; height: 7px; border-radius: 4px; background: ' + (k === st.ph ? '#FFFFFF' : 'rgba(255,255,255,0.55)') }; }),
+        galCount: (st.ph + 1) + ' / ' + Math.min(4, 1 + (GAL[d.cat] || []).filter(function (x) { return B + x !== d.img; }).length),
+        next3: (function () {
+          return upcoming(d).slice(0, 3).map(function (u) {
+            var on = !!(st.pick && st.pick.id === d.id && st.pick.day === u.day && st.pick.hour === u.hour);
+            var full = u.left === 0;
+            return { dow: DOWS[u.wd], day: u.day, hour: u.hour || 'Journée', on: on,
+              places: u.left === null ? 'Places libres' : (full ? 'Complet' : u.left + ' places'),
+              placesStyle: 'margin-top: 4px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 8px; ' + (full ? 'background: #E9E6DE; color: #5E5E66' : (u.left !== null && u.left <= 3 ? 'background: #FFD9CC; color: #8A2A0E' : 'background: #DDF2D8; color: #1F5B3A')),
+              style: 'display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; border-radius: 18px; background: #FFFFFF; color: #16161A; cursor: pointer; border: 2px solid ' + (on ? '#16161A' : 'transparent') + (full ? '; opacity: 0.55' : ''),
+              pick: function () { if (!full) { self.setState({ pick: { id: d.id, day: u.day, hour: u.hour, label: u.label } }); } } };
+          });
+        })(),
+        pickedOther: !!(st.pick && st.pick.id === d.id && upcoming(d).slice(0, 3).filter(function (u) { return u.day === st.pick.day && u.hour === st.pick.hour; }).length === 0),
+        pickedLabel: st.pick ? st.pick.label : '',
+        calCells: (function () {
+          var ups = upcoming(d); var out = [{ n: '', sub: '', aria: '', style: 'height: 46px; border: none; background: transparent', pick: function () {} }];
+          for (var dd = 1; dd <= 31; dd++) {
+            (function (n) {
+              var u = ups.filter(function (x) { return x.day === n; })[0];
+              var on = !!(st.pick && st.pick.id === d.id && st.pick.day === n);
+              var bg = !u ? 'transparent' : (u.left === 0 ? '#E9E6DE' : (u.left !== null && u.left <= 3 ? '#FFD9CC' : '#DDF2D8'));
+              var col = n < TODAY ? '#C9C6BE' : (u ? '#16161A' : '#9A9AA2');
+              out.push({ n: String(n), sub: u ? (u.left === null ? 'libre' : (u.left === 0 ? 'complet' : u.left + ' pl.')) : '', aria: n + ' décembre' + (u ? ', ' + (u.left === null ? 'places libres' : u.left + ' places') : ', pas de créneau'),
+                style: 'height: 46px; border-radius: 12px; font-size: 14px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: ' + (u && u.left !== 0 ? 'pointer' : 'default') + '; color: ' + (on ? '#FFFFFF' : col) + '; background: ' + (on ? '#16161A' : bg) + '; border: none',
+                pick: function () { if (u && u.left !== 0) { self.setState({ pick: { id: d.id, day: n, hour: u.hour, label: u.label }, dcal: false }); } } });
+            })(dd);
+          }
+          return out;
+        })(),
         why: d.disc ? 'Hors de ton ADN · points x3' : (st.tab === 'meteo' ? 'Adapté à la météo : ' + WXDEF[st.wx].label.toLowerCase() : (WHY[d.cat] ? 'Parce que tu as aimé ' + WHY[d.cat] : 'Proche de tes goûts')),
         typeLabel: typeOf(d).label,
         typeStyle: 'align-self: flex-start; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; ' + typeOf(d).style,
         booked: g, notBooked: !g, address: ADDR[d.id] || '', area: (ADDR[d.id] || '').slice(-5),
         btnLabel: g ? 'Voir ma réservation' : (typeOf(d).k === 'p' ? 'Réserver ma place · ' + d.when : 'J’y vais'),
         btnStyle: 'flex-grow: 1; height: 52px; border-radius: 16px; font-size: 16px; font-weight: 700; border: none; ' + (g ? 'background: #DDF2D8; color: #16161A' : 'background: #16161A; color: #FFFFFF'),
-        toggle: function () { self.setState({ booking: d.id, step: g ? 3 : 1, qty: 1, dIdx: 0 }); }
+        toggle: function () {
+          var lbls = upcoming(d).slice(0, 4).map(function (u) { return u.label; });
+          var idx = st.pick && st.pick.id === d.id ? lbls.indexOf(st.pick.label) : 0;
+          if (idx < 0) { idx = lbls.length; }
+          self.setState({ booking: d.id, step: g ? 3 : 1, qty: 1, dIdx: idx });
+        }
       });
     };
-    var ADDR = { 1: '8 rue Servan, 75011', 2: 'Adresse privée envoyée la veille, 75011', 3: '14 rue Keller, 75011', 4: 'Départ métro Belleville, 75020', 5: '27 rue Oberkampf, 75011', 6: '5 rue de la Roquette, 75011', 7: '42 rue de Lappe, 75011', 8: '3 passage Thiéré, 75011', 9: '19 rue Saint-Maur, 75011', 10: 'Départ gare de Lyon, hall 1', 11: '6 rue Ternaux, 75011', 12: 'Départ escaliers rue de Lyon, 75012', 13: 'Départ métro Belleville, 75020', 14: 'Halle du marché, 75011', 15: 'Adresse privée envoyée la veille, 75011', 16: '120 quai de Jemmapes, 75010', 17: '21 rue de la Fontaine-au-Roi, 75011', 18: 'Départ pont tournant, quai de Valmy, 75010', 19: '11 rue Jean-Pierre-Timbaud, 75011', 20: '9 rue Popincourt, 75011', 21: '33 rue Amelot, 75011', 22: '2 rue Sedaine, 75011', 23: '17 rue Godefroy-Cavaignac, 75011', 24: 'Square Maurice-Gardette, 75011', 25: '25 rue de Charonne, 75011', 26: 'Départ gare de Lyon, hall 1', 27: '4 cité Griset, 75011', 28: 'Départ écluse des Récollets, 75010', 29: '7 rue de la Folie-Méricourt, 75011', 30: '30 rue de Malte, 75011', 31: '12 rue Moret, 75011' };
+    var ADDR = { 32: '18 rue Amelot, 75011', 33: '6 rue Bréguet, 75011', 1: '8 rue Servan, 75011', 2: 'Adresse privée envoyée la veille, 75011', 3: '14 rue Keller, 75011', 4: 'Départ métro Belleville, 75020', 5: '27 rue Oberkampf, 75011', 6: '5 rue de la Roquette, 75011', 7: '42 rue de Lappe, 75011', 8: '3 passage Thiéré, 75011', 9: '19 rue Saint-Maur, 75011', 10: 'Départ gare de Lyon, hall 1', 11: '6 rue Ternaux, 75011', 12: 'Départ escaliers rue de Lyon, 75012', 13: 'Départ métro Belleville, 75020', 14: 'Halle du marché, 75011', 15: 'Adresse privée envoyée la veille, 75011', 16: '120 quai de Jemmapes, 75010', 17: '21 rue de la Fontaine-au-Roi, 75011', 18: 'Départ pont tournant, quai de Valmy, 75010', 19: '11 rue Jean-Pierre-Timbaud, 75011', 20: '9 rue Popincourt, 75011', 21: '33 rue Amelot, 75011', 22: '2 rue Sedaine, 75011', 23: '17 rue Godefroy-Cavaignac, 75011', 24: 'Square Maurice-Gardette, 75011', 25: '25 rue de Charonne, 75011', 26: 'Départ gare de Lyon, hall 1', 27: '4 cité Griset, 75011', 28: 'Départ écluse des Récollets, 75010', 29: '7 rue de la Folie-Méricourt, 75011', 30: '30 rue de Malte, 75011', 31: '12 rue Moret, 75011' };
     var MODE = { 2: 'aff', 5: 'aff', 6: 'aff', 15: 'aff', 22: 'aff' };
     var num = function (p) { var m = String(p).replace(',', '.').match(/[0-9]+(\.[0-9]+)?/); return m ? parseFloat(m[0]) : 0; };
     var euro = function (v) { return v.toFixed(2).replace('.', ',').replace(',00', '') + ' €'; };
@@ -855,7 +1058,10 @@ class Component extends DCLogic {
       var mode = free ? 'free' : (MODE[bkSel.id] || 'pay');
       var q = st.qty || 1;
       var total = unit * q;
-      var bdates = (EXTRA[bkSel.id] || { dates: [bkSel.when] }).dates;
+      var ups0 = upcoming(bkSel);
+      var bdates = ups0.slice(0, 4).map(function (u) { return u.label; });
+      if (st.pick && st.pick.id === bkSel.id && bdates.indexOf(st.pick.label) < 0) { bdates.push(st.pick.label); }
+      if (!bdates.length) { bdates = (EXTRA[bkSel.id] || { dates: [bkSel.when] }).dates; }
       var setGoing = function (step) { var ng = Object.assign({}, st.going); ng[bkSel.id] = true; self.setState({ going: ng, step: step }); };
       bk = {
         show: true, title: be.title, img: be.img, pts: be.pts,
@@ -877,17 +1083,37 @@ class Component extends DCLogic {
         close: function () { self.setState({ booking: null }); }
       };
     }
+    var F = st.f;
+    var promoOf = function (d) { return !!(EXTRA[d.id] || {}).promo; };
+    var budgetOk = function (d) { var free = num(d.price) === 0; var e = EXTRA[d.id] || {}; if (F.budget === 'free') { return free; } if (F.budget === 'promo') { return !!e.promo; } if (F.budget === 'fp') { return free || !!e.promo; } if (F.budget === 'u15') { return num(e.newPrice || d.price) < 15; } return true; };
+    var distOk = function (d) { return F.dist === 'any' || d.dist <= ({ '1': 1000, '3': 3000, '5': 5000 })[F.dist]; };
+    var accOk = function (d) { return (!F.access.pmr || d.pmr) && (!F.access.eco || d.eco); };
+    var isEvent = function (d) { return TYPE[d.id] === 'p' || !!d.future; };
+    var kindOk = function (d) { return st.kind === 'all' || (st.kind === 'event' ? isEvent(d) : !isEvent(d)); };
+    var duoOk = function (d) { return !st.duo || (d.duo && (!d.limited || d.left >= 2)); };
+    var FAM = { 4: 1, 9: 1, 12: 1, 13: 1, 14: 1, 18: 1, 24: 1, 27: 1, 28: 1, 21: 1 };
+    var POTES = { 1: 1, 5: 1, 16: 1, 19: 1, 20: 1, 7: 1, 17: 1, 26: 1, 10: 1 };
+    var whoOk = function (d) { var w = F.who || 'any'; if (w === 'solo') { return d.buddies > 0; } if (w === 'potes') { return !!POTES[d.id]; } if (w === 'fam') { return !!FAM[d.id]; } return true; };
     var list = data.filter(function (d) {
       if (st.period === 'date' && st.day) {
         var wdSel = dow(st.day);
         var ok = d.future ? d.day === st.day : (TYPE[d.id] === 'a' || (TYPE[d.id] === 'r' && ((wdSel === 6 && d.when.indexOf('Sam.') === 0) || (wdSel === 0 && d.when.indexOf('Dim.') === 0) || (wdSel === 5 && d.when.indexOf('Ven.') === 0))));
         if (!ok) { return false; }
-      } else if (d.future) { return false; }
-      if (st.tab === 'pour') { return (st.cat === 'Éco' ? d.eco : (st.cat === 'Accessible PMR' ? d.pmr : (!d.disc && (st.cat === 'Tout' || d.cat === st.cat)))); }
+      } else if (d.future && st.kind !== 'event') { return false; }
+      if (!budgetOk(d) || !distOk(d) || !accOk(d) || !kindOk(d) || !duoOk(d) || !whoOk(d)) { return false; }
+      if (st.duo || (F.who && F.who !== 'any')) { return true; }
+      if (st.duo) { return true; }
       if (st.tab === 'decouverte') { return d.disc; }
-      return (WX[d.id] || []).indexOf(st.wx) >= 0;
-    }).sort(function (a, b) { return b.match - a.match; });
+      if (st.cat === 'Gratuit ou promo') { return num(d.price) === 0 || promoOf(d); }
+      return (st.cat === 'Éco' ? d.eco : (st.cat === 'Accessible PMR' ? d.pmr : (!d.disc && (st.cat === 'Tout' || d.cat === st.cat))));
+    }).sort(function (a, b) { if (rain && st.dry && a.indoor !== b.indoor) { return a.indoor ? -1 : 1; } return b.match - a.match; });
     var recos = list.map(enrich);
+    if (F.city !== 'Paris') {
+      recos = CITY[F.city].map(function (c, k) {
+        var free = c[3] === 'Gratuit';
+        return { img: B + c[2], title: c[0], desc: 'À ' + F.city + ' ce week-end · sélection Vamo', cat: c[1], eco: false, duo: false, dry: false, hasPromo: false, promo: '', typeLabel: 'Chaque ' + (WD[c[4].split(' ')[0]] || 'week-end'), typeStyle: 'align-self: flex-start; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; background: #E8DDFF; color: #16161A', why: 'Proche de tes goûts, version ' + F.city, priceNow: c[3], hasNewPrice: false, price: c[3], dur: '2 h', distLabel: 'Centre', dateChips: chipsFor([c[4]]), limited: false, left: 0, cap: 0, fillPct: '0%', open: function () {} };
+      });
+    }
     var sel = data.filter(function (d) { return d.id === st.open; })[0];
     var guests = guestDefs.map(function (g) {
       var on = !!st.guests[g.id];
@@ -897,6 +1123,49 @@ class Component extends DCLogic {
     });
     return {
       tabs: tabs, cats: cats, recos: recos, guests: guests,
+      whereLine: F.city === 'Paris' ? 'Paris 11e · 11°' : 'Escapade à ' + F.city,
+      tripOn: F.city !== 'Paris', tripCity: F.city,
+      tripOff: function () { self.setState({ f: Object.assign({}, F, { city: 'Paris' }) }); },
+      rainOn: rain,
+      rainText: st.dry ? 'On fait remonter les sorties au sec.' : 'Toutes les sorties, même dehors.',
+      dryOn: !!st.dry, dryBg: st.dry ? '#16161A' : '#FFFFFF', dryInk: st.dry ? '#FFFFFF' : '#16161A',
+      dryLabel: st.dry ? 'Au sec ✓' : 'Au sec d’abord',
+      toggleDry: function () { self.setState({ dry: !st.dry }); },
+      duoOn: !!st.duo, duoBg: st.duo ? '#FF5B2E' : '#FFFFFF', duoBorder: st.duo ? '#FF5B2E' : '#E4E2DB', duoFill: st.duo ? '#16161A' : 'none', duoStroke: '#16161A',
+      toggleDuo: function () { self.setState({ duo: !st.duo }); },
+      kinds: [['all', 'Tout'], ['act', 'Activités'], ['event', 'Événements']].map(function (k) {
+        var on = st.kind === k[0];
+        return { label: k[1], pick: function () { self.setState({ kind: k[0] }); }, style: 'height: 34px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: transparent; color: #16161A; border: 1.5px solid #D7D4CC') };
+      }),
+      fOpen: st.fOpen,
+      openFilters: function () { self.setState({ fOpen: true }); },
+      closeFilters: function () { self.setState({ fOpen: false }); },
+      resetFilters: function () { self.setState({ duo: false, f: { budget: 'all', dist: 'any', city: 'Paris', who: 'any', access: {} } }); },
+      citiesOpen: !!st.cities, openCities: function () { self.setState({ cities: true }); }, closeCities: function () { self.setState({ cities: false }); },
+      cities: [['Disponible', [['Paris', 'Toute l’Île-de-France', 'on']]], ['Bientôt en France · 2027', [['Lyon', 'Préviens-moi'], ['Bordeaux', 'Préviens-moi'], ['Marseille', 'Préviens-moi'], ['Lille', 'Préviens-moi']]], ['Ensuite en Europe · 2028', [['Bruxelles', 'Préviens-moi'], ['Barcelone', 'Préviens-moi'], ['Lisbonne', 'Préviens-moi'], ['Berlin', 'Préviens-moi']]]].map(function (g) { return { label: g[0], items: g[1].map(function (c) { var live = c[2] === 'on'; var notif = !!(st.notify || {})[c[0]]; return { name: c[0], on: live || notif, sub: live ? '✓ ' + c[1] : (notif ? '✓ On te prévient' : c[1]), subInk: live || notif ? '#1F5B3A' : '#D9431A', style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 16px; text-align: left; cursor: pointer; color: #16161A; ' + (live ? 'background: #DDF2D8; border: 2px solid #3FB58A' : 'background: #FFFFFF; border: 2px solid ' + (notif ? '#3FB58A' : '#FFFFFF')), pick: function () { if (!live) { var n = Object.assign({}, st.notify || {}); n[c[0]] = !notif; self.setState({ notify: n }); } } }; }) }; }),
+      fCount: (F.budget !== 'all' ? 1 : 0) + (F.dist !== 'any' ? 1 : 0) + ((F.who && F.who !== 'any') || st.duo ? 1 : 0) + Object.keys(F.access).filter(function (k) { return F.access[k]; }).length,
+      nResults: recos.length,
+      fGroups: (function () {
+        var chip = function (on) { return 'height: 38px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB'); };
+        var one = function (key, opts) { return opts.map(function (o) { var on = F[key] === o[0]; return { label: o[1], on: on, style: chip(on), pick: function () { var nf = Object.assign({}, F); nf[key] = o[0]; self.setState({ f: nf }); } }; }); };
+        return [
+          { label: 'Pour qui ?', hint: '', opts: [['any', 'Peu importe'], ['solo', 'Solo (Ensemble dispo)'], ['couple', 'En couple'], ['potes', 'Entre potes'], ['fam', 'En famille']].map(function (o) { var on = o[0] === 'couple' ? !!st.duo : (!st.duo && (F.who || 'any') === o[0]); return { label: o[1], on: on, style: chip(on), pick: function () { if (o[0] === 'couple') { self.setState({ duo: true, f: Object.assign({}, F, { who: 'any' }) }); } else { self.setState({ duo: false, f: Object.assign({}, F, { who: o[0] }) }); } } }; }) },
+          { label: 'Budget', hint: '', opts: one('budget', [['all', 'Peu importe'], ['free', 'Gratuit'], ['promo', 'En promo'], ['fp', 'Gratuit ou promo'], ['u15', 'Moins de 15 €']]) },
+          { label: 'Distance', hint: 'depuis chez toi', opts: one('dist', [['any', 'Peu importe'], ['1', '< 1 km'], ['3', '< 3 km'], ['5', '< 5 km']]) },
+          { label: 'Accessibilité et valeurs', hint: 'plusieurs choix', opts: [['pmr', 'Accessible PMR'], ['eco', 'Éco-responsable']].map(function (o) { var on = !!F.access[o[0]]; return { label: o[1], on: on, style: chip(on), pick: function () { var na = Object.assign({}, F.access); na[o[0]] = !on; self.setState({ f: Object.assign({}, F, { access: na }) }); } }; }) }
+        ];
+      })(),
+      onGal: function (e) { var el = e.currentTarget; var k = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (k !== st.ph) { self.setState({ ph: k }); } },
+      dcal: st.dcal,
+      openDcal: function () { self.setState({ dcal: true }); },
+      closeDcal: function () { self.setState({ dcal: false }); },
+      stars: [1, 2, 3, 4, 5].map(function (n) { var on = st.star >= n; return { on: on, aria: n + ' étoile' + (n > 1 ? 's' : ''), fill: on ? '#FF5B2E' : 'none', stroke: on ? '#FF5B2E' : '#B9B6AE', pick: function () { self.setState({ star: n }); } }; }),
+      starLabel: ['Touche une étoile', 'Bof', 'Moyen', 'Sympa', 'Très bien', 'Génial !'][st.star],
+      recoIsYes: st.rec === 'yes', recoIsNo: st.rec === 'no',
+      recoYes: function () { self.setState({ rec: 'yes' }); },
+      recoNo: function () { self.setState({ rec: 'no' }); },
+      recoYesStyle: 'height: 48px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; ' + (st.rec === 'yes' ? 'background: #3FB58A; color: #0E2A1F; border: 2px solid #3FB58A' : 'background: #F6F5F1; color: #16161A; border: 2px solid #F6F5F1'),
+      recoNoStyle: 'height: 48px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; ' + (st.rec === 'no' ? 'background: #16161A; color: #FFFFFF; border: 2px solid #16161A' : 'background: #F6F5F1; color: #16161A; border: 2px solid #F6F5F1'),
       periods: [{ id: 'weekend', l: 'Ce week-end' }, { id: 'semaine', l: 'Cette semaine' }, { id: 'date', l: st.day ? (MONTH[dow(st.day)] + ' ' + st.day + ' déc.') : 'Une date' }].map(function (p) {
         var on = st.period === p.id;
         return { label: p.l, isDate: p.id === 'date', pick: function () { if (p.id === 'date') { self.setState({ cal: true }); } else { self.setState({ period: p.id, day: null }); } },
@@ -958,7 +1227,7 @@ class Component extends DCLogic {
       groupLabel: size === 1 ? 'Solo' : size + ' pers.',
       size: size,
       sheet: st.sheet,
-      openSheet: function () { self.setState({ sheet: true }); },
+      openSheet: function () { self.setState({ sheet: true, fOpen: false }); },
       closeSheet: function () { self.setState({ sheet: false }); },
       plus: function () { self.setState({ size: Math.min(size + 1, 12) }); },
       minus: function () { self.setState({ size: Math.max(chosen.length + 1, size - 1) }); }
@@ -968,5 +1237,6 @@ class Component extends DCLogic {
 </script>
 <script src="dc.js"></script>
 <script src="frame.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>

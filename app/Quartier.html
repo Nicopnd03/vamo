@@ -2,20 +2,29 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Vamo — Autour de toi</title>
 <meta name="theme-color" content="#F6F5F1">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vamo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 a{color:#16161A}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
+.hs::-webkit-scrollbar{display:none}
+.ns > *{flex-shrink:0}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Quartier">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
@@ -23,92 +32,47 @@ button{font-family:inherit;cursor:pointer}
 
 <div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
-<div style="flex-grow: 1; overflow-y: auto; padding: 56px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 56px 20px 24px; display: flex; flex-direction: column; gap: 16px">
 
-<div style="display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 13px; color: #5E5E66; font-weight: 600">Depuis chez toi · Paris 11e</div>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Autour de toi</h1>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Maintenant</h1><span style="font-size: 14px; color: #2B2B31">Ça commence bientôt, à moins de 15 min à pied.</span></div>
+<span style="display: flex; align-items: center; gap: 6px; background: #FF5B2E; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; flex-shrink: 0"><span style="width: 7px; height: 7px; border-radius: 50%; background: #16161A"></span>En direct</span>
 </div>
+<button onClick="{{openLoc}}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: none; background: #FFFFFF; text-align: left; cursor: pointer; margin-top: -6px">
+<span style="width: 34px; height: 34px; border-radius: 11px; background: #16161A; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 12px; color: #5E5E66; font-weight: 600">Je pars de</span><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{locLabel}}</span></span>
+<span style="font-size: 13px; font-weight: 700; color: #D9431A">Changer</span>
+</button>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #E9E6DE; border-radius: 16px; padding: 4px">
-<sc-for list="{{ranges}}" as="g" hint-placeholder-count="3">
+<sc-for list="{{windows}}" as="g" hint-placeholder-count="3">
 <button onClick="{{g.pick}}" style="{{g.style}}">{{g.label}}</button>
 </sc-for>
 </div>
-<span style="font-size: 13px; font-weight: 600; color: #5E5E66; margin-top: -6px">{{rangeLabel}} · {{ringSub}}</span>
-
-<div style="position: relative; height: 250px; border-radius: 28px; background: #E9E6DE; overflow: hidden" role="img" aria-label="Carte des activités dans le rayon choisi">
-<div style="position: absolute; left: 16px; top: 18px; width: 90px; height: 64px; border-radius: 14px; background: #F6F5F1"></div>
-<div style="position: absolute; left: 124px; top: 14px; width: 104px; height: 46px; border-radius: 14px; background: #F6F5F1"></div>
-<div style="position: absolute; left: 248px; top: 18px; width: 86px; height: 86px; border-radius: 14px; background: #DDF2D8"></div>
-<div style="position: absolute; left: 18px; top: 160px; width: 116px; height: 74px; border-radius: 14px; background: #F6F5F1"></div>
-<div style="position: absolute; left: 236px; top: 168px; width: 100px; height: 66px; border-radius: 14px; background: #F6F5F1"></div>
-<div style="position: absolute; left: -40px; top: 108px; width: 470px; height: 26px; background: #BCD7EA; transform: rotate(-10deg)"></div>
-<div style="position: absolute; left: 75px; top: 25px; width: 200px; height: 200px; border-radius: 50%; border: 2px dashed #16161A; box-sizing: border-box; background: rgba(255,91,46,0.07)"></div>
-<sc-if value="{{hasInner}}" hint-placeholder-val="{{ false }}"><div style="{{innerStyle}}"></div></sc-if>
-<sc-for list="{{pins}}" as="p" hint-placeholder-count="5">
-<div style="{{p.style}}">{{p.n}}</div>
+<div class="hs" style="display: flex; gap: 6px; overflow-x: auto; margin: -2px -20px 0; padding: 0 20px 2px; scrollbar-width: none">
+<sc-for list="{{qChips}}" as="c" hint-placeholder-count="8">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button>
 </sc-for>
-<div style="position: absolute; left: 163px; top: 113px; width: 24px; height: 24px; border-radius: 50%; background: #16161A; border: 4px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 6px rgba(22,22,26,0.15)"></div>
-<span style="position: absolute; left: 12px; bottom: 12px; background: #FFFFFF; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700">{{count}} activité(s) · {{rangeLabel}}</span>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 14px">
-<sc-for list="{{items}}" as="r" hint-placeholder-count="3">
-<button onClick="{{r.open}}" aria-label="Voir le détail : {{r.title}}" style="display: flex; flex-direction: column; padding: 0; border: none; background: #FFFFFF; border-radius: 28px; overflow: hidden; text-align: left; color: #16161A; padding: 0; border: none; box-shadow: 0 10px 24px rgba(22,22,26,0.08); flex-shrink: 0">
-<div style="position: relative; width: 100%; height: 190px; background: #2B2B31">
-<img src="{{r.img}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
-<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to top, rgba(10,10,12,0.88), rgba(10,10,12,0))"></div>
-<span style="position: absolute; left: 14px; top: 14px; display: flex; gap: 6px"><span style="width: 28px; height: 28px; border-radius: 50%; background: #FF5B2E; color: #16161A; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{r.n}}</span><span style="background: rgba(255,255,255,0.95); color: #16161A; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700">{{r.cat}}</span></span>
-<sc-if value="{{r.hasPromo}}" hint-placeholder-val="{{ false }}">
-<span style="position: absolute; right: 14px; top: 14px; display: flex; align-items: center; gap: 5px; background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z M7.5 7.5h0"></path></svg>
-<span>{{r.promo}}</span>
-</span>
+<div style="display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 22px; background: #16161A; color: #FFFFFF">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; color: #FF5B2E">{{lmCount}}</span>
+<span style="font-size: 13px; line-height: 1.4"><b>{{lmHead}}</b><br><span style="color: #C9C9CF">Places de dernière minute, jusqu'à -50 %. Premier arrivé, premier servi.</span></span>
+</div>
+
+<sc-if value="{{noLm}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px; border-radius: 22px; border: 2px dashed #D7D4CC; text-align: center; font-size: 14px; line-height: 1.45; color: #2B2B31">Rien qui démarre dans ce créneau avec ces filtres.<br><b>Essaie « Ce soir »</b> ou retire un filtre.</div>
 </sc-if>
-<div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 23px; line-height: 1.08; letter-spacing: -0.5px; color: #FFFFFF">{{r.title}}</span>
-<span style="font-size: 13px; line-height: 1.35; color: #EDEDF0">{{r.desc}}</span>
-</div>
-</div>
-<div style="width: 100%; box-sizing: border-box; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-<span style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Prix</span>
-<span style="display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap">
-<span style="font-size: 16px; font-weight: 800">{{r.priceNow}}</span>
-<sc-if value="{{r.hasNewPrice}}" hint-placeholder-val="{{ false }}">
-<span style="font-size: 12px; color: #5E5E66; text-decoration: line-through">{{r.price}}</span>
-</sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{lm}}" as="r" hint-placeholder-count="4">
+<button onClick="{{r.open}}" aria-label="{{r.aria}}" style="display: flex; gap: 12px; padding: 10px; border: none; background: #FFFFFF; border-radius: 22px; text-align: left; color: #16161A; cursor: pointer; align-items: stretch">
+<span style="position: relative; width: 96px; flex-shrink: 0; border-radius: 16px; overflow: hidden; background: #2B2B31"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><sc-if value="{{r.hasOff}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 6px; top: 6px; background: #FF5B2E; border-radius: 8px; padding: 2px 6px; font-size: 12px; font-weight: 800">{{r.off}}</span></sc-if></span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 2px 0">
+<span style="{{r.startStyle}}">{{r.start}}</span>
+<span style="font-size: 15px; font-weight: 800; line-height: 1.2">{{r.title}}</span>
+<span style="font-size: 12px; color: #5E5E66">{{r.walk}} min à pied · {{r.places}}</span>
+<span style="display: flex; align-items: baseline; gap: 6px; margin-top: auto"><span style="font-size: 17px; font-weight: 800">{{r.now}}</span><sc-if value="{{r.hasOff}}" hint-placeholder-val="{{ true }}"><s style="font-size: 12px; color: #5E5E66">{{r.was}}</s></sc-if><span style="margin-left: auto; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800">J'y fonce</span></span>
 </span>
-</span>
-<span style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Durée</span>
-<span style="font-size: 16px; font-weight: 800">{{r.dur}}</span>
-</span>
-<span style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">De chez toi</span>
-<span style="font-size: 16px; font-weight: 800">{{r.distLabel}}</span>
-</span>
-</div>
-<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg>
-<sc-for list="{{r.dateChips}}" as="dc" hint-placeholder-count="2">
-<span style="{{dc.style}}">{{dc.label}}</span>
-</sc-for>
-</span>
-<sc-if value="{{r.limited}}" hint-placeholder-val="{{ true }}">
-<span style="display: flex; flex-direction: column; gap: 6px">
-<span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700">
-<span>Plus que {{r.left}} places</span>
-<span style="color: #5E5E66; font-weight: 600">sur {{r.cap}}</span>
-</span>
-<span style="height: 6px; border-radius: 3px; background: #EEECE6; overflow: hidden; display: block">
-<span style="display: block; height: 6px; border-radius: 3px; background: #FF5B2E; width: {{r.fillPct}}"></span>
-</span>
-</span>
-</sc-if>
-</div>
 </button>
 </sc-for>
 </div>
@@ -116,28 +80,21 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{safeZone}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Balades depuis chez toi</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Pas de plan ? Une balade</h2>
 <span style="font-size: 12px; font-weight: 700; color: #5E5E66">Départ de ta porte</span>
 </div>
-<sc-for list="{{loops}}" as="l" hint-placeholder-count="2">
-<div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; gap: 14px; align-items: center">
-<div style="position: relative; width: 74px; height: 74px; border-radius: 18px; background: #E9E6DE; flex-shrink: 0; overflow: hidden">
-<svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true"><path d="{{l.path}}" fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"></path><circle cx="37" cy="37" r="6" fill="#FF5B2E" stroke="#FFFFFF" stroke-width="2"></circle></svg>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0">
-<span style="font-size: 15px; font-weight: 700; line-height: 1.2">{{l.title}}</span>
-<span style="font-size: 13px; color: #2B2B31">{{l.km}} · {{l.dur}} · boucle</span>
-<span style="align-self: flex-start; display: flex; align-items: center; gap: 4px; background: #DDF2D8; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 800">
-<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
-<span>{{l.tag}}</span>
-</span>
-</div>
-<button aria-label="Lancer la balade {{l.title}}" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #16161A; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{walks}}" as="w" hint-placeholder-count="4">
+<button onClick="{{w.open}}" aria-label="Balade de {{w.dur}} : {{w.title}}" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 22px; border: none; background: {{w.bg}}; text-align: left; color: #16161A; cursor: pointer">
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.6px">{{w.dur}}</span><span style="font-size: 11px; font-weight: 800; background: #FFFFFF; color: #16161A; border-radius: 999px; padding: 3px 8px">{{w.km}}</span></span>
+<svg width="100%" height="58" viewBox="0 0 150 58" preserveAspectRatio="none" aria-hidden="true"><path d="{{w.path}}" fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"></path><circle cx="18" cy="44" r="6" fill="#FF5B2E" stroke="#FFFFFF" stroke-width="2.5"></circle></svg>
+<span style="font-size: 14px; font-weight: 800; line-height: 1.2">{{w.title}}</span>
+<span style="font-size: 12px; line-height: 1.35; color: #2B2B31; font-style: italic">« {{w.quip}} »</span>
+<span style="font-size: 11px; font-weight: 700; color: #5E5E66">Boucle · {{w.checks}} étapes</span>
 </button>
-</div>
 </sc-for>
-<span style="font-size: 12px; color: #5E5E66; line-height: 1.4">Proposées seulement quand un itinéraire agréable et sûr existe autour de chez toi : rues éclairées, passantes, sans zone signalée.</span>
+</div>
+<span style="font-size: 12px; color: #5E5E66; line-height: 1.4">Proposées seulement quand un itinéraire agréable et sûr existe : rues éclairées, passantes, sans zone signalée.</span>
 </div>
 </sc-if>
 
@@ -459,14 +416,65 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 <!--SHARED-DETAIL-END-->
 
+<sc-if value="{{walkOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 15">
+<div class="ns" role="dialog" aria-label="Balade de {{wk.dur}}" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 14px; max-height: 800px; overflow-y: auto; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 800; color: #D9431A; text-transform: uppercase; letter-spacing: 0.06em">Balade de {{wk.dur}} · {{wk.km}}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.5px; line-height: 1.1">{{wk.title}}</h2><span style="font-size: 14px; font-style: italic; color: #2B2B31">« {{wk.quip}} »</span></div>
+<button onClick="{{closeWalk}}" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="position: relative; height: 170px; border-radius: 20px; background: #E9E6DE; overflow: hidden" role="img" aria-label="Carte de la boucle et de ses points de passage">
+<div style="position: absolute; left: 20px; top: 16px; width: 90px; height: 50px; border-radius: 12px; background: #F6F5F1"></div>
+<div style="position: absolute; right: 20px; top: 24px; width: 100px; height: 80px; border-radius: 14px; background: #DDF2D8"></div>
+<div style="position: absolute; left: -20px; top: 104px; width: 420px; height: 22px; background: #BCD7EA; transform: rotate(-6deg)"></div>
+<svg width="100%" height="170" viewBox="0 0 350 170" preserveAspectRatio="none" style="position: absolute; inset: 0" aria-hidden="true"><path d="{{wk.big}}" fill="none" stroke="#16161A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"></path></svg>
+<sc-for list="{{wk.cps}}" as="cp" hint-placeholder-count="4"><span style="{{cp.style}}">{{cp.n}}</span></sc-for>
+<span style="position: absolute; left: 10px; bottom: 10px; background: #FFFFFF; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700">Départ et arrivée : ta porte</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600">Durée</span><span style="font-size: 15px; font-weight: 800">{{wk.dur}}</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E5E66; font-weight: 600">Distance</span><span style="font-size: 15px; font-weight: 800">{{wk.km}}</span></div>
+<div style="background: #DDF2D8; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #16161A; font-weight: 600">Pas</span><span style="font-size: 15px; font-weight: 800">≈ {{wk.steps}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<b style="font-size: 15px">Sur ton chemin</b>
+<sc-for list="{{wk.stops}}" as="sp" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FF5B2E; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{sp.n}}</span><span style="font-size: 14px">{{sp.t}}</span></div>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<b style="font-size: 14px">Juste pour le plaisir</b>
+<span style="font-size: 13px; line-height: 1.45; color: #2B2B31">Les balades ne rapportent pas de points : c'est cadeau, pour toi. Tes kilomètres s'ajoutent quand même à ton profil, et une anecdote s'affiche à chaque étape.</span>
+</div>
+<button onClick="{{closeWalk}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700; flex-shrink: 0; cursor: pointer">On y va, lance la balade guidée</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{locOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 15">
+<div role="dialog" aria-label="D'où pars-tu ?" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">D'où tu pars ?</h2>
+<button onClick="{{closeLoc}}" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<label for="loc-q" style="display: flex; align-items: center; gap: 8px; height: 48px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #E4E2DB; padding: 0 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"></path></svg><input id="loc-q" type="search" placeholder="Une adresse, un métro, un lieu…" style="border: none; outline: none; background: transparent; font-size: 15px; flex-grow: 1; min-width: 0"></label>
+<sc-for list="{{locOpts}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}"><span style="width: 38px; height: 38px; border-radius: 12px; background: {{o.ib}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{o.ic}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">{{o.label}}</span><span style="font-size: 12px; color: #5E5E66">{{o.sub}}</span></span></button>
+</sc-for>
+<span style="font-size: 12px; color: #5E5E66; line-height: 1.4">Ta position sert seulement à calculer les distances. Elle n'est jamais montrée aux autres membres.</span>
+</div>
+</div>
+</sc-if>
+
 <nav aria-label="Navigation principale" style="display: flex; justify-content: space-around; align-items: center; height: 84px; padding-bottom: 18px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #E4E2DB">
 <a href="Accueil.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M15.5 8.5l-2 5-5 2 2-5z"></path></svg>
 <span>Sorties</span>
 </a>
 <a href="Quartier.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #16161A; font-size: 11px; font-weight: 700; min-width: 60px; padding-top: 8px">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="#FFD9CC" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
-<span>Autour</span>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="#FFD9CC" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>
+<span>Maintenant</span>
 </a>
 <a href="Binome.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5E5E66; font-size: 11px; font-weight: 600; min-width: 60px; padding-top: 8px">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5 M17 4a3.5 3.5 0 0 1 0 7 M22 20c-.5-2.5-2-4-4-4.6"></path></svg>
@@ -488,7 +496,7 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { ring: 1, booking: null, step: 1, qty: 1, dIdx: 0, open: null, tab: 'pour', wx: 'pluie', cat: 'Tout', going: {}, sheet: false, size: 1, guests: {}, rv: {}, period: 'weekend', day: null };
+    this.state = { win: 'h2', loc: 'home', locOpen: false, walk: null, qf: {}, qcat: 'Tout', ring: 1, booking: null, step: 1, qty: 1, dIdx: 0, open: null, tab: 'pour', wx: 'pluie', cat: 'Tout', going: {}, sheet: false, size: 1, guests: {}, rv: {}, period: 'weekend', day: null };
   }
   renderVals() {
     var self = this;
@@ -756,7 +764,18 @@ class Component extends DCLogic {
     var RINGS = { 1: { min: 0, max: 1000, l: '1 km', hint: 'À moins de 1 km', sub: 'À pied, en moins de 15 min' }, 3: { min: 1000, max: 3000, l: '3 km', hint: 'Entre 1 et 3 km', sub: 'À pied ou en vélo, 15 à 40 min' }, 5: { min: 3000, max: 6500, l: '5 km et +', hint: 'Entre 3 et 5 km, et un peu plus loin', sub: 'En métro ou en vélo, 15 à 30 min' } };
     var ring = RINGS[this.state.ring];
     var r = ring.max;
-    var near = all.filter(function (x) { return x.dist > ring.min && x.dist <= ring.max; }).sort(function (a, b) { return a.dist - b.dist; });
+    var QF = st.qf || {};
+    var baseOf = function (x) { return data.filter(function (d) { return d.id === (REF[x.id] || x.id); })[0] || {}; };
+    var REF = { 41: 27, 42: 28, 43: 25, 44: 20, 45: 22 };
+    var qOk = function (x) {
+      var bid = REF[x.id] || x.id; var e = EXTRA[bid] || {}; var b = baseOf(x);
+      if (QF.ev && !(TYPE[bid] === 'p' || b.future)) { return false; }
+      if (QF.free && num(x.price) !== 0) { return false; }
+      if (QF.promo && !e.promo) { return false; }
+      if (st.qcat !== 'Tout' && x.cat !== st.qcat) { return false; }
+      return true;
+    };
+    var near = all.filter(function (x) { return x.dist > ring.min && x.dist <= ring.max && qOk(x); }).sort(function (a, b) { return a.dist - b.dist; });
     var pinBase = 'position: absolute; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; border: 3px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 3px 8px rgba(22,22,26,0.25); background: #FF5B2E; color: #16161A; ';
     var pins = near.map(function (x, i) {
       var rad = x.a * Math.PI / 180;
@@ -765,7 +784,6 @@ class Component extends DCLogic {
       var top = Math.round(125 - Math.sin(rad) * d - 14);
       return { n: i + 1, style: pinBase + 'left: ' + left + 'px; top: ' + top + 'px' };
     });
-    var REF = { 41: 27, 42: 28, 43: 25, 44: 20, 45: 22 };
     var full = function (x) {
       var base = data.filter(function (d) { return d.id === (REF[x.id] || x.id); })[0] || {};
       return Object.assign({}, base, { id: base.id || x.id, title: x.title, desc: x.desc, dist: x.dist, when: x.when, img: x.img, dur: x.dur, limited: x.limited, left: x.left, price: REF[x.id] ? x.price : (base.price || x.price) });
@@ -786,10 +804,51 @@ class Component extends DCLogic {
     });
     var rl = ring.hint;
     var innerPx = Math.round(ring.min / ring.max * 184);
-    var loops = [
-      { title: 'Canal et ruelles pavées', km: '3,2 km', dur: '45 min', tag: 'Sûr et éclairé', path: 'M37 37 C 20 30, 14 14, 30 10 S 62 12, 60 30 S 54 62, 37 37' },
-      { title: 'La boucle des squares', km: '2 km', dur: '30 min', tag: 'Calme, idéal en journée', path: 'M37 37 C 50 20, 66 30, 62 48 S 34 66, 22 54 S 20 36, 37 37' }
+    var LMD = { 21: [20, 'Gratuit', 'Gratuit', 'Entrée libre'], 7: [35, '12 €', '6 €', '4 places'], 5: [50, '10 €', '5 €', '3 places'], 1: [70, '5 €', '3 €', '2 places'], 9: [90, 'Gratuit', 'Gratuit', '5 places'], 3: [110, '28 €', '16,80 €', '2 places'], 19: [140, '6 €', '3 €', '6 places'], 6: [160, '7 €', '4 €', '8 places'], 29: [190, 'Gratuit', 'Gratuit', 'Sans réservation'], 17: [230, '14 €', '9,80 €', '3 places'] };
+    var WIN = { h1: 60, h2: 120, soir: 300 };
+    var fmtIn = function (m) { return m < 60 ? 'Commence dans ' + m + ' min' : 'Commence dans ' + Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60 < 10 ? '0' : '') + (m % 60) : ''); };
+    var lmAll = all.filter(function (x) { return LMD[x.id] && Math.round(x.dist / 80) <= 16 && qOk(x); }).sort(function (a, b) { return LMD[a.id][0] - LMD[b.id][0]; });
+    var lmList = lmAll.filter(function (x) { return LMD[x.id][0] <= WIN[st.win]; }).map(function (x) {
+      var L = LMD[x.id]; var was = num(L[1]), now = num(L[2]);
+      var off = was && now < was ? '-' + Math.round((1 - now / was) * 100) + ' %' : '';
+      return { title: x.title, img: x.img, walk: Math.max(3, Math.round(x.dist / 80)), places: L[3], was: L[1], now: L[2], off: off, hasOff: !!off,
+        start: fmtIn(L[0]), aria: x.title + ', ' + fmtIn(L[0]),
+        startStyle: 'align-self: flex-start; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 9px; ' + (L[0] <= 45 ? 'background: #FF5B2E; color: #16161A' : 'background: #FFE3D9; color: #8A2A0E'),
+        open: function () { self.setState({ open: x.id }); } };
+    });
+    var windows = [['h1', 'Dans l’heure'], ['h2', 'Dans 2 h'], ['soir', 'Ce soir']].map(function (w) {
+      var on = st.win === w[0];
+      return { label: w[1], pick: function () { self.setState({ win: w[0] }); }, style: 'height: 40px; border-radius: 12px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #16161A; box-shadow: 0 1px 3px rgba(22,22,26,0.12)' : 'background: transparent; color: #2B2B31') };
+    });
+    var WALKS = [
+      { dur: '30 min', km: '2 km', pts: 15, checks: 3, steps: '2 500', bg: '#DDF2D8', title: 'Le tour du pâté de maisons, version deluxe', quip: 'Juste de quoi digérer le déj.', path: 'M18 44 C 30 10, 70 8, 80 28 S 60 56, 18 44', stops: ['Square Maurice-Gardette', 'Rue Oberkampf et ses façades', 'Boulangerie du coin, pour la pause'] },
+      { dur: '1 h', km: '4,5 km', pts: 30, checks: 4, steps: '5 500', bg: '#D9E4FF', title: 'Canal Saint-Martin et ses écluses', quip: 'Le classique, zéro prise de tête.', path: 'M18 44 C 30 8, 90 4, 120 20 S 110 56, 18 44', stops: ['Passerelles du canal', 'Écluse des Récollets', 'Jardin Villemin', 'Retour par la rue de Lancry'] },
+      { dur: '2 h', km: '8,5 km', pts: 60, checks: 6, steps: '11 000', bg: '#FFE3D9', title: 'Belleville, Buttes-Chaumont et le canal', quip: 'Là, on ne parle plus de balade, champion.', path: 'M18 44 C 20 4, 80 2, 140 14 S 130 56, 70 52 S 30 50, 18 44', stops: ['Belvédère de Belleville', 'Rue Dénoyez et ses graffs', 'Temple de la Sibylle', 'Bassin de la Villette', 'Écluses du canal'] },
+      { dur: '3 h', km: '12 km', pts: 90, checks: 8, steps: '16 000', bg: '#E8DDFF', title: 'Grande boucle : Marais, Seine et Bastille', quip: 'Mode explorateur : baskets et goûter obligatoires.', path: 'M18 44 C 10 2, 70 0, 100 10 S 150 30, 130 50 S 70 58, 50 50 S 20 54, 18 44', stops: ['Place des Vosges', 'Île Saint-Louis', 'Quais de Seine', 'Jardin des Plantes', 'Coulée verte', 'Marché d’Aligre'] }
     ];
+    var walks = WALKS.map(function (w, i) { return Object.assign({}, w, { open: function () { self.setState({ walk: i }); } }); });
+    var wsel = WALKS[st.walk == null ? 0 : st.walk];
+    var CPOS = [[44, 30], [120, 18], [200, 26], [272, 48], [296, 104], [230, 136], [140, 140], [70, 120]];
+    var wk = Object.assign({}, wsel, {
+      big: 'M30 130 C 20 40, 120 10, 200 20 S 330 60, 300 110 S 200 160, 140 150 S 40 150, 30 130',
+      cps: CPOS.slice(0, wsel.checks).map(function (c, k) { return { n: k + 1, style: 'position: absolute; left: ' + c[0] + 'px; top: ' + c[1] + 'px; width: 22px; height: 22px; border-radius: 50%; background: #FF5B2E; color: #16161A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF' }; }),
+      stops: wsel.stops.map(function (t, k) { return { n: k + 1, t: t }; })
+    });
+    var LOCS = [
+      { id: 'gps', label: 'Ma position actuelle', sub: 'Via le GPS, mise à jour en direct', icon: 'M12 2v3 M12 19v3 M2 12h3 M19 12h3 M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z', short: 'Ma position actuelle' },
+      { id: 'home', label: 'Chez moi', sub: 'Paris 11e · adresse du compte', icon: 'M3 11l9-7 9 7 M5 10v10h14V10', short: 'Chez moi · Paris 11e' },
+      { id: 'work', label: 'Au boulot', sub: 'Paris 2e · ajouté dans tes adresses', icon: 'M4 8h16v12H4z M9 8V5h6v3', short: 'Au boulot · Paris 2e' },
+      { id: 'gare', label: 'Gare de Lyon', sub: 'Récemment utilisé', icon: 'M12 8v4l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', short: 'Gare de Lyon' }
+    ];
+    var curLoc = LOCS.filter(function (l) { return l.id === st.loc; })[0];
+    var chip = function (on, acc) { return 'flex-shrink: 0; height: 36px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; ' + (on ? 'background: ' + (acc || '#16161A') + '; color: ' + (acc ? '#16161A' : '#FFFFFF') + '; border: 1.5px solid ' + (acc || '#16161A') : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB'); };
+    var qChips = [['ev', 'Événements'], ['free', 'Gratuit'], ['promo', 'En promo']].map(function (q) {
+      var on = !!QF[q[0]];
+      return { label: q[1], on: on, style: chip(on, '#FF5B2E'), pick: function () { var n = Object.assign({}, QF); n[q[0]] = !on; self.setState({ qf: n }); } };
+    }).concat(['Tout', 'Sport', 'Musique', 'Culture', 'Créatif', 'Loisir', 'Danse', 'Food'].map(function (c) {
+      var on = st.qcat === c;
+      return { label: c === 'Tout' ? 'Toutes catégories' : c, on: on, style: chip(on), pick: function () { self.setState({ qcat: c }); } };
+    }));
     var selX = all.filter(function (x) { return x.id === self.state.open; })[0];
     return {
       favOn: !!(st.fav || {})[(selX ? selX.id : 0)],
@@ -802,11 +861,12 @@ class Component extends DCLogic {
       closeShare: function () { self.setState({ share: false, copied: false }); },
       shareOpts: [['Lien', 'Copier', '#16161A', '#FFFFFF'], ['W', 'WhatsApp', '#3FB58A', '#FFFFFF'], ['Sms', 'Messages', '#4AA3DF', '#FFFFFF'], ['v.', 'Un ami Vamo', '#FF5B2E', '#16161A']].map(function (o) { return { short: o[0], label: o[1], ico: 'width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; background: ' + o[2] + '; color: ' + o[3], pick: function () { self.setState({ copied: true }); } }; }),
       bk: bk, hasDetail: !!selX, d: selX ? enrich(full(selX)) : enrich(full(all[0])), close: function () { self.setState({ open: null }); }, openReview: function () {},
-      ranges: ranges, pins: pins, items: items, count: near.length, rangeLabel: rl, ringSub: ring.sub, hasInner: ring.min > 0, innerStyle: 'position: absolute; left: ' + (175 - innerPx / 2) + 'px; top: ' + (125 - innerPx / 2) + 'px; width: ' + innerPx + 'px; height: ' + innerPx + 'px; border-radius: 50%; border: 2px dashed #16161A; box-sizing: border-box; background: #E9E6DE; opacity: 0.85', loops: loops, safeZone: this.props.safeZone ?? true };
+      ranges: ranges, pins: pins, items: items, count: near.length, rangeLabel: rl, ringSub: ring.sub, qChips: qChips, windows: windows, lm: lmList, noLm: lmList.length === 0, lmCount: lmList.length, lmHead: (lmList.length > 1 ? 'sorties démarrent ' : 'sortie démarre ') + ({ h1: 'dans l’heure', h2: 'dans les 2 h', soir: 'ce soir' })[st.win] + ' près de toi', noItems: near.length === 0, countLabel: near.length + (near.length > 1 ? ' sorties' : ' sortie') + ' · ' + rl.toLowerCase(), walks: walks, wk: wk, walkOpen: st.walk != null, closeWalk: function () { self.setState({ walk: null }); }, locLabel: curLoc.short, locOpen: !!st.locOpen, openLoc: function () { self.setState({ locOpen: true }); }, closeLoc: function () { self.setState({ locOpen: false }); }, locOpts: LOCS.map(function (l) { var on = l.id === st.loc; return { label: l.label, sub: l.sub, icon: l.icon, on: on, ib: on ? '#16161A' : '#F6F5F1', ic: on ? '#FF5B2E' : '#16161A', style: 'display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 18px; background: #FFFFFF; text-align: left; cursor: pointer; border: 2px solid ' + (on ? '#16161A' : 'transparent'), pick: function () { self.setState({ loc: l.id, locOpen: false }); } }; }), hasInner: ring.min > 0, innerStyle: 'position: absolute; left: ' + (175 - innerPx / 2) + 'px; top: ' + (125 - innerPx / 2) + 'px; width: ' + innerPx + 'px; height: ' + innerPx + 'px; border-radius: 50%; border: 2px dashed #16161A; box-sizing: border-box; background: #E9E6DE; opacity: 0.85', safeZone: this.props.safeZone ?? true };
   }
 }
 </script>
 <script src="dc.js"></script>
 <script src="frame.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>

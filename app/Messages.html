@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Vamo — Messages</title>
+<meta name="theme-color" content="#F6F5F1">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vamo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
+a{color:#16161A}
+button{font-family:inherit;cursor:pointer}
+.ns > *{flex-shrink:0}
+.hs::-webkit-scrollbar{display:none}
+</style>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="frame.css">
+</head>
+<body data-screen="Messages">
+<div class="stage">
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+</div>
+<button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
+<template id="dc-tpl">
+
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 52px 20px 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Notifications.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="font-size: 12px; font-weight: 700; color: #5E5E66; background: #FFFFFF; border-radius: 999px; padding: 7px 11px">Seulement tes sorties Ensemble</span>
+</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px">Messages</h1>
+</div>
+<div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 4px 20px 30px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 20px; background: #16161A; color: #FFFFFF">
+<span style="width: 36px; height: 36px; border-radius: 12px; background: #FF5B2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></svg></span>
+<span style="font-size: 13px; line-height: 1.45"><b>Une conversation par sortie, juste ce qu'il faut.</b><br>Elle s'ouvre 48 h avant et se ferme 24 h après. Pas de discussion privée en dehors d'une sortie : Vamo n'est pas une appli de rencontre.</span>
+</div>
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="3">
+<span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #5E5E66; margin-top: 4px">{{sec.label}}</span>
+<sc-for list="{{sec.items}}" as="c" hint-placeholder-count="2">
+<button onClick="{{c.open}}" aria-label="{{c.aria}}" style="{{c.style}}">
+<span style="position: relative; width: 54px; height: 54px; flex-shrink: 0"><img src="{{c.img}}" alt="" style="width: 54px; height: 54px; border-radius: 16px; object-fit: cover"><sc-if value="{{c.unread}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; border-radius: 999px; background: #FF5B2E; border: 2px solid #F6F5F1; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{c.unread}}</span></sc-if></span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.title}}</span><span style="font-size: 12px; color: #5E5E66; flex-shrink: 0">{{c.time}}</span></span>
+<span style="font-size: 13px; color: #2B2B31; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.last}}</span>
+<span style="{{c.tagStyle}}">{{c.tag}}</span>
+</span>
+</button>
+</sc-for>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isChat}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 50px 16px 10px; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-bottom: 1px solid #E4E2DB">
+<button onClick="{{back}}" aria-label="Retour aux conversations" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #F6F5F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<img src="{{chat.img}}" alt="" style="width: 40px; height: 40px; border-radius: 12px; object-fit: cover; flex-shrink: 0">
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{chat.title}}</span><span style="font-size: 12px; color: #5E5E66">{{chat.sub}}</span></span>
+<button onClick="{{openMenu}}" aria-label="Signaler ou bloquer" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #F6F5F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M12 8v4 M12 15.5h.01"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: {{chat.barBg}}; font-size: 12px; font-weight: 700; color: {{chat.barInk}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></svg>
+<span>{{chat.window}}</span>
+</div>
+<div style="margin: 8px 12px 0; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #FFD9C9; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+<span style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; color: #C2410C"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FF5B2E" aria-hidden="true"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"></path></svg>Épinglé · on veille sur toi</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{toggleGuard}}" aria-pressed="{{guardOn}}" style="{{guardStyle}}">{{guardLabel}}</button>
+<button onClick="{{home}}" aria-pressed="{{homeOn}}" style="{{homeStyle}}">{{homeLabel}}</button>
+</div>
+<span style="font-size: 11px; line-height: 1.4; color: #5E5E66">{{guardHint}}</span>
+</div>
+<div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="align-self: center; max-width: 320px; border-radius: 18px; background: #FFFFFF; border: 1.5px solid #E4E2DB; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.45; color: #2B2B31">
+<b style="font-size: 13px; color: #16161A">Les règles du groupe</b>
+<span>🔒 Ne partage pas ton numéro, ton adresse ou tes réseaux : tout se passe ici.</span>
+<span>📍 Rendez-vous toujours dans le lieu de la sortie, jamais chez quelqu'un.</span>
+<span>🚩 Un message bizarre ? Signale-le : l'équipe répond en moins d'1 h.</span>
+</div>
+<sc-for list="{{chat.msgs}}" as="m" hint-placeholder-count="5">
+<div style="{{m.wrap}}">
+<sc-if value="{{m.showWho}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 700; color: #5E5E66; padding: 0 4px">{{m.who}}</span></sc-if>
+<span style="{{m.bubble}}">{{m.text}}</span>
+</div>
+</sc-for>
+<sc-if value="{{isClosed}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: center; text-align: center; font-size: 12px; color: #5E5E66; padding: 8px 20px; line-height: 1.45">Conversation fermée 24 h après la sortie. Tu peux encore signaler un message pendant 7 jours.</div>
+</sc-if>
+</div>
+<sc-if value="{{phoneWarn}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="margin: 0 12px 8px; padding: 12px 14px; border-radius: 16px; background: #FFF1CC; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: #3A2A00">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 9v4 M12 17h.01 M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<span><b>Ça ressemble à un numéro ou un contact.</b> Pour ta sécurité, on te conseille de rester sur Vamo jusqu'à la sortie. Tu peux quand même envoyer si tu fais confiance.</span>
+</div>
+</sc-if>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="hs" style="display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 8px; scrollbar-width: none">
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="4"><button onClick="{{q.send}}" style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #E4E2DB; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #16161A">{{q.label}}</button></sc-for>
+</div>
+<div style="padding: 8px 12px 28px; display: flex; gap: 8px; align-items: center; background: #FFFFFF; border-top: 1px solid #E4E2DB">
+<input aria-label="Ton message" value="{{draft}}" onInput="{{type}}" placeholder="Écris au groupe…" style="flex-grow: 1; min-width: 0; height: 46px; border-radius: 16px; border: 1.5px solid #E4E2DB; background: #F6F5F1; padding: 0 14px; font-size: 15px; font-family: inherit; color: #16161A">
+<button onClick="{{send}}" aria-label="Envoyer" style="width: 46px; height: 46px; border-radius: 14px; border: none; background: #16161A; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{isClosed}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px 30px; background: #FFFFFF; border-top: 1px solid #E4E2DB; display: flex; flex-direction: column; gap: 8px">
+<a href="Apres.html" style="display: flex; justify-content: center; align-items: center; height: 50px; border-radius: 16px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Donner mon avis sur la sortie</a>
+</div>
+</sc-if>
+
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeMenu}}" style="position: absolute; inset: 0; background: rgba(22,22,26,0.45); z-index: 20"></div>
+<div role="dialog" aria-label="Sécurité" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 30px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Un souci ?</h2>
+<button onClick="{{closeMenu}}" style="height: 52px; border-radius: 16px; border: none; background: #FFFFFF; font-size: 15px; font-weight: 700; text-align: left; padding: 0 16px">Signaler un message ou une personne</button>
+<button onClick="{{closeMenu}}" style="height: 52px; border-radius: 16px; border: none; background: #FFFFFF; font-size: 15px; font-weight: 700; text-align: left; padding: 0 16px">Bloquer quelqu'un (il ne te verra plus)</button>
+<button onClick="{{closeMenu}}" style="height: 52px; border-radius: 16px; border: none; background: #FFFFFF; font-size: 15px; font-weight: 700; text-align: left; padding: 0 16px">Quitter la sortie et la conversation</button>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: #FFD9CC; font-size: 13px; line-height: 1.4"><b style="font-size: 15px">112</b><span>Danger immédiat ? Appelle d'abord les secours, puis préviens-nous.</span></div>
+</div>
+</sc-if>
+</sc-if>
+
+</div>
+</template>
+<script type="text/x-dc" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null, draft: '', menu: false, extra: {} };
+  }
+  renderVals() {
+    var self = this, st = this.state, B = 'img/';
+    var CONV = [
+      { id: 'jazz', night: true, state: 'open', title: 'Jam jazz en cave voûtée', img: B + 'b7bf7d00b71048b2929e52dce0993c02', when: 'Ce soir 22h', closes: 'Ouverte · se ferme demain à 23h59', unread: 2, people: 'Toi, Amel_Groove, Rom_DeNuit, Lina75',
+        msgs: [['Amel_Groove', 'Hello tout le monde ! Trop contente que le groupe soit complet 🎷'], ['Rom_DeNuit', 'Pareil ! Je serai là vers 21h50 devant l’entrée de la cave.'], ['me', 'Top, moi aussi. Je mets un pull orange pour qu’on se repère 😄'], ['Lina75', 'Parfait, je vous rejoins direct en bas !'], ['Amel_Groove', 'On garde une table près de la scène ?']] },
+      { id: 'basket', state: 'open', title: 'Basket 3x3 au playground couvert', img: B + 'd6cbaa970a6766fb18cb0f4653f765a7', when: 'Sam. 14h', closes: 'Ouverte · se ferme dimanche à 16h', unread: 0, people: 'Toi, Karim_Pixel, Mae_Sunset',
+        msgs: [['Karim_Pixel', 'Qui ramène un ballon ? J’en ai un mais il est un peu dégonflé 😅'], ['me', 'Je prends le mien, pas de souci !']] },
+      { id: 'ceramique', state: 'soon', title: 'Atelier céramique en duo', img: B + 'f986b587676c3692ac938289fdf3c9e0', when: 'Mer. 19h', closes: 'S’ouvre lundi à 19h, 48 h avant', unread: 0, people: 'Toi et 1 membre', msgs: [] },
+      { id: 'swing', state: 'closed', title: 'Initiation danse swing', img: B + '38b603699dc6d5ab7331dc8a3c86d613', when: 'Sam. 8 nov.', closes: 'Fermée depuis le 9 nov.', unread: 0, people: 'Toi, Noé_Lune, Bast_Groove',
+        msgs: [['Noé_Lune', 'Merci pour cette soirée, c’était trop bien !'], ['me', 'Grave, à refaire 💃']] }
+    ];
+    var cur = CONV.filter(function (c) { return c.id === st.open; })[0];
+    var item = function (c) {
+      var tag = c.state === 'open' ? 'Ouverte · ' + c.when : (c.state === 'soon' ? 'Bientôt · ' + c.closes : 'Fermée · souvenir');
+      return { title: c.title, img: c.img, time: c.when, unread: c.unread, aria: 'Conversation : ' + c.title,
+        last: c.msgs.length ? (c.msgs[c.msgs.length - 1][0] === 'me' ? 'Toi : ' : c.msgs[c.msgs.length - 1][0] + ' : ') + c.msgs[c.msgs.length - 1][1] : 'Tu pourras écrire au groupe 48 h avant la sortie.',
+        tag: tag,
+        tagStyle: 'align-self: flex-start; margin-top: 2px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 8px; ' + (c.state === 'open' ? 'background: #DDF2D8; color: #1F5B3A' : (c.state === 'soon' ? 'background: #FFF1CC; color: #6B4E00' : 'background: #EEECE6; color: #5E5E66')),
+        style: 'display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 20px; border: none; background: #FFFFFF; color: #16161A; width: 100%; box-sizing: border-box' + (c.state === 'soon' ? '; opacity: 0.75' : ''),
+        open: function () { if (c.state !== 'soon') { self.setState({ open: c.id, draft: '' }); } } };
+    };
+    var sections = [
+      { label: 'Ouvertes', items: CONV.filter(function (c) { return c.state === 'open'; }).map(item) },
+      { label: 'Bientôt', items: CONV.filter(function (c) { return c.state === 'soon'; }).map(item) },
+      { label: 'Fermées', items: CONV.filter(function (c) { return c.state === 'closed'; }).map(item) }
+    ];
+    var phoneRe = /(\+?\d[\d .-]{7,}\d)|(@[a-z0-9_.]{3,})|(snap|insta|whatsapp|telegram)/i;
+    var all = cur ? cur.msgs.concat(st.extra[cur.id] || []) : [];
+    var msgs = all.map(function (m, k) {
+      var me = m[0] === 'me';
+      var showWho = !me && (k === 0 || all[k - 1][0] !== m[0]);
+      return { who: m[0], text: m[1], showWho: showWho,
+        wrap: 'display: flex; flex-direction: column; gap: 3px; max-width: 80%; ' + (me ? 'align-self: flex-end; align-items: flex-end' : 'align-self: flex-start'),
+        bubble: 'padding: 10px 13px; font-size: 14px; line-height: 1.4; border-radius: 18px; ' + (me ? 'background: #16161A; color: #FFFFFF; border-bottom-right-radius: 6px' : 'background: #FFFFFF; color: #16161A; border-bottom-left-radius: 6px') };
+    });
+    var push = function (txt) { if (!txt.trim() || !cur) { return; } var ex = Object.assign({}, st.extra); ex[cur.id] = (ex[cur.id] || []).concat([['me', txt]]); self.setState({ extra: ex, draft: '' }); };
+    return {
+      isList: !cur, isChat: !!cur, sections: sections,
+      isOpen: !!cur && cur.state === 'open', isClosed: !!cur && cur.state === 'closed',
+      chat: cur ? { night: !!cur.night, title: cur.title, img: cur.img, sub: cur.people, window: cur.closes, msgs: msgs, barBg: cur.state === 'open' ? '#DDF2D8' : '#EEECE6', barInk: cur.state === 'open' ? '#1F5B3A' : '#5E5E66' } : { night: false, title: '', img: '', sub: '', window: '', msgs: [], barBg: '#EEECE6', barInk: '#5E5E66' },
+      back: function () { self.setState({ open: null, menu: false }); },
+      draft: st.draft,
+      type: function (e) { self.setState({ draft: e.target.value }); },
+      phoneWarn: phoneRe.test(st.draft || ''),
+      send: function () { push(st.draft); },
+      quick: ['Je suis arrivé !', 'J’ai 5 min de retard', 'On se retrouve devant l’entrée ?', 'Je vous repère comment ?'].map(function (q) { return { label: q, send: function () { push(q); } }; }),
+      guardOn: !!st.guard, homeOn: !!st.home,
+      guardLabel: st.guard ? '✓ Léa est prévenue' : 'Prévenir un proche',
+      homeLabel: st.home ? '✓ Bien rentré' : 'Je suis bien rentré',
+      guardStyle: 'height: 40px; border-radius: 12px; border: none; font-size: 13px; font-weight: 800; cursor: pointer; ' + (st.guard ? 'background: #3FB58A; color: #0E2A1F' : 'background: #F6F5F1; color: #16161A'),
+      homeStyle: 'height: 40px; border-radius: 12px; border: none; font-size: 13px; font-weight: 800; cursor: pointer; ' + (st.home ? 'background: #3FB58A; color: #0E2A1F' : 'background: #FF5B2E; color: #16161A'),
+      guardHint: st.guard ? (st.home ? 'Léa a reçu ton message : tu es bien rentré. À la prochaine !' : 'Léa reçoit ton lieu de sortie et une alerte si tu ne confirmes pas ton retour dans les 3 h après la fin.') : 'Un proche (hors Vamo) reçoit le lieu et l’heure, puis ton « bien rentré ». Rien n’est partagé avec le groupe.',
+      toggleGuard: function () { self.setState({ guard: !st.guard }); },
+      home: function () { self.setState({ home: !st.home }); },
+      menu: st.menu, openMenu: function () { self.setState({ menu: true }); }, closeMenu: function () { self.setState({ menu: false }); }
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+<script src="frame.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

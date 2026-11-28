@@ -2,9 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Vamo — Swipe pour personnaliser</title>
 <meta name="theme-color" content="#F6F5F1">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vamo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 a{color:#16161A}a:hover{color:#000}
@@ -32,13 +39,14 @@ button{font-family:inherit;cursor:pointer}
 .vm-bu{animation:vmBU 6.5s ease-in-out infinite}
 .vm-touch{animation:vmTouch 6.5s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.vm-card,.vm-l,.vm-r,.vm-u,.vm-bl,.vm-br,.vm-bu,.vm-touch{animation:none}}
+.ns > *{flex-shrink:0}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Main">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Autour</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
@@ -72,12 +80,21 @@ button{font-family:inherit;cursor:pointer}
 <div style="position: relative; flex-grow: 1; display: flex">
 <div style="position: absolute; left: 14px; right: 14px; top: 14px; bottom: -8px; border-radius: 32px; background: {{next.bg}}; transform: rotate(3deg); opacity: 0.6"></div>
 <div onPointerDown="{{dragDown}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerCancel="{{dragUp}}" style="position: relative; flex-grow: 1; border-radius: 32px; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(22,22,26,0.12); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; transform: {{dragT}}; transition: {{dragTr}}">
-<div style="position: relative; flex-grow: 1; min-height: 300px; background: {{card.bg}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<img src="{{card.img}}" alt="{{card.title}}" draggable="false" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none">
+<div style="position: relative; flex-grow: 1; min-height: 170px; background: {{card.bg}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{card.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{card.img}}" alt="{{card.title}}" draggable="false" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></sc-if>
+<sc-if value="{{card.noImg}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 78% 18%, rgba(255,255,255,0.7) 0 60px, transparent 61px), radial-gradient(circle at 12% 88%, rgba(255,255,255,0.45) 0 90px, transparent 91px), {{card.bg}}; display: flex; align-items: center; justify-content: center"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="{{card.ink}}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="{{card.icon}}"></path></svg></div></sc-if>
 <span style="position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: #FFFFFF; border: 3px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,0.3); pointer-events: none; opacity: {{opL}}" aria-hidden="true"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 10h.01 M15 10h.01 M8.5 15h7"></path></svg></span>
 <span style="position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: #16161A; border: 3px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,0.3); pointer-events: none; opacity: {{opR}}" aria-hidden="true"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 10h.01 M15 10h.01 M8 14c1.2 1.8 2.5 2.5 4 2.5s2.8-.7 4-2.5"></path></svg></span>
 <span style="position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: #FF5B2E; border: 3px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,0.3); pointer-events: none; opacity: {{opU}}" aria-hidden="true"><svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8 9.5c.6-1 1.9-1 2.5 0 M13.5 9.5c.6-1 1.9-1 2.5 0"></path><path d="M7.5 13.5h9a4.5 4.5 0 0 1-9 0z" fill="#16161A"></path></svg></span>
 <span style="position: absolute; left: 16px; top: 16px; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase">{{card.cat}}</span>
+<button onPointerDown="{{stop}}" onClick="{{peek}}" aria-expanded="{{peekOn}}" style="position: absolute; right: 14px; top: 14px; height: 34px; padding: 0 12px; border-radius: 999px; border: none; background: rgba(255,255,255,0.94); color: #16161A; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01"></path></svg>{{peekLabel}}</button>
+<sc-if value="{{peekOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; top: 58px; border-radius: 22px; background: rgba(22,22,26,0.92); color: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 8px; pointer-events: none">
+<span style="font-size: 12px; font-weight: 800; color: #FF8A66; text-transform: uppercase; letter-spacing: 0.06em">C'est quoi, {{card.title}} ?</span>
+<span style="font-size: 15px; line-height: 1.45">{{card.what}}</span>
+<span style="margin-top: auto; font-size: 12px; line-height: 1.4; color: #C9C9CF">Tu ne connais pas ? Pas grave : si tu passes après avoir lu, on le note « à découvrir », pas « pas pour moi ».</span>
+</div>
+</sc-if>
 </div>
 <div style="padding: 22px 20px 76px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -1.2px">{{card.title}}</h1>
@@ -99,27 +116,71 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 
-<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 20px; padding-top: 12px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -1.2px">Ton profil est prêt.</h1>
-<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #2B2B31">Voici ce que Vamo a compris. Tes recommandations partent de là, puis s'affinent à chaque sortie.</p>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-<sc-for list="{{affinity}}" as="a" hint-placeholder-count="5">
+<sc-if value="{{askPrefs}}" hint-placeholder-val="{{ false }}">
+<div class="ns" style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0 -22px; padding: 4px 22px 8px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700">
-<span>{{a.cat}}</span>
-<span style="color: #5E5E66; font-weight: 600">{{a.label}}</span>
+<span style="font-size: 12px; font-weight: 800; color: #D9431A; text-transform: uppercase; letter-spacing: 0.06em">Dernière étape · 20 secondes</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.02; letter-spacing: -1px">Encore 4 petites questions pour viser juste</h1>
+<span style="font-size: 14px; color: #5E5E66">Tout est facultatif, et modifiable dans ton profil.</span>
 </div>
-<div style="height: 10px; border-radius: 5px; background: #EEECE6; overflow: hidden">
-<div style="height: 10px; border-radius: 5px; background: {{a.color}}; width: {{a.pct}}"></div>
-</div>
+<sc-for list="{{pgroups}}" as="g" hint-placeholder-count="4">
+<div role="group" aria-label="{{g.label}}" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 800">{{g.label}}</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
 </div>
 </sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
-<a href="Accueil.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border-radius: 18px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">Voir mes recommandations</a>
-<button onClick="{{restart}}" style="height: 48px; border-radius: 18px; border: 1.5px solid #D7D4CC; background: transparent; font-size: 15px; font-weight: 600; color: #16161A">Refaire le swipe</button>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
+<button onClick="{{prefsDone}}" style="height: 56px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Voir mon profil</button>
+<button onClick="{{prefsDone}}" style="height: 40px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: #5E5E66">Passer</button>
 </div>
+</sc-if>
+
+<sc-if value="{{showResults}}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0 -22px; padding: 4px 22px 8px; display: flex; flex-direction: column; gap: 14px">
+<div style="border-radius: 28px; background: #16161A; color: #FFFFFF; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 22px solid rgba(255,91,46,0.22); box-sizing: border-box"></span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #C9C9CF">Ton profil de sortie</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #FF5B2E">{{profName}}</span>
+<span style="font-size: 15px; line-height: 1.4">{{profLine}}</span>
+<div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap">
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FF5B2E; color: #16161A">{{nPassion}} passions</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.12)">{{nLike}} j'aime</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.12)">{{nPass}} pas pour moi</span>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 24px; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 11px; flex-shrink: 0">
+<b style="font-size: 15px">Ton mix d'envies</b>
+<sc-for list="{{affinity}}" as="a" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: {{a.color}}; flex-shrink: 0"></span>
+<span style="width: 68px; font-size: 13px; font-weight: 700; flex-shrink: 0">{{a.cat}}</span>
+<div style="flex-grow: 1; height: 10px; border-radius: 5px; background: #EEECE6; overflow: hidden"><div style="height: 10px; border-radius: 5px; background: {{a.color}}; width: {{a.pct}}"></div></div>
+<span style="width: 58px; text-align: right; font-size: 12px; font-weight: 700; color: #5E5E66; flex-shrink: 0">{{a.label}}</span>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{hasLoves}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+<b style="font-size: 15px">Tes coups de cœur</b>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{loves}}" as="l" hint-placeholder-count="4"><span style="{{l.style}}">{{l.title}}</span></sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 20px; background: #FFE3D9; flex-shrink: 0">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #FF5B2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M15.5 8.5l-2 5-5 2 2-5z"></path></svg></span>
+<span style="font-size: 13px; line-height: 1.4"><b>Et si tu testais {{tryTitle}} ?</b><br>Pas ton univers a priori, mais une sortie Découverte rapporte 3 fois plus de points.</span>
+</div>
+
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5E5E66; text-align: center; flex-shrink: 0">Ton profil n'est pas gravé dans le marbre : il évolue avec tes sorties, comme tes passions.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+<a href="Accueil.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border-radius: 18px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">Voir mes sorties</a>
+<button onClick="{{restart}}" style="height: 44px; border-radius: 16px; border: none; background: transparent; font-size: 15px; font-weight: 700; color: #16161A">Refaire un tirage de 18 cartes</button>
 </div>
 </sc-if>
 
@@ -129,8 +190,8 @@ button{font-family:inherit;cursor:pointer}
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.8px; color: #16161A">vamo<span style="color: #FF5B2E">.</span></span>
 </div>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -1px; color: #16161A">Un geste par carte.<br><span style="color: #D9431A">Vamo apprend tes goûts.</span></h1>
-<div style="position: relative; flex-grow: 1; display: flex; align-items: center; justify-content: center">
-<div class="{{clsCard}}" style="position: relative; width: 300px; height: 400px; border-radius: 32px; overflow: hidden; box-shadow: 0 24px 50px rgba(22,22,26,0.22)">
+<div style="position: relative; flex-grow: 1; min-height: 0; display: flex; align-items: center; justify-content: center">
+<div class="{{clsCard}}" style="position: relative; width: 300px; height: 400px; max-height: 100%; border-radius: 32px; overflow: hidden; box-shadow: 0 24px 50px rgba(22,22,26,0.22)">
 <img src="img/95d22b7731d5da9e862886377ef61282.jpg" alt="Carte d'exemple : escalade" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: linear-gradient(to top, rgba(10,10,12,0.88), rgba(10,10,12,0))"></div>
 <span style="position: absolute; left: 16px; top: 16px; background: rgba(255,255,255,0.95); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; color: #16161A">SPORT</span>
@@ -167,9 +228,18 @@ button{font-family:inherit;cursor:pointer}
 </template>
 <script type="text/x-dc" data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
+  static deal() {
+    var shuffle = function (a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; };
+    var cats = ['Sport', 'Créatif', 'Loisirs', 'Culture', 'Musique', 'Food'];
+    var picks = {};
+    cats.forEach(function (c) { picks[c] = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3); });
+    var deck = [];
+    for (var round = 0; round < 3; round++) { shuffle(cats).forEach(function (c) { deck.push([c, picks[c][round]]); }); }
+    return deck;
+  }
   constructor(props) {
     super(props);
-    this.state = { i: 0, scores: {}, last: null, demo: true };
+    this.state = { i: 0, scores: {}, votes: [], last: null, demo: true, deck: Component.deal() };
   }
   renderVals() {
     var I = {
@@ -190,44 +260,52 @@ class Component extends DCLogic {
       book: 'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-7 M20 5v12h-7',
       pad: 'M6 9h12a4 4 0 0 1 3.8 5.2l-1 3A2 2 0 0 1 17 18l-2.5-2h-5L7 18a2 2 0 0 1-3.8-.8l-1-3A4 4 0 0 1 6 9z M8 11v4 M6 13h4 M15.5 12h0 M17.5 14h0'
     };
-    var C = { Sport: '#D9E4FF', Culture: '#E8DDFF', 'Créatif': '#FFD9CC', Visite: '#DDF2D8', Musique: '#F3D9F0', Loisir: '#FFEBB8', Food: '#FFE2C2', Nature: '#CFEDEA' };
-    var raw = [
-      ['Sport', 'Escalade', 'En salle ou en falaise', I.climb],
-      ['Culture', 'Art contemporain', 'Galeries, expos, vernissages', I.frame],
-      ['Créatif', 'Céramique', 'Modelage, tour de potier', I.palette],
-      ['Visite', 'Street art', 'Balades et fresques', I.city],
-      ['Musique', 'Jazz', 'Concerts, jams, caves', I.music],
-      ['Loisir', 'Jeux de société', 'Bars à jeux, soirées', I.dice],
-      ['Sport', 'Basketball', 'Playgrounds, matchs, tournois', I.ball],
-      ['Food', 'Cuisine', 'Ateliers, dégustations', I.jar],
-      ['Culture', 'Cinéma', 'Ciné-clubs, avant-premières', I.film],
-      ['Nature', 'Randonnée', 'Balades à moins d’1 h de la ville', 'M3 20l5-8 3 4 4-7 6 11z M15 5a1.5 1.5 0 1 0 0 .1'],
-      ['Créatif', 'Sérigraphie', 'Impression, textile, affiches', I.tote],
-      ['Sport', 'Running', 'Clubs et courses en groupe', I.run],
-      ['Loisir', 'Karaoké', 'Entre potes, en cabine', I.mic],
-      ['Nature', 'Jardinage', 'Jardins partagés, ateliers', I.leaf],
-      ['Culture', 'Théâtre', 'Petites salles, impro', I.book],
-      ['Loisir', 'Esport', 'Tournois, bars gaming', I.pad]
-    ];
-    var B = {
-      'Escalade': 'img/95d22b7731d5da9e862886377ef61282.jpg',
-      'Art contemporain': 'img/8aea54261e9d855a4184b34798eec67e.jpg',
-      'Céramique': 'img/f986b587676c3692ac938289fdf3c9e0.jpg',
-      'Street art': 'img/db38caa0f3d9f4b45d08f2680508472d.jpg',
-      'Jazz': 'img/b7bf7d00b71048b2929e52dce0993c02.jpg',
-      'Jeux de société': 'img/0e1f44bc44bbd40475106a5e63c5ea69.jpg',
-      'Basketball': 'img/d6cbaa970a6766fb18cb0f4653f765a7.jpg',
-      'Cuisine': 'img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg',
-      'Cinéma': 'img/fe290b56f82f0d945dcdcd13276b8275.jpg',
-      'Randonnée': 'img/ad6f5594db082b8cc9e252f77445dec7.jpg',
-      'Sérigraphie': 'img/8aede6808a2a43382242098b88d627f1.jpg',
-      'Running': 'img/ae8e8c5dfb62f42e82a758be5c99f2d2.jpg',
-      'Karaoké': 'img/335c569cc615e56e3a9c0faee823ac0b.jpg',
-      'Jardinage': 'img/4a479f73c3325fa90c171dd7e0be1875.jpg',
-      'Théâtre': 'img/3b940c669f71f00e9cf7f09529436471.jpg',
-      'Esport': 'img/0b05ebf851c0715ce0d307ccee8efe22.jpg'
+    I.swim = 'M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5 M14 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4 M5 13l5-5 3 2 3-2';
+    I.racket = 'M14.5 3a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13z M10 14l-6 6 M19 20h.01';
+    I.lotus = 'M12 20c-4 0-8-2-9-6 3 0 6 1 9 6 3-5 6-6 9-6-1 4-5 6-9 6z M12 20c-2-3-3-6-3-9 1 1 2 1.5 3 3 1-1.5 2-2 3-3 0 3-1 6-3 9';
+    I.glove = 'M7 9V6a4 4 0 0 1 8 0v1h1a3 3 0 0 1 3 3v3a6 6 0 0 1-6 6H9a3 3 0 0 1-3-3v-2 M7 9h5a2 2 0 0 1 0 4H8';
+    I.bike = 'M5 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M5 15l4-7h6l4 7 M9 8l3 7h-7 M14 5h3';
+    I.mountain = 'M3 20l6-10 4 6 3-4 5 8z';
+    I.camera = 'M3 7h4l2-3h6l2 3h4v13H3z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z';
+    I.gem = 'M6 3h12l4 6-10 12L2 9z M2 9h20 M9 3l3 18 3-18';
+    I.key = 'M8 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z M11.5 11H21 M18 11v3 M15 11v2';
+    I.bowl = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M10 8h.01 M14 8h.01 M12 11h.01';
+    I.quiz = 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z';
+    I.pool = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z';
+    I.boat = 'M3 16l2 4h14l2-4z M5 16V9h14v7 M12 9V4 M12 4l5 3';
+    I.opera = 'M4 4h16v6a8 8 0 0 1-16 0z M9 9h.01 M15 9h.01 M9 13c1.5 1.5 4.5 1.5 6 0';
+    I.phones = 'M4 15v-3a8 8 0 0 1 16 0v3 M4 15h3v6H4z M17 15h3v6h-3z';
+    I.vinyl = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M12 6.5a5.5 5.5 0 0 0-5.5 5.5';
+    I.guitar = 'M14 10l6-6 M18 2l4 4 M14 10a3 3 0 0 0-4.2 0L5 14.8a3.4 3.4 0 1 0 4.2 4.2l4.8-4.8a3 3 0 0 0 0-4.2z M9 15h.01';
+    I.lights = 'M3 6c4 3 14 3 18 0 M6 7.5v2 M10 8.3v2 M14 8.3v2 M18 7.5v2 M4 21h16 M8 21v-6h8v6';
+    I.wine = 'M8 3h8l-1 7a3 3 0 0 1-6 0z M12 13v7 M8 21h8';
+    I.cake = 'M4 21h16v-8H4z M4 16c2 0 2 1.5 4 1.5s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5 M12 13V9 M12 6v.01';
+    I.truck = 'M2 7h12v10H2z M14 10h4l4 4v3h-8 M6 20a2 2 0 1 0 0-.1 M18 20a2 2 0 1 0 0-.1';
+    I.egg = 'M12 3c4 0 7 6 7 10a7 7 0 0 1-14 0c0-4 3-10 7-10z M12 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6z';
+    I.coffee = 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 10h2a2 2 0 0 1 0 4h-2 M8 3v3 M12 3v3';
+    I.beer = 'M6 7h10v13H6z M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2 M6 7a3 3 0 0 1 5-2 3 3 0 0 1 5 2';
+    I.basket = 'M3 9h18l-2 11H5z M7 9l3-6 M17 9l-3-6';
+    I.globe = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18';
+    I.thread = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M4 9c5 1 11 1 16 0 M4 15c5-1 11-1 16 0 M9 4c2 5 2 11 0 16';
+    I.scissors = 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.5 7.5L20 19 M8.5 16.5L20 5';
+    I.drop = 'M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z';
+    I.statue = 'M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M8 21v-7l-2-3 4-1h4l4 1-2 3v7 M6 21h12';
+    I.dance = 'M13 4a2 2 0 1 0 0-.1 M8 21l3-6-2-3 4-3 3 3 3 1 M11 15l3 2 1 4';
+    var C = { Sport: '#D9E4FF', 'Créatif': '#FFD9CC', Loisirs: '#FFEBB8', Culture: '#E8DDFF', Musique: '#F3D9F0', Food: '#DDF2D8' };
+    var INK = { Sport: '#3E63DD', 'Créatif': '#D9431A', Loisirs: '#B7791F', Culture: '#7B5CE0', Musique: '#B2449E', Food: '#2F8F5B' };
+    var DB = {
+      Sport: [['Escalade', 'En salle ou en falaise', 'climb', '95d22b7731d5da9e862886377ef61282'], ['Basket', 'Playgrounds, matchs et tournois 3x3', 'ball', 'd6cbaa970a6766fb18cb0f4653f765a7'], ['Running', 'Courir en groupe, du parc aux quais', 'run', 'ae8e8c5dfb62f42e82a758be5c99f2d2'], ['Piscine', 'Longueurs, aquagym, plongeon', 'swim', 'c54a318d733284c08fffe655a32391e3'], ['Padel', 'Le sport de raquette qui monte', 'racket', 'b5fd4bd328d39975e691d0d2a67f483c'], ['Vélo', 'Sorties à plusieurs, du canal à la vallée', 'bike', '931fce23eff094f901771f84f3c4d8ec'], ['Trail', 'Courir sur les sentiers', 'mountain', '8001d022484d10afcc031a3e18a87e21'], ['Yoga', 'En studio ou au parc', 'lotus', 'fc57f9a84b17ddb61c4d3a5610ff665e'], ['Boxe', 'Cours découverte, cardio garanti', 'glove', 'ed78b027d60cbe7e10a61e3bff6ed145'], ['Randonnée', 'Grand air à moins d’1 h de la ville', 'mountain', '13f13c5ac5783beedc5ddc3197860f3f']],
+      'Créatif': [['Céramique', 'Modelage et tour de potier', 'palette', 'f986b587676c3692ac938289fdf3c9e0'], ['Tricot', 'Laine, aiguilles et thé chaud', 'thread', '83bbd5a02c4259cd120513d48c5afe95'], ['Sérigraphie', 'Imprime tes t-shirts et affiches', 'tote', '8aede6808a2a43382242098b88d627f1'], ['Upcycling', 'Une 2e vie pour tes vêtements', 'scissors', '371535048058ac11625b80076796217f'], ['Peinture fluide', 'Pouring, encres et grandes toiles', 'drop', '0828231d2324b1de12dec873f2eb0e87'], ['Maroquinerie', 'Fabrique ton porte-cartes en cuir', 'scissors', '462784c6dd0cdeea5a1882e7d728deb9'], ['Jardinage', 'Jardins partagés et ateliers', 'leaf', '91239d4c1dc6bbb28c11ecca561229b0'], ['Photo argentique', 'Balade photo, puis passage au labo', 'camera', 'ac2127ac74a5b57df85879750a642341'], ['Bijoux', 'Crée tes bagues et boucles d’oreilles', 'gem', '846fc31834c3994abb24165342cb49ca'], ['Graffiti', 'Bombes, pochoirs et stickers', 'city', 'cf9e748dd065cd9ca5b63c5366a1e0f1']],
+      Loisirs: [['Jeux de société', 'Bars à jeux et soirées', 'dice', '0e1f44bc44bbd40475106a5e63c5ea69'], ['Esport', 'Tournois et bars gaming', 'pad', '0b05ebf851c0715ce0d307ccee8efe22'], ['Karaoké', 'Entre potes, en cabine', 'mic', '335c569cc615e56e3a9c0faee823ac0b'], ['Escape game', '60 minutes pour sortir', 'key', 'c4144658162c0837929b35215fd6c48d'], ['Bowling', 'Strikes, frites et fous rires', 'bowl', '69a0c76ed1f284b3d03f95a35484d4e3'], ['Soirée salsa', 'Initiation puis piste de danse', 'dance', '38b603699dc6d5ab7331dc8a3c86d613'], ['Ramassage solidaire', 'Nettoyer les berges, ensemble', 'leaf', '954ca658fc3a8bc2d8b323c064e3dce6'], ['Quiz au bar', 'Culture G et bonne ambiance', 'quiz', 'ab2ba66cf578ccc2ad06648e419a2d13'], ['Billard', 'Une partie, deux parties…', 'pool', '24ffb198eb23a27432e340ce2adffe23'], ['Croisière sur la Seine', 'Paris vu depuis l’eau', 'boat', '23053d17b04013683f7aea6eb96d85b5']],
+      Culture: [['Art contemporain', 'Galeries, expos, vernissages', 'frame', '8aea54261e9d855a4184b34798eec67e'], ['Théâtre', 'Petites salles et impro', 'book', '3b940c669f71f00e9cf7f09529436471'], ['Cinéma', 'Ciné-clubs et avant-premières', 'film', '550bc186db60e92a52b6c57fc786f5d8'], ['Paris secret', 'Passages cachés et histoires de rue', 'city', 'db38caa0f3d9f4b45d08f2680508472d'], ['Sculpture', 'Nocturnes et visites guidées', 'statue', '61f07c80215d6e396b65dba65b6e957c'], ['Grands maîtres', 'Les chefs-d’œuvre, sans la foule', 'frame', '1b7dbea74c6fa2f93e9907cb9c518756'], ['Jardins et châteaux', 'Escapades royales', 'roof', '4a479f73c3325fa90c171dd7e0be1875'], ['Stand-up', 'Plateaux d’humour et rires assurés', 'mic', '7b332cea29eba16914efb1669d042351'], ['Opéra', 'Places à petit prix pour les moins de 30 ans', 'opera', '4bb0615dd0354b2238cc38f80b4f9477'], ['Lectures', 'Rencontres d’auteurs en librairie', 'book', '4b23ca65ab9a563ca5826ba056566ee0']],
+      Musique: [['Jazz', 'Caves, jams et concerts', 'music', 'b7bf7d00b71048b2929e52dce0993c02'], ['Concerts live', 'Salles et festivals', 'music', '2c80bd349b873b207c13277a3cd3f080'], ['Hip-hop', 'Battles de break et open floors', 'dance', '2f584781731b586cba6b2a50a8de41a3'], ['Électro', 'DJ sets et clubs', 'phones', '5276674b2f4354b2f5d57d30c7971aa7'], ['Scène ouverte', 'Viens écouter, ou monte sur scène', 'mic', '2360a6162715ab2ec582375dbd2060f2'], ['Chorale', 'Chanter ensemble, sans audition', 'music', '7091b3719e19f88c85ee8ea070f3edee'], ['Classique', 'Concerts d’église et philharmonie', 'music', '85426917336e96d11678b0958ef8a56c'], ['Disquaires', 'Diggers, vinyles et écoutes', 'vinyl', '6a3470823eeb1e913a05dfa193713a50'], ['Guitare', 'Cours en groupe pour débuter', 'guitar', 'fc1c5e198d04af0bb282e057d3c3b829'], ['Guinguette', 'Bal, lampions et bords de Marne', 'lights', 'ae21198189350d53907c8a9a78c896ee']],
+      Food: [['Atelier cuisine', 'Cuisiner, puis tout dévorer', 'jar', '9768b1af83e0b4b5cf9b3cbd5a57533b'], ['Marchés', 'Les meilleurs étals du quartier', 'basket', '43d331e516e5da49b02e6fd78169fd82'], ['Bières artisanales', 'Brasseries et dégustations', 'beer', '28a9361d80e0ade60fc3ace34e7b1fce'], ['Cuisine healthy', 'Bowls et légumes de saison', 'leaf', 'c10b99f6ebaac07795bbf848ddba9ca8'], ['Cuisine du monde', 'Saveurs d’ailleurs, épices d’ici', 'globe', 'f7cc951f8e4e3c8f1f6b4449a2f76e91'], ['Dégustation de vin', 'Caves et vins nature', 'wine', '27b024ed284553d52a46fb0daddf2fba'], ['Pâtisserie', 'Choux, tartes et viennoiseries', 'cake', '57f1635c301bfca7c1f5118fe33812a4'], ['Street food', 'Food trucks et marchés de nuit', 'truck', '99ee1be77b3363c96950df676e54c0b4'], ['Brunch', 'Le rituel du dimanche', 'egg', '4648ebaa608129ae8132b5b1007c8730'], ['Café de spécialité', 'Torréfacteurs et latte art', 'coffee', '25e74cc301b5e06678c59c26f09c08e9']]
     };
-    var cards = raw.map(function (r) { return { cat: r[0], title: r[1], desc: r[2], icon: r[3], bg: C[r[0]], img: B[r[1]] }; });
+    var WHAT = { Sport: 'Débutants bienvenus : le matériel est souvent prêté et un coach ou un organisateur encadre.', 'Créatif': 'Un atelier de 1 h 30 à 3 h, tout le matériel est fourni, et tu repars souvent avec ta création.', Loisirs: 'Une sortie détente entre potes ou avec d’autres membres, sans niveau requis.', Culture: 'Une sortie pour découvrir, souvent avec une visite guidée ou un échange après.', Musique: 'De la musique live ou à pratiquer, dans des lieux à taille humaine.', Food: 'Goûter, cuisiner ou découvrir des adresses, en petit groupe.' };
+    var cards = this.state.deck.map(function (ref) {
+      var r = DB[ref[0]][ref[1]];
+      return { what: r[1] + '. ' + (WHAT[ref[0]] || ''), cat: ref[0], title: r[0], desc: r[1], icon: I[r[2]] || I.frame, bg: C[ref[0]], ink: INK[ref[0]], hasImg: !!r[3], noImg: !r[3], img: r[3] ? 'img/' + r[3] : '' };
+    });
     var self = this;
     var i = this.state.i;
     var n = cards.length;
@@ -237,7 +315,8 @@ class Component extends DCLogic {
     var vote = function (w, label) {
       var s = Object.assign({}, self.state.scores);
       s[card.cat] = (s[card.cat] || 0) + w;
-      self.setState({ i: self.state.i + 1, scores: s, last: { cat: card.cat, label: label } });
+      var curious = w === 0 && self.state.peeked;
+      self.setState({ i: self.state.i + 1, peek: false, peeked: false, scores: s, votes: self.state.votes.concat([{ cat: card.cat, title: card.title, w: curious ? -1 : w }]), last: { cat: card.cat, label: curious ? 'à découvrir' : label } });
     };
     var dg = this.state.drag || { x: 0, y: 0, on: false };
     var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
@@ -247,7 +326,7 @@ class Component extends DCLogic {
       self.setState({ drag: { x: to.x, y: to.y, on: false } });
       setTimeout(function () {
         self.setState({ drag: { x: 0, y: 0, on: true, reset: true } });
-        if (dir === 'l') { vote(-1, 'pas pour toi'); } else if (dir === 'r') { vote(1, 'tu aimes'); } else { vote(3, 'ta passion'); }
+        if (dir === 'l') { vote(0, 'pas pour toi'); } else if (dir === 'r') { vote(1, 'tu aimes'); } else { vote(2, 'ta passion'); }
         setTimeout(function () { self.setState({ drag: null }); }, 30);
       }, 260);
     };
@@ -255,17 +334,45 @@ class Component extends DCLogic {
     var feedback = last ? ('Noté : ' + last.label + ' pour « ' + last.cat + ' »') : 'Glisse ← pas pour moi · → j’aime · ↑ passion';
     var sc = this.state.scores;
     var cats = Object.keys(C);
-    var max = 1;
-    cats.forEach(function (k) { if ((sc[k] || 0) > max) { max = sc[k]; } });
-    var affinity = cats.map(function (k) { return { cat: k, v: sc[k] || 0 }; })
-      .sort(function (a, b) { return b.v - a.v; })
-      .slice(0, 6)
-      .map(function (a, idx) {
-        var v = Math.max(a.v, 0);
-        var pct = Math.max(6, Math.round(v / max * 100));
-        var label = a.v >= 4 ? 'Passion' : a.v >= 2 ? 'Tu aimes' : a.v >= 1 ? 'Curieux' : 'Moins souvent';
-        return { cat: a.cat, pct: pct + '%', label: label, color: idx === 0 ? '#FF5B2E' : '#16161A' };
-      });
+    var PAIRS = {
+      'Sport+Créatif': ['Intrépide', 'Tu bouges, tu crées, tu oses.'],
+      'Sport+Loisirs': ['Énergique', 'Toujours partant, jamais à plat.'],
+      'Sport+Culture': ['Dynamique', 'Le corps en mouvement, la tête curieuse.'],
+      'Sport+Musique': ['Électrique', 'Du rythme dans les jambes et dans les oreilles.'],
+      'Sport+Food': ['Solaire', 'Une bonne séance, puis une bonne table.'],
+      'Créatif+Loisirs': ['Fantaisiste', 'Des idées plein la tête, toujours en mode jeu.'],
+      'Créatif+Culture': ['Esthète', 'L’œil pour le beau, les mains pour le faire.'],
+      'Créatif+Musique': ['Artiste', 'Tu vis en couleurs et en musique.'],
+      'Créatif+Food': ['Poétique', 'Tu mets de la créativité jusque dans l’assiette.'],
+      'Loisirs+Culture': ['Éclectique', 'Un musée le matin, un escape game le soir.'],
+      'Loisirs+Musique': ['Sociable', 'La fête, les potes, le son : ton combo parfait.'],
+      'Loisirs+Food': ['Hédoniste', 'Les bons moments et les bonnes tables.'],
+      'Culture+Musique': ['Mélomane', 'Une âme d’artiste, l’oreille toujours tendue.'],
+      'Culture+Food': ['Insatiable', 'Tu dévores les expos comme les bons petits plats.'],
+      'Musique+Food': ['Magnétique', 'Un concert, un bon dîner : tu fais vibrer les soirées.']
+    };
+    var ranked = cats.map(function (k) { return { cat: k, v: sc[k] || 0 }; }).sort(function (a, b) { return b.v - a.v; });
+    var total = ranked.reduce(function (t, a) { return t + a.v; }, 0);
+    var spread = ranked[0].v - ranked[5].v;
+    var prof;
+    if (total <= 3) { prof = ['Esprit libre', 'Tu sais ce que tu veux : on ne te proposera que le meilleur.']; }
+    else if (total >= 26) { prof = ['Enthousiaste', 'Tout te tente ! On va bien s’amuser.']; }
+    else if (spread <= 1) { prof = ['Touche-à-tout', 'Un peu de tout, beaucoup d’envies : on varie les plaisirs.']; }
+    else {
+      var two = [ranked[0].cat, ranked[1].cat].sort(function (a, b) { return cats.indexOf(a) - cats.indexOf(b); }).join('+');
+      prof = PAIRS[two];
+    }
+    var LBL = function (v) { return v >= 5 ? 'Passion' : v >= 3 ? 'Fan' : v >= 1 ? 'Curieux' : 'Pas trop'; };
+    var affinity = ranked.map(function (a, idx) {
+      return { cat: a.cat, pct: Math.max(4, Math.round(a.v / 6 * 100)) + '%', label: LBL(a.v), color: idx < 2 && a.v > 0 ? INK[a.cat] : '#B9B6AE', dot: C[a.cat] };
+    });
+    var votes = this.state.votes;
+    var loves = votes.filter(function (v) { return v.w === 2; }).concat(votes.filter(function (v) { return v.w === 1; })).slice(0, 5)
+      .map(function (v) { return { title: v.title, style: 'display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: ' + (v.w === 2 ? '#FF5B2E' : '#FFFFFF') + '; color: #16161A; border: 1.5px solid ' + (v.w === 2 ? '#FF5B2E' : '#E4E2DB'), heart: v.w === 2 }; });
+    var low = ranked[5].cat;
+    var tryIt = DB[low][Math.floor(total) % 10];
+    var cnt = function (w) { return votes.filter(function (v) { return v.w === w; }).length; };
+    var curiousN = cnt(-1);
     return {
       clsCard: !this.state.dp ? 'vm-card' : ('vm-o' + this.state.dp),
       clsTouch: !this.state.dp ? 'vm-touch' : 'vm-off',
@@ -278,13 +385,33 @@ class Component extends DCLogic {
       demoL: function () { self.setState({ dp: 'l' }); },
       demoR: function () { self.setState({ dp: 'r' }); },
       demoU: function () { self.setState({ dp: 'u' }); },
-      demoHint: !this.state.dp ? 'Touche un visage pour voir son geste' : ({ l: 'Pas intéressé : glisse à gauche', r: 'J’aime : glisse à droite', u: 'C’est ma passion : glisse vers le haut' })[this.state.dp],
+      demoHint: !this.state.dp ? '' : ({ l: 'Pas intéressé : glisse à gauche', r: 'J’aime : glisse à droite', u: 'C’est ma passion : glisse vers le haut' })[this.state.dp],
       showDemo: this.state.demo, openDemo: function () { self.setState({ demo: true, dp: null }); }, closeDemo: function () { self.setState({ demo: false }); },
       card: card, next: next, done: done, notDone: !done,
       counter: Math.min(i + 1, n) + ' / ' + n,
       pct: Math.round(i / n * 100) + '%',
       feedback: feedback,
       affinity: affinity,
+      profName: prof[0], profLine: prof[1],
+      loves: loves, hasLoves: loves.length > 0,
+      tryTitle: (votes.filter(function (v) { return v.w === -1; })[0] || { title: tryIt[0] }).title, tryCat: low,
+      nPassion: cnt(2), nLike: cnt(1), nPass: cnt(0) + curiousN,
+      peekOn: !!this.state.peek, peekLabel: this.state.peek ? 'Fermer' : 'C’est quoi ?',
+      peek: function () { self.setState({ peek: !self.state.peek, peeked: true }); },
+      stop: function (e) { e.stopPropagation(); },
+      askPrefs: done && !this.state.prefsDone, showResults: done && !!this.state.prefsDone,
+      prefsDone: function () { self.setState({ prefsDone: true }); },
+      pgroups: (function () {
+        var P = self.state.pr || {};
+        var chip = function (on) { return 'height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #FFFFFF'); };
+        var mk = function (key, multi, opts) { return opts.map(function (o) { var on = multi ? !!(P[key] || {})[o] : P[key] === o; return { label: o, on: on, style: chip(on), pick: function () { var np = Object.assign({}, P); if (multi) { var m = Object.assign({}, P[key] || {}); m[o] = !on; np[key] = m; } else { np[key] = on ? null : o; } self.setState({ pr: np }); } }; }); };
+        return [
+          { label: 'Tu sors plutôt…', opts: mk('when', false, ['En semaine, le soir', 'Le week-end', 'Les deux']) },
+          { label: 'Avec qui ?', opts: mk('who', true, ['Solo', 'En couple', 'Entre potes', 'En famille']) },
+          { label: 'Budget par sortie', opts: mk('budget', false, ['Gratuit avant tout', 'Moins de 15 €', '15 à 30 €', 'Peu importe']) },
+          { label: 'Tu te déplaces surtout…', opts: mk('move', false, ['À pied', 'À vélo', 'En métro', 'En voiture']) }
+        ];
+      })(),
       dragT: 'translate(' + dg.x + 'px, ' + dg.y + 'px) rotate(' + (dg.x / 18) + 'deg)',
       dragTr: dg.on ? 'none' : 'transform 0.26s ease-out',
       opL: clamp(-dg.x / 110) * (vertical ? 0 : 1),
@@ -303,12 +430,13 @@ class Component extends DCLogic {
       like: function () { fly('r'); },
       superLike: function () { fly('u'); },
       pass: function () { fly('l'); },
-      restart: function () { self.setState({ i: 0, scores: {}, last: null }); }
+      restart: function () { self.setState({ i: 0, scores: {}, votes: [], last: null, deck: Component.deal(), prefsDone: false, peek: false }); }
     };
   }
 }
 </script>
 <script src="dc.js"></script>
 <script src="frame.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
