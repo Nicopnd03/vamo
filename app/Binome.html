@@ -20,25 +20,29 @@ input,textarea{font-family:inherit}
 .ns > *{flex-shrink:0}
 @keyframes popIn{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 .pop{animation:popIn .6s cubic-bezier(.2,.9,.3,1.2) both}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Binome">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 7 sur 17</span><h2>Ensemble</h2><p>Pour trouver des partenaires et ne pas aller seul à une sortie. Identité vérifiée, lieu public, et l’adresse n’est donnée qu’aux personnes acceptées.</p><span class="try">À essayer</span><ul><li>Demande à rejoindre une sortie, puis « Simuler la validation »</li><li>Ajoute la sortie à ton agenda</li><li>Ouvre un profil et touche « Signaler »</li></ul><div class="nav2"><a href="Quartier.html">← Précédent</a><a class="next" href="Defis.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+<div class="{{darkCls}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
 <sc-if value="{{notVerified}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{vDoc}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; background: #16161A; color: #FFFFFF; display: flex; flex-direction: column; padding: 52px 22px 30px; gap: 16px">
 <div style="display: flex; justify-content: space-between; align-items: center"><button onClick="{{cancelVerif}}" aria-label="Annuler" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 20px">×</button><span style="font-size: 13px; color: #C9C9CF">Étape 1 sur 3</span></div>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1">Ta pièce d'identité</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.1">Ta pièce d'identité</h2>
 <div style="display: flex; gap: 6px; flex-wrap: wrap">
 <sc-for list="{{docTypes}}" as="t" hint-placeholder-count="3">
 <button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
@@ -54,7 +58,7 @@ input,textarea{font-family:inherit}
 <sc-if value="{{vSelfie}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; background: #16161A; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 52px 22px 30px; gap: 16px">
 <div style="align-self: stretch; display: flex; justify-content: space-between; align-items: center"><button onClick="{{cancelVerif}}" aria-label="Annuler" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 20px">×</button><span style="font-size: 13px; color: #C9C9CF">Étape 2 sur 3</span></div>
-<h2 style="margin: 0; align-self: stretch; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1">Un selfie vidéo de 3 secondes</h2>
+<h2 style="margin: 0; align-self: stretch; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.1">Un selfie vidéo de 3 secondes</h2>
 <span style="align-self: stretch; font-size: 14px; color: #C9C9CF">Regarde l'écran puis tourne doucement la tête vers la gauche. Ça prouve que c'est bien toi.</span>
 <div style="margin: auto 0; width: 250px; height: 320px; border-radius: 50%; border: 4px solid #FF5B2E; background: radial-gradient(circle at 50% 40%, #4A4A52 0, #2B2B31 70%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px; box-sizing: border-box; font-size: 13px; color: #E4E4EA">Visage dans l'ovale</div>
 <button onClick="{{toPending}}" style="align-self: stretch; height: 60px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800">Commencer l'enregistrement</button>
@@ -63,9 +67,9 @@ input,textarea{font-family:inherit}
 <sc-if value="{{vFail}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; background: #F6F5F1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 26px; gap: 14px; text-align: center">
 <div style="width: 90px; height: 90px; border-radius: 50%; background: #FFE6DD; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; color: #D9431A">!</div>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">On n'a pas pu vérifier</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">On n'a pas pu vérifier</h2>
 <span style="font-size: 15px; color: #2B2B31; line-height: 1.45">La photo de ta pièce était floue ou avec des reflets. Rien n'a été conservé. Réessaie près d'une fenêtre, sans flash.</span>
-<button onClick="{{startVerif}}" style="margin-top: 10px; height: 56px; width: 100%; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Réessayer</button>
+<button onClick="{{startVerif}}" style="margin-top: 10px; height: 56px; width: 100%; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">Réessayer</button>
 <button onClick="{{cancelVerif}}" style="height: 44px; border: none; background: none; font-size: 14px; font-weight: 600; color: #5E5E66">Plus tard</button>
 </div>
 </sc-if>
@@ -96,7 +100,7 @@ input,textarea{font-family:inherit}
 <span>Tes documents sont vérifiés par un prestataire certifié, ne sont jamais visibles par les autres membres et sont supprimés après la vérification.</span>
 </div>
 <sc-if value="{{vIdle}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{startVerif}}" style="height: 56px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Vérifier mon identité · 2 min</button>
+<button onClick="{{startVerif}}" style="height: 56px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">Vérifier mon identité · 2 min</button>
 </sc-if>
 <sc-if value="{{vPending}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -116,12 +120,12 @@ input,textarea{font-family:inherit}
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Ensemble</h1>
 <span style="font-size: 14px; line-height: 1.4; color: #2B2B31">Trouve des partenaires pour ne pas aller seul à une activité ou un événement.</span>
 </div>
-<button onClick="{{openPropose}}" style="flex-shrink: 0; height: 44px; padding: 0 14px; border-radius: 14px; border: none; background: #16161A; color: #FFFFFF; font-size: 14px; font-weight: 700">+ Proposer</button>
+<div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><a href="Notifications.html" aria-label="Notifications, 4 non lues" style="position: relative; width: 40px; height: 40px; border-radius: 13px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 6px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #FF5B2E; border: 2px solid #FFFFFF"></span></a><button onClick="{{openPropose}}" style="flex-shrink: 0; height: 44px; padding: 0 14px; border-radius: 14px; border: none; background: #FF5B2E; color: #16161A; font-size: 14px; font-weight: 800">+ Proposer</button></div>
 </div>
 
 <div style="display: flex; gap: 8px">
-<button onClick="{{toggleHow}}" aria-expanded="{{showHow}}" style="{{howBtn}}">💡 Comment ça marche</button>
-<button onClick="{{toggleRules}}" aria-expanded="{{showRules}}" style="{{rulesBtn}}">🛡️ Règles</button>
+<button onClick="{{toggleHow}}" aria-expanded="{{showHow}}" style="{{howBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5 M12 7.5h0"></path></svg>Comment ça marche</button>
+<button onClick="{{toggleRules}}" aria-expanded="{{showRules}}" style="{{rulesBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path></svg>Règles</button>
 </div>
 <sc-if value="{{showHow}}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
@@ -155,7 +159,7 @@ input,textarea{font-family:inherit}
 </sc-if>
 
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Tes sorties</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Tes sorties</h2>
 <button onClick="{{openOrg}}" style="border: none; text-align: left; background: #FFFFFF; border-radius: 20px; padding: 10px; display: flex; align-items: center; gap: 12px; color: #16161A">
 <img src="img/ac2127ac74a5b57df85879750a642341.jpg" alt="" style="width: 58px; height: 58px; border-radius: 14px; object-fit: cover; flex-shrink: 0">
 <span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0"><span style="font-size: 11px; font-weight: 800; color: #C2410C; text-transform: uppercase; letter-spacing: 0.04em">{{orgKicker}}</span><span style="font-size: 15px; font-weight: 800; line-height: 1.2">Expo photo à la MEP, puis un verre</span><span style="font-size: 12px; color: #5E5E66">Sam. 13 déc. · 15:00 · {{orgCount}}</span></span>
@@ -173,7 +177,7 @@ input,textarea{font-family:inherit}
 
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Ils cherchent du monde</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Ils cherchent du monde</h2>
 <span style="font-size: 13px; font-weight: 700; color: #5E5E66">{{count}} sorties</span>
 </div>
 <div role="tablist" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: #EAE8E1">
@@ -222,11 +226,11 @@ input,textarea{font-family:inherit}
 <span style="background: rgba(255,255,255,0.95); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700">{{o.cat}}</span>
 <span style="background: {{o.typeBg}}; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">{{o.typeLabel}} · {{o.durLabel}}</span>
 <sc-if value="{{o.wo}}" hint-placeholder-val="{{ false }}"><span style="background: #E8DDFF; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">🛡️ Entre femmes</span></sc-if>
-<sc-if value="{{o.hasLevel}}" hint-placeholder-val="{{ false }}"><span style="background: #FF5B2E; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">{{o.level}}</span></sc-if>
+<sc-if value="{{o.hasLevel}}" hint-placeholder-val="{{ false }}"><span style="background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">{{o.level}}</span></sc-if>
 <sc-if value="{{o.lgbt}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.95); border-radius: 999px; padding: 5px 10px 5px 6px; font-size: 11px; font-weight: 800"><span style="width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#E5484D, #F5A524, #F2D33B, #3FB58A, #4AA3DF, #7C6CFF, #E5484D)"></span>LGBTQIA+</span></sc-if>
 </div>
 <div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 5px">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 23px; line-height: 1.08; letter-spacing: -0.5px; color: #FFFFFF">{{o.title}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.08; letter-spacing: -0.5px; color: #FFFFFF">{{o.title}}</span>
 <span style="font-size: 13px; line-height: 1.4; color: #EDEDF0">« {{o.desc}} »</span>
 </div>
 </div>
@@ -238,7 +242,7 @@ input,textarea{font-family:inherit}
 </div>
 <span style="display: flex; flex-direction: column; gap: 6px">
 <span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700"><span>{{o.taken}} inscrit·e·s · plus que {{o.left}} place(s)</span><span style="color: #5E5E66; font-weight: 600">sur {{o.max}}</span></span>
-<span style="height: 6px; border-radius: 3px; background: #EEECE6; overflow: hidden; display: block"><span style="display: block; height: 6px; border-radius: 3px; background: #FF5B2E; width: {{o.fill}}"></span></span>
+<span style="height: 6px; border-radius: 3px; background: #EEECE6; overflow: hidden; display: block"><span style="display: block; height: 6px; border-radius: 3px; background: #E5484D; width: {{o.fill}}"></span></span>
 </span>
 <button onClick="{{o.openProfile}}" style="display: flex; align-items: center; gap: 10px; border: none; border-top: 1px solid #EEECE6; background: none; padding: 12px 0 0; text-align: left; color: #16161A">
 <span style="width: 40px; height: 40px; border-radius: 50%; background: {{o.color}}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0">{{o.initial}}</span>
@@ -249,7 +253,7 @@ input,textarea{font-family:inherit}
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"></path></svg>
 </button>
 <sc-if value="{{o.isNone}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{o.ask}}" style="height: 52px; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Demander à venir</button>
+<button onClick="{{o.ask}}" style="height: 52px; border-radius: 16px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">Demander à venir</button>
 </sc-if>
 <sc-if value="{{o.isPending}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{o.open}}" style="height: 52px; border-radius: 16px; border: none; background: #FFEBB8; color: #16161A; font-size: 15px; font-weight: 700">En attente de {{o.first}} · voir ma demande</button>
@@ -325,7 +329,7 @@ input,textarea{font-family:inherit}
 <span style="position: absolute; right: 16px; top: 56px; height: 30px; padding: 0 12px; border-radius: 999px; background: {{P.kBg}}; font-size: 12px; font-weight: 800; display: flex; align-items: center">{{P.kicker}}</span>
 <div style="position: absolute; left: 18px; right: 18px; bottom: 14px; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 12px; font-weight: 700; color: #FFD9CC">{{P.cat}} · {{P.typeLabel}}</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -0.4px">{{P.title}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.05; letter-spacing: -0.4px">{{P.title}}</span>
 </div>
 </div>
 <div class="ns" style="padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 14px">
@@ -338,7 +342,7 @@ input,textarea{font-family:inherit}
 </div>
 </sc-for>
 <sc-if value="{{P.locked}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px 0; font-size: 12px; line-height: 1.45; color: #5E5E66">🔒 L'adresse exacte s'affiche dès que {{P.first}} valide ta demande. Elle reste visible des seuls participants.</p></sc-if>
-<sc-if value="{{P.unlocked}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; padding: 10px 0"><span style="flex-grow: 1; height: 40px; border-radius: 12px; background: #16161A; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">🧭 Itinéraire</span><span style="flex-grow: 1; height: 40px; border-radius: 12px; border: 1.5px solid #D7D4CC; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">📅 Ajouter à l'agenda</span></div></sc-if>
+<sc-if value="{{P.unlocked}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; padding: 10px 0"><button onClick="{{openRoute}}" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 42px; border-radius: 12px; border: none; background: #FF5B2E; color: #16161A; font-size: 13px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 11l18-8-8 18-2-8z"></path></svg>Itinéraire</button><button onClick="{{openCal}}" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 42px; border-radius: 12px; border: 1.5px solid #D7D4CC; background: #FFFFFF; color: #16161A; font-size: 13px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg>{{calBtn}}</button></div></sc-if>
 </div>
 <div role="tablist" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: #EAE8E1">
 <sc-for list="{{orgTabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.label}}</button></sc-for>
@@ -423,7 +427,7 @@ input,textarea{font-family:inherit}
 <span style="position: absolute; right: 16px; top: 56px; height: 30px; padding: 0 12px; border-radius: 999px; background: {{P.kBg}}; font-size: 12px; font-weight: 800; display: flex; align-items: center">{{P.kicker}}</span>
 <div style="position: absolute; left: 18px; right: 18px; bottom: 14px; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 12px; font-weight: 700; color: #FFD9CC">{{P.cat}} · {{P.typeLabel}}</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -0.4px">{{P.title}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.05; letter-spacing: -0.4px">{{P.title}}</span>
 </div>
 </div>
 <div class="ns" style="padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 14px">
@@ -450,7 +454,7 @@ input,textarea{font-family:inherit}
 </div>
 </sc-for>
 <sc-if value="{{P.locked}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px 0; font-size: 12px; line-height: 1.45; color: #5E5E66">🔒 L'adresse exacte s'affiche dès que {{P.first}} valide ta demande. Elle reste visible des seuls participants.</p></sc-if>
-<sc-if value="{{P.unlocked}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; padding: 10px 0"><span style="flex-grow: 1; height: 40px; border-radius: 12px; background: #16161A; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">🧭 Itinéraire</span><span style="flex-grow: 1; height: 40px; border-radius: 12px; border: 1.5px solid #D7D4CC; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">📅 Ajouter à l'agenda</span></div></sc-if>
+<sc-if value="{{P.unlocked}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; padding: 10px 0"><button onClick="{{openRoute}}" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 42px; border-radius: 12px; border: none; background: #FF5B2E; color: #16161A; font-size: 13px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 11l18-8-8 18-2-8z"></path></svg>Itinéraire</button><button onClick="{{openCal}}" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 42px; border-radius: 12px; border: 1.5px solid #D7D4CC; background: #FFFFFF; color: #16161A; font-size: 13px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg>{{calBtn}}</button></div></sc-if>
 </div>
 <sc-if value="{{P.chatLocked}}" hint-placeholder-val="{{ true }}">
 <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; gap: 12px; align-items: center">
@@ -502,7 +506,7 @@ input,textarea{font-family:inherit}
 <span style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D7D4CC"></span>
 <div style="display: flex; align-items: center; gap: 14px">
 <span style="width: 72px; height: 72px; border-radius: 24px; background: {{pr.color}}; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; flex-shrink: 0">{{pr.ini}}</span>
-<span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; line-height: 1">{{pr.name}}</span><span style="align-self: flex-start; height: 24px; padding: 0 8px; border-radius: 999px; background: #DDF2D8; color: #1F5B3A; font-size: 11px; font-weight: 800; display: flex; align-items: center">✓ Identité vérifiée</span><span style="font-size: 12px; color: #5E5E66">Sur Vamo depuis {{pr.since}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; line-height: 1">{{pr.name}}</span><span style="align-self: flex-start; height: 24px; padding: 0 8px; border-radius: 999px; background: #DDF2D8; color: #1F5B3A; font-size: 11px; font-weight: 800; display: flex; align-items: center">✓ Identité vérifiée</span><span style="font-size: 12px; color: #5E5E66">Sur Vamo depuis {{pr.since}}</span></span>
 <button onClick="{{closeProf}}" aria-label="Fermer" style="align-self: flex-start; width: 40px; height: 40px; border-radius: 12px; border: none; background: #E9E6DE; flex-shrink: 0; font-size: 16px">✕</button>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
@@ -527,15 +531,53 @@ input,textarea{font-family:inherit}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><button onClick="{{noBlock}}" style="height: 44px; border-radius: 12px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700">Annuler</button><button onClick="{{doBlock}}" style="height: 44px; border-radius: 12px; border: none; background: #B4321A; color: #FFFFFF; font-size: 14px; font-weight: 700">Bloquer</button></div>
 </div>
 </sc-if>
+<sc-if value="{{repAsk}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 18px; background: #FFFFFF; border: 1.5px solid #F2B8A6; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{repForm}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 15px; font-weight: 800">Pourquoi signales-tu {{pr.name}} ?</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{repReasons}}" as="x" hint-placeholder-count="5"><button onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for></div>
+<textarea aria-label="Précisions (facultatif)" rows="2" placeholder="Précisions (facultatif)" style="border-radius: 12px; border: 1.5px solid #E4E2DB; background: #F6F5F1; padding: 10px 12px; font-size: 14px; font-family: inherit; resize: none"></textarea>
+<span style="font-size: 12px; line-height: 1.4; color: #5E5E66">Confidentiel : la personne ne saura pas que ça vient de toi. En cas de danger immédiat, appelle le 112.</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><button onClick="{{noRep}}" style="height: 44px; border-radius: 12px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700">Annuler</button><button onClick="{{sendRep}}" style="{{sendRepStyle}}">Envoyer</button></div>
+</sc-if>
+<sc-if value="{{repSent}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 14px; line-height: 1.45; font-weight: 600; color: #1F5B3A">✓ Merci, c'est envoyé. L'équipe examine ton signalement en moins d'1 h et te tient au courant.</span></sc-if>
+</div>
+</sc-if>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-<button onClick="{{askBlock}}" style="height: 48px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #16161A">🚫 Bloquer</button>
-<button onClick="{{reportProf}}" style="height: 48px; border-radius: 14px; border: 1.5px solid #F2B8A6; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #B4321A">🚩 {{reportProfLabel}}</button>
+<button onClick="{{askBlock}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #16161A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>Bloquer</button>
+<button onClick="{{reportProf}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; border-radius: 14px; border: 1.5px solid #F2B8A6; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #B4321A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 21V4 M5 4h11l-2 4 2 4H5"></path></svg>{{reportProfLabel}}</button>
 </div>
 <span style="font-size: 11px; line-height: 1.45; color: #5E5E66; text-align: center">Pas de nom, d'âge ni de quartier : seulement ce qui aide à sortir sereinement.</span>
 </div>
 </div>
 </sc-if>
 
+
+<sc-if value="{{pageToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 48; border-radius: 16px; background: #16161A; color: #FFFFFF; padding: 13px 16px; font-size: 14px; font-weight: 600; line-height: 1.4; box-shadow: 0 10px 30px rgba(0,0,0,0.25); display: flex; justify-content: space-between; gap: 10px; align-items: center"><span>{{toastText}}</span><button onClick="{{clearToast}}" aria-label="Fermer" style="border: none; background: none; color: #FFFFFF; font-size: 16px; padding: 0">✕</button></div>
+</sc-if>
+<sc-if value="{{calOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 46; background: rgba(22,22,26,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="{{calTitle}}" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 12px 20px 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D7D4CC"></span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{calTitle}}</span>
+<sc-if value="{{isCalMode}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center">
+<span style="width: 52px; height: 56px; border-radius: 14px; background: #FF5B2E; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0"><span style="font-size: 10px; font-weight: 800; text-transform: uppercase">{{calMonth}}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; line-height: 1">{{calDay}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 800">{{P.title}}</span><span style="font-size: 12px; color: #5E5E66">{{calWhen}}</span><span style="font-size: 12px; color: #5E5E66">{{calWhere}}</span></span>
+</div>
+<button onClick="{{toggleRemind}}" aria-pressed="{{remindOn}}" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 16px; border: none; background: #FFFFFF; text-align: left; color: #16161A"><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 700">Me le rappeler 2 h avant</span><span style="font-size: 12px; color: #5E5E66">Une notification sur ton téléphone</span></span><span style="{{remindSw}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; display: block"></span></span></button>
+</sc-if>
+<span style="font-size: 13px; font-weight: 700; color: #5E5E66">{{calAsk}}</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{calApps}}" as="ca" hint-placeholder-count="3">
+<button onClick="{{ca.pick}}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; border-radius: 16px; border: none; background: #FFFFFF; text-align: left; font-size: 15px; font-weight: 700; color: #16161A"><span style="width: 34px; height: 34px; border-radius: 10px; background: {{ca.bg}}; display: flex; align-items: center; justify-content: center; font-size: 17px">{{ca.ic}}</span><span style="flex-grow: 1">{{ca.label}}</span><span style="color: #5E5E66">›</span></button>
+</sc-for>
+</div>
+<button onClick="{{closeCal}}" style="height: 44px; border: none; background: none; font-size: 15px; font-weight: 700; color: #16161A">Annuler</button>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{cancelAsk}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 45; background: rgba(22,22,26,0.5); display: flex; flex-direction: column; justify-content: flex-end">
 <div role="dialog" aria-label="{{cTitle}}" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 30px; display: flex; flex-direction: column; gap: 12px">
@@ -558,9 +600,9 @@ input,textarea{font-family:inherit}
 <sc-if value="{{pDone}}" hint-placeholder-val="{{ false }}">
 <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center">
 <div class="pop" style="width: 110px; height: 110px; border-radius: 50%; background: #3FB58A; display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; line-height: 1.05">C'est en ligne !</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.05">C'est en ligne !</span>
 <span style="font-size: 15px; line-height: 1.5; color: #2B2B31; max-width: 300px">On te prévient à chaque demande. Tu choisis qui vient, et l'adresse part seulement aux personnes que tu acceptes.</span>
-<button onClick="{{doneToOrg}}" style="width: 100%; height: 58px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700; margin-top: 10px">Voir ma sortie</button>
+<button onClick="{{doneToOrg}}" style="width: 100%; height: 58px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700; margin-top: 10px">Voir ma sortie</button>
 </div>
 </sc-if>
 <sc-if value="{{pForm}}" hint-placeholder-val="{{ true }}">
@@ -587,7 +629,7 @@ input,textarea{font-family:inherit}
 <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">Participants</span><span style="font-size: 12px; color: #5E5E66">toi compris</span></span>
 <div style="display: flex; align-items: center; gap: 12px">
 <button onClick="{{pMinus}}" aria-label="Moins" style="width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 22px">−</button>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; min-width: 24px; text-align: center">{{pMax}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; min-width: 24px; text-align: center">{{pMax}}</span>
 <button onClick="{{pPlus}}" aria-label="Plus" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #16161A; color: #FFFFFF; font-size: 22px">+</button>
 </div>
 </div>
@@ -724,14 +766,15 @@ class Component extends DCLogic {
     var fOpt = function (keyName, defs) { return defs.map(function (d) { var on = st[keyName] === d[0]; var o = {}; o[keyName] = d[0]; return { label: d[1], on: on, style: chip(on), pick: set(o) }; }); };
     var pr = st.prof || { tags: [], warn: [] };
     return {
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(),
       how: [{ ic: '📣', bg: '#FFE7DC', t: 'Quelqu’un propose une sortie' }, { ic: '🙋', bg: '#E8DDFF', t: 'Tu demandes à le rejoindre' }, { ic: '🔑', bg: '#DDF2D8', t: 'Validé : adresse et discussion s’ouvrent' }],
       showRules: !!st.showRules, toggleRules: set({ showRules: !st.showRules, showHow: false }),
       showHow: !!st.showHow, toggleHow: set({ showHow: !st.showHow, showRules: false }),
-      howBtn: 'flex: 1; height: 40px; border-radius: 14px; font-size: 13px; font-weight: 700; ' + (st.showHow ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB'),
-      rulesBtn: 'flex: 1; height: 40px; border-radius: 14px; font-size: 13px; font-weight: 700; ' + (st.showRules ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB'),
+      howBtn: 'flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 14px; font-size: 13px; font-weight: 700; ' + (st.showHow ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB'),
+      rulesBtn: 'flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 14px; font-size: 13px; font-weight: 700; ' + (st.showRules ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB'),
       rulesInk: st.showRules ? '#FFFFFF' : '#16161A',
       rules: [['🎯', 'Une activité, pas un rencard.', 'On se retrouve pour la sortie proposée, rien d’autre.'], ['📍', 'Toujours dans un lieu public.', 'Jamais de rendez-vous chez quelqu’un.'], ['🤝', 'Respect et bienveillance.', 'Aucun propos ou comportement déplacé.'], ['⏰', 'Préviens si tu ne viens pas.', 'Annule au moins 24 h avant. Au-delà, c’est visible sur ton profil.'], ['🔒', 'L’adresse reste privée.', 'Partagée seulement avec les participants validés.'], ['🚫', 'Tu peux bloquer qui tu veux.', 'En un geste, sans que la personne soit prévenue.'], ['🚩', 'Un doute ? Signale.', 'L’équipe répond en moins d’1 h. En cas de danger : 112.'], ['⛔', 'Signalements répétés, accès retiré.', 'Au-delà d’un seuil de signalements confirmés, l’accès à Ensemble est retiré.']].map(function (r) { return { ic: r[0], t: r[1], d: r[2] }; }),
-      toast: !!st.toast, toastText: st.toast || '',
+      toast: !!st.toast && !st.page, pageToast: !!st.toast && !!st.page, toastText: st.toast || '', clearToast: set({ toast: null }),
       orgKicker: st.orgCancelled ? 'Annulée' : 'Tu organises', orgCount: nValid + '/5 validés', nReq: reqList.length, hasReq: reqList.length > 0 && !st.orgCancelled,
       openOrg: set({ page: 'org', tab: 'req', draft: '', toast: null }), mine: mine,
       types: [['all', 'Tout'], ['act', 'Activités'], ['evt', 'Événements']].map(function (t) { var on = st.type === t[0]; return { label: t[1], on: on, style: seg(on), pick: set({ type: t[0] }) }; }),
@@ -785,7 +828,19 @@ class Component extends DCLogic {
       prof: !!st.prof, pr: pr, closeProf: set({ prof: null, blockAsk: false }),
       blockAsk: !!st.blockAsk, askBlock: set({ blockAsk: true }), noBlock: set({ blockAsk: false }),
       doBlock: function () { self.setState({ blocked: st.blocked.concat([pr.name]), prof: null, blockAsk: false, page: (jo && jo.first === pr.name) ? null : st.page, toast: pr.name + ' est bloqué·e. Retrouve la liste dans Compte et données.' }); },
-      reportProf: set({ profReported: true }), reportProfLabel: st.profReported ? 'Signalé ✓' : 'Signaler',
+      reportProf: set({ repAsk: true, repReason: null, profReported: false, blockAsk: false }), reportProfLabel: st.profReported ? 'Signalé ✓' : 'Signaler',
+      repAsk: !!st.repAsk, repForm: !st.profReported, repSent: !!st.profReported, noRep: set({ repAsk: false }),
+      repReasons: ['Comportement déplacé', 'Propos insultants', 'Faux profil', 'Absent·e sans prévenir', 'Demande d’argent', 'Autre'].map(function (x) { var on = st.repReason === x; return { label: x, style: chip(on).replace('height: 36px', 'height: 34px'), pick: set({ repReason: x }) }; }),
+      sendRepStyle: 'height: 44px; border-radius: 12px; border: none; font-size: 14px; font-weight: 700; ' + (st.repReason ? 'background: #B4321A; color: #FFFFFF' : 'background: #E9C9BE; color: #8A6A60'),
+      sendRep: function () { if (st.repReason) { self.setState({ profReported: true }); } },
+      calOpen: !!st.calMode, isCalMode: st.calMode === 'cal',
+      calTitle: st.calMode === 'route' ? 'Y aller' : 'Ajouter à l’agenda',
+      calAsk: st.calMode === 'route' ? 'Ouvrir l’itinéraire avec' : 'Choisis ton agenda',
+      calBtn: st.calDone ? 'Dans ton agenda ✓' : 'Ajouter à l’agenda',
+      calMonth: 'déc.', calDay: jo ? ({ 'Dim.': '13', 'Lun.': '14', 'Mar.': '15', 'Mer.': '16', 'Jeu.': '17', 'Ven.': '18', 'Sam.': '19' })[String(jo.when).split(' ')[0]] || '13' : '13', calWhen: jo ? jo.when + ' · ' + jo.durLabel : '', calWhere: jo ? jo.address : '',
+      remindOn: st.remind !== false, toggleRemind: set({ remind: st.remind === false }), remindSw: sw(st.remind !== false),
+      calApps: (st.calMode === 'route' ? [['🗺️', 'Plans', '#E3EBFF'], ['📍', 'Google Maps', '#DDF2D8'], ['🚇', 'Citymapper', '#DDF2D8']] : [['📅', 'Calendrier', '#FFE7DC'], ['🗓️', 'Google Agenda', '#E3EBFF'], ['📆', 'Outlook', '#E8DDFF']]).map(function (c) { return { ic: c[0], label: c[1], bg: c[2], pick: function () { if (st.calMode === 'route') { self.setState({ calMode: null, toast: 'Ouverture de ' + c[1] + '… (démo)' }); } else { self.setState({ calMode: null, calDone: true, toast: 'Ajouté à ' + c[1] + (st.remind !== false ? ', avec un rappel 2 h avant.' : '.') }); } } }; }),
+      openCal: set({ calMode: 'cal' }), openRoute: set({ calMode: 'route' }), closeCal: set({ calMode: null }),
       // propose
       propose: !!st.propose,
       openPropose: set({ propose: true, pDone: false }),

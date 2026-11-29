@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Vamo — Autour de toi</title>
+<title>Vamo — Maintenant</title>
 <meta name="theme-color" content="#F6F5F1">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,25 +18,29 @@ a{color:#16161A}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
 .hs::-webkit-scrollbar{display:none}
 .ns > *{flex-shrink:0}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Quartier">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 6 sur 17</span><h2>Maintenant</h2><p>La dernière minute : ce qui commence dans moins de 2 h, à quelques minutes à pied, souvent moins cher. Plus des balades au départ de ta porte.</p><span class="try">À essayer</span><ul><li>Change « Dans 2 h » pour « Ce soir »</li><li>Touche « J’y fonce »</li></ul><div class="nav2"><a href="Accueil.html">← Précédent</a><a class="next" href="Binome.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+<div class="{{darkCls}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
 <div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 56px 20px 24px; display: flex; flex-direction: column; gap: 16px">
 
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Maintenant</h1><span style="font-size: 14px; color: #2B2B31">Ça commence bientôt, à moins de 15 min à pied.</span></div>
-<span style="display: flex; align-items: center; gap: 6px; background: #FF5B2E; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; flex-shrink: 0"><span style="width: 7px; height: 7px; border-radius: 50%; background: #16161A"></span>En direct</span>
+<div style="display: flex; align-items: center; gap: 8px"><span style="display: flex; align-items: center; gap: 6px; background: #FF5B2E; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; flex-shrink: 0"><span style="width: 7px; height: 7px; border-radius: 50%; background: #16161A"></span>En direct</span><a href="Notifications.html" aria-label="Notifications, 4 non lues" style="position: relative; width: 40px; height: 40px; border-radius: 13px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 6px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #FF5B2E; border: 2px solid #FFFFFF"></span></a></div>
 </div>
 <button onClick="{{openLoc}}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: none; background: #FFFFFF; text-align: left; cursor: pointer; margin-top: -6px">
 <span style="width: 34px; height: 34px; border-radius: 11px; background: #16161A; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></span>
@@ -55,11 +59,6 @@ button{font-family:inherit;cursor:pointer}
 </sc-for>
 </div>
 
-<div style="display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 22px; background: #16161A; color: #FFFFFF">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; color: #FF5B2E">{{lmCount}}</span>
-<span style="font-size: 13px; line-height: 1.4"><b>{{lmHead}}</b><br><span style="color: #C9C9CF">Places de dernière minute, jusqu'à -50 %. Premier arrivé, premier servi.</span></span>
-</div>
-
 <sc-if value="{{noLm}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 18px; border-radius: 22px; border: 2px dashed #D7D4CC; text-align: center; font-size: 14px; line-height: 1.45; color: #2B2B31">Rien qui démarre dans ce créneau avec ces filtres.<br><b>Essaie « Ce soir »</b> ou retire un filtre.</div>
 </sc-if>
@@ -71,7 +70,7 @@ button{font-family:inherit;cursor:pointer}
 <span style="{{r.startStyle}}">{{r.start}}</span>
 <span style="font-size: 15px; font-weight: 800; line-height: 1.2">{{r.title}}</span>
 <span style="font-size: 12px; color: #5E5E66">{{r.walk}} min à pied · {{r.places}}</span>
-<span style="display: flex; align-items: baseline; gap: 6px; margin-top: auto"><span style="font-size: 17px; font-weight: 800">{{r.now}}</span><sc-if value="{{r.hasOff}}" hint-placeholder-val="{{ true }}"><s style="font-size: 12px; color: #5E5E66">{{r.was}}</s></sc-if><span style="margin-left: auto; background: #16161A; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800">J'y fonce</span></span>
+<span style="display: flex; align-items: baseline; gap: 6px; margin-top: auto"><span style="font-size: 17px; font-weight: 800">{{r.now}}</span><sc-if value="{{r.hasOff}}" hint-placeholder-val="{{ true }}"><s style="font-size: 12px; color: #5E5E66">{{r.was}}</s></sc-if><span style="margin-left: auto; background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800">J'y fonce</span></span>
 </span>
 </button>
 </sc-for>
@@ -80,13 +79,13 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{safeZone}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Pas de plan ? Une balade</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Pas de plan ? Une balade</h2>
 <span style="font-size: 12px; font-weight: 700; color: #5E5E66">Départ de ta porte</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{walks}}" as="w" hint-placeholder-count="4">
 <button onClick="{{w.open}}" aria-label="Balade de {{w.dur}} : {{w.title}}" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 22px; border: none; background: {{w.bg}}; text-align: left; color: #16161A; cursor: pointer">
-<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.6px">{{w.dur}}</span><span style="font-size: 11px; font-weight: 800; background: #FFFFFF; color: #16161A; border-radius: 999px; padding: 3px 8px">{{w.km}}</span></span>
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.6px">{{w.dur}}</span><span style="font-size: 11px; font-weight: 800; background: #FFFFFF; color: #16161A; border-radius: 999px; padding: 3px 8px">{{w.km}}</span></span>
 <svg width="100%" height="58" viewBox="0 0 150 58" preserveAspectRatio="none" aria-hidden="true"><path d="{{w.path}}" fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"></path><circle cx="18" cy="44" r="6" fill="#FF5B2E" stroke="#FFFFFF" stroke-width="2.5"></circle></svg>
 <span style="font-size: 14px; font-weight: 800; line-height: 1.2">{{w.title}}</span>
 <span style="font-size: 12px; line-height: 1.35; color: #2B2B31; font-style: italic">« {{w.quip}} »</span>
@@ -134,7 +133,7 @@ button{font-family:inherit;cursor:pointer}
 
 <div style="padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -0.8px">{{d.title}}</h1>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -0.8px">{{d.title}}</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B31">{{d.long}}</p>
 </div>
 
@@ -255,7 +254,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Ils l'ont fait</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Ils l'ont fait</h2>
 <sc-for list="{{d.comments}}" as="c" hint-placeholder-count="2">
 <div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; gap: 10px">
@@ -336,10 +335,10 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
 <span style="font-size: 15px; font-weight: 700">Total</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{bk.total}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{bk.total}}</span>
 </div>
 <span style="font-size: 12px; color: #5E5E66; line-height: 1.45">{{bk.note}}</span>
-<button onClick="{{bk.next}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">{{bk.cta}}</button>
+<button onClick="{{bk.next}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">{{bk.cta}}</button>
 </div>
 </sc-if>
 
@@ -368,7 +367,7 @@ button{font-family:inherit;cursor:pointer}
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>
 <span>Paiement chiffré et sécurisé. Tu peux aussi utiliser tes bons Vamo.</span>
 </div>
-<button onClick="{{bk.pay}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">{{bk.payLabel}}</button>
+<button onClick="{{bk.pay}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">{{bk.payLabel}}</button>
 </div>
 </sc-if>
 
@@ -380,7 +379,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div style="background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px">
 <svg width="190" height="190" viewBox="-2 -2 29 29" role="img" aria-label="QR code de ta réservation"><rect x="-2" y="-2" width="29" height="29" fill="#FFFFFF"></rect><path d="{{bk.qr}}" fill="#16161A" fill-rule="evenodd"></path></svg>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 1px">{{bk.code}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 1px">{{bk.code}}</span>
 <span style="font-size: 13px; color: #5E5E66; text-align: center">Présente ce QR code à l'entrée · {{bk.dateSel}} · {{bk.qty}} place(s)</span>
 </div>
 <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 18px; padding: 12px 14px">
@@ -407,7 +406,7 @@ button{font-family:inherit;cursor:pointer}
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5E5E66; font-weight: 600">Adresse</span><span style="font-size: 14px; font-weight: 700">{{bk.address}}</span></span>
 </div>
 <span style="font-size: 12px; color: #5E5E66; line-height: 1.45">Lien partenaire : Vamo peut toucher une commission, sans aucun surcoût pour toi.</span>
-<button style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Ouvrir la billetterie officielle</button>
+<button style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">Ouvrir la billetterie officielle</button>
 </div>
 </sc-if>
 
@@ -420,7 +419,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 15">
 <div class="ns" role="dialog" aria-label="Balade de {{wk.dur}}" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 14px; max-height: 800px; overflow-y: auto; box-sizing: border-box">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 800; color: #D9431A; text-transform: uppercase; letter-spacing: 0.06em">Balade de {{wk.dur}} · {{wk.km}}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.5px; line-height: 1.1">{{wk.title}}</h2><span style="font-size: 14px; font-style: italic; color: #2B2B31">« {{wk.quip}} »</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 800; color: #D9431A; text-transform: uppercase; letter-spacing: 0.06em">Balade de {{wk.dur}} · {{wk.km}}</span><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.5px; line-height: 1.1">{{wk.title}}</h2><span style="font-size: 14px; font-style: italic; color: #2B2B31">« {{wk.quip}} »</span></div>
 <button onClick="{{closeWalk}}" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 13px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 <div style="position: relative; height: 170px; border-radius: 20px; background: #E9E6DE; overflow: hidden" role="img" aria-label="Carte de la boucle et de ses points de passage">
@@ -446,7 +445,7 @@ button{font-family:inherit;cursor:pointer}
 <b style="font-size: 14px">Juste pour le plaisir</b>
 <span style="font-size: 13px; line-height: 1.45; color: #2B2B31">Les balades ne rapportent pas de points : c'est cadeau, pour toi. Tes kilomètres s'ajoutent quand même à ton profil, et une anecdote s'affiche à chaque étape.</span>
 </div>
-<button onClick="{{closeWalk}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700; flex-shrink: 0; cursor: pointer">On y va, lance la balade guidée</button>
+<button onClick="{{closeWalk}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700; flex-shrink: 0; cursor: pointer">On y va, lance la balade guidée</button>
 </div>
 </div>
 </sc-if>
@@ -813,7 +812,7 @@ class Component extends DCLogic {
       var off = was && now < was ? '-' + Math.round((1 - now / was) * 100) + ' %' : '';
       return { title: x.title, img: x.img, walk: Math.max(3, Math.round(x.dist / 80)), places: L[3], was: L[1], now: L[2], off: off, hasOff: !!off,
         start: fmtIn(L[0]), aria: x.title + ', ' + fmtIn(L[0]),
-        startStyle: 'align-self: flex-start; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 9px; ' + (L[0] <= 45 ? 'background: #FF5B2E; color: #16161A' : 'background: #FFE3D9; color: #8A2A0E'),
+        startStyle: 'align-self: flex-start; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 9px; ' + (L[0] <= 45 ? 'background: #E5484D; color: #FFFFFF' : 'background: #FDE3E3; color: #9B1C1C'),
         open: function () { self.setState({ open: x.id }); } };
     });
     var windows = [['h1', 'Dans l’heure'], ['h2', 'Dans 2 h'], ['soir', 'Ce soir']].map(function (w) {
@@ -851,6 +850,7 @@ class Component extends DCLogic {
     }));
     var selX = all.filter(function (x) { return x.id === self.state.open; })[0];
     return {
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(),
       favOn: !!(st.fav || {})[(selX ? selX.id : 0)],
       favLabel: (st.fav || {})[(selX ? selX.id : 0)] ? 'Retirer des favoris' : 'Ajouter aux favoris',
       favFill: (st.fav || {})[(selX ? selX.id : 0)] ? '#FF5B2E' : 'none',

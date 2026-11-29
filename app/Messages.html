@@ -18,19 +18,23 @@ a{color:#16161A}
 button{font-family:inherit;cursor:pointer}
 .ns > *{flex-shrink:0}
 .hs::-webkit-scrollbar{display:none}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Messages">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 16 sur 17</span><h2>Messages</h2><p>Une conversation par sortie, ouverte 48 h avant et fermée 24 h après. « Je suis bien rentré » est épinglé en haut.</p><span class="try">À essayer</span><ul><li>Ouvre une conversation</li><li>Touche « Prévenir un proche »</li></ul><div class="nav2"><a href="Etats.html">← Précédent</a><a class="next" href="Reel.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+<div class="{{darkCls}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
 <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 52px 20px 10px; display: flex; flex-direction: column; gap: 12px">
@@ -114,7 +118,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 <sc-if value="{{isClosed}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 14px 16px 30px; background: #FFFFFF; border-top: 1px solid #E4E2DB; display: flex; flex-direction: column; gap: 8px">
-<a href="Apres.html" style="display: flex; justify-content: center; align-items: center; height: 50px; border-radius: 16px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Donner mon avis sur la sortie</a>
+<a href="Apres.html" style="display: flex; justify-content: center; align-items: center; height: 50px; border-radius: 16px; background: #FF5B2E; color: #16161A; text-decoration: none; font-weight: 700; font-size: 15px">Donner mon avis sur la sortie</a>
 </div>
 </sc-if>
 
@@ -175,6 +179,7 @@ class Component extends DCLogic {
     });
     var push = function (txt) { if (!txt.trim() || !cur) { return; } var ex = Object.assign({}, st.extra); ex[cur.id] = (ex[cur.id] || []).concat([['me', txt]]); self.setState({ extra: ex, draft: '' }); };
     return {
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(),
       isList: !cur, isChat: !!cur, sections: sections,
       isOpen: !!cur && cur.state === 'open', isClosed: !!cur && cur.state === 'closed',
       chat: cur ? { night: !!cur.night, title: cur.title, img: cur.img, sub: cur.people, window: cur.closes, msgs: msgs, barBg: cur.state === 'open' ? '#DDF2D8' : '#EEECE6', barInk: cur.state === 'open' ? '#1F5B3A' : '#5E5E66' } : { night: false, title: '', img: '', sub: '', window: '', msgs: [], barBg: '#EEECE6', barInk: '#5E5E66' },

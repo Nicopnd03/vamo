@@ -26,19 +26,23 @@ a{color:#16161A}a:hover{color:#000}
 .v-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#FF5B2E;animation:vRing .6s .95s ease-out both}
 .v-tag{font-size:15px;font-weight:600;color:#C9C9CF;animation:vTag 1s .1s ease both}
 @media (prefers-reduced-motion: reduce){.v-splash{animation-duration:.01s}.v-word,.v-dot,.v-dot::after,.v-tag{animation:none}}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Bienvenue">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 1 sur 17</span><h2>Bienvenue</h2><p>La première ouverture : une phrase, 4 promesses et on crée son compte. Une animation de moins de 2 secondes présente Vamo.</p><span class="try">À essayer</span><ul><li>Lance la démo guidée en haut à droite</li><li>Crée un compte ou connecte-toi</li></ul><div class="nav2"><span></span><a class="next" href="Connexion.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; padding: 46px 24px 30px; gap: 14px; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A; position: relative">
+<div class="{{darkCls}}" style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; padding: 46px 24px 30px; gap: 14px; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A; position: relative">
 <a href="Bienvenue.html?demo=1" aria-label="Lancer la démo guidée (maquette uniquement)" style="position: absolute; right: 16px; top: 50px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 12px; border-radius: 14px; background: #16161A; color: #FFFFFF; text-decoration: none; box-shadow: 0 6px 16px rgba(22,22,26,0.18)"><span style="font-size: 13px; font-weight: 800">▶ Démo guidée</span><span style="font-size: 9px; font-weight: 700; color: #FF8A66; letter-spacing: 0.06em; text-transform: uppercase">Maquette uniquement</span></a>
 
 
@@ -46,39 +50,27 @@ a{color:#16161A}a:hover{color:#000}
 
 <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px">vamo<span style="color: #FF5B2E">.</span></div>
 
-<div style="position: relative; height: 196px; flex-shrink: 0"><div style="position: absolute; left: 0; right: 0; top: 0; height: 236px; transform: scale(0.83); transform-origin: top center">
+<div style="position: relative; height: 236px; flex-shrink: 0; margin-top: 6px"><div style="position: absolute; left: 0; right: 0; top: 0; height: 236px">
 <img src="img/b7bf7d00b71048b2929e52dce0993c02.jpg" alt="" style="position: absolute; left: 0; top: 30px; width: 150px; height: 190px; object-fit: cover; border-radius: 24px; transform: rotate(-6deg); border: 5px solid #FFFFFF; box-shadow: 0 12px 28px rgba(22,22,26,0.15)">
 <img src="img/d6cbaa970a6766fb18cb0f4653f765a7.jpg" alt="" style="position: absolute; left: 112px; top: 0; width: 150px; height: 200px; object-fit: cover; border-radius: 24px; transform: rotate(3deg); border: 5px solid #FFFFFF; box-shadow: 0 12px 28px rgba(22,22,26,0.15)">
 <img src="img/f986b587676c3692ac938289fdf3c9e0.jpg" alt="" style="position: absolute; right: 0; top: 50px; width: 140px; height: 180px; object-fit: cover; border-radius: 24px; transform: rotate(8deg); border: 5px solid #FFFFFF; box-shadow: 0 12px 28px rgba(22,22,26,0.15)">
 <span style="position: absolute; left: 96px; bottom: 6px; background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800; transform: rotate(-3deg)">Ce soir, à 8 min de chez toi</span>
 </div></div>
 
-<div style="display: flex; flex-direction: column; gap: 10px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.02; letter-spacing: -1.2px">Sors de ta routine, pas de ta ville.</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #2B2B31">Ton pote de sortie : il connaît tes goûts et les bons plans du coin.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.02; letter-spacing: -1.2px">Sors de ta routine, pas de ta ville.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.4; color: #2B2B31">Les sorties qui te ressemblent, près de chez toi.</p>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; gap: 12px">
-<span style="width: 36px; height: 36px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 10h.01 M15 10h.01 M8 14c1.2 1.8 2.5 2.5 4 2.5s2.8-.7 4-2.5"></path></svg></span>
-<span style="font-size: 15px; font-weight: 600">Dis-nous ce qui te plaît, en quelques swipes</span>
-</div>
-<div style="display: flex; align-items: center; gap: 12px">
-<span style="width: 36px; height: 36px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></span>
-<span style="font-size: 15px; font-weight: 600">Des sorties qui te ressemblent, près de chez toi</span>
-</div>
-<div style="display: flex; align-items: center; gap: 12px">
-<span style="width: 36px; height: 36px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4z M3 7h18v3H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0"></path></svg></span>
-<span style="font-size: 15px; font-weight: 600">Gagne des points, échange-les contre des bons plans</span>
-</div>
-<div style="display: flex; align-items: center; gap: 12px">
-<span style="width: 36px; height: 36px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.5 3.5-5.5 7-5.5 M17 11l2 2 4-4 M13 21c.4-1.8 1.3-3.1 2.6-4"></path></svg></span>
-<span style="font-size: 15px; font-weight: 600; line-height: 1.3">Pas envie d'y aller seul ? Rejoins d'autres membres vérifiés, en groupe et en lieu public</span>
-</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<span style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 700"><span style="font-size: 18px">🎯</span>Choisies pour toi</span>
+<span style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 700"><span style="font-size: 18px">⚡</span>Dernière minute</span>
+<span style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 700"><span style="font-size: 18px">👥</span>Jamais seul</span>
+<span style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 700"><span style="font-size: 18px">🎁</span>Points et bons plans</span>
 </div>
 
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: -30px; background: #F6F5F1; padding: 10px 0 30px; margin-bottom: -30px; z-index: 2">
-<a href="Inscription.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border-radius: 18px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">Créer mon compte</a>
+<a href="Inscription.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border-radius: 18px; background: #FF5B2E; color: #16161A; text-decoration: none; font-weight: 700; font-size: 16px">Créer mon compte</a>
 <a href="Connexion.html" style="display: flex; justify-content: center; align-items: center; height: 44px; text-decoration: none; font-weight: 600; font-size: 15px; color: #16161A">J'ai déjà un compte</a>
 <a href="../pro/index.html" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 14px; background: #FFFFFF; text-decoration: none; color: #16161A"><span style="flex-shrink: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; background: #FF5B2E; color: #16161A; padding: 5px 7px; border-radius: 7px">PRO</span><span style="flex-grow: 1; font-size: 13px; font-weight: 600; line-height: 1.3">Lieu ou organisateur ? <span style="font-weight: 800">Vamo Pro</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 </div>
@@ -87,7 +79,7 @@ a{color:#16161A}a:hover{color:#000}
 </template>
 <script type="text/x-dc" data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() { return { darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })() }; }
 }
 </script>
 <script src="dc.js"></script>

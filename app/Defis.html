@@ -18,19 +18,23 @@ a{color:#16161A}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
 .ns > *{flex-shrink:0}
 .hs::-webkit-scrollbar{display:none}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Defis">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 8 sur 17</span><h2>Bons plans</h2><p>Tes points s’échangent contre des coupons chez les partenaires. 10 nouveaux coupons chaque jour à midi, et des lieux qui boostent tes points.</p><span class="try">À essayer</span><ul><li>Touche « Échanger » sur un coupon</li><li>Regarde comment l’utiliser sur place</li></ul><div class="nav2"><a href="Binome.html">← Précédent</a><a class="next" href="Profil.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+<div class="{{darkCls}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
 <div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 54px 20px 24px; display: flex; flex-direction: column; gap: 16px">
 
@@ -39,28 +43,22 @@ button{font-family:inherit;cursor:pointer}
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Bons plans</h1>
 <span style="font-size: 14px; color: #2B2B31">Tes points valent de l'or (enfin, presque).</span>
 </div>
-<button onClick="{{openHow}}" aria-label="Comment gagner des points" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><a href="Notifications.html" aria-label="Notifications, 4 non lues" style="position: relative; width: 40px; height: 40px; border-radius: 13px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 6px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #FF5B2E; border: 2px solid #FFFFFF"></span></a><button onClick="{{openHow}}" aria-label="Comment gagner des points" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01"></path></svg>
-</button>
+</button></div>
 </div>
 
 <div style="border-radius: 24px; background: #16161A; color: #FFFFFF; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 12px; color: #CFCFD6; font-weight: 600">Ton solde</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -1px; line-height: 1">{{points}} pts</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1">{{points}} pts</span>
 </div>
 <span style="background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800">+180 cette semaine</span>
 </div>
 
-<a href="Profil.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; text-decoration: none; color: #16161A; margin-top: -6px">
-<span style="font-size: 13px; font-weight: 600; flex-grow: 1">Tes défis de la semaine sont dans ton profil</span>
-<span style="font-size: 13px; font-weight: 800; color: #D9431A">2 en cours →</span>
-</a>
-
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Points boostés</h2>
-<span style="font-size: 12px; font-weight: 700; color: #5E5E66">Toujours signalés</span>
 </div>
 <div class="hs" style="display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 2px; scrollbar-width: none">
 <sc-for list="{{boosts}}" as="b" hint-placeholder-count="3">
@@ -73,10 +71,10 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div style="display: flex; justify-content: space-between; align-items: baseline">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Bons plans du jour</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Coupons du jour</h2>
 <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #B42318"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E5484D"></span>Valables 24 h</span>
 </div>
-<span style="font-size: 13px; color: #2B2B31; margin-top: -8px">10 coupons chaque jour à midi, 2 par catégorie : un café, un repas, une sortie…</span>
+<span style="font-size: 13px; line-height: 1.4; color: #2B2B31; margin-top: -8px">Échange tes points contre une réduction chez un partenaire. 10 nouveaux coupons chaque jour à midi.</span>
 
 <div class="hs" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 2px; scrollbar-width: none">
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
@@ -93,7 +91,7 @@ button{font-family:inherit;cursor:pointer}
 <span style="position: absolute; right: 14px; top: 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; color: #FFFFFF; background: #16161A; border-radius: 14px; padding: 2px 10px">{{hero.off}}</span>
 <div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 3px">
 <span style="font-size: 12px; font-weight: 700; color: #FF8A66; text-transform: uppercase; letter-spacing: 0.5px">{{hero.partner}}</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 23px; line-height: 1.1; color: #FFFFFF">{{hero.title}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1; color: #FFFFFF">{{hero.title}}</span>
 </div>
 </div>
 <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
@@ -115,7 +113,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
 <span style="font-size: 11px; font-weight: 700; color: #5E5E66; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.cat}} · {{o.partner}}</span>
 <span style="font-size: 14px; font-weight: 700; line-height: 1.2; flex-grow: 1">{{o.title}}</span>
-<span style="font-size: 11px; font-weight: 700; color: #B42318">Plus que {{o.left}}</span>
+<span style="font-size: 11px; font-weight: 700; color: #B42318">Plus que {{o.left}} coupons</span>
 <button onClick="{{o.redeem}}" style="{{o.btnStyle}}">{{o.btn}}</button>
 </div>
 </div>
@@ -124,7 +122,7 @@ button{font-family:inherit;cursor:pointer}
 
 <sc-if value="{{hasCodes}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Mes coupons</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Mes coupons</h2>
 <sc-for list="{{codes}}" as="k" hint-placeholder-count="1">
 <div style="border-radius: 20px; border: 2px dashed #16161A; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 2px">
@@ -164,6 +162,38 @@ button{font-family:inherit;cursor:pointer}
 </a>
 </nav>
 
+
+<sc-if value="{{useOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; background: rgba(22,22,26,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Utiliser mes points" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 12px 20px 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D7D4CC"></span>
+<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border-radius: 18px; padding: 10px">
+<img src="{{u.img}}" alt="" style="width: 58px; height: 58px; border-radius: 14px; object-fit: cover; flex-shrink: 0">
+<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0"><span style="font-size: 11px; font-weight: 800; color: #5E5E66; text-transform: uppercase">{{u.partner}}</span><span style="font-size: 15px; font-weight: 800; line-height: 1.2">{{u.title}}</span></span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; background: #16161A; color: #FFFFFF; border-radius: 10px; padding: 2px 8px; flex-shrink: 0">{{u.off}}</span>
+</div>
+<sc-if value="{{useAsk}}" hint-placeholder-val="{{ true }}">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Comment ça marche ?</span>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 38px; height: 38px; border-radius: 12px; background: #FFE7DC; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0">🪙</span><span style="font-size: 14px; line-height: 1.4"><b>{{u.cost}} pts</b> sont échangés contre ton coupon. Il te restera {{u.after}} pts.</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 38px; height: 38px; border-radius: 12px; background: #FFE7DC; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0">🎟️</span><span style="font-size: 14px; line-height: 1.4">Ton coupon t'attend dans <b>Profil › Mes coupons</b>, valable 30 jours.</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 38px; height: 38px; border-radius: 12px; background: #FFE7DC; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0">📱</span><span style="font-size: 14px; line-height: 1.4">Sur place, montre le code <b>avant de payer</b>. Le partenaire l'applique, c'est tout.</span></div>
+</div>
+<button onClick="{{confirmUse}}" style="height: 56px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 800">Échanger {{u.cost}} pts</button>
+<button onClick="{{closeUse}}" style="height: 40px; border: none; background: none; font-size: 15px; font-weight: 700; color: #16161A">Plus tard</button>
+</sc-if>
+<sc-if value="{{useDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 6px 0">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">C'est à toi !</span>
+<span style="border: 2px dashed #16161A; border-radius: 14px; padding: 10px 18px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 2px; background: #FFFFFF">{{u.code}}</span>
+<span style="font-size: 13px; color: #5E5E66; line-height: 1.4">Montre ce code avant de payer. Tu le retrouves à tout moment dans ton profil.</span>
+</div>
+<a href="Profil.html" style="display: flex; justify-content: center; align-items: center; height: 54px; border-radius: 18px; background: #FF5B2E; color: #16161A; text-decoration: none; font-size: 15px; font-weight: 700">Voir mes coupons dans le profil</a>
+<button onClick="{{closeUse}}" style="height: 40px; border: none; background: none; font-size: 15px; font-weight: 700; color: #16161A">Fermer</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,22,26,0.5); display: flex; flex-direction: column; justify-content: flex-end">
 <div role="dialog" aria-label="Comment gagner des points" style="background: #F6F5F1; border-radius: 28px 28px 0 0; padding: 20px 20px 30px; display: flex; flex-direction: column; gap: 14px">
@@ -232,14 +262,11 @@ class Component extends DCLogic {
     st.codes.forEach(function (k) { taken[k.id] = true; });
     var mk = function (r, big) {
       var can = st.points >= r.cost && !taken[r.id];
-      var btn = taken[r.id] ? 'Obtenu ✓' : (can ? (big ? 'Utiliser ' + r.cost + ' pts' : r.cost + ' pts') : 'Il manque ' + (r.cost - st.points) + ' pts');
+      var btn = taken[r.id] ? 'Dans ton profil ✓' : (can ? (big ? 'Échanger · ' + r.cost + ' pts' : 'Échanger · ' + r.cost + ' pts') : 'Il manque ' + (r.cost - st.points) + ' pts');
       return Object.assign({}, r, {
         timer: fmt(r.end), fill: Math.round((r.stock - r.left) / r.stock * 100) + '%', btn: btn,
-        btnStyle: 'height: ' + (big ? 50 : 40) + 'px; border-radius: ' + (big ? 16 : 12) + 'px; border: none; font-size: ' + (big ? 15 : 13) + 'px; font-weight: 800; ' + (taken[r.id] ? 'background: #DDF2D8; color: #16161A' : (can ? 'background: #16161A; color: #FFFFFF' : 'background: #EEECE6; color: #5E5E66')),
-        redeem: function () {
-          if (!can) { return; }
-          self.setState({ points: st.points - r.cost, codes: st.codes.concat([{ id: r.id, title: r.title + ' · ' + r.partner, code: 'VAMO-' + r.id.toUpperCase() + (300 + st.codes.length * 41) }]) });
-        }
+        btnStyle: 'height: ' + (big ? 50 : 40) + 'px; border-radius: ' + (big ? 16 : 12) + 'px; border: none; font-size: ' + (big ? 15 : 13) + 'px; font-weight: 800; ' + (taken[r.id] ? 'background: #DDF2D8; color: #16161A' : (can ? 'background: #FF5B2E; color: #16161A' : 'background: #EEECE6; color: #5E5E66')),
+        redeem: function () { if (!can) { return; } self.setState({ use: r.id, useStep: 'ask' }); }
       });
     };
     var inCat = function (r) { return st.cat === 'Tout' || r.cat === st.cat; };
@@ -249,14 +276,19 @@ class Component extends DCLogic {
       var on = st.cat === k;
       return { label: k, pick: function () { self.setState({ cat: k }); }, style: 'flex-shrink: 0; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
     });
-    var earnRaw = [['Sortie : QR scanné à l’entrée', '+30 à 50'], ['Sortie avec points boostés', 'x2 ou x3'], ['Activité Découverte', 'x3'], ['Balade urbaine terminée', '+50 à 60'], ['Proposer une sortie Ensemble', '+80'], ['Participer à une sortie Ensemble', '+50'], ['Avis, note ou photo', '+10 à 30']];
+    var earnRaw = [['Sortie : QR scanné à l’entrée', '+30 à 50'], ['Sortie avec points boostés', 'x2 ou x3'], ['Activité Découverte', 'x3'], ['Organiser une sortie Ensemble qui a lieu', '+80 (1 par semaine)'], ['Participer à une sortie Ensemble', '+50'], ['Avis, note ou photo', '+10 à 30']];
     var earn = earnRaw.map(function (e, i) { return { l: e[0], v: e[1], style: 'display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; ' + (i < earnRaw.length - 1 ? 'border-bottom: 1px solid #EEECE6' : '') }; });
     return {
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(),
       points: st.points.toLocaleString('fr-FR'), boosts: boosts, cats: cats,
       hasHero: !!heroDef, hero: heroDef ? mk(heroDef, true) : mk(defs[0], true), offers: offers,
       codes: st.codes, hasCodes: st.codes.length > 0,
       how: st.how, openHow: function () { self.setState({ how: true }); }, closeHow: function () { self.setState({ how: false }); },
-      earn: earn
+      earn: earn,
+      useOpen: !!st.use, useAsk: st.useStep === 'ask', useDone: st.useStep === 'done',
+      u: (function () { var r = defs.filter(function (x) { return x.id === st.use; })[0] || defs[0]; var k = st.codes.filter(function (c) { return c.id === r.id; })[0]; return { img: r.img, partner: r.partner, title: r.title, off: r.off, cost: r.cost, after: (st.points - r.cost).toLocaleString('fr-FR'), code: k ? k.code : '' }; })(),
+      confirmUse: function () { var r = defs.filter(function (x) { return x.id === st.use; })[0]; if (!r) { return; } self.setState({ useStep: 'done', points: st.points - r.cost, codes: st.codes.concat([{ id: r.id, title: r.title + ' · ' + r.partner, code: 'VAMO-' + r.id.toUpperCase() + (300 + st.codes.length * 41) }]) }); },
+      closeUse: function () { self.setState({ use: null, useStep: null }); }
     };
   }
 }

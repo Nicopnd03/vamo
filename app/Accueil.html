@@ -17,25 +17,29 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 a{color:#16161A}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
 .ns > *{flex-shrink:0}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Accueil">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 5 sur 17</span><h2>Sorties</h2><p>Les activités et événements choisis pour toi, en grand. Recherche, filtres, météo et « En couple » restent discrets en haut.</p><span class="try">À essayer</span><ul><li>Touche « 💑 En couple »</li><li>Ouvre les filtres</li><li>Ouvre une sortie et réserve ta place</li></ul><div class="nav2"><a href="Main.html">← Précédent</a><a class="next" href="Quartier.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+<div class="{{darkCls}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
 <div style="padding: 54px 20px 10px; display: flex; flex-direction: column; gap: 12px; background: #F6F5F1">
 <div style="display: flex; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <button onClick="{{openCities}}" style="align-self: flex-start; display: flex; align-items: center; gap: 4px; border: none; background: none; padding: 0; font-size: 13px; color: #5E5E66; font-weight: 600; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path></svg>{{whereLine}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -1px; line-height: 1.05">On fait quoi&#160;?</div>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">On fait quoi&#160;?</div>
 </div>
 <div style="display: flex; align-items: center; gap: 8px">
 <a href="Notifications.html" aria-label="Notifications, 4 non lues" style="position: relative; width: 40px; height: 40px; border-radius: 13px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
@@ -57,41 +61,27 @@ button{font-family:inherit;cursor:pointer}
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"></path></svg>
 <input id="q" type="search" placeholder="Une envie ? Jazz, padel…" style="border: none; outline: none; background: transparent; font-family: inherit; font-size: 15px; flex-grow: 1; min-width: 0; color: #16161A">
 </label>
-<button onClick="{{toggleDuo}}" aria-pressed="{{duoOn}}" aria-label="En couple : activités romantiques à deux, avec au moins 2 places libres" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; border: 1.5px solid {{duoBorder}}; background: {{duoBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="{{duoFill}}" stroke="{{duoStroke}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18s-6-3.7-7.3-7.5C.8 7.9 2.6 5.5 5.1 5.5c1.6 0 2.7.9 3.9 2.4 1.2-1.5 2.3-2.4 3.9-2.4"></path><path d="M15 20s-6-3.7-7.3-7.5c-.9-2.6.9-5 3.4-5 1.6 0 2.7.9 3.9 2.4 1.2-1.5 2.3-2.4 3.9-2.4 2.5 0 4.3 2.4 3.4 5C20.9 16.3 15 20 15 20z"></path></svg>
-</button>
-<button onClick="{{openFilters}}" aria-label="Filtres" style="position: relative; height: 48px; padding: 0 12px; flex-shrink: 0; border-radius: 16px; border: none; background: #16161A; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; cursor: pointer">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10 M18 6h2 M4 12h4 M12 12h8 M4 18h12 M20 18h0 M16 4v4 M10 10v4 M18 16v4"></path></svg>
-<span>Filtres</span>
+<button onClick="{{openFilters}}" aria-label="Filtres" style="position: relative; width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; border: none; background: #16161A; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10 M18 6h2 M4 12h4 M12 12h8 M4 18h12 M20 18h0 M16 4v4 M10 10v4 M18 16v4"></path></svg>
 <sc-if value="{{fCount}}" hint-placeholder-val="{{ 0 }}"><span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; border-radius: 999px; background: #FF5B2E; color: #16161A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #F6F5F1">{{fCount}}</span></sc-if>
 </button>
 </div>
-
-<div style="display: flex; gap: 6px; background: #E9E6DE; border-radius: 16px; padding: 4px">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
-<button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
-</sc-for>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<div style="display: flex; gap: 18px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
-<button onClick="{{k.pick}}" style="{{k.style}}">{{k.label}}</button>
-</sc-for>
-</div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
-<button onClick="{{p.pick}}" style="{{p.style}}">
-<sc-if value="{{p.isDate}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg></sc-if>
-<span>{{p.label}}</span>
-</button>
-</sc-for>
-</div>
-
-<sc-if value="{{duoOn}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: #FFE3D9">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="#FF5B2E" aria-hidden="true" style="flex-shrink: 0"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.9 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.1 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"></path></svg>
-<span style="font-size: 13px; line-height: 1.4"><b>Mode en couple</b><br>Des sorties pensées pour deux, avec au moins 2 places libres. Dîner-spectacle, atelier à deux, cave jazz…</span>
-</div>
+<sc-if value="{{rainOn}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{toggleDry}}" aria-pressed="{{dryOn}}" aria-label="Pluie jusqu'à 18 h : mettre les sorties au sec en premier" style="height: 32px; padding: 0 10px; border-radius: 999px; border: none; background: {{dryBg}}; color: {{dryInk}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-shrink: 0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 15a4 4 0 1 1 .9-7.9A5 5 0 0 1 17.5 9 3.5 3.5 0 0 1 17 16H7z M8 19l-1 2 M12 19l-1 2 M16 19l-1 2"></path></svg>{{dryLabel}}</button>
 </sc-if>
+</div>
+<div style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 2px">
+<button onClick="{{toggleDuo}}" aria-pressed="{{duoOn}}" aria-label="En couple : sorties romantiques à deux" style="{{duoChip}}">💑 En couple</button>
+<button onClick="{{toggleFree}}" aria-pressed="{{freeOn}}" style="{{freeChip}}">🆓 Gratuit</button>
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="3"><button onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+<sc-if value="{{isPourToi}}" hint-placeholder-val="{{ true }}"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></sc-if>
+</div>
+<sc-if value="{{isDecouverte}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #2B2B31">✨ Hors de tes habitudes · <b style="color: #D9431A">points ×3</b></span></sc-if>
+<sc-if value="{{duoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #2B2B31">💑 Sorties romantiques à deux, avec au moins 2 places libres.</span></sc-if>
 <sc-if value="{{tripOn}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: #E8DDFF">
 <span style="width: 40px; height: 40px; border-radius: 13px; background: #7B5CE0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg></span>
@@ -99,42 +89,6 @@ button{font-family:inherit;cursor:pointer}
 <button onClick="{{tripOff}}" style="border: none; background: #FFFFFF; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer">Retour à Paris</button>
 </div>
 </sc-if>
-<sc-if value="{{rainOn}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: #D9E4FF">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 15a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 7 4 4 0 0 1 18 15z M8 18l-1 2 M12 18l-1 2 M16 18l-1 2"></path></svg>
-<span style="flex-grow: 1; font-size: 13px; line-height: 1.4"><b>Pluie prévue jusqu'à 18h</b><br>{{rainText}}</span>
-<button onClick="{{toggleDry}}" aria-pressed="{{dryOn}}" style="border: none; background: {{dryBg}}; color: {{dryInk}}; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0">{{dryLabel}}</button>
-</div>
-</sc-if>
-
-<sc-if value="{{isPourToi}}" hint-placeholder-val="{{ true }}">
-<div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; gap: 12px; align-items: center">
-<div style="width: 46px; height: 46px; border-radius: 15px; background: #FFD9CC; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8 M15 7h6v6"></path></svg>
-</div>
-<div style="display: flex; flex-direction: column; gap: 3px">
-<span style="font-size: 14px; font-weight: 700">Ton profil évolue avec tes sorties</span>
-<span style="font-size: 12px; color: #2B2B31; line-height: 1.4">Basé sur ton swipe et tes 23 sorties notées. Ce mois-ci : plus de musique live et d'ateliers créatifs.</span>
-</div>
-</div>
-<div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
-<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
-<button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{isDecouverte}}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 22px; background: #16161A; color: #FFFFFF; padding: 16px; display: flex; gap: 14px; align-items: center">
-<div style="width: 52px; height: 52px; border-radius: 16px; background: #FF5B2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #16161A">x3</div>
-<div style="display: flex; flex-direction: column; gap: 3px">
-<span style="font-size: 15px; font-weight: 700">Ouverture d'esprit</span>
-<span style="font-size: 13px; color: #CFCFD6; line-height: 1.4">Des activités hors de ton ADN. Tente-les : les points sont triplés.</span>
-</div>
-</div>
-</sc-if>
-
-
 
 <sc-for list="{{recos}}" as="r" hint-placeholder-count="3">
 <button onClick="{{r.open}}" aria-label="Voir le détail : {{r.title}}" style="display: flex; flex-direction: column; padding: 0; border: none; background: #FFFFFF; border-radius: 28px; overflow: hidden; text-align: left; color: #16161A; box-shadow: 0 10px 24px rgba(22,22,26,0.08); flex-shrink: 0">
@@ -149,9 +103,7 @@ button{font-family:inherit;cursor:pointer}
 <span>Éco</span>
 </span>
 </sc-if>
-<sc-if value="{{r.duo}}" hint-placeholder-val="{{ false }}">
-<span style="display: flex; align-items: center; gap: 4px; background: #FFFFFF; color: #D9431A; border-radius: 999px; padding: 5px 10px 5px 8px; font-size: 12px; font-weight: 800"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF5B2E" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.9 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.1 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"></path></svg>En couple</span>
-</sc-if>
+<sc-if value="{{r.duo}}" hint-placeholder-val="{{ false }}"><span style="background: #E0457B; color: #FFFFFF; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800">💑 À deux</span></sc-if>
 <sc-if value="{{r.dry}}" hint-placeholder-val="{{ false }}">
 <span style="background: #D9E4FF; color: #16233F; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800">Au sec</span>
 </sc-if>
@@ -163,43 +115,15 @@ button{font-family:inherit;cursor:pointer}
 </span>
 </sc-if>
 <div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 23px; line-height: 1.08; letter-spacing: -0.5px; color: #FFFFFF">{{r.title}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.08; letter-spacing: -0.5px; color: #FFFFFF">{{r.title}}</span>
 <span style="font-size: 13px; line-height: 1.35; color: #EDEDF0">{{r.desc}}</span>
 </div>
 </div>
 <div style="width: 100%; box-sizing: border-box; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
-<span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
-<span style="{{r.typeStyle}}">{{r.typeLabel}}</span>
-</span>
-<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #5E5E66">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
-<span>{{r.why}}</span>
-</span>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-<span style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Prix</span>
-<span style="display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap">
-<span style="font-size: 16px; font-weight: 800">{{r.priceNow}}</span>
-<sc-if value="{{r.hasNewPrice}}" hint-placeholder-val="{{ false }}">
-<span style="font-size: 12px; color: #5E5E66; text-decoration: line-through">{{r.price}}</span>
-</sc-if>
-</span>
-</span>
-<span style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">Durée</span>
-<span style="font-size: 16px; font-weight: 800">{{r.dur}}</span>
-</span>
-<span style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; color: #5E5E66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px">De chez toi</span>
-<span style="font-size: 16px; font-weight: 800">{{r.distLabel}}</span>
-</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 18px; font-weight: 800">{{r.priceNow}}</span><sc-if value="{{r.hasNewPrice}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5E5E66; text-decoration: line-through">{{r.price}}</span></sc-if></span>
+<span style="font-size: 13px; font-weight: 600; color: #5E5E66; text-align: right">{{r.typeLabel}} · {{r.dur}} · {{r.distLabel}}</span>
 </div>
-<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"></path></svg>
-<sc-for list="{{r.dateChips}}" as="dc" hint-placeholder-count="2">
-<span style="{{dc.style}}">{{dc.label}}</span>
-</sc-for>
-</span>
 <sc-if value="{{r.limited}}" hint-placeholder-val="{{ true }}">
 <span style="display: flex; flex-direction: column; gap: 6px">
 <span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700">
@@ -207,7 +131,7 @@ button{font-family:inherit;cursor:pointer}
 <span style="color: #5E5E66; font-weight: 600">sur {{r.cap}}</span>
 </span>
 <span style="height: 6px; border-radius: 3px; background: #EEECE6; overflow: hidden; display: block">
-<span style="display: block; height: 6px; border-radius: 3px; background: #FF5B2E; width: {{r.fillPct}}"></span>
+<span style="display: block; height: 6px; border-radius: 3px; background: #E5484D; width: {{r.fillPct}}"></span>
 </span>
 </span>
 </sc-if>
@@ -280,7 +204,7 @@ button{font-family:inherit;cursor:pointer}
 
 <div style="padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -0.8px">{{d.title}}</h1>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -0.8px">{{d.title}}</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B31">{{d.long}}</p>
 </div>
 
@@ -402,7 +326,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px">Ils l'ont fait</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">Ils l'ont fait</h2>
 <sc-for list="{{d.comments}}" as="c" hint-placeholder-count="2">
 <div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; gap: 10px">
@@ -483,10 +407,10 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
 <span style="font-size: 15px; font-weight: 700">Total</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">{{bk.total}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">{{bk.total}}</span>
 </div>
 <span style="font-size: 12px; color: #5E5E66; line-height: 1.45">{{bk.note}}</span>
-<button onClick="{{bk.next}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">{{bk.cta}}</button>
+<button onClick="{{bk.next}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">{{bk.cta}}</button>
 </div>
 </sc-if>
 
@@ -515,7 +439,7 @@ button{font-family:inherit;cursor:pointer}
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>
 <span>Paiement chiffré et sécurisé. Tu peux aussi utiliser tes bons Vamo.</span>
 </div>
-<button onClick="{{bk.pay}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">{{bk.payLabel}}</button>
+<button onClick="{{bk.pay}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">{{bk.payLabel}}</button>
 </div>
 </sc-if>
 
@@ -527,7 +451,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div style="background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px">
 <svg width="190" height="190" viewBox="-2 -2 29 29" role="img" aria-label="QR code de ta réservation"><rect x="-2" y="-2" width="29" height="29" fill="#FFFFFF"></rect><path d="{{bk.qr}}" fill="#16161A" fill-rule="evenodd"></path></svg>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 1px">{{bk.code}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 1px">{{bk.code}}</span>
 <span style="font-size: 13px; color: #5E5E66; text-align: center">Présente ce QR code à l'entrée · {{bk.dateSel}} · {{bk.qty}} place(s)</span>
 </div>
 <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 18px; padding: 12px 14px">
@@ -554,7 +478,7 @@ button{font-family:inherit;cursor:pointer}
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5E5E66; font-weight: 600">Adresse</span><span style="font-size: 14px; font-weight: 700">{{bk.address}}</span></span>
 </div>
 <span style="font-size: 12px; color: #5E5E66; line-height: 1.45">Lien partenaire : Vamo peut toucher une commission, sans aucun surcoût pour toi.</span>
-<button style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Ouvrir la billetterie officielle</button>
+<button style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">Ouvrir la billetterie officielle</button>
 </div>
 </sc-if>
 
@@ -597,7 +521,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="display: flex; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 12px; font-weight: 700; color: #5E5E66; text-transform: uppercase; letter-spacing: 0.4px">Ton avis</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.4px">{{d.title}}</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.4px">{{d.title}}</h2>
 </div>
 <button onClick="{{closeReview}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #E9E6DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -703,7 +627,7 @@ button{font-family:inherit;cursor:pointer}
 <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Tu sors avec des potes ? ({{groupLabel}})</span><span style="font-size: 12px; color: #5E5E66">Ajoute-les : on trouve ce qui plaît à tout le monde</span></span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
 </button>
-<button onClick="{{closeFilters}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700; flex-shrink: 0; cursor: pointer">Voir {{nResults}} sorties</button>
+<button onClick="{{closeFilters}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700; flex-shrink: 0; cursor: pointer">Voir {{nResults}} sorties</button>
 </div>
 </div>
 </sc-if>
@@ -788,7 +712,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-for>
 <button style="height: 48px; border-radius: 16px; border: 1.5px dashed #B9B6AE; background: transparent; font-size: 14px; font-weight: 700; color: #16161A">+ Ajouter un invité et ses centres d'intérêt</button>
 </div>
-<button onClick="{{closeSheet}}" style="height: 54px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-size: 16px; font-weight: 700">Voir les sorties qui plaisent à tous</button>
+<button onClick="{{closeSheet}}" style="height: 54px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-size: 16px; font-weight: 700">Voir les sorties qui plaisent à tous</button>
 </div>
 </div>
 </sc-if>
@@ -938,10 +862,10 @@ class Component extends DCLogic {
     var tabs = [{ id: 'pour', label: 'Pour toi' }, { id: 'decouverte', label: 'Découverte' }].map(function (t) {
       var on = st.tab === t.id;
       return { label: t.label, pick: function () { self.setState({ tab: t.id }); },
-        style: 'flex: 1; height: 40px; border-radius: 12px; border: none; font-size: 13px; font-weight: 700; ' + (on ? 'background: #FFFFFF; color: #16161A; box-shadow: 0 1px 3px rgba(22,22,26,0.12)' : 'background: transparent; color: #2B2B31') };
+        style: 'border: none; background: none; padding: 4px 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; ' + (on ? 'color: #16161A; box-shadow: inset 0 -3px 0 #FF5B2E' : 'color: #6E6B66') };
     });
-    var chipBase = 'flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; ';
-    var cats = ['Tout', 'Gratuit ou promo', 'Éco', 'Accessible PMR', 'Balade', 'Sport', 'Musique', 'Culture', 'Créatif', 'Loisir', 'Visite'].map(function (k) {
+    var chipBase = 'flex-shrink: 0; white-space: nowrap; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ';
+    var cats = ['Tout', 'Sport', 'Musique', 'Culture', 'Créatif', 'Loisir', 'Balade', 'Visite'].map(function (k) {
       var on = st.cat === k;
       return { label: k, pick: function () { self.setState({ cat: k }); },
         style: chipBase + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
@@ -1122,17 +1046,21 @@ class Component extends DCLogic {
         toggle: function () { var n3 = Object.assign({}, st.guests); n3[g.id] = !n3[g.id]; self.setState({ guests: n3 }); } };
     });
     return {
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(),
       tabs: tabs, cats: cats, recos: recos, guests: guests,
       whereLine: F.city === 'Paris' ? 'Paris 11e · 11°' : 'Escapade à ' + F.city,
       tripOn: F.city !== 'Paris', tripCity: F.city,
       tripOff: function () { self.setState({ f: Object.assign({}, F, { city: 'Paris' }) }); },
       rainOn: rain,
       rainText: st.dry ? 'On fait remonter les sorties au sec.' : 'Toutes les sorties, même dehors.',
-      dryOn: !!st.dry, dryBg: st.dry ? '#16161A' : '#FFFFFF', dryInk: st.dry ? '#FFFFFF' : '#16161A',
-      dryLabel: st.dry ? 'Au sec ✓' : 'Au sec d’abord',
+      dryOn: !!st.dry, dryBg: st.dry ? '#16161A' : '#E3EBFF', dryInk: st.dry ? '#FFFFFF' : '#16161A',
+      dryLabel: st.dry ? 'Au sec ✓' : 'Pluie · au sec ?',
       toggleDry: function () { self.setState({ dry: !st.dry }); },
       duoOn: !!st.duo, duoBg: st.duo ? '#FF5B2E' : '#FFFFFF', duoBorder: st.duo ? '#FF5B2E' : '#E4E2DB', duoFill: st.duo ? '#16161A' : 'none', duoStroke: '#16161A',
       toggleDuo: function () { self.setState({ duo: !st.duo }); },
+      freeOn: F.budget === 'free', toggleFree: function () { self.setState({ f: Object.assign({}, F, { budget: F.budget === 'free' ? 'all' : 'free' }) }); },
+      freeChip: 'flex-shrink: 0; white-space: nowrap; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (F.budget === 'free' ? 'background: #1F7A55; color: #FFFFFF; border: 1.5px solid #1F7A55' : 'background: #DDF2D8; color: #1F5B3A; border: 1.5px solid #DDF2D8'),
+      duoChip: 'flex-shrink: 0; white-space: nowrap; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ' + (st.duo ? 'background: #E0457B; color: #FFFFFF; border: 1.5px solid #E0457B' : 'background: #FFE4EE; color: #9B1B47; border: 1.5px solid #FFE4EE'),
       kinds: [['all', 'Tout'], ['act', 'Activités'], ['event', 'Événements']].map(function (k) {
         var on = st.kind === k[0];
         return { label: k[1], pick: function () { self.setState({ kind: k[0] }); }, style: 'height: 34px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: transparent; color: #16161A; border: 1.5px solid #D7D4CC') };
@@ -1140,16 +1068,17 @@ class Component extends DCLogic {
       fOpen: st.fOpen,
       openFilters: function () { self.setState({ fOpen: true }); },
       closeFilters: function () { self.setState({ fOpen: false }); },
-      resetFilters: function () { self.setState({ duo: false, f: { budget: 'all', dist: 'any', city: 'Paris', who: 'any', access: {} } }); },
+      resetFilters: function () { self.setState({ duo: false, kind: 'all', f: { budget: 'all', dist: 'any', city: 'Paris', who: 'any', access: {} } }); },
       citiesOpen: !!st.cities, openCities: function () { self.setState({ cities: true }); }, closeCities: function () { self.setState({ cities: false }); },
       cities: [['Disponible', [['Paris', 'Toute l’Île-de-France', 'on']]], ['Bientôt en France · 2027', [['Lyon', 'Préviens-moi'], ['Bordeaux', 'Préviens-moi'], ['Marseille', 'Préviens-moi'], ['Lille', 'Préviens-moi']]], ['Ensuite en Europe · 2028', [['Bruxelles', 'Préviens-moi'], ['Barcelone', 'Préviens-moi'], ['Lisbonne', 'Préviens-moi'], ['Berlin', 'Préviens-moi']]]].map(function (g) { return { label: g[0], items: g[1].map(function (c) { var live = c[2] === 'on'; var notif = !!(st.notify || {})[c[0]]; return { name: c[0], on: live || notif, sub: live ? '✓ ' + c[1] : (notif ? '✓ On te prévient' : c[1]), subInk: live || notif ? '#1F5B3A' : '#D9431A', style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 16px; text-align: left; cursor: pointer; color: #16161A; ' + (live ? 'background: #DDF2D8; border: 2px solid #3FB58A' : 'background: #FFFFFF; border: 2px solid ' + (notif ? '#3FB58A' : '#FFFFFF')), pick: function () { if (!live) { var n = Object.assign({}, st.notify || {}); n[c[0]] = !notif; self.setState({ notify: n }); } } }; }) }; }),
-      fCount: (F.budget !== 'all' ? 1 : 0) + (F.dist !== 'any' ? 1 : 0) + ((F.who && F.who !== 'any') || st.duo ? 1 : 0) + Object.keys(F.access).filter(function (k) { return F.access[k]; }).length,
+      fCount: (st.kind !== 'all' ? 1 : 0) + (F.budget !== 'all' ? 1 : 0) + (F.dist !== 'any' ? 1 : 0) + ((F.who && F.who !== 'any') || st.duo ? 1 : 0) + Object.keys(F.access).filter(function (k) { return F.access[k]; }).length,
       nResults: recos.length,
       fGroups: (function () {
         var chip = function (on) { return 'height: 38px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #E4E2DB'); };
         var one = function (key, opts) { return opts.map(function (o) { var on = F[key] === o[0]; return { label: o[1], on: on, style: chip(on), pick: function () { var nf = Object.assign({}, F); nf[key] = o[0]; self.setState({ f: nf }); } }; }); };
         return [
           { label: 'Pour qui ?', hint: '', opts: [['any', 'Peu importe'], ['solo', 'Solo (Ensemble dispo)'], ['couple', 'En couple'], ['potes', 'Entre potes'], ['fam', 'En famille']].map(function (o) { var on = o[0] === 'couple' ? !!st.duo : (!st.duo && (F.who || 'any') === o[0]); return { label: o[1], on: on, style: chip(on), pick: function () { if (o[0] === 'couple') { self.setState({ duo: true, f: Object.assign({}, F, { who: 'any' }) }); } else { self.setState({ duo: false, f: Object.assign({}, F, { who: o[0] }) }); } } }; }) },
+          { label: 'Type', hint: '', opts: [['all', 'Tout'], ['act', 'Activités'], ['event', 'Événements']].map(function (k) { var on = st.kind === k[0]; return { label: k[1], on: on, style: chip(on), pick: function () { self.setState({ kind: k[0] }); } }; }) },
           { label: 'Budget', hint: '', opts: one('budget', [['all', 'Peu importe'], ['free', 'Gratuit'], ['promo', 'En promo'], ['fp', 'Gratuit ou promo'], ['u15', 'Moins de 15 €']]) },
           { label: 'Distance', hint: 'depuis chez toi', opts: one('dist', [['any', 'Peu importe'], ['1', '< 1 km'], ['3', '< 3 km'], ['5', '< 5 km']]) },
           { label: 'Accessibilité et valeurs', hint: 'plusieurs choix', opts: [['pmr', 'Accessible PMR'], ['eco', 'Éco-responsable']].map(function (o) { var on = !!F.access[o[0]]; return { label: o[1], on: on, style: chip(on), pick: function () { var na = Object.assign({}, F.access); na[o[0]] = !on; self.setState({ f: Object.assign({}, F, { access: na }) }); } }; }) }
@@ -1169,7 +1098,7 @@ class Component extends DCLogic {
       periods: [{ id: 'weekend', l: 'Ce week-end' }, { id: 'semaine', l: 'Cette semaine' }, { id: 'date', l: st.day ? (MONTH[dow(st.day)] + ' ' + st.day + ' déc.') : 'Une date' }].map(function (p) {
         var on = st.period === p.id;
         return { label: p.l, isDate: p.id === 'date', pick: function () { if (p.id === 'date') { self.setState({ cal: true }); } else { self.setState({ period: p.id, day: null }); } },
-          style: 'display: flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 0 6px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; ' + (on ? 'background: #FF5B2E; color: #16161A; border: 1.5px solid #FF5B2E' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
+          style: 'flex-shrink: 0; display: flex; align-items: center; gap: 4px; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; ' + (on ? 'background: #FF5B2E; color: #16161A; border: 1.5px solid #FF5B2E' : 'background: #FFFFFF; color: #16161A; border: 1.5px solid #D7D4CC') };
       }),
       cal: st.cal,
       closeCal: function () { self.setState({ cal: false }); },

@@ -18,44 +18,43 @@ a{color:#16161A}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
 input{font-family:inherit}
 .ns > *{flex-shrink:0}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Inscription">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 3 sur 17</span><h2>Inscription</h2><p>Un compte en 30 secondes : pseudo, e-mail, mot de passe. Le prénom reste privé et aucun genre n’est demandé.</p><span class="try">À essayer</span><ul><li>Touche un champ et tape au clavier</li><li>Choisis une idée de pseudo</li></ul><div class="nav2"><a href="Connexion.html">← Précédent</a><a class="next" href="Main.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
+<div class="{{darkCls}}" style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
 <div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 52px 24px 20px; display: flex; flex-direction: column; gap: 18px">
 <a href="Bienvenue.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
 </a>
 
-<div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; line-height: 1.05">On fait connaissance ?</h1><p style="margin: 0; font-size: 15px; color: #5E5E66">Deux minutes et on te trouve ta prochaine sortie.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">On fait connaissance ?</h1><p style="margin: 0; font-size: 15px; color: #5E5E66">Deux minutes et on te trouve ta prochaine sortie.</p></div>
 
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<button style="height: 50px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #16161A">Avec Apple</button>
-<button style="height: 50px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #16161A">Avec Google</button>
+<div style="display: flex; gap: 8px; align-items: center">
+<span style="font-size: 13px; font-weight: 600; color: #5E5E66; margin-right: auto">En un geste :</span>
+<button style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 13px; font-weight: 700; color: #16161A"> Apple</button>
+<button style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 13px; font-weight: 700; color: #16161A"><span style="color: #4285F4; font-weight: 800">G</span> Google</button>
 </div>
-
-<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5E5E66; font-weight: 600">
-<div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div><span>ou par e-mail</span><div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div>
-</div>
-
 <div style="display: flex; flex-direction: column; gap: 12px">
 <label for="pseudo" style="display: flex; flex-direction: column; gap: 6px">
 <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; font-weight: 700">Pseudo</span><span style="font-size: 12px; color: #5E5E66">Visible par les autres membres</span></span>
 <div style="position: relative">
-<input id="pseudo" type="text" autocomplete="nickname" value="{{pseudo}}" onInput="{{typePseudo}}" placeholder="Ex. LunaDuCanal" maxlength="20" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 14px; border: 1.5px solid {{pseudoBorder}}; background: #FFFFFF; padding: 0 92px 0 14px; font-size: 15px; color: #16161A">
+<input id="pseudo" type="text" autocomplete="nickname" value="{{pseudo}}" onInput="{{typePseudo}}" onFocus="{{fPseudo.focus}}" placeholder="Ex. LunaDuCanal" maxlength="20" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 14px; border: 1.5px solid {{pseudoBorder}}; background: #FFFFFF; padding: 0 92px 0 14px; font-size: 15px; color: #16161A">
 <span style="position: absolute; right: 12px; top: 15px; font-size: 12px; font-weight: 700; color: {{pseudoColor}}">{{pseudoState}}</span>
 </div>
-<span style="font-size: 12px; line-height: 1.4; color: #5E5E66">Évite ton nom de famille ou ton prénom complet : personne ne doit pouvoir te retrouver en dehors de Vamo.</span>
 <div style="display: flex; gap: 6px; flex-wrap: wrap">
 <sc-for list="{{ideas}}" as="idea" hint-placeholder-count="3">
 <button onClick="{{idea.pick}}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px dashed #D7D4CC; background: transparent; font-size: 13px; font-weight: 600; color: #16161A; cursor: pointer">{{idea.label}}</button>
@@ -64,19 +63,19 @@ input{font-family:inherit}
 </label>
 <label for="prenom" style="display: flex; flex-direction: column; gap: 6px">
 <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; font-weight: 700">Prénom</span><span style="font-size: 12px; color: #5E5E66">Privé · jamais affiché</span></span>
-<input id="prenom" type="text" autocomplete="given-name" placeholder="Ton prénom" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A">
+<input id="prenom" value="{{prenomF.val}}" onFocus="{{prenomF.focus}}" onInput="{{prenomF.input}}" type="text" autocomplete="given-name" placeholder="Ton prénom" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A; outline: none; {{prenomF.ring}}">
 </label>
 <label for="email" style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 700">E-mail</span>
-<input id="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A">
+<input id="email" value="{{emailF.val}}" onFocus="{{emailF.focus}}" onInput="{{emailF.input}}" type="email" autocomplete="email" placeholder="toi@exemple.fr" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A; outline: none; {{emailF.ring}}">
 </label>
 <label for="mdp" style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 700">Mot de passe</span>
-<input id="mdp" type="password" autocomplete="new-password" placeholder="8 caractères minimum" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A">
+<input id="mdp" value="{{mdpF.val}}" onFocus="{{mdpF.focus}}" onInput="{{mdpF.input}}" type="password" autocomplete="new-password" placeholder="8 caractères minimum" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A; outline: none; {{mdpF.ring}}">
 </label>
 <label for="adresse" style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 700">Adresse de résidence</span>
-<input id="adresse" type="text" autocomplete="street-address" placeholder="12 rue Oberkampf, 75011 Paris" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A">
+<input id="adresse" value="{{adresseF.val}}" onFocus="{{adresseF.focus}}" onInput="{{adresseF.input}}" type="text" autocomplete="street-address" placeholder="12 rue Oberkampf, 75011 Paris" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A; outline: none; {{adresseF.ring}}">
 <span style="font-size: 12px; color: #5E5E66">Sert uniquement à calculer les distances. Jamais visible par les autres.</span>
 </label>
 <label for="naissance" style="display: flex; flex-direction: column; gap: 6px">
@@ -88,7 +87,7 @@ input{font-family:inherit}
 
 <div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 18px; background: #FFFFFF; font-size: 13px; line-height: 1.4; color: #2B2B31">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"></path></svg>
-<span>On vérifie ton e-mail juste après. Pour sortir avec des inconnus dans Ensemble, on te demandera aussi un selfie et une pièce d'identité, une seule fois.</span>
+<span>On vérifie ton e-mail juste après. Pour Ensemble, on te demandera aussi une pièce d'identité, une seule fois.</span>
 </div>
 
 <label for="cgu" style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: #2B2B31">
@@ -98,8 +97,19 @@ input{font-family:inherit}
 
 </div>
 <div style="padding: 12px 24px 30px; background: #F6F5F1; border-top: 1px solid #E4E2DB">
-<a href="Permissions.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border-radius: 18px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">Continuer</a>
+<a href="Permissions.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border-radius: 18px; background: #FF5B2E; color: #16161A; text-decoration: none; font-weight: 700; font-size: 16px">Continuer</a>
 </div>
+<sc-if value="{{kbOn}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Clavier" style="flex-shrink: 0; background: #D1D3D9; padding: 8px 4px 26px; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 15">
+<sc-for list="{{kbRows}}" as="row" hint-placeholder-count="4">
+<div style="display: flex; justify-content: center; gap: 6px; padding: 0 {{row.pad}}">
+<sc-for list="{{row.keys}}" as="k" hint-placeholder-count="10">
+<button onPointerDown="{{k.press}}" aria-label="{{k.aria}}" style="{{k.style}}">{{k.label}}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
 
 </div>
 </template>
@@ -107,23 +117,37 @@ input{font-family:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { pseudo: '', when: null, who: {}, budget: null, move: null };
+    this.state = { pseudo: '', when: null, who: {}, budget: null, move: null, f: {} };
   }
   renderVals() {
     var self = this, st = this.state;
     var chip = function (on) { return 'height: 38px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #16161A; color: #FFFFFF; border: 1.5px solid #16161A' : 'background: #F6F5F1; color: #16161A; border: 1.5px solid #F6F5F1'); };
     var single = function (key, list) { return list.map(function (l) { var on = st[key] === l; var o = {}; o[key] = on ? null : l; return { label: l, on: on, style: chip(on), pick: function () { self.setState(o); } }; }); };
     var multi = function (key, list) { return list.map(function (l) { var on = !!st[key][l]; return { label: l, on: on, style: chip(on), pick: function () { var m = Object.assign({}, st[key]); m[l] = !on; var o = {}; o[key] = m; self.setState(o); } }; }); };
+    // --- clavier simulé (maquette) ---
+    var kbField = st.kbField;
+    var kbType = function (ch) { if (kbField === 'pseudo') { var pv = st.pseudo || ''; self.setState({ pseudo: ch === 'DEL' ? pv.slice(0, -1) : pv + (st.kbShift ? ch.toUpperCase() : ch), kbShift: false }); return; } var v = (st.f && st.f[kbField]) || ''; var f = Object.assign({}, st.f); f[kbField] = ch === 'DEL' ? v.slice(0, -1) : v + (st.kbShift ? ch.toUpperCase() : ch); self.setState({ f: f, kbShift: false }); };
+    var kbKey = function (label, val, w, dark) { return { label: label, aria: val === ' ' ? 'Espace' : (val === 'DEL' ? 'Effacer' : (val === 'OK' ? 'Fermer le clavier' : label)), style: 'height: 42px; border-radius: 6px; border: none; padding: 0; font-family: -apple-system, Inter, sans-serif; font-size: ' + (label.length > 1 ? '14px' : '20px') + '; color: #000000; box-shadow: 0 1px 0 rgba(0,0,0,0.3); flex: ' + (w || 1) + ' 1 0; min-width: 0; background: ' + (dark ? '#ABB0BA' : '#FFFFFF') + (val === 'OK' ? '; background: #FF5B2E; font-weight: 700' : ''),
+      press: function (e) { if (e && e.preventDefault) { e.preventDefault(); } if (val === 'OK') { self.setState({ kbField: null }); } else if (val === 'SHIFT') { self.setState({ kbShift: !st.kbShift }); } else { kbType(val); } } }; };
+    var kbLetters = function (s) { return s.split('').map(function (c) { return kbKey(st.kbShift ? c.toUpperCase() : c, c); }); };
+    var kbRows = [
+      { pad: '0px', keys: kbLetters('azertyuiop') },
+      { pad: '0px', keys: kbLetters('qsdfghjklm') },
+      { pad: '0px', keys: [kbKey('⇧', 'SHIFT', 1.4, true)].concat(kbLetters('wxcvbn'), [kbKey('.', '.', 1), kbKey('⌫', 'DEL', 1.4, true)]) },
+      { pad: '0px', keys: [kbKey('@', '@', 1.2, true), kbKey('espace', ' ', 4.6), kbKey('-', '-', 1, true), kbKey('OK', 'OK', 1.8)] }
+    ];
+    var field = function (name) { return { val: (st.f && st.f[name]) || '', focus: function (e) { var el = e && e.target; self.setState({ kbField: name }); setTimeout(function () { if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 60); }, input: function (e) { var f = Object.assign({}, st.f); f[name] = e.target.value; self.setState({ f: f }); }, ring: st.kbField === name ? 'border-color: #FF5B2E' : '' }; };
     var p = (st.pseudo || '').trim();
     var taken = ['vamo', 'admin', 'paris', 'nicolas'].indexOf(p.toLowerCase()) >= 0;
     var bad = p && (p.length < 3 || /\s/.test(p) || /[0-9]{6,}/.test(p) || /@/.test(p));
     var stateTxt = !p ? '' : (bad ? '3 à 20 car.' : (taken ? 'Déjà pris' : 'Dispo !'));
     return {
-      pseudo: st.pseudo,
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(),
+      pseudo: st.pseudo, kbOn: !!st.kbField, kbRows: kbRows, fPseudo: field('pseudo'), prenomF: field('prenom'), emailF: field('email'), mdpF: field('mdp'), adresseF: field('adresse'),
       typePseudo: function (e) { self.setState({ pseudo: e.target.value }); },
       pseudoState: stateTxt,
       pseudoColor: bad || taken ? '#D9431A' : '#2FA57A',
-      pseudoBorder: !p ? '#E4E2DB' : (bad || taken ? '#D9431A' : '#3FB58A'),
+      pseudoBorder: st.kbField === 'pseudo' && !p ? '#FF5B2E' : !p ? '#E4E2DB' : (bad || taken ? '#D9431A' : '#3FB58A'),
       ideas: ['LunaDuCanal', 'Jazzou75', 'CroissantVolant'].map(function (i) { return { label: i, pick: function () { self.setState({ pseudo: i }); } }; }),
       groups: [
         { label: 'Tu sors plutôt…', opts: single('when', ['En semaine, le soir', 'Le week-end', 'Les deux']) },

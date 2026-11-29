@@ -14,19 +14,23 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Story">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:405px;--h:720px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 10 sur 17</span><h2>Story à partager</h2><p>Après une sortie, une story prête à publier sur tes réseaux, aux couleurs de Vamo.</p><span class="try">À essayer</span><ul><li>Change de modèle de story</li></ul><div class="nav2"><a href="Profil.html">← Précédent</a><a class="next" href="Permissions.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="position: relative; width: 405px; height: 720px; overflow: hidden; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16161A">
+<div class="{{darkCls}}" style="position: relative; width: 405px; height: 720px; overflow: hidden; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16161A">
 
 <sc-if value="{{isPhoto}}" hint-placeholder-val="{{ true }}">
 <div style="position: absolute; left: 0; top: 0; width: 405px; height: 720px; background: #16161A">
@@ -64,7 +68,7 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 <sc-if value="{{isCarte}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 405px; height: 720px; background: #16161A; display: flex; flex-direction: column; padding: 30px 26px 30px; box-sizing: border-box; gap: 18px">
 <div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -1px; color: #FFFFFF">vamo<span style="color: #FF5B2E">.</span></span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; color: #FFFFFF">vamo<span style="color: #FF5B2E">.</span></span>
 <span style="font-size: 13px; font-weight: 600; color: #CFCFD6">Sortie n° 24</span>
 </div>
 <div style="position: relative; height: 330px; border-radius: 28px; overflow: hidden; transform: rotate(-2deg); box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 6px solid #FFFFFF">
@@ -78,10 +82,10 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -1.4px; color: #FFFFFF">Initiation danse swing</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">Durée</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #FFFFFF">1 h 30</span></div>
-<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">De chez moi</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #FFFFFF">1,6 km</span></div>
-<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">Recommandée par</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #FFFFFF">96 %</span></div>
-<div style="background: #FF5B2E; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #16161A; font-weight: 700">Points gagnés</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #16161A">+120</span></div>
+<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">Durée</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF">1 h 30</span></div>
+<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">De chez moi</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF">1,6 km</span></div>
+<div style="background: #2B2B31; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #CFCFD6; font-weight: 600">Recommandée par</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF">96 %</span></div>
+<div style="background: #FF5B2E; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #16161A; font-weight: 700">Points gagnés</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #16161A">+120</span></div>
 </div>
 <span style="margin-top: auto; text-align: center; font-size: 13px; color: #CFCFD6; font-weight: 600">Ta prochaine sortie t'attend sur vamo.app</span>
 </div>
@@ -93,7 +97,8 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 class Component extends DCLogic {
   renderVals() {
     var t = this.props.template ?? 'Photo';
-    return { isPhoto: t === 'Photo', isCarte: t === 'Carte', firstTime: this.props.firstTime ?? true };
+    return {
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(), isPhoto: t === 'Photo', isCarte: t === 'Carte', firstTime: this.props.firstTime ?? true };
   }
 }
 </script>

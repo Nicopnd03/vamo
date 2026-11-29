@@ -17,75 +17,77 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16161A}
 a{color:#16161A}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
 input{font-family:inherit}
+
+.ns > *{flex-shrink:0}
 @keyframes bioPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.92)}}
+
+.vamo-dark-root{filter:invert(1) hue-rotate(180deg)}
+.vamo-dark-root img,.vamo-dark-root video,.vamo-dark-root .keep-color{filter:invert(1) hue-rotate(180deg)}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="frame.css">
 </head>
 <body data-screen="Connexion">
 <div class="stage">
-<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Après la sortie</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a><p class="install"><b>Comme une vraie app :</b> dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » (Android) ou Partager puis « Sur l'écran d'accueil » (iPhone). Vamo s'ouvre alors en plein écran, sans barre d'adresse.</p></nav>
+<nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 2 sur 17</span><h2>Connexion</h2><p>Un écran court : e-mail, mot de passe et « Se connecter », avec Face ID et Touch ID juste à côté. Apple et Google en dessous.</p><span class="try">À essayer</span><ul><li>Touche le champ e-mail : le clavier s’affiche</li><li>Touche l’icône Face ID</li></ul><div class="nav2"><a href="Bienvenue.html">← Précédent</a><a class="next" href="Inscription.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
 
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A; position: relative">
+<div class="{{darkCls}}" style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; display: flex; flex-direction: column; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #16161A; position: relative">
 
 <sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
-<div style="flex-grow: 1; overflow-y: auto; padding: 52px 24px 20px; display: flex; flex-direction: column; gap: 18px">
+<div class="ns" style="flex-grow: 1; overflow-y: auto; padding: 52px 24px 16px; display: flex; flex-direction: column; gap: 16px">
 <a href="Bienvenue.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
 </a>
-
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; line-height: 1.05">Content de te revoir</h1>
-<p style="margin: 0; font-size: 15px; color: #5E5E66">Tes sorties t'attendent.</p>
-</div>
-
-<button onClick="{{bioFace}}" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; border: none; background: #16161A; color: #FFFFFF; text-align: left; cursor: pointer">
-<span style="width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF5B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2 M16 4h2a2 2 0 0 1 2 2v2 M20 16v2a2 2 0 0 1-2 2h-2 M8 20H6a2 2 0 0 1-2-2v-2 M9 9v1.5 M15 9v1.5 M12 9v4h-1 M9 16c1.8 1.3 4.2 1.3 6 0"></path></svg></span>
-<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Se connecter avec Face ID</span><span style="font-size: 13px; color: #C9C9CF">Un regard et c'est parti</span></span>
-</button>
-<button onClick="{{bioTouch}}" style="align-self: center; display: flex; align-items: center; gap: 8px; border: none; background: none; padding: 2px 6px; font-size: 14px; font-weight: 700; color: #16161A; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a8 8 0 0 1-1.5 4.5 M8.5 8.5A5 5 0 0 1 17 12v1.5 M6 14v-2a6 6 0 0 1 1-3.3 M15.5 17.5c.3-1 .5-2.2.5-3.5 M12 4a8 8 0 0 1 8 8v1 M4 12a8 8 0 0 1 2.3-5.7"></path></svg>Plutôt l'empreinte ? Touch ID</button>
-<span style="align-self: center; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5E5E66"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Double authentification conseillée, à activer dans ton compte</span>
+<h1 style="margin: 4px 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Content de te revoir</h1>
 
 <sc-if value="{{resetDone}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #DDF2D8; font-size: 14px; font-weight: 600; color: #1F5B3A">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5B3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-<span>Mot de passe modifié. Tu peux te connecter.</span>
+<div role="status" style="padding: 12px 14px; border-radius: 14px; background: #DDF2D8; font-size: 14px; font-weight: 600; color: #1F5B3A">✓ Mot de passe modifié. Tu peux te connecter.</div>
+</sc-if>
+
+<label for="login-email" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700">E-mail</span>
+<input id="login-email" type="email" inputmode="email" autocomplete="email" placeholder="toi@exemple.fr" value="{{em.val}}" onFocus="{{em.focus}}" onInput="{{em.input}}" style="height: 52px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 16px; color: #16161A; outline: none; {{em.ring}}">
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><label for="login-mdp" style="font-size: 13px; font-weight: 700">Mot de passe</label><button onClick="{{goForgot}}" style="border: none; background: none; padding: 0; font-size: 13px; font-weight: 700; color: #D9431A">Oublié ?</button></div>
+<div style="position: relative">
+<input id="login-mdp" type="{{pwType}}" autocomplete="current-password" placeholder="Ton mot de passe" value="{{mp.val}}" onFocus="{{mp.focus}}" onInput="{{mp.input}}" style="width: 100%; box-sizing: border-box; height: 52px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 84px 0 14px; font-size: 16px; color: #16161A; outline: none; {{mp.ring}}">
+<button onClick="{{togglePw}}" aria-pressed="{{pwShown}}" style="position: absolute; right: 6px; top: 7px; height: 38px; padding: 0 12px; border-radius: 10px; border: none; background: #F6F5F1; font-size: 13px; font-weight: 700; color: #16161A">{{pwLabel}}</button>
+</div>
+</div>
+
+<div style="display: flex; gap: 8px">
+<a href="Accueil.html" style="flex-grow: 1; display: flex; justify-content: center; align-items: center; height: 54px; border-radius: 16px; background: #FF5B2E; color: #16161A; text-decoration: none; font-weight: 700; font-size: 16px">Se connecter</a>
+<button onClick="{{bioFace}}" aria-label="Se connecter avec Face ID" style="width: 54px; height: 54px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2 M16 4h2a2 2 0 0 1 2 2v2 M20 16v2a2 2 0 0 1-2 2h-2 M8 20H6a2 2 0 0 1-2-2v-2 M9 9v1.5 M15 9v1.5 M12 9v4h-1 M9 16c1.8 1.3 4.2 1.3 6 0"></path></svg></button>
+<button onClick="{{bioTouch}}" aria-label="Se connecter avec Touch ID" style="width: 54px; height: 54px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a8 8 0 0 1-1.5 4.5 M8.5 8.5A5 5 0 0 1 17 12v1.5 M6 14v-2a6 6 0 0 1 1-3.3 M15.5 17.5c.3-1 .5-2.2.5-3.5 M12 4a8 8 0 0 1 8 8v1 M4 12a8 8 0 0 1 2.3-5.7"></path></svg></button>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #5E5E66; font-weight: 600">
+<div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div><span>ou</span><div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div>
+</div>
+<div style="display: flex; gap: 8px; justify-content: center">
+<button style="height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 13px; font-weight: 700; color: #16161A; display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16161A" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.3z"></path></svg>Apple</button>
+<button style="height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 13px; font-weight: 700; color: #16161A; display: flex; align-items: center; gap: 6px"><span style="font-size: 15px; font-weight: 800; color: #4285F4">G</span>Google</button>
+</div>
+<p style="margin: auto 0 0; padding-top: 8px; text-align: center; font-size: 14px; color: #5E5E66">Pas encore de compte ? <a href="Inscription.html" style="font-weight: 700; color: #16161A">Créer un compte</a></p>
+</div>
+<sc-if value="{{kbOn}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Clavier" style="flex-shrink: 0; background: #D1D3D9; padding: 8px 4px 26px; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 15">
+<sc-for list="{{kbRows}}" as="row" hint-placeholder-count="4">
+<div style="display: flex; justify-content: center; gap: 6px; padding: 0 {{row.pad}}">
+<sc-for list="{{row.keys}}" as="k" hint-placeholder-count="10">
+<button onPointerDown="{{k.press}}" aria-label="{{k.aria}}" style="{{k.style}}">{{k.label}}</button>
+</sc-for>
+</div>
+</sc-for>
 </div>
 </sc-if>
 
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<button style="height: 50px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #16161A">Avec Apple</button>
-<button style="height: 50px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #16161A">Avec Google</button>
-</div>
-
-<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5E5E66; font-weight: 600">
-<div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div><span>ou par e-mail</span><div style="flex-grow: 1; height: 1px; background: #E4E2DB"></div>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 12px">
-<label for="login-email" style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 13px; font-weight: 700">E-mail</span>
-<input id="login-email" type="email" autocomplete="email" placeholder="toi@exemple.fr" style="height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16161A">
-</label>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="login-mdp" style="font-size: 13px; font-weight: 700">Mot de passe</label>
-<div style="position: relative">
-<input id="login-mdp" type="{{pwType}}" autocomplete="current-password" placeholder="Ton mot de passe" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 14px; border: 1.5px solid #E4E2DB; background: #FFFFFF; padding: 0 76px 0 14px; font-size: 15px; color: #16161A">
-<button onClick="{{togglePw}}" aria-pressed="{{pwShown}}" style="position: absolute; right: 6px; top: 6px; height: 38px; padding: 0 12px; border-radius: 10px; border: none; background: #F6F5F1; font-size: 13px; font-weight: 700; color: #16161A">{{pwLabel}}</button>
-</div>
-</div>
-<button onClick="{{goForgot}}" style="align-self: flex-end; border: none; background: none; padding: 4px 0; font-size: 14px; font-weight: 700; color: #D9431A">Mot de passe oublié ?</button>
-</div>
-</div>
-
-<div style="padding: 12px 24px 30px; background: #F6F5F1; border-top: 1px solid #E4E2DB; display: flex; flex-direction: column; gap: 10px">
-<a href="Accueil.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border-radius: 18px; background: #16161A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">Se connecter</a>
-<p style="margin: 0; text-align: center; font-size: 14px; color: #5E5E66">Pas encore de compte ? <a href="Inscription.html" style="font-weight: 700; color: #16161A">Créer un compte</a></p>
-</div>
 <sc-if value="{{bioOn}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="{{bioTitle}}" style="position: absolute; inset: 0; z-index: 20; background: rgba(22,22,26,0.45); display: flex; align-items: center; justify-content: center">
 <div style="width: 250px; border-radius: 30px; background: #FFFFFF; padding: 28px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
@@ -111,7 +113,7 @@ input{font-family:inherit}
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF5B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"></path><path d="M5 11h14v9H5z"></path><path d="M12 15v2"></path></svg>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; line-height: 1.05">Mot de passe oublié</h1>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Mot de passe oublié</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5E5E66">Pas de panique. Saisis l'e-mail de ton compte, on t'envoie un lien pour en choisir un nouveau.</p>
 </div>
 <label for="forgot-email" style="display: flex; flex-direction: column; gap: 6px">
@@ -120,7 +122,7 @@ input{font-family:inherit}
 </label>
 </div>
 <div style="padding: 12px 24px 30px; background: #F6F5F1; border-top: 1px solid #E4E2DB">
-<button onClick="{{sendLink}}" style="width: 100%; height: 56px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-weight: 700; font-size: 16px">Envoyer le lien</button>
+<button onClick="{{sendLink}}" style="width: 100%; height: 56px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-weight: 700; font-size: 16px">Envoyer le lien</button>
 </div>
 </sc-if>
 
@@ -142,7 +144,7 @@ input{font-family:inherit}
 </div>
 </div>
 <div style="padding: 12px 24px 30px; background: #F6F5F1; border-top: 1px solid #E4E2DB; display: flex; flex-direction: column; gap: 10px">
-<button onClick="{{openLink}}" style="width: 100%; height: 56px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-weight: 700; font-size: 16px">Ouvrir le lien reçu (démo)</button>
+<button onClick="{{openLink}}" style="width: 100%; height: 56px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-weight: 700; font-size: 16px">Ouvrir le lien reçu (démo)</button>
 <button onClick="{{resend}}" style="width: 100%; height: 48px; border-radius: 16px; border: 1.5px solid #D7D4CC; background: #FFFFFF; color: #16161A; font-weight: 700; font-size: 15px">Renvoyer le lien</button>
 </div>
 </sc-if>
@@ -153,7 +155,7 @@ input{font-family:inherit}
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF5B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; line-height: 1.05">Nouveau mot de passe</h1>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1.05">Nouveau mot de passe</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5E5E66">Choisis-en un que tu n'utilises nulle part ailleurs.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -178,7 +180,7 @@ input{font-family:inherit}
 </div>
 </div>
 <div style="padding: 12px 24px 30px; background: #F6F5F1; border-top: 1px solid #E4E2DB">
-<button onClick="{{saveNew}}" style="width: 100%; height: 56px; border-radius: 18px; border: none; background: #16161A; color: #FFFFFF; font-weight: 700; font-size: 16px">Enregistrer</button>
+<button onClick="{{saveNew}}" style="width: 100%; height: 56px; border-radius: 18px; border: none; background: #FF5B2E; color: #16161A; font-weight: 700; font-size: 16px">Enregistrer</button>
 </div>
 </sc-if>
 
@@ -188,15 +190,28 @@ input{font-family:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { view: 'login', showPw: false, resent: false, resetDone: false, pw: '' };
+    this.state = { view: 'login', showPw: false, resent: false, resetDone: false, pw: '', f: {} };
   }
   renderVals() {
     var self = this;
     var st = this.state;
     var FACE = 'M4 8V6a2 2 0 0 1 2-2h2 M16 4h2a2 2 0 0 1 2 2v2 M20 16v2a2 2 0 0 1-2 2h-2 M8 20H6a2 2 0 0 1-2-2v-2 M9 9v1.5 M15 9v1.5 M12 9v4h-1 M9 16c1.8 1.3 4.2 1.3 6 0';
     var FINGER = 'M12 11v3a8 8 0 0 1-1.5 4.5 M8.5 8.5A5 5 0 0 1 17 12v1.5 M6 14v-2a6 6 0 0 1 1-3.3 M15.5 17.5c.3-1 .5-2.2.5-3.5 M12 4a8 8 0 0 1 8 8v1 M4 12a8 8 0 0 1 2.3-5.7';
+    // --- clavier simulé (maquette) ---
+    var kbField = st.kbField;
+    var kbType = function (ch) { var v = (st.f && st.f[kbField]) || ''; var f = Object.assign({}, st.f); f[kbField] = ch === 'DEL' ? v.slice(0, -1) : v + (st.kbShift ? ch.toUpperCase() : ch); self.setState({ f: f, kbShift: false }); };
+    var kbKey = function (label, val, w, dark) { return { label: label, aria: val === ' ' ? 'Espace' : (val === 'DEL' ? 'Effacer' : (val === 'OK' ? 'Fermer le clavier' : label)), style: 'height: 42px; border-radius: 6px; border: none; padding: 0; font-family: -apple-system, Inter, sans-serif; font-size: ' + (label.length > 1 ? '14px' : '20px') + '; color: #000000; box-shadow: 0 1px 0 rgba(0,0,0,0.3); flex: ' + (w || 1) + ' 1 0; min-width: 0; background: ' + (dark ? '#ABB0BA' : '#FFFFFF') + (val === 'OK' ? '; background: #FF5B2E; font-weight: 700' : ''),
+      press: function (e) { if (e && e.preventDefault) { e.preventDefault(); } if (val === 'OK') { self.setState({ kbField: null }); } else if (val === 'SHIFT') { self.setState({ kbShift: !st.kbShift }); } else { kbType(val); } } }; };
+    var kbLetters = function (s) { return s.split('').map(function (c) { return kbKey(st.kbShift ? c.toUpperCase() : c, c); }); };
+    var kbRows = [
+      { pad: '0px', keys: kbLetters('azertyuiop') },
+      { pad: '0px', keys: kbLetters('qsdfghjklm') },
+      { pad: '0px', keys: [kbKey('⇧', 'SHIFT', 1.4, true)].concat(kbLetters('wxcvbn'), [kbKey('.', '.', 1), kbKey('⌫', 'DEL', 1.4, true)]) },
+      { pad: '0px', keys: [kbKey('@', '@', 1.2, true), kbKey('espace', ' ', 4.6), kbKey('-', '-', 1, true), kbKey('OK', 'OK', 1.8)] }
+    ];
+    var field = function (name) { return { val: (st.f && st.f[name]) || '', focus: function (e) { var el = e && e.target; self.setState({ kbField: name }); setTimeout(function () { if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 60); }, input: function (e) { var f = Object.assign({}, st.f); f[name] = e.target.value; self.setState({ f: f }); }, ring: st.kbField === name ? 'border-color: #FF5B2E' : '' }; };
     var bio = function (kind) { clearTimeout(self.bt); self.setState({ bio: kind, bioOk: false }); self.bt = setTimeout(function () { self.setState({ bioOk: true }); }, 1300); };
-    var go = function (v, extra) { return function () { self.setState(Object.assign({ view: v, resent: false, showPw: false }, extra || {})); }; };
+    var go = function (v, extra) { return function () { self.setState(Object.assign({ view: v, resent: false, showPw: false, kbField: null }, extra || {})); }; };
     var pw = st.pw || '';
     var rules = [
       { label: '8 caractères minimum', ok: pw.length >= 8 },
@@ -210,7 +225,9 @@ class Component extends DCLogic {
       };
     });
     return {
+      darkCls: (function () { try { return localStorage.getItem('vamo-dark') === '1' ? 'vamo-dark-root' : ''; } catch (e) { return ''; } })(),
       isLogin: st.view === 'login',
+      kbOn: !!st.kbField, kbRows: kbRows, em: field('email'), mp: field('pw'),
       isForgot: st.view === 'forgot',
       isSent: st.view === 'sent',
       isNew: st.view === 'new',

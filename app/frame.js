@@ -26,7 +26,7 @@
     } else {
       phone.style.removeProperty('--fit-h');
       phone.style.setProperty('--h', h + 'px');
-      s = Math.min(1, (vh - 48) / h, (vw - 260) / w);
+      s = Math.min(1, (vh - 48) / h, (vw - (vw >= 1100 ? 640 : 280)) / w);
     }
     phone.style.setProperty('--s', s.toFixed(4));
   }
