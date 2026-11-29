@@ -1,64 +1,97 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vamo · Plan de lancement</title><link rel="stylesheet" href="../fonts/fonts.css"><style>body{margin:0;background:#F6F5F1;color:#16161A;font:16px/1.6 Inter,system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:32px 24px 80px}a{color:#D9431A}.back{font-size:14px;color:#5E5E66;text-decoration:none}h1,h2{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}h1{font-size:44px;font-weight:800;margin:24px 0 8px}h2{font-size:26px;margin:44px 0 12px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E4E2DB;vertical-align:top}th{font-size:12px;color:#5E5E66}tr:last-child td{border-bottom:none}</style></head><body><main><a class="back" href="../index.html">← Retour à la présentation</a><h1>Vamo · Plan de lancement</h1>
-<p><em>Version du 22 novembre 2026. Ordres de grandeur à recalibrer après la bêta.</em></p>
-<p>Vamo est un concept d&#39;application de sorties personnalisées pour les habitants des grandes villes, lancé d&#39;abord à Paris. Une maquette cliquable de 9 écrans existe. Le plan prévoit 5 phases jusqu&#39;à un lancement public à la rentrée 2027, pour un budget d&#39;environ 2 500 à 4 000 € en version économe, puis 150 à 350 € par mois.</p>
-<h2>1. Feuille de route</h2>
-<div class="wrap"><table>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vamo · Plan de lancement</title><link rel="stylesheet" href="../fonts/fonts.css"><style>body{margin:0;background:#F6F5F1;color:#16161A;font:16px/1.6 Inter,system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:32px 24px 80px}a{color:#D9431A}.back{font-size:14px;color:#5E5E66;text-decoration:none}h1,h2{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}h1{font-size:44px;font-weight:800;margin:24px 0 8px}h2{font-size:26px;margin:44px 0 12px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E4E2DB;vertical-align:top}th{font-size:12px;color:#5E5E66}tr:last-child td{border-bottom:none}@media(max-width:700px){table{display:block;overflow-x:auto}}h3{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin:28px 0 8px}</style></head><body><main><a class="back" href="../index.html">← Retour à la présentation</a><h1>Vamo · Plan de lancement détaillé</h1>
+<p>Nicolas Pinaud · mis à jour le 29 novembre 2026</p>
+<h2>Point de départ</h2>
+<p>Vamo a une maquette cliquable complète. Il reste 5 phases avant un lancement public à Paris visé en <strong>septembre 2027</strong>, pour un budget d'environ 2,5 à 4 k€ en version économe (au lieu de <strong>12 à 24 k€</strong> si tout est confié à des professionnels), hors salaire. Le plan suppose un rythme de projet parallèle, environ 10 h par semaine, et se cale sur la rentrée, pic des sorties.</p>
+<table>
 <thead>
 <tr>
-<th>Phase</th>
-<th>Période</th>
-<th>Contenu</th>
-<th>Critère pour passer à la suite</th>
+<th>Écran de la maquette</th>
+<th>État aujourd'hui</th>
+<th>Ce qu'il faut pour le rendre réel</th>
 </tr>
 </thead>
-<tbody><tr>
-<td>0 · Valider</td>
-<td>déc. 2026 – janv. 2027</td>
-<td>Recherche de marque, 20 entretiens habitants, 10 entretiens organisateurs, page vitrine et liste d&#39;attente, test publicitaire</td>
-<td>500 inscrits, 10 lettres d&#39;intention de partenaires, marque déposée ou nom de secours</td>
+<tbody>
+<tr>
+<td>Bienvenue + Inscription</td>
+<td>Maquette finie</td>
+<td>Comptes Apple/Google/e-mail, géocodage de l'adresse, règles RGPD sur le genre</td>
 </tr>
 <tr>
-<td>1 · Structurer</td>
-<td>janv. – févr. 2027</td>
-<td>Création de la SAS, CGU et CGV par un avocat, analyse d&#39;impact RGPD, périmètre du MVP, ouverture des comptes</td>
-<td>Société créée, CGU et analyse d&#39;impact validées</td>
+<td>Swipe (18 cartes tirées parmi 60)</td>
+<td>Maquette finie, swipe réel</td>
+<td>Stockage des votes, premier moteur de recommandation</td>
 </tr>
 <tr>
-<td>2 · Construire</td>
-<td>févr. – mai 2027</td>
-<td>MVP iOS et Android en 12 semaines, portail partenaires v1, 300 activités réelles</td>
-<td>Parcours complet fonctionnel, revue de sécurité sans faille</td>
+<td>Sorties (Pour toi, Découverte, filtre En couple, météo)</td>
+<td>Maquette finie, 33 sorties et 60 activités fictives</td>
+<td>Catalogue réel, API météo, filtres date, fiches partenaires</td>
 </tr>
 <tr>
-<td>3 · Bêta fermée</td>
-<td>mai – juin 2027</td>
-<td>250 testeurs, 30 partenaires pilotes, 2 ou 3 arrondissements</td>
-<td>25 % des testeurs actifs à 4 semaines, 30 % réservent chaque mois, satisfaction ≥ 8/10</td>
+<td>Fiche + réservation</td>
+<td>Maquette finie (gratuit, affiliation, payant, QR)</td>
+<td>Stripe Connect, billets QR signés, liens d'affiliation</td>
 </tr>
 <tr>
-<td>4 · Lancement</td>
-<td>juill. – sept. 2027</td>
-<td>Publication sur les stores, 100 partenaires, campagne de rentrée</td>
-<td>5 000 inscrits et 1 000 réservations en 8 semaines</td>
+<td>Maintenant (dernière minute et balades)</td>
+<td>Maquette finie</td>
+<td>Calcul de distance réel, carte, balades curées</td>
 </tr>
 <tr>
-<td>5 · Grandir</td>
-<td>oct. 2027 – 2028</td>
-<td>Ensemble, Bons plans sponsorisés, Vamo Pro, Île-de-France puis une deuxième ville</td>
-<td></td>
+<td>Ensemble</td>
+<td>Maquette finie</td>
+<td>Vérification d'identité, chat, modération, signalements</td>
 </tr>
-</tbody></table></div>
-<h2>2. Périmètre du lancement</h2>
-<div class="wrap"><table>
+<tr>
+<td>Bons plans</td>
+<td>Maquette finie</td>
+<td>Contrats sponsors, génération de codes, règles des points</td>
+</tr>
+<tr>
+<td>Profil (ADN, progression), Compte, aide</td>
+<td>Maquette finie</td>
+<td>Réservations réelles, suppression de compte, assistant IA</td>
+</tr>
+<tr>
+<td>Story à partager</td>
+<td>Maquette finie</td>
+<td>Export image vers Instagram</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Marque :</strong> « Vamo » est déjà utilisé par plusieurs applications, dont une app d'événements street food aux États-Unis, et « Vamoos » est une app de voyage disponible en France. Aucun blocage certain, mais une recherche d'antériorité s'impose avant de dépenser en branding (détail en fin de document).</p>
+<h2>Feuille de route</h2>
+<p>On ne passe à la phase suivante que si son critère est atteint : c'est ce qui évite de dépenser le budget marketing sur une app que personne ne garde.</p>
+<h2>Le détail de chaque phase</h2>
+<p>Chaque phase se termine par un critère de passage chiffré : s'il n'est pas atteint, on corrige avant de dépenser davantage.</p>
+<h3>Phase 0 · Valider la demande (déc. 2026 – janv. 2027, 6 semaines)</h3>
+<ol>
+<li>Rechercher l'antériorité de la marque, puis déposer à l'INPI si elle est libre.</li>
+<li>Réserver le nom de domaine et les comptes Instagram, TikTok et LinkedIn.</li>
+<li>Mener 20 entretiens avec des habitants de 25 à 40 ans : comment ils choisissent une sortie, ce qu'ils paient, ce qui les bloque.</li>
+<li>Mener 10 entretiens avec des organisateurs « de niche » : ateliers céramique, clubs d'escalade, petites salles de concert, associations éco.</li>
+<li>Mettre en ligne une page vitrine avec liste d'attente, et y renvoyer la maquette testable.</li>
+<li>Tester 200 à 300 € de publicité Instagram ciblée Paris pour mesurer le coût d'un inscrit.</li>
+</ol>
+<p><strong>Critère de passage :</strong> 500 inscrits sur la liste d'attente, 10 partenaires prêts à publier (lettre d'intention signée), marque déposée ou nom de secours choisi.</p>
+<h3>Phase 1 · Structurer (janv. – févr. 2027, 4 semaines)</h3>
+<ol>
+<li>Créer la société. Une SAS ou SASU est le plus simple pour Stripe, les partenaires et une future levée.&#32;</li>
+<li>Faire rédiger les CGU, CGV partenaires, politique de confidentialité et charte Ensemble par un avocat.</li>
+<li>Réaliser l'analyse d'impact RGPD (adresse, identité, données facultatives sensibles).</li>
+<li>Figer le périmètre du MVP : ce qui sort au lancement, ce qui attend (tableau ci-dessous).</li>
+<li>Choisir la pile technique et ouvrir les comptes : Apple Developer, Google Play, Stripe, Supabase.</li>
+</ol>
+<table>
 <thead>
 <tr>
-<th>Fonction</th>
-<th>Au lancement</th>
-<th>Ensuite</th>
+<th>Fonction de la maquette</th>
+<th>Lancement (sept. 2027)</th>
+<th>Après lancement</th>
 </tr>
 </thead>
-<tbody><tr>
-<td>Inscription, swipe, Pour toi, Découverte, Météo</td>
+<tbody>
+<tr>
+<td>Inscription, swipe, Pour toi, Découverte, filtres et météo</td>
 <td>Oui</td>
 <td></td>
 </tr>
@@ -68,17 +101,17 @@
 <td></td>
 </tr>
 <tr>
-<td>Paiement dans l&#39;app et QR</td>
-<td>Oui, 20 à 30 partenaires pilotes</td>
+<td>Paiement dans l'app et QR</td>
+<td>Oui, pour 20 à 30 partenaires pilotes</td>
 <td>Généralisé</td>
 </tr>
 <tr>
-<td>Autour (1, 3, 5 km)</td>
-<td>Oui</td>
+<td>Maintenant (dernière minute)</td>
+<td>Oui, sans balades depuis chez soi</td>
 <td>Balades curées par quartier</td>
 </tr>
 <tr>
-<td>Points et défis hebdomadaires (points crédités seulement au scan du QR à l&#39;entrée)</td>
+<td>Points (crédités au scan du QR à l'entrée) et 2 défis hebdo</td>
 <td>Oui</td>
 <td></td>
 </tr>
@@ -89,8 +122,8 @@
 </tr>
 <tr>
 <td>Ensemble</td>
-<td>Non</td>
-<td>V1.1, une fois la modération rodée</td>
+<td>Oui, avec vérification d'identité et modération</td>
+<td>Organisateurs certifiés, tarif groupe Vamo</td>
 </tr>
 <tr>
 <td>Assistant Lou</td>
@@ -102,212 +135,351 @@
 <td>Oui</td>
 <td></td>
 </tr>
-</tbody></table></div>
-<p>Ensemble arrive après le lancement : c&#39;est la fonction la plus exposée (sécurité des personnes, modération) et elle n&#39;a de valeur qu&#39;avec une masse d&#39;utilisateurs.</p>
-<h2>3. Architecture et API</h2>
-<div class="wrap"><table>
+</tbody>
+</table>
+<p>Ensemble passe après le lancement : c'est la fonction la plus risquée (sécurité des personnes, modération) et elle n'a de valeur qu'avec une masse d'utilisateurs.</p>
+<h3>Phase 2 · Construire le MVP (févr. – mai 2027, 12 semaines)</h3>
+<ol>
+<li>Semaines 1 à 3 : comptes, inscription, profil, base de données des activités.</li>
+<li>Semaines 4 à 6 : swipe, recommandation v1 (règles simples par catégorie), Sorties et filtres.</li>
+<li>Semaines 7 à 9 : fiche, réservation, Stripe Connect, billets QR, portail partenaires v1.</li>
+<li>Semaines 10 à 12 : Maintenant, Ensemble, points, notifications, back-office de modération, revue de sécurité par un développeur indépendant.</li>
+<li>En parallèle : remplir le catalogue avec 300 activités réelles (données ouvertes de la Ville de Paris, OpenAgenda, partenaires signés).</li>
+</ol>
+<p><strong>Critère de passage :</strong> un parcours complet (inscription, swipe, réservation payée, scan du QR par le partenaire) fonctionne sur iPhone et Android, sans faille relevée par la revue de sécurité.</p>
+<h3>Phase 3 · Bêta fermée (mai – juin 2027, 8 semaines)</h3>
+<ol>
+<li>Inviter 200 à 300 personnes de la liste d'attente, concentrées sur 2 ou 3 arrondissements voisins, via TestFlight et Google Play test interne.</li>
+<li>Activer 20 à 30 partenaires pilotes dans ces arrondissements.</li>
+<li>Mesurer chaque semaine et corriger : recommandation, onboarding, bugs de paiement.</li>
+</ol>
+<p><strong>Critère de passage :</strong> 25 % des testeurs encore actifs après 4 semaines, 30 % des actifs ont réservé au moins une sortie par mois, note moyenne de satisfaction au moins 8/10.</p>
+<h3>Phase 4 · Lancement public Paris (juill. – sept. 2027)</h3>
+<ol>
+<li>Soumettre aux stores début juillet (compter 1 à 2 semaines de va-et-vient avec Apple).</li>
+<li>Signer 80 à 100 partenaires actifs avant la rentrée.</li>
+<li>Lancer fin août avec micro-influenceurs « que faire à Paris », soirée de lancement chez un partenaire et parrainage par points.</li>
+</ol>
+<p><strong>Critère de passage :</strong> 5 000 inscrits et 1 000 réservations dans les 8 semaines qui suivent.</p>
+<h3>Phase 5 · Grandir (oct. 2027 – 2028)</h3>
+<p>Ensemble en V1.1, Bons plans sponsorisés, abonnement Vamo Pro pour les partenaires, puis Île-de-France et une deuxième ville (Lyon ou Bordeaux) en 2028.</p>
+<h2>Architecture technique et API indispensables</h2>
+<p>Une seule base de code mobile (iOS et Android) et un seul back-end servent l'app, le portail partenaires et le back-office. C'est la pile la plus simple à vibecoder et à faire reprendre par un développeur plus tard.</p>
+<table>
 <thead>
 <tr>
 <th>Brique</th>
-<th>Usage dans l&#39;app</th>
-<th>Solution</th>
+<th>Sert à (écran de la maquette)</th>
+<th>Solution recommandée</th>
+<th>Coût de départ (approximatif)</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>App mobile</td>
 <td>Tous les écrans</td>
 <td>Expo (React Native), une base pour iOS et Android</td>
+<td>Gratuit</td>
 </tr>
 <tr>
 <td>Base de données, comptes, photos</td>
-<td>Inscription, profil, avis</td>
-<td>Supabase hébergé en Europe</td>
+<td>Inscription, profil, avis, souvenirs</td>
+<td>Supabase, hébergé en Europe (Postgres, Auth Apple/Google/e-mail, stockage)</td>
+<td>Gratuit, puis environ 25 $/mois</td>
 </tr>
 <tr>
 <td>Paiement et reversements</td>
-<td>Réservation payante</td>
-<td>Stripe Connect, Apple Pay, Google Pay</td>
+<td>Réservation payante, QR, Réservations</td>
+<td>Stripe Connect (comptes Express pour les partenaires), Apple Pay et Google Pay inclus</td>
+<td>1,5 % + 0,25 € par carte européenne standard (<a href="https://stripe.com/fr/pricing">Stripe</a>)</td>
 </tr>
 <tr>
-<td>Vérification d&#39;identité</td>
+<td>Vérification d'identité</td>
 <td>Accès à Ensemble</td>
-<td>Stripe Identity</td>
+<td>Stripe Identity (pièce + selfie)</td>
+<td>1,50 $ par vérification, 50 premières gratuites (<a href="https://stripe.com/identity">Stripe Identity</a>)</td>
 </tr>
 <tr>
 <td>Adresse et distance</td>
-<td>Inscription, Autour</td>
-<td>API Adresse de l&#39;État, calcul de distance en base</td>
+<td>Inscription, Sorties, Maintenant, distance sur les fiches</td>
+<td>API Adresse de l'État (géocodage) + calcul de distance en base (PostGIS)</td>
+<td>Gratuit</td>
 </tr>
 <tr>
 <td>Carte</td>
-<td>Autour</td>
+<td>Maintenant (balades), Ensemble (lieu après validation)</td>
 <td>Mapbox</td>
+<td>Gratuit jusqu'à un volume élevé</td>
 </tr>
 <tr>
 <td>Météo</td>
 <td>Onglet Météo</td>
 <td>API publique Météo-France</td>
+<td>Gratuit</td>
 </tr>
 <tr>
 <td>Catalogue de départ</td>
-<td>Sorties</td>
-<td>Données ouvertes de la Ville de Paris, OpenAgenda, partenaires</td>
+<td>Sorties, balades</td>
+<td>Données ouvertes « Que faire à Paris » de la Ville, API OpenAgenda, saisie partenaires</td>
+<td>Gratuit</td>
 </tr>
 <tr>
-<td>Billets</td>
-<td>QR et scan</td>
-<td>Jeton signé à usage unique</td>
+<td>Affiliation</td>
+<td>Réservations « billetterie partenaire »</td>
+<td>Programmes d'affiliation des billetteries, négociés un par un</td>
+<td>Commission reçue</td>
+</tr>
+<tr>
+<td>Billets QR</td>
+<td>QR après réservation, scan partenaire</td>
+<td>Jeton signé côté serveur, scanné depuis le portail partenaires</td>
+<td>Gratuit</td>
 </tr>
 <tr>
 <td>Notifications</td>
-<td>Rappels, « ton week-end »</td>
-<td>Expo Push, Firebase Cloud Messaging</td>
+<td>Rappels, « ton week-end », chat ouvert</td>
+<td>Expo Push + Firebase Cloud Messaging</td>
+<td>Gratuit</td>
 </tr>
 <tr>
 <td>Chat de groupe</td>
-<td>Ensemble</td>
-<td>Supabase Realtime, ouverture 48 h avant, fermeture 24 h après</td>
+<td>Ensemble (ouvert 48 h avant, fermé 24 h après)</td>
+<td>Supabase Realtime + tâche planifiée d'ouverture et de fermeture</td>
+<td>Inclus</td>
 </tr>
 <tr>
-<td>Assistant</td>
+<td>Assistant Lou</td>
 <td>Support</td>
-<td>API Claude, nourrie de la FAQ et des CGU</td>
+<td>API Claude avec la FAQ et les CGU comme base de réponses</td>
+<td>Quelques euros par mois au début</td>
 </tr>
 <tr>
 <td>Modération des photos</td>
-<td>Avis, souvenirs</td>
-<td>Détection automatique et floutage des visages</td>
+<td>Avis avec photos, souvenirs</td>
+<td>Détection automatique d'images inappropriées + floutage des visages</td>
+<td>Quelques centimes par image</td>
 </tr>
 <tr>
-<td>E-mails, mesure, plantages</td>
-<td>Transverse</td>
-<td>Brevo, PostHog (Europe), Sentry</td>
+<td>E-mails transactionnels</td>
+<td>Confirmation, reçu, annulation</td>
+<td>Brevo</td>
+<td>Gratuit jusqu'à 300 e-mails/jour</td>
 </tr>
-</tbody></table></div>
-<p>La première version du moteur de recommandation se passe d&#39;IA : un score par catégorie tiré du swipe (-1, +1, +3), corrigé par les réservations et les avis.</p>
-<h2>4. Sécurité et données personnelles</h2>
-<div class="wrap"><table>
+<tr>
+<td>Mesure d'audience</td>
+<td>Tableaux de bord produit</td>
+<td>PostHog, hébergement européen</td>
+<td>Gratuit au début</td>
+</tr>
+<tr>
+<td>Suivi des plantages</td>
+<td>Qualité</td>
+<td>Sentry</td>
+<td>Gratuit au début</td>
+</tr>
+</tbody>
+</table>
+<p>Le moteur de recommandation v1 n'a pas besoin d'IA : un score par catégorie issu du swipe (-1, +1, +3), corrigé par les réservations et les avis, suffit pour la bêta. Un modèle plus fin vient quand il y a assez de données.</p>
+<h2>Sécurité et protection des données</h2>
+<p>Vamo manipule des données plus sensibles qu'une app de sorties classique : adresse de domicile, identité vérifiée, et des champs facultatifs (genre, LGBTQIA+) qui relèvent des données sensibles du RGPD. La règle : ne stocker que le strict nécessaire, et le faire valider par un avocat avant la bêta.</p>
+<h3>Données par écran et traitement</h3>
+<table>
 <thead>
 <tr>
 <th>Donnée</th>
-<th>Traitement</th>
+<th>Où dans la maquette</th>
+<th>Traitement recommandé</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Adresse de résidence</td>
-<td>Coordonnées arrondies pour les distances, adresse exacte chiffrée et jamais affichée</td>
+<td>Inscription, Maintenant</td>
+<td>Stocker les coordonnées arrondies (environ 200 m) pour les distances ; l'adresse exacte reste chiffrée et n'est jamais montrée à personne</td>
 </tr>
 <tr>
 <td>Date de naissance</td>
-<td>Seuls l&#39;année et le statut « majeur » sont conservés</td>
+<td>Inscription (18 ans et +)</td>
+<td>Conserver seulement l'année et le statut « majeur » après contrôle</td>
 </tr>
 <tr>
-<td>Genre</td>
-<td>Facultatif, chiffré, jamais utilisé pour la publicité</td>
+<td>Genre ; préférence LGBTQIA+</td>
+<td>Genre à l'inscription ; LGBTQIA+ seulement dans Ensemble (filtre, proposition, réglage)</td>
+<td>Facultatifs, consentement exprès séparé, chiffrés, jamais utilisés pour la publicité ni visibles par les autres</td>
 </tr>
 <tr>
-<td>Préférence LGBTQIA+</td>
-<td>Absente de l&#39;inscription ; proposée seulement dans Ensemble, facultative, jamais visible sur le profil</td>
-</tr>
-<tr>
-<td>Pièce d&#39;identité</td>
-<td>Traitée par Stripe Identity, Vamo ne garde que le résultat</td>
+<td>Pièce d'identité et selfie</td>
+<td>Ensemble</td>
+<td>Traités par Stripe Identity ; Vamo ne garde que le résultat « vérifié » et la date</td>
 </tr>
 <tr>
 <td>Carte bancaire</td>
-<td>Jamais sur les serveurs de Vamo</td>
+<td>Paiement</td>
+<td>Jamais sur les serveurs de Vamo : saisie dans le module Stripe</td>
 </tr>
 <tr>
-<td>Photos d&#39;avis</td>
-<td>Floutage des visages au choix, modération avant publication</td>
+<td>Photos d'avis et souvenirs</td>
+<td>Fiche, Profil</td>
+<td>Option « visages floutés » (déjà dans la maquette), modération automatique avant publication</td>
 </tr>
 <tr>
-<td>Messages Ensemble</td>
-<td>Supprimés 30 jours après la fermeture du groupe</td>
+<td>Messages du chat Ensemble</td>
+<td>Ensemble</td>
+<td>Supprimés automatiquement 30 jours après la fermeture, sauf signalement en cours</td>
 </tr>
-</tbody></table></div>
-<p>Mesures techniques : règles d&#39;accès ligne par ligne dans la base, aucune clé secrète dans l&#39;app, double authentification sur les comptes d&#39;administration, limitation des requêtes, billets signés à usage unique, sauvegardes quotidiennes, revue de code indépendante puis test d&#39;intrusion avant le lancement.</p>
-<p>Obligations : registre des traitements, analyse d&#39;impact, contrats de sous-traitance, hébergement dans l&#39;Union européenne, export et suppression du compte depuis l&#39;app, consentement aux traceurs, dispositif de signalement conforme au règlement européen sur les services numériques.</p>
-<h2>5. Paiement</h2>
-<p>Le paiement passe par Stripe Connect : Vamo ne détient jamais les fonds, Stripe reverse au partenaire sa part deux jours après l&#39;activité. Les sorties étant consommées hors de l&#39;app, Apple et Google imposent un paiement hors de leur système d&#39;achat intégré, donc sans leur commission (règle 3.1.3(e) d&#39;Apple).</p>
-<div class="wrap"><table>
+<tr>
+<td>Signalements</td>
+<td>Ensemble, avis</td>
+<td>Conservés le temps de l'instruction, puis anonymisés</td>
+</tr>
+</tbody>
+</table>
+<h3>Obligations à cocher avant la bêta</h3>
+<ul>
+<li>☐ Registre des traitements et analyse d'impact (AIPD) : probablement obligatoire ici, à confirmer avec l'avocat</li>
+<li>☐ Politique de confidentialité claire, accessible depuis Réglages</li>
+<li>☐ Contrats de sous-traitance (DPA) signés avec Supabase, Stripe, Brevo, PostHog, Anthropic</li>
+<li>☐ Hébergement des données dans l'Union européenne</li>
+<li>☐ Export et suppression du compte depuis l'app (exigé aussi par Apple)</li>
+<li>☐ Consentement aux traceurs et demande de suivi iOS si mesure publicitaire</li>
+<li>☐ Mentions légales, et pour Ensemble et les avis : bouton de signalement, motif de chaque retrait, point de contact (règlement européen sur les services numériques)</li>
+</ul>
+<h3>Sécurité technique</h3>
+<ol>
+<li>Activer les règles d'accès ligne par ligne dans Supabase sur toutes les tables, dès le premier jour.</li>
+<li>Ne jamais mettre de clé secrète dans le code de l'app : c'est la faille la plus courante des apps vibecodées.</li>
+<li>Double authentification sur tous les comptes d'administration (Stripe, Supabase, Apple, Google).</li>
+<li>Limiter le nombre de requêtes par utilisateur pour freiner les robots et le scraping.</li>
+<li>Billets QR signés et à usage unique, pour empêcher la copie.</li>
+<li>Adresse des activités révélée seulement après « J'y vais », et adresse Ensemble seulement après validation par l'organisateur (déjà dans la maquette).</li>
+<li>Sauvegardes quotidiennes et test de restauration une fois avant le lancement.</li>
+<li>Revue du code par un développeur indépendant en fin de phase 2, puis test d'intrusion avant le lancement public.</li>
+</ol>
+<h3>Sécurité des personnes (Ensemble)</h3>
+<p>Identité vérifiée obligatoire, lieux publics uniquement, adresse donnée après validation, signalement traité sous 24 h, bannissement définitif lié à l'identité vérifiée, et rappel du 112 dans le Support. Une option « partager ma sortie avec un proche » est à ajouter.</p>
+<p>Pour les balades depuis chez soi, mieux vaut ne jamais qualifier un quartier de « pas sûr », ce qui serait stigmatisant et juridiquement risqué : on propose simplement des parcours curés là où il en existe.</p>
+<h2>Paiement dans l'app</h2>
+<p>Le paiement passe par Stripe Connect : l'utilisateur paie Vamo, Stripe reverse la part du partenaire et garde l'argent en transit, si bien que Vamo ne détient jamais les fonds. Apple et Google ne prennent pas leur commission de 15 à 30 %, car leurs règles imposent un autre moyen de paiement pour les services consommés hors de l'app, comme une sortie (<a href="https://developer.apple.com/app-store/review/guidelines/#goods-and-services-outside-of-the-app">règle 3.1.3(e) d'Apple</a>).</p>
+<h3>Les trois parcours de la maquette</h3>
+<table>
 <thead>
 <tr>
 <th>Parcours</th>
+<th>Ce que voit l'utilisateur</th>
+<th>Ce qui se passe derrière</th>
 <th>Revenu Vamo</th>
 </tr>
 </thead>
-<tbody><tr>
-<td>Gratuit, avec QR</td>
-<td>Aucun, sert l&#39;engagement</td>
+<tbody>
+<tr>
+<td>Gratuit</td>
+<td>« J'y vais », puis QR</td>
+<td>Place réservée dans le stock du partenaire, QR signé</td>
+<td>Aucun (sert l'engagement et les points)</td>
 </tr>
 <tr>
 <td>Billetterie partenaire</td>
-<td>Commission d&#39;affiliation</td>
+<td>Redirection vers le site de billetterie</td>
+<td>Lien d'affiliation suivi</td>
+<td>Commission versée par la billetterie, souvent 3 à 8 %</td>
 </tr>
 <tr>
-<td>Paiement dans l&#39;app</td>
-<td>10 % de commission</td>
+<td>Paiement dans l'app</td>
+<td>Formulaire carte, Apple Pay ou Google Pay, puis QR</td>
+<td>Paiement Stripe, commission prélevée, reversement au partenaire après l'activité</td>
+<td>Commission de 10 % (à tester entre 8 et 12 %)</td>
 </tr>
-</tbody></table></div>
-<p>Exemple : atelier à 20 € payé par carte européenne standard. Frais Stripe 0,55 €, commission 2,00 €, le partenaire reçoit 18,00 €, Vamo garde 1,45 € hors TVA.</p>
-<p>Les points n&#39;ont aucune valeur monétaire, ne s&#39;achètent pas et ne s&#39;échangent pas contre de l&#39;argent. Les réductions des Bons plans sont financées par les sponsors.</p>
-<h2>6. Portail partenaires Vamo Pro</h2>
-<p>Un site web distinct de l&#39;app, sur le même back-end. Jusqu&#39;à la bêta, les activités des premiers partenaires sont saisies à la main pour rester au contact de chacun.</p>
-<div class="wrap"><table>
+</tbody>
+</table>
+<p>Exemple pour un atelier à 20 € payé avec une carte européenne standard : frais Stripe 0,55 €, commission Vamo 2,00 €, le partenaire reçoit 18,00 € et Vamo garde 1,45 € après frais, hors TVA.</p>
+<h3>Règles à fixer avant la bêta</h3>
+<ol>
+<li><strong>Reversement</strong> : le partenaire est payé 2 jours après l'activité. Les remboursements en cas d'annulation se font sans avancer d'argent.</li>
+<li><strong>Annulation par l'utilisateur</strong> : gratuite jusqu'à 48 h avant, puis selon la règle choisie par le partenaire et affichée sur la fiche.</li>
+<li><strong>Annulation par le partenaire</strong> : remboursement automatique et intégral, et points offerts en dédommagement.</li>
+<li><strong>Authentification forte</strong> : la double validation bancaire (3-D Secure) est gérée par Stripe.</li>
+<li><strong>Factures</strong> : Stripe émet les reçus. Vamo facture chaque mois sa commission aux partenaires, TVA à 20 % incluse.</li>
+<li><strong>Points et Bons plans</strong> : les points n'ont aucune valeur monétaire, ne s'achètent pas et ne s'échangent pas contre de l'argent (à écrire dans les CGU). Les réductions sont financées par les sponsors.</li>
+<li><strong>Abonnement payant futur</strong> (par exemple « Vamo+ ») : s'il donne accès à des fonctions de l'app, il devra passer par l'achat intégré d'Apple et Google, avec leur commission.</li>
+</ol>
+<p>Stripe porte l'agrément d'établissement de paiement, ce qui dispense normalement Vamo d'en demander un : à confirmer avec l'avocat lors de la phase 1.</p>
+<h2>Le portail partenaires « Vamo Pro »</h2>
+<p>Oui, il faut un site web pour les partenaires, en parallèle de l'app : c'est lui qui alimente le catalogue et encaisse l'argent. Mais il ne doit pas être construit avant d'en avoir besoin.</p>
+<ul>
+<li><strong>Phases 0 à 2</strong> : pas de portail. Tu saisis toi-même les activités des premiers partenaires à partir d'un formulaire en ligne. Cela t'oblige à parler à chacun et à comprendre leurs besoins.</li>
+<li><strong>Fin de phase 2</strong> : portail v1, sur le même back-end que l'app (site web Next.js, mêmes comptes Supabase et Stripe).</li>
+<li><strong>Après le lancement</strong> : outils avancés et abonnement payant.</li>
+</ul>
+<p>Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente, maquette testable) suffit pour les phases 0 et 1. Elle deviendra le site vamo, avec des pages « que faire à Paris ce week-end » pour être trouvé sur Google.</p>
+<table>
 <thead>
 <tr>
-<th>Fonction</th>
+<th>Fonction du portail</th>
+<th>Pourquoi</th>
 <th>Version</th>
 </tr>
 </thead>
-<tbody><tr>
-<td>Inscription, SIRET, compte Stripe</td>
+<tbody>
+<tr>
+<td>Inscription, SIRET, ouverture du compte Stripe</td>
+<td>Le partenaire peut être payé ; Stripe vérifie son identité</td>
 <td>v1</td>
 </tr>
 <tr>
-<td>Création d&#39;activité avec les champs des fiches</td>
+<td>Création d'une activité avec les mêmes champs que les fiches (photo, description, prix, durée, dates, récurrence, places, promo, pictogramme éco)</td>
+<td>Des fiches homogènes, comme dans la maquette</td>
 <td>v1</td>
 </tr>
 <tr>
-<td>Créneaux et nombre de places</td>
+<td>Gestion des créneaux et du nombre de places</td>
+<td>Affiche « plus que 3 places » sans surréservation</td>
 <td>v1</td>
 </tr>
 <tr>
-<td>Réservations et scan du QR depuis un téléphone</td>
+<td>Liste des réservations et scan du QR depuis un téléphone</td>
+<td>Contrôle à l'entrée sans matériel</td>
 <td>v1</td>
 </tr>
 <tr>
 <td>Virements, factures, remboursements</td>
+<td>Suivi de l'argent</td>
 <td>v1</td>
 </tr>
 <tr>
 <td>Réponse aux avis</td>
+<td>Relation avec les clients</td>
 <td>v1</td>
 </tr>
 <tr>
-<td>Statistiques de vues et de conversion</td>
+<td>Statistiques : vues, clics, réservations, taux de conversion</td>
+<td>Prouver la valeur de Vamo au partenaire</td>
 <td>v1.1</td>
 </tr>
 <tr>
-<td>Import d&#39;agenda et OpenAgenda</td>
+<td>Import depuis un agenda, un fichier ou OpenAgenda</td>
+<td>Gagner du temps pour les lieux à forte programmation</td>
 <td>v1.1</td>
 </tr>
 <tr>
 <td>Mise en avant payante, campagnes Bons plans</td>
+<td>Revenu Vamo Pro</td>
 <td>v2</td>
 </tr>
-</tbody></table></div>
-<h2>7. Budget</h2>
-<p>Version économe, pensée pour un projet parallèle : environ 2 500 à 4 000 € jusqu&#39;au lancement, puis 150 à 350 € par mois de frais fixes. Montants indicatifs, hors TVA.</p>
-<div class="wrap"><table>
+</tbody>
+</table>
+<p>Le back-office de Vamo, réservé à toi, partage cette base : validation des activités, modération des avis et photos, traitement des signalements Ensemble, remboursements exceptionnels.</p>
+<h2>Budget et investissements</h2>
+<p>Compter <strong>environ 2 500 à 4 000 € jusqu'au lancement</strong>, puis <strong>150 à 350 € par mois</strong> de frais fixes. C'est la version économe, pensée pour un projet parallèle : on ne paie un professionnel que là où un modèle ou le temps ne suffit pas. Montants indicatifs, hors TVA, à vérifier au moment de s'abonner.</p>
+<h3>Jusqu'au lancement</h3>
+<table>
 <thead>
 <tr>
-<th>Poste jusqu&#39;au lancement</th>
+<th>Poste</th>
 <th>Coût</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Marque INPI (1 à 4 classes)</td>
 <td>190 à 310 €</td>
 </tr>
@@ -316,19 +488,19 @@
 <td>15 €/an</td>
 </tr>
 <tr>
-<td>Statut : micro-entreprise d&#39;abord, SASU ensuite</td>
+<td>Statut : micro-entreprise d'abord, SASU quand l'argent circule</td>
 <td>0 à 300 €</td>
 </tr>
 <tr>
-<td>Relecture des CGU par un avocat, au forfait</td>
+<td>Relecture des CGU et de la politique de confidentialité par un avocat, au forfait</td>
 <td>500 à 800 €</td>
 </tr>
 <tr>
-<td>Comptes Apple et Google</td>
+<td>Comptes Apple (99 $/an) et Google (25 $)</td>
 <td>environ 115 €</td>
 </tr>
 <tr>
-<td>Outils d&#39;IA pour coder, 6 mois</td>
+<td>Outils d'IA pour coder, pendant 6 mois</td>
 <td>150 à 250 €</td>
 </tr>
 <tr>
@@ -336,24 +508,34 @@
 <td>500 à 800 €</td>
 </tr>
 <tr>
-<td>Test publicitaire et lancement</td>
+<td>Test publicitaire et lancement (bons offerts, micro-influenceurs)</td>
 <td>800 à 1 500 €</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
 <td><strong>environ 2 500 à 4 000 €</strong></td>
 </tr>
-</tbody></table></div>
-<p>Reportés jusqu&#39;à ce que les jalons le justifient : campagne marketing (3 à 8 k€), test d&#39;intrusion (2 à 5 k€), revue de code complète (2 à 4 k€), rédaction complète des contrats par un avocat (1,5 à 3 k€).</p>
-<div class="wrap"><table>
+</tbody>
+</table>
+<h3>Ce qui est repoussé, et quand le payer</h3>
+<p>La première estimation (12 à 24 k€) supposait de tout confier à des professionnels dès le départ. Quatre postes sont reportés :</p>
+<ul>
+<li><strong>Campagne marketing (3 à 8 k€)</strong> : seulement si le jalon 3 de la bêta est atteint. La newsletter et le bouche-à-oreille font le lancement.</li>
+<li><strong>Test d'intrusion (2 à 5 k€)</strong> : quand le paiement dans l'app dépasse une vingtaine de partenaires.</li>
+<li><strong>Revue de code complète (2 à 4 k€)</strong> : avant d'ouvrir Ensemble et la vérification d'identité.</li>
+<li><strong>Rédaction complète des contrats par un avocat (1,5 à 3 k€)</strong> : au passage en SASU ou avant une levée.</li>
+</ul>
+<h3>Chaque mois après le lancement</h3>
+<table>
 <thead>
 <tr>
-<th>Frais fixes après le lancement</th>
+<th>Poste</th>
 <th>Par mois</th>
 </tr>
 </thead>
-<tbody><tr>
-<td>Hébergement et base de données</td>
+<tbody>
+<tr>
+<td>Hébergement et base de données (Supabase)</td>
 <td>environ 25 €</td>
 </tr>
 <tr>
@@ -365,43 +547,57 @@
 <td>40 à 70 €</td>
 </tr>
 <tr>
-<td>IA (assistant, catalogue)</td>
+<td>IA : assistant Lou et mise à jour du catalogue</td>
 <td>10 à 50 €</td>
 </tr>
 <tr>
 <td>E-mails, notifications, carte, météo, suivi des bugs</td>
-<td>0 à 30 €</td>
+<td>0 à 30 € (offres gratuites)</td>
 </tr>
 <tr>
-<td>Outils d&#39;IA pour coder</td>
+<td>Outils d'IA pour continuer à coder</td>
 <td>20 à 40 €</td>
 </tr>
 <tr>
-<td>Banque, domaine, comptes développeur</td>
+<td>Banque pro, domaine et Apple répartis sur l'année</td>
 <td>environ 20 €</td>
 </tr>
 <tr>
-<td><strong>Total</strong></td>
+<td><strong>Total des frais fixes</strong></td>
 <td><strong>environ 150 à 350 €</strong></td>
 </tr>
-</tbody></table></div>
-<p>Coûts variables : frais Stripe (1,5 % + 0,25 € par paiement, couverts par la commission) et vérification d&#39;identité (1,50 $ par personne, à l&#39;ouverture d&#39;Ensemble).</p>
-<h2>8. Modèle économique</h2>
-<div class="wrap"><table>
+</tbody>
+</table>
+<p><strong>Coûts variables, qui ne tombent que si Vamo encaisse :</strong> Stripe prélève 1,5 % + 0,25 € par paiement (déjà compté dans la commission), et la vérification d'identité coûte 1,50 $ par personne, seulement à l'ouverture d'Ensemble. Le marketing reste un choix, de 0 à quelques centaines d'euros par mois. L'hébergement ne passe à quelques centaines d'euros par mois qu'au-delà de quelques dizaines de milliers d'utilisateurs.</p>
+<p><strong>Financements à activer :</strong> Prix Moovjee (jusqu'à 10 k€ et un mentor), Bourse French Tech de Bpifrance (jusqu'à 30 k€, pour une société de moins d'un an), prêt d'honneur de Réseau Entreprendre Paris après la bêta. Si tu crées la société en étant inscrit à France Travail, renseigne-toi sur l'ACRE et l'ARCE. Ces dispositifs évoluent : vérifie les conditions au moment de déposer.</p>
+<h2>Modèle économique et projections</h2>
+<p>Vamo reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % sur les paiements dans l'app, l'affiliation des billetteries, les Bons plans sponsorisés et, à partir de l'année 2, un abonnement Vamo Pro à 39 € par mois pour les partenaires qui veulent être mis en avant. Le revenu passe d'environ 42 k€ la première année à 550 k€ la troisième si l'app s'étend à d'autres villes.</p>
+<table>
 <thead>
 <tr>
-<th>Année</th>
+<th>Année (sept. à août)</th>
 <th>Périmètre</th>
 <th>Inscrits</th>
 <th>Réservations payées par mois</th>
-<th>Revenu</th>
+<th>Volume payé dans l'app</th>
+<th>Commission 10 %</th>
+<th>Affiliation</th>
+<th>Sponsors</th>
+<th>Vamo Pro</th>
+<th>Revenu total</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>1 (2027-28)</td>
 <td>Paris</td>
 <td>15 000</td>
 <td>1 200</td>
+<td>259 k€</td>
+<td>26 k€</td>
+<td>6 k€</td>
+<td>10 k€</td>
+<td>0</td>
 <td>42 k€</td>
 </tr>
 <tr>
@@ -409,6 +605,11 @@
 <td>Île-de-France</td>
 <td>60 000</td>
 <td>5 000</td>
+<td>1,08 M€</td>
+<td>108 k€</td>
+<td>25 k€</td>
+<td>40 k€</td>
+<td>14 k€ (30 partenaires)</td>
 <td>187 k€</td>
 </tr>
 <tr>
@@ -416,49 +617,305 @@
 <td>+ Lyon et Bordeaux</td>
 <td>150 000</td>
 <td>14 000</td>
+<td>3,0 M€</td>
+<td>302 k€</td>
+<td>60 k€</td>
+<td>120 k€</td>
+<td>70 k€ (150 partenaires)</td>
 <td>552 k€</td>
 </tr>
-</tbody></table></div>
-<p>Hypothèses : panier moyen de 18 €, commission de 10 %, affiliation, sponsors, et à partir de l&#39;année 2 un abonnement Vamo Pro à 39 € par mois.</p>
-<h2>9. Risques principaux</h2>
-<div class="wrap"><table>
+</tbody>
+</table>
+<p>Hypothèses : panier moyen de 18 €, environ 1 réservation payante par mois pour 3 à 4 utilisateurs actifs sur 10. Ces chiffres sont des ordres de grandeur à recalculer avec les vrais résultats de la bêta. L'année 1 ne couvre pas un salaire : soit Vamo reste un projet parallèle jusqu'à la fin de la bêta, soit une levée d'amorçage (150 à 300 k€) se prépare dès que les critères de la phase 3 sont atteints.</p>
+<h2>Risques et parades</h2>
+<p>Le risque principal n'est pas technique : c'est d'ouvrir une app vide, sans assez d'activités ni d'utilisateurs. D'où un lancement concentré sur quelques arrondissements et un catalogue rempli avant l'ouverture.</p>
+<table>
 <thead>
 <tr>
 <th>Risque</th>
+<th>Probabilité</th>
 <th>Parade</th>
 </tr>
 </thead>
-<tbody><tr>
-<td>App vide au lancement</td>
-<td>300 activités issues des données ouvertes, 100 partenaires signés, lancement sur quelques arrondissements</td>
+<tbody>
+<tr>
+<td>App vide au lancement (ni offre, ni demande)</td>
+<td>Forte</td>
+<td>300 activités issues des données ouvertes avant la bêta, 80 à 100 partenaires signés à la main, lancement sur 2 ou 3 arrondissements</td>
 </tr>
 <tr>
-<td>Usage trop rare</td>
-<td>Notification « ton week-end », onglet Météo, défis hebdomadaires, stories</td>
+<td>Peu de retours dans l'app après le premier essai</td>
+<td>Forte</td>
+<td>Notification du jeudi « ton week-end », onglet Météo, défis hebdomadaires, stories qui ramènent des amis</td>
 </tr>
 <tr>
-<td>Concurrence (Fever, Sortiraparis, Timeleft, Meetup)</td>
-<td>Personnalisation, niche et sorties à plusieurs</td>
+<td>Concurrence (Fever, Sortiraparis, Timeleft, Meetup, Oniva)</td>
+<td>Moyenne</td>
+<td>Se différencier sur la personnalisation, les activités de niche et Ensemble ; ne pas copier l'offre grand public de Fever</td>
 </tr>
 <tr>
-<td>Incident lors d&#39;une sortie Ensemble</td>
-<td>Lancement différé, identité vérifiée, lieux publics, signalement sous 24 h</td>
+<td>Incident grave lors d'une sortie Ensemble</td>
+<td>Faible mais grave</td>
+<td>Ensemble après le lancement, identité vérifiée, lieux publics, signalement sous 24 h, assurance adaptée</td>
 </tr>
 <tr>
-<td>Non-conformité RGPD</td>
-<td>Minimisation des données, analyse d&#39;impact, avocat</td>
+<td>Non-conformité RGPD (adresse, données sensibles)</td>
+<td>Moyenne</td>
+<td>Minimisation, analyse d'impact, avocat en phase 1</td>
 </tr>
 <tr>
-<td>Refus par l&#39;App Store</td>
-<td>Paiement conforme à la règle 3.1.3(e), signalement et suppression de compte dans l&#39;app</td>
+<td>Refus par l'App Store (paiement, contenu des utilisateurs, suppression de compte)</td>
+<td>Moyenne</td>
+<td>Paiement hors achat intégré justifié par la règle 3.1.3(e), signalement et blocage dans l'app, suppression de compte dans Réglages</td>
 </tr>
 <tr>
-<td>Faille dans le code</td>
-<td>Revue indépendante, test d&#39;intrusion</td>
+<td>Faille dans le code vibecodé</td>
+<td>Moyenne</td>
+<td>Règles d'accès Supabase, revue par un développeur, test d'intrusion avant le lancement</td>
 </tr>
 <tr>
-<td>Marque indisponible</td>
-<td>Recherche d&#39;antériorité avant tout investissement, nom de secours</td>
+<td>Marque indisponible ou contestée</td>
+<td>Moyenne</td>
+<td>Recherche d'antériorité avant tout investissement, nom de secours prêt</td>
 </tr>
-</tbody></table></div>
-</main></body></html>
+<tr>
+<td>Annulations, absents, contestations de paiement</td>
+<td>Moyenne</td>
+<td>Paiement à la réservation, règle d'annulation affichée, reversement après l'activité</td>
+</tr>
+<tr>
+<td>Manque de temps à côté d'un emploi</td>
+<td>Moyenne</td>
+<td>Critères de passage par phase, périmètre réduit, associé technique dès la phase 2 si possible</td>
+</tr>
+</tbody>
+</table>
+<h2>La marque Vamo est-elle disponible ?</h2>
+<p>Pas de réponse certaine pour l'instant : je n'ai pas pu interroger directement les bases INPI et EUIPO. Le nom est déjà utilisé par plusieurs applications, dont deux proches du domaine de Vamo. Le risque est moyen, et il faut le lever avant d'investir dans le logo ou le marketing.</p>
+<table>
+<thead>
+<tr>
+<th>Utilisation trouvée</th>
+<th>Activité</th>
+<th>Proximité avec Vamo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://apps.apple.com/us/app/-/id6737868193">Vamo - Discover Street Food</a> (App Store, États-Unis)</td>
+<td>Suivi des vendeurs de street food et de leurs événements éphémères</td>
+<td>Forte : application, événements locaux</td>
+</tr>
+<tr>
+<td><a href="https://apps.apple.com/fr/app/vamoos/id887836850?l=en-GB">Vamoos</a> (App Store France, société britannique)</td>
+<td>App de voyage pour agences : itinéraires, activités, points d'intérêt</td>
+<td>Moyenne : nom très proche, application, activités</td>
+</tr>
+<tr>
+<td><a href="https://apps.apple.com/us/app/vamo-drivers/id6479733194">Vamo Drivers</a> (Brésil)</td>
+<td>VTC et mobilité urbaine</td>
+<td>Faible à moyenne : application urbaine</td>
+</tr>
+<tr>
+<td><a href="https://mwm.ai/apps/vamo/6759148631">Vamo</a> (Sénégal)</td>
+<td>Trajets longue distance</td>
+<td>Faible</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=de.vamo">Vamo</a> (Allemagne)</td>
+<td>Pilotage de pompes à chaleur</td>
+<td>Faible</td>
+</tr>
+<tr>
+<td><a href="https://www.trademarkelite.com/europe/trademark/trademark-detail/017558842/VAMO-TRADEMARKS">VAMO TRADEMARKS</a>, marque de l'Union européenne enregistrée</td>
+<td>Cabinet suédois de conseil en marques</td>
+<td>Faible : autre secteur</td>
+</tr>
+</tbody>
+</table>
+<h3>Comment vérifier et déposer</h3>
+<ol>
+<li><strong>Recherche gratuite</strong> sur <a href="https://data.inpi.fr">data.inpi.fr</a> et sur TMview (tmdn.org), qui couvre la France, l'Union européenne et d'autres pays. Chercher « VAMO », « VAMOS » et « VAMOOS » dans les classes 9 (logiciel, application), 35 (publicité, mise en relation commerciale), 39 (voyages et réservations), 41 (divertissement, activités culturelles et sportives, réservation de places) et 42 (logiciel en ligne pour les partenaires).</li>
+<li><strong>Avis d'un conseil en propriété industrielle</strong> si une marque proche apparaît dans ces classes : il dira si le risque d'opposition est réel.</li>
+<li><strong>Dépôt à l'INPI</strong> si la voie est libre : 190 € pour une classe, puis 40 € par classe supplémentaire, soit 310 € pour 9, 35, 41 et 42, protégés 10 ans (<a href="https://www.captaincontrat.com/protection-des-creations/depot-de-marque/cout-depot-marque-inpi">tarifs INPI</a>). Déposer « Vamo » avec son logo renforce la distinction avec les autres « Vamo ».</li>
+<li><strong>Extension européenne</strong> à l'EUIPO dans les 6 mois, avant la deuxième ville ou une levée. Compter environ 850 € pour une classe (tarif à vérifier sur le site de l'EUIPO).</li>
+<li><strong>Nom de domaine</strong> : vamo.fr et vamo.app sont probablement déjà pris. Prévoir une variante comme getvamo.app, vamo.paris ou govamo.fr, et les mêmes comptes sur les réseaux.</li>
+</ol>
+<p>Si la recherche révèle un blocage, Lokal était l'alternative la plus cohérente parmi celles étudiées.</p>
+<h2>Ce qui est dans la V1, et ce qui vient ensuite</h2>
+<p>La maquette montre la vision complète. L'application lancée à la rentrée 2027 en garde volontairement l'essentiel, pour être excellente sur peu de choses plutôt que moyenne sur tout.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dans la V1 (lancement Paris)</th>
+<th>Évolutions prévues</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Découverte</td>
+<td>Swipe de 18 cartes, profil en un mot, Sorties avec filtres (budget, distance, pour qui, accessibilité), filtre En couple</td>
+<td>Recommandations affinées par l'IA à partir des avis</td>
+</tr>
+<tr>
+<td>Dernière minute</td>
+<td>Onglet Maintenant : ce qui commence dans moins de 2 h à moins de 15 min à pied</td>
+<td>Alertes « place libérée » géolocalisées</td>
+</tr>
+<tr>
+<td>Ensemble</td>
+<td>Sorties de groupe, vérification d'identité, messages ouverts 48 h avant et fermés 24 h après, bouton « Je suis bien rentré »</td>
+<td>Organisateurs certifiés, groupes récurrents</td>
+</tr>
+<tr>
+<td>Récompenses</td>
+<td>Points au scan du QR, niveaux, 10 bons plans par jour, points boostés signalés</td>
+<td>Trophées, défis hebdomadaires, quartiers explorés</td>
+</tr>
+<tr>
+<td>Partage</td>
+<td>Story à partager</td>
+<td>Vidéo souvenirs Reel et TikTok : levier majeur de notoriété une fois la base d'utilisateurs installée</td>
+</tr>
+<tr>
+<td>Balades</td>
+<td>Balades guidées depuis sa porte, sans points</td>
+<td>Points sur les balades si une validation fiable existe (risque de triche par fausse position GPS)</td>
+</tr>
+<tr>
+<td>Villes</td>
+<td>Paris et petite couronne</td>
+<td>Lyon, Bordeaux, Marseille, Lille, puis Europe (voir ci-dessous)</td>
+</tr>
+</tbody>
+</table>
+<h2>Une application pensée pour d'autres villes</h2>
+<p>Vamo ne contient aucune donnée « codée en dur » pour Paris. Tout part de la position de l'utilisateur : les sorties, les distances, la météo, les quartiers et les bons plans sont rattachés à une ville et à des coordonnées. Ouvrir une nouvelle ville revient donc à y recruter des partenaires et à charger son catalogue, sans redévelopper l'application.</p>
+<p>Ce qui rend la duplication simple :</p>
+<ul>
+<li>un modèle de données par ville : partenaires, lieux, quartiers, zones de balade, fuseau horaire et langue ;</li>
+<li>une détection automatique de la ville par géolocalisation, avec un écran « Bientôt chez toi » pour s'inscrire sur liste d'attente ;</li>
+<li>des textes prêts pour la traduction dès la V1 (français, puis anglais, espagnol, portugais, allemand) ;</li>
+<li>un back-office Vamo Pro identique partout, seule la devise et la TVA changent hors zone euro.</li>
+</ul>
+<p><strong>Pourquoi Paris seul au départ :</strong> une ville sans offre locale solide affiche des pages vides et décourage. On n'ouvre une ville que lorsque ces critères sont réunis : au moins 150 partenaires actifs, 300 sorties proposées par semaine, un ambassadeur local et 1 000 personnes sur la liste d'attente.</p>
+<p><strong>Modération locale :</strong> chaque nouvelle ville nécessite aussi une modération qui parle la langue locale et connaît les codes du pays (recrutement ou prestataire), opérationnelle avant l'ouverture d'Ensemble dans cette ville.</p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Villes</th>
+<th>Horizon indicatif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Paris et petite couronne</td>
+<td>Rentrée 2027</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lyon, Bordeaux, Marseille, Lille</td>
+<td>2028, une ville par trimestre</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bruxelles, Barcelone, Lisbonne, Berlin</td>
+<td>À partir de fin 2028</td>
+</tr>
+</tbody>
+</table>
+<p>L'application montre déjà cette ambition : la liste des villes, accessible depuis l'en-tête de Sorties, affiche Paris en service et les villes à venir avec un bouton « Préviens-moi ». Ces inscriptions mesurent la demande et indiquent quelle ville ouvrir en premier.</p>
+<h2>Modération et sécurité des échanges</h2>
+<p>Dès qu'on fait sortir des inconnus ensemble, la modération n'est pas optionnelle : c'est elle qui protège les utilisateurs et la réputation de Vamo. Elle doit être budgétée dès la phase 2.</p>
+<ul>
+<li><strong>Messages limités dans le temps :</strong> une conversation par sortie, ouverte 48 h avant, fermée 24 h après, aucun message privé en dehors d'une sortie.</li>
+<li><strong>Filtres automatiques :</strong> détection des numéros, adresses, comptes de réseaux sociaux et insultes, avec un avertissement avant l'envoi.</li>
+<li><strong>Signalement en 2 taps, réponse en moins d'1 h</strong> de 9 h à 2 h du matin, et blocage immédiat de la personne signalée en attendant l'examen.</li>
+<li><strong>Retour de sortie :</strong> « Je suis bien rentré » épinglé dans chaque conversation, et un contact à prévenir, facultatif, enregistré une fois dans les réglages. Il reçoit le lieu et l'heure de la sortie, puis une alerte si le retour n'est pas confirmé.</li>
+<li><strong>Organisation :</strong> au lancement, les fondateurs assurent les astreintes avec un outil de file de signalements ; au-delà d'environ 2 000 utilisateurs actifs dans Ensemble, prévoir un modérateur à mi-temps (environ 1 500 à 2 000 € par mois chargé) ou un prestataire spécialisé.</li>
+</ul>
+<h3>Vérification d'identité : faut-il vraiment payer ?</h3>
+<p>Face ID, Touch ID et la double authentification protègent l'accès au compte : ils prouvent que c'est bien le propriétaire du téléphone qui se connecte, pas qui est cette personne. Ils ne suffisent donc pas pour sortir avec des inconnus.</p>
+<p>Le bon compromis est une vérification à deux niveaux :</p>
+<ol>
+<li><strong>Pour tout le monde :</strong> e-mail et numéro de téléphone vérifiés, Face ID ou Touch ID pour se connecter. Coût quasi nul.</li>
+<li><strong>Seulement pour Ensemble :</strong> selfie avec détection du vivant et pièce d'identité, une seule fois. C'est une minorité des utilisateurs, ce qui limite la facture.</li>
+</ol>
+<p>Ordre de grandeur : Veriff annonce de 0,80 à 1,89 $ par vérification avec un minimum mensuel de 49 à 209 $, et un concurrent comme Didit affiche 0,33 $ avec 500 vérifications gratuites par mois (chiffres publiés par Didit, à confirmer sur devis). Avec 300 à 500 nouveaux membres d'Ensemble par mois au début, le coût reste entre zéro et quelques centaines d'euros par mois.</p>
+<p><strong>Décision retenue :</strong> vraie vérification d'identité pour Ensemble. En plus, connexion par Face ID ou Touch ID pour tous, et double authentification facultative mais conseillée (code par SMS ou application d'authentification sur tout nouvel appareil), mise en avant dans l'écran Connexion et sécurité du compte.</p>
+<h3>Ensemble : empêcher la triche aux points</h3>
+<p>Le risque : créer de fausses sorties entre amis pour accumuler des points. Les règles retenues :</p>
+<ul>
+<li><strong>Publication libre, points limités :</strong> chacun peut proposer autant de sorties qu'il veut (au lancement, le vrai risque est le manque de propositions), mais les points d'organisateur ne sont crédités que pour une sortie par semaine.</li>
+<li><strong>Points de l'organisateur seulement si la sortie a lieu :</strong> au moins 2 participants vérifiés, chacun scanne son QR sur place, à proximité du lieu (géolocalisation au moment du scan).</li>
+<li><strong>Pas de points pour une sortie annulée,</strong> et une annulation à moins de 24 h apparaît sur le profil.</li>
+<li><strong>Groupes qui tournent en rond :</strong> quand les mêmes personnes sortent ensemble plus de 2 fois dans le mois, les points suivants sont divisés par deux.</li>
+<li><strong>Plafond mensuel</strong> de points gagnés via Ensemble, et points des comptes de moins de 30 jours validés seulement après leur deuxième sortie.</li>
+<li><strong>Détection automatique</strong> des schémas suspects (même appareil, scans groupés à la même seconde) avec revue manuelle avant crédit.</li>
+</ul>
+<h3>Ensemble : signalements, blocage et exclusion</h3>
+<ul>
+<li><strong>Blocage</strong> en un geste depuis le profil d'un membre ou une conversation : la personne n'est pas prévenue, les deux ne voient plus leurs sorties respectives. Liste gérée dans Compte et données.</li>
+<li><strong>Exclusion d'Ensemble</strong> : au-delà d'un seuil de signalements confirmés par l'équipe (proportionnel au nombre de sorties), l'accès à Ensemble est retiré ; le reste de l'application reste accessible. Les cas graves entraînent la fermeture du compte. Le seuil exact n'est pas publié, pour éviter qu'il soit contourné.</li>
+<li>
+<p><strong>Profil public minimal</strong> : pseudo, photo, identité vérifiée, nombre de sorties, taux de présence, recommandations et points d'attention (annulations tardives, signalements confirmés). Ni nom, ni âge, ni quartier.</p>
+</li>
+<li>
+<p><strong>Option « Sortie entre femmes »</strong> : pas de filtre de recherche par sexe. L'organisatrice peut réserver sa sortie aux participantes vérifiées ; c'est présenté comme une option de sécurité, plus défendable juridiquement et cohérent avec le positionnement « pas une appli de rencontre ».</p>
+</li>
+<li><strong>Points d'attention encadrés</strong> : uniquement des faits vérifiés par l'équipe, effacés au bout de 6 mois, contestables par la personne concernée.</li>
+</ul>
+<h3>Charte graphique</h3>
+<p>Quatre règles pour une app cohérente, simple et rapide à construire :</p>
+<ul>
+<li><strong>Couleurs :</strong> l'orange (#FF5B2E) pour les boutons et les infos importantes, le rouge pour l'urgence (minuteurs, dernières places, départ imminent), le noir pour l'information.</li>
+<li><strong>Icônes :</strong> des emojis pour le contenu ludique (catégories, choix, promesses), des icônes au trait pour les commandes (menu, retour, réglages, actions).</li>
+<li><strong>Titres :</strong> trois tailles seulement, 30 px pour la page, 22 px pour les sections et les cartes, le texte courant en Inter.</li>
+<li><strong>Mode sombre :</strong> la maquette inverse les couleurs pour la démo. La V1 aura une palette sombre dédiée, avec le même orange, à prévoir dans le budget design de la phase 2.</li>
+</ul>
+<p>La cible (jeune, attentive au budget, spontanée, soucieuse de sa sécurité) guide les choix : prix et distance visibles d'un coup d'œil, « Gratuit » en accès direct, sécurité présente mais calme, contrastes conformes aux normes d'accessibilité.</p>
+<h3>Améliorations prévues après la V1</h3>
+<ul>
+<li><strong>QR code dynamique</strong> : le billet change toutes les 30 secondes pour qu'une capture d'écran ne serve à rien. Il renforce la lutte contre la triche aux points et les billets revendus.</li>
+</ul>
+<h3>Ensemble : un modèle économique</h3>
+<p>Les lieux partenaires peuvent proposer un <strong>« tarif groupe Vamo »</strong> aux sorties Ensemble (par exemple −10 % à partir de 4 personnes), en option payante dans Vamo Pro. Le lieu remplit ses créneaux creux, les participants paient moins cher, et Vamo touche l'abonnement ou une commission sur les réservations de groupe. C'est aussi une réponse directe à la question « comment Ensemble rapporte-t-il de l'argent ? ».</p>
+<h2>Les 4 prochaines semaines</h2>
+<p>Objectif d'ici le 20 décembre 2026 : savoir si la marque est libre, avoir parlé à 30 personnes et ouvert la liste d'attente.</p>
+<p><strong>Semaine du 23 novembre</strong></p>
+<ul>
+<li>☐ Rechercher VAMO, VAMOS et VAMOOS sur data.inpi.fr et TMview dans les classes 9, 35, 39, 41 et 42</li>
+<li>☐ Réserver les comptes @vamo (ou variante) sur Instagram et TikTok, et un nom de domaine</li>
+<li>☐ Publier la page vitrine et la maquette testable sur GitHub Pages</li>
+</ul>
+<p><strong>Semaine du 30 novembre</strong></p>
+<ul>
+<li>☐ Écrire le guide d'entretien habitants (10 questions) et mener les 10 premiers entretiens</li>
+<li>☐ Ajouter un formulaire de liste d'attente à la page vitrine</li>
+</ul>
+<p><strong>Semaine du 7 décembre</strong></p>
+<ul>
+<li>☐ 10 entretiens habitants de plus</li>
+<li>☐ 5 entretiens organisateurs de niche, avec proposition de lettre d'intention</li>
+<li>☐ Premier test publicitaire Instagram de 100 € vers la liste d'attente</li>
+</ul>
+<p><strong>Semaine du 14 décembre</strong></p>
+<ul>
+<li>☐ 5 entretiens organisateurs de plus</li>
+<li>☐ Décision sur la marque : dépôt INPI ou nom de secours</li>
+<li>☐ Bilan : nombre d'inscrits, coût par inscrit, 3 enseignements des entretiens, ajustements de la maquette</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://stripe.com/fr/pricing">Tarifs Stripe France</a> et <a href="https://stripe.com/identity">Stripe Identity</a></li>
+<li><a href="https://developer.apple.com/app-store/review/guidelines/">App Store Review Guidelines d'Apple</a>, règle 3.1.3(e)</li>
+<li><a href="https://www.captaincontrat.com/protection-des-creations/depot-de-marque/cout-depot-marque-inpi">Coût d'un dépôt de marque à l'INPI</a></li>
+<li><a href="https://www.inpi.fr/base-marques">Base des marques de l'INPI</a></li>
+<li><a href="https://onivapp.com/blog/applications-les-plus-utilisees-pour-sortir">Comparatif des applications de sorties</a> (concurrents)</li>
+<li>Applications nommées Vamo : liens dans la section sur la marque</li>
+<li><a href="https://didit.me/fr/blog/didit-vs-veriff-differences-fr/">Didit : comparatif Didit et Veriff, prix par vérification</a></li>
+<li><a href="https://didit.me/fr/blog/identity-verification-cost-comparison-fr/">Didit : coût réel de la vérification d'identité en 2026</a></li>
+</ul></main></body></html>
