@@ -33,11 +33,11 @@ header.top nav a:hover{color:var(--ink)}
 .btn.light{background:#fff;border:1.5px solid var(--line)}
 .btn.dark:hover{background:#000}
 .note{font-size:13px;color:var(--grey);margin-top:14px}
-.phones{position:relative;height:560px}
-.phones img{position:absolute;width:250px;border-radius:32px;box-shadow:0 0 0 7px var(--ink),0 30px 60px rgba(22,22,26,.22)}
+.phones{position:relative;height:600px}
+.phones img{position:absolute;width:230px;aspect-ratio:390/844;object-fit:cover;border-radius:32px;box-shadow:0 0 0 7px var(--ink),0 30px 60px rgba(22,22,26,.22)}
 .phones img:nth-child(1){left:0;top:60px;transform:rotate(-6deg)}
-.phones img:nth-child(2){left:150px;top:0;z-index:2}
-.phones img:nth-child(3){left:300px;top:70px;transform:rotate(6deg)}
+.phones img:nth-child(2){left:140px;top:0;z-index:2}
+.phones img:nth-child(3){left:280px;top:70px;transform:rotate(6deg)}
 section{padding:72px 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.05;margin-bottom:12px}
 section .sub{color:var(--grey);font-size:17px;max-width:640px;margin:0 0 36px}
@@ -49,7 +49,7 @@ section .sub{color:var(--grey);font-size:17px;max-width:640px;margin:0 0 36px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
 .screens a{text-decoration:none;display:flex;flex-direction:column;gap:10px}
-.screens img{width:100%;border-radius:24px;box-shadow:0 0 0 5px var(--ink);transition:transform .2s}
+.screens img{width:100%;aspect-ratio:390/844;object-fit:cover;border-radius:24px;box-shadow:0 0 0 5px var(--ink);transition:transform .2s}
 .screens a:hover img{transform:translateY(-4px)}
 .screens b{font-size:15px}
 .screens span{font-size:13px;color:var(--grey);margin-top:-8px}
@@ -85,7 +85,7 @@ footer{padding:40px 0 60px;color:var(--grey);font-size:13px;border-top:1px solid
 footer p{margin:4px 0}
 @media (max-width:900px){
  .hero{grid-template-columns:1fr;padding-top:16px}
- .phones{height:360px;max-width:340px;margin:0 auto;width:100%}
+ .phones{height:400px;max-width:340px;margin:0 auto;width:100%}
  .phones img{width:46%;border-radius:22px;box-shadow:0 0 0 5px var(--ink),0 20px 40px rgba(22,22,26,.2)}
  .phones img:nth-child(1){left:0;top:40px}.phones img:nth-child(2){left:27%;top:0}.phones img:nth-child(3){left:54%;top:46px}
  .cards,.steps,.two{grid-template-columns:1fr}
@@ -106,14 +106,15 @@ footer p{margin:4px 0}
 
 <div class="hero">
   <div>
-    <span class="tag">Concept d'application · Paris · 2026</span>
+    <span class="tag">Concept d'application · Paris · lancement 2027</span>
     <h1>Sors de ta routine, pas de ta ville.</h1>
     <p class="lead">Vamo propose à chaque habitant les sorties qui lui ressemblent, près de chez lui : selon ses passions, la météo, son budget et les personnes avec qui il sort. Et il donne de la visibilité aux activités de niche que personne ne trouve.</p>
     <div class="btns">
       <a class="btn dark" href="app/Bienvenue.html">Tester le prototype →</a>
+    <a class="btn light" href="app/Bienvenue.html?demo=1">▶ Démo guidée</a>
       <a class="btn light" href="docs/plan-de-lancement.html">Lire le plan de lancement</a>
     </div>
-    <p class="note">17 écrans cliquables, utilisables à la souris ou au doigt, sur ordinateur et sur mobile.</p>
+    <p class="note">17 écrans cliquables, à la souris ou au doigt, et une démo guidée pas à pas qui suit le parcours d’un nouvel utilisateur.</p>
   </div>
   <div class="phones" aria-hidden="true">
     <img src="captures/swipe.jpg" alt="">
@@ -127,9 +128,9 @@ footer p{margin:4px 0}
   <h2>Trop de sorties, aucune pour toi.</h2>
   <p class="sub">Les agendas et les comptes Instagram « que faire à Paris » listent tout, pour tout le monde. Vamo part de l'habitant, pas du catalogue.</p>
   <div class="cards">
-    <div class="card"><h3>Des recommandations qui apprennent</h3><p>Un swipe de 16 activités au premier lancement, puis un profil qui évolue avec chaque sortie notée.</p></div>
+    <div class="card"><h3>Des recommandations qui apprennent</h3><p>Un swipe de 18 cartes tirées parmi 60 activités au premier lancement, un profil de sortie en un mot, puis des goûts qui évoluent avec chaque sortie notée.</p></div>
     <div class="card"><h3>Les activités de niche, enfin visibles</h3><p>Ateliers, clubs, petites salles et initiatives éco gagnent une vitrine à côté des grands événements.</p></div>
-    <div class="card"><h3>Ne plus renoncer faute de compagnie</h3><p>Ensemble réunit des habitants à l'identité vérifiée autour d'activités difficiles à faire seul. Sans notes ni drague.</p></div>
+    <div class="card"><h3>Ne plus renoncer faute de compagnie</h3><p>Ensemble aide à trouver des partenaires pour ne pas aller seul à une activité ou un événement. Identité vérifiée, lieu public, l'adresse n'est donnée qu'aux personnes acceptées. Pas une appli de rencontre.</p></div>
   </div>
 </div></section>
 
@@ -138,7 +139,7 @@ footer p{margin:4px 0}
   <p class="sub">De la première ouverture à la sortie réservée, en moins d'une minute.</p>
   <div class="steps">
     <div class="card"><span class="num">1</span><h3>Swipe</h3><p>Pas intéressé, j'aime ou c'est une passion : trois gestes pour régler tes goûts.</p></div>
-    <div class="card"><span class="num">2</span><h3>Choisis</h3><p>Pour toi, Découverte (points x3) ou Météo, filtré par date, budget et invités.</p></div>
+    <div class="card"><span class="num">2</span><h3>Choisis</h3><p>Pour toi ou Découverte, activités ou événements, filtrés par date, budget, distance et pour qui : solo, en couple, entre potes ou en famille.</p></div>
     <div class="card"><span class="num">3</span><h3>Réserve</h3><p>Gratuit, billetterie partenaire ou paiement dans l'app. Le QR code arrive aussitôt.</p></div>
     <div class="card"><span class="num">4</span><h3>Gagne</h3><p>Les points tombent quand ton QR est scanné à l'entrée, puis s'échangent contre des bons plans.</p></div>
   </div>
@@ -148,23 +149,23 @@ footer p{margin:4px 0}
   <h2>Les écrans du prototype</h2>
   <p class="sub">Clique sur un écran pour l'ouvrir. Le swipe fonctionne à la souris comme au doigt, les fiches s'ouvrent, la réservation va jusqu'au QR code.</p>
   <div class="screens">
-    <a href="app/Bienvenue.html"><img src="captures/bienvenue.jpg" alt="Écran d'accueil de Vamo" loading="lazy"><b>Bienvenue</b><span>Première ouverture</span></a>
-    <a href="app/Connexion.html"><img src="captures/connexion.jpg" alt="Connexion et mot de passe oublié" loading="lazy"><b>Connexion</b><span>Connexion, mot de passe oublié</span></a>
-    <a href="app/Inscription.html"><img src="captures/inscription.jpg" alt="Création de compte" loading="lazy"><b>Inscription</b><span>Compte, adresse, âge</span></a>
-    <a href="app/Main.html"><img src="captures/swipe.jpg" alt="Swipe des activités" loading="lazy"><b>Swipe</b><span>18 cartes tirées parmi 60 pour apprendre tes goûts</span></a>
-    <a href="app/Accueil.html"><img src="captures/sorties.jpg" alt="Liste des sorties recommandées" loading="lazy"><b>Sorties</b><span>Pour toi, Découverte, Météo</span></a>
+    <a href="app/Bienvenue.html"><img src="captures/bienvenue.jpg" alt="Écran d'accueil de Vamo" loading="lazy"><b>Bienvenue</b><span>Première ouverture, démo guidée</span></a>
+    <a href="app/Connexion.html"><img src="captures/connexion.jpg" alt="Connexion et mot de passe oublié" loading="lazy"><b>Connexion</b><span>Face ID et Touch ID à côté de « Se connecter »</span></a>
+    <a href="app/Inscription.html"><img src="captures/inscription.jpg" alt="Création de compte" loading="lazy"><b>Inscription</b><span>30 secondes, clavier simulé</span></a>
+    <a href="app/Main.html"><img src="captures/swipe.jpg" alt="Swipe des activités" loading="lazy"><b>Swipe</b><span>18 cartes, 4 questions, profil en un mot</span></a>
+    <a href="app/Accueil.html"><img src="captures/sorties.jpg" alt="Liste des sorties recommandées" loading="lazy"><b>Sorties</b><span>Les activités d’abord, filtres discrets</span></a>
     <a href="app/Quartier.html"><img src="captures/autour.jpg" alt="Sorties de dernière minute" loading="lazy"><b>Maintenant</b><span>Dernière minute, à moins de 15 min à pied</span></a>
-    <a href="app/Binome.html"><img src="captures/ensemble.jpg" alt="Sorties à plusieurs" loading="lazy"><b>Ensemble</b><span>Sortir à plusieurs, identité vérifiée</span></a>
-    <a href="app/Defis.html"><img src="captures/bons-plans.jpg" alt="Bons plans à points" loading="lazy"><b>Bons plans</b><span>Points, défis, réductions</span></a>
-    <a href="app/Profil.html"><img src="captures/profil.jpg" alt="Profil et réservations" loading="lazy"><b>Profil</b><span>Souvenirs, réservations, assistant Lou</span></a>
-    <a href="app/Story.html"><img src="captures/story.jpg" alt="Story à partager" loading="lazy"><b>Story</b><span>Partager sa sortie sur Instagram</span></a>
+    <a href="app/Binome.html"><img src="captures/ensemble.jpg" alt="Sorties à plusieurs" loading="lazy"><b>Ensemble</b><span>Partenaires de sortie, agenda, signalement</span></a>
+    <a href="app/Defis.html"><img src="captures/bons-plans.jpg" alt="Bons plans à points" loading="lazy"><b>Bons plans</b><span>Points échangés contre des coupons</span></a>
+    <a href="app/Profil.html"><img src="captures/profil.jpg" alt="Profil et réservations" loading="lazy"><b>Profil</b><span>ADN, progression, coupons, mode sombre</span></a>
+    <a href="app/Story.html"><img src="captures/story.jpg" alt="Story à partager" loading="lazy"><b>Story</b><span>Partager sa sortie sur ses réseaux</span></a>
     <a href="app/Permissions.html"><img src="captures/permissions.jpg" alt="Vérification de l'e-mail et autorisations" loading="lazy"><b>Autorisations</b><span>Code e-mail, localisation, notifications</span></a>
-    <a href="app/Notifications.html"><img src="captures/notifications.jpg" alt="Centre de notifications" loading="lazy"><b>Notifications</b><span>Places libérées, groupes, rappels</span></a>
-    <a href="app/Compte.html"><img src="captures/compte.jpg" alt="Compte et données personnelles" loading="lazy"><b>Compte</b><span>Paiement, RGPD, suppression</span></a>
-    <a href="app/Apres.html"><img src="captures/apres.jpg" alt="Billet scanné puis avis" loading="lazy"><b>Après la sortie</b><span>Scan du QR, points, avis</span></a>
+    <a href="app/Notifications.html"><img src="captures/notifications.jpg" alt="Centre de notifications" loading="lazy"><b>Notifications</b><span>Places libérées, demandes, rappels</span></a>
+    <a href="app/Compte.html"><img src="captures/compte.jpg" alt="Compte et données personnelles" loading="lazy"><b>Compte</b><span>Sécurité, aide, bloqués, données</span></a>
+    <a href="app/Apres.html"><img src="captures/apres.jpg" alt="Billet scanné puis avis" loading="lazy"><b>Le jour J</b><span>Billet QR, scan, points</span></a>
     <a href="app/Etats.html"><img src="captures/etats.jpg" alt="États particuliers" loading="lazy"><b>États</b><span>Chargement, hors connexion, erreurs</span></a>
-    <a href="app/Messages.html"><img src="captures/messages.jpg" alt="Messages de groupe" loading="lazy"><b>Messages</b><span>Ouverts 48 h avant, fermés 24 h après</span></a>
-    <a href="app/Reel.html"><img src="captures/reel.jpg" alt="Vidéo souvenirs" loading="lazy"><b>Vidéo souvenirs</b><span>Reel, TikTok ou story en 15 s</span></a>
+    <a href="app/Messages.html"><img src="captures/messages.jpg" alt="Messages de groupe" loading="lazy"><b>Messages</b><span>Ouverts 48 h avant, « Je suis bien rentré »</span></a>
+    <a href="app/Reel.html"><img src="captures/reel.jpg" alt="Vidéo souvenirs" loading="lazy"><b>Vidéo souvenirs</b><span>Rewind du mois ou une sortie · après la V1</span></a>
   </div>
 </div></section>
 
@@ -180,7 +181,7 @@ footer p{margin:4px 0}
     <ul>
       <li><b>Essentiel</b> · publication gratuite, 10 % seulement sur les ventes dans l'app</li>
       <li><b>Vamo Pro</b> · 39 € par mois pour les lieux ouverts toute l'année</li>
-      <li><b>One shot</b> · sur devis pour les événements ponctuels</li>
+      <li><b>Campagne événement</b> · dès 17 € HT, prix affiché sans devis</li>
       <li><b>Partenaires fondateurs</b> · 100 places avant le lancement</li>
     </ul>
   </div>
@@ -193,17 +194,18 @@ footer p{margin:4px 0}
     <div class="card"><h3>Commission de 10 %</h3><p>Sur les réservations payées dans l'app, via Stripe Connect. Sur une sortie à 20 €, Vamo garde 1,45 € après frais.</p></div>
     <div class="card"><h3>Affiliation</h3><p>Commission versée par les billetteries partenaires quand l'utilisateur y réserve.</p></div>
     <div class="card"><h3>Bons plans sponsorisés</h3><p>Des marques financent les réductions que les utilisateurs obtiennent avec leurs points.</p></div>
-    <div class="card"><h3>Vamo Pro</h3><p>Abonnement pour les partenaires : mise en avant, statistiques, campagnes. À partir de l'année 2.</p></div>
+    <div class="card"><h3>Vamo Pro</h3><p>Abonnement pour les partenaires : mise en avant, statistiques, campagnes, points boostés et « tarif groupe Vamo » pour les sorties Ensemble. À partir de l'année 2.</p></div>
   </div>
   <div style="height:20px"></div>
   <table>
-    <thead><tr><th>Année</th><th>Périmètre</th><th class="r">Inscrits</th><th class="r hide-m">Réservations payées par mois</th><th class="r">Revenu</th></tr></thead>
+    <thead><tr><th>Année</th><th>Périmètre</th><th class="r hide-m">Prudente</th><th class="r">Réaliste</th><th class="r hide-m">Ambitieuse</th></tr></thead>
     <tbody>
-      <tr><td>1 · 2027-28</td><td>Paris</td><td class="r">15 000</td><td class="r hide-m">1 200</td><td class="r">42 k€</td></tr>
-      <tr><td>2 · 2028-29</td><td>Île-de-France</td><td class="r">60 000</td><td class="r hide-m">5 000</td><td class="r">187 k€</td></tr>
-      <tr><td>3 · 2029-30</td><td>+ Lyon, Bordeaux</td><td class="r">150 000</td><td class="r hide-m">14 000</td><td class="r">552 k€</td></tr>
+      <tr><td>1 · 2027-28</td><td>Paris</td><td class="r hide-m">14 k€</td><td class="r">42 k€</td><td class="r hide-m">87 k€</td></tr>
+      <tr><td>2 · 2028-29</td><td>Île-de-France</td><td class="r hide-m">57 k€</td><td class="r">187 k€</td><td class="r hide-m">341 k€</td></tr>
+      <tr><td>3 · 2029-30</td><td>+ Lyon, Bordeaux</td><td class="r hide-m">145 k€</td><td class="r">552 k€</td><td class="r hide-m">1 010 k€</td></tr>
     </tbody>
   </table>
+  <p class="sub" style="margin-top:12px">Revenu selon trois hypothèses. Le plan de lancement détaille les dépenses, le résultat, les financements possibles et la stratégie pour attirer habitants et partenaires.</p>
 </div></section>
 
 <section id="route"><div class="wrap">
@@ -216,9 +218,11 @@ footer p{margin:4px 0}
     <div class="phase"><span class="d">mai – juin 2027</span><h3>3 · Bêta</h3><p>250 testeurs, 30 partenaires, 3 arrondissements.</p><span class="gate">25 % encore actifs à 4 semaines</span></div>
     <div class="phase go"><span class="d">juill. – sept. 2027</span><h3>4 · Lancement</h3><p>Stores, 100 partenaires, rentrée parisienne.</p><span class="gate">5 000 inscrits en 8 semaines</span></div>
   </div>
+  <div class="card" style="margin-top:16px"><h3>Paris d'abord, puis d'autres villes</h3><p>Tout repose sur la géolocalisation : ouvrir une ville, c'est recruter des partenaires et charger son catalogue, sans redévelopper l'app. Paris et petite couronne à la rentrée 2027, toute l'Île-de-France en 2028, Lyon et Bordeaux en 2029, Marseille et Lille en 2030-31, puis l'Europe à partir de 2031. Une ville n'ouvre qu'avec 150 partenaires actifs, 300 sorties par semaine, une modération dans la langue locale et 1 000 personnes en liste d'attente.</p></div>
+  <div class="card" style="margin-top:16px"><h3>La V1 et la vision</h3><p>La maquette montre la vision complète. La V1 garde l'essentiel : swipe, Sorties, Maintenant, Ensemble, points et bons plans, Story et sécurité. La vidéo souvenirs, le mode escapade et le QR code dynamique arrivent ensuite.</p></div>
   <div style="height:20px"></div>
   <div class="two">
-    <div class="card"><h3>Sécurité et données</h3><p>Paiements chez Stripe, adresses révélées seulement après réservation, identité vérifiée pour Ensemble, données sensibles facultatives et chiffrées, hébergement en Europe.</p></div>
+    <div class="card"><h3>Sécurité et données</h3><p>Paiements chez Stripe, connexion Face ID et double authentification conseillée, identité vérifiée pour Ensemble, adresse donnée après validation, conversations limitées dans le temps, « Je suis bien rentré », blocage et signalement traité en moins d'1 h, hébergement en Europe.</p></div>
     <div class="card"><h3>Portail partenaires</h3><p>Un site Vamo Pro permet aux lieux et organisateurs de publier leurs activités, gérer leurs places, scanner les QR et suivre leurs virements.</p></div>
   </div>
 </div></section>
@@ -233,7 +237,8 @@ footer p{margin:4px 0}
       <ul>
         <li>Business plan et plan de lancement détaillé</li>
         <li>Des dizaines d'itérations sur la maquette, écran par écran</li>
-        <li>Arbitrages produit : swipe à trois émotions, Ensemble sans notation, points échangés contre des réductions</li>
+        <li>Charte : l'orange pour les actions et les infos clés, le rouge pour l'urgence, des icônes au trait pour les commandes, les emojis réservés au contenu ludique, 3 tailles de titre</li>
+        <li>Arbitrages produit : swipe à trois gestes, Ensemble sans note publique, points limités pour éviter la triche, option « Sortie entre femmes » plutôt qu'un filtre par sexe</li>
         <li>Prototype autonome publié sur GitHub Pages</li>
       </ul>
       <p style="margin-top:18px"><a href="https://github.com/Nicopnd03/vamo/issues" style="color:#FF8A66;font-weight:700">Donner un avis ou signaler un bug →</a></p>

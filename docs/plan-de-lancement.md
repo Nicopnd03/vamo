@@ -1,6 +1,6 @@
 # Vamo · Plan de lancement détaillé
 
-Nicolas Pinaud · mis à jour le 29 novembre 2026
+Nicolas Pinaud · mis à jour le 30 novembre 2026
 
 ## Point de départ
 
@@ -25,6 +25,46 @@ Vamo a une maquette cliquable complète. Il reste 5 phases avant un lancement pu
 
 
 On ne passe à la phase suivante que si son critère est atteint : c'est ce qui évite de dépenser le budget marketing sur une app que personne ne garde.
+
+## Rétroplanning et étapes clés sur 3 ans
+
+**Importance :** ●●● indispensable, ●● important, ● utile. **Difficulté :** ●●● demande des compétences ou de l'argent extérieurs, ●● demande surtout du temps, ● simple. Le détail semaine par semaine, à cocher, est dans l'onglet Rétroplanning du document de travail.
+
+### Avant le lancement (déc. 2026 – août 2027)
+
+| Quand | Étape | Importance | Difficulté | Jalon à atteindre |
+| --- | --- | --- | --- | --- |
+| Déc. 2026 | Vérifier la marque, ouvrir la liste d'attente et la newsletter | ●●● | ● | Marque libre, 300 inscrits fin janvier |
+| Déc. 2026 – janv. 2027 | 30 entretiens habitants, 10 entretiens organisateurs | ●●● | ●● | 10 lettres d'intention signées |
+| Janv. 2027 | Créer la société et faire les démarches de départ (voir « Démarches administratives ») | ●●● | ● | Kbis, compte pro, assurance |
+| Févr. 2027 | Déposer les demandes de financement | ●● | ●● | Au moins un accord |
+| Févr. – mai 2027 | Construire le MVP, relu par un développeur | ●●● | ●●● | Parcours complet testé sans faille bloquante |
+| Mars 2027 | CGU, confidentialité et AIPD relues par un avocat | ●●● | ●● | Documents prêts avant la bêta |
+| Mars – mai 2027 | Remplir le catalogue et signer les premiers partenaires | ●●● | ●● | 300 activités, 30 partenaires |
+| Mai – juin 2027 | Bêta fermée sur 3 arrondissements | ●●● | ●● | 25 % de testeurs actifs après 4 semaines |
+| Juin 2027 | Test d'intrusion et corrections | ●●● | ●●● | Aucune faille critique ouverte |
+| Juill. – août 2027 | Validation par Apple et Google, signature des partenaires | ●●● | ●● | Apps acceptées, 100 partenaires |
+
+### Lancement (sept. – déc. 2027)
+
+| Quand | Étape | Importance | Difficulté | Jalon à atteindre |
+| --- | --- | --- | --- | --- |
+| Sept. 2027 | Ouverture à Paris et en petite couronne, soirée de lancement | ●●● | ●● | 5 000 inscrits fin octobre |
+| Sept. – oct. 2027 | Campagne habitants et partenaires (voir les deux parties dédiées) | ●●● | ●● | 1 000 sorties réellement faites en 8 semaines |
+| Oct. – déc. 2027 | Point chaque semaine : rétention, bugs, avis | ●●● | ●● | 30 % des inscrits refont une sortie dans le mois |
+| Nov. – déc. 2027 | Ensemble en bêta, identité vérifiée et modération prête | ●● | ●●● | Aucun incident grave |
+
+### Après le lancement : horizon 3 ans
+
+| Quand | Étape | Importance | Difficulté | Jalon à atteindre |
+| --- | --- | --- | --- | --- |
+| Janv. – juin 2028 | Bons plans sponsorisés, premiers revenus réguliers | ●● | ●● | Revenu mensuel en hausse 3 mois de suite |
+| Mars 2028 | Fin de l'offre fondateurs : les partenaires commencent à payer | ●●● | ●● | 70 % des fondateurs restent |
+| Été 2028 | Bilan de l'année 1, choix de l'hypothèse à suivre | ●●● | ● | Décision écrite : prudente, réaliste ou ambitieuse |
+| Sept. 2028 | Ouverture de toute l'Île-de-France, abonnement Vamo Pro | ●● | ●● | 30 partenaires Pro |
+| 2028 – 2029 | Recrutement (développeur, modération) ou levée de fonds selon l'hypothèse | ●● | ●●● | Équipe en place avant l'ouverture d'autres villes |
+| Sept. 2029 | Lyon et Bordeaux, si les critères d'ouverture sont atteints | ●● | ●●● | 150 partenaires actifs par ville |
+| 2030 | Rentabilité dans l'hypothèse réaliste, préparation de Marseille et Lille | ●● | ●● | Résultat positif sur l'année |
 
 ## Le détail de chaque phase
 
@@ -89,9 +129,9 @@ Ensemble passe après le lancement : c'est la fonction la plus risquée (sécuri
 
 **Critère de passage :** 5 000 inscrits et 1 000 réservations dans les 8 semaines qui suivent.
 
-### Phase 5 · Grandir (oct. 2027 – 2028)
+### Phase 5 · Grandir (oct. 2027 – 2030)
 
-Ensemble en V1.1, Bons plans sponsorisés, abonnement Vamo Pro pour les partenaires, puis Île-de-France et une deuxième ville (Lyon ou Bordeaux) en 2028.
+Ensemble en V1.1 et Bons plans sponsorisés pendant l'année 1. À la rentrée 2028 : abonnement Vamo Pro pour les partenaires et ouverture de toute l'Île-de-France. À la rentrée 2029 : Lyon et Bordeaux, si les critères d'ouverture d'une ville sont atteints.
 
 ## Architecture technique et API indispensables
 
@@ -129,7 +169,7 @@ Vamo manipule des données plus sensibles qu'une app de sorties classique : adre
 | --- | --- | --- |
 | Adresse de résidence | Inscription, Maintenant | Stocker les coordonnées arrondies (environ 200 m) pour les distances ; l'adresse exacte reste chiffrée et n'est jamais montrée à personne |
 | Date de naissance | Inscription (18 ans et +) | Conserver seulement l'année et le statut « majeur » après contrôle |
-| Genre ; préférence LGBTQIA+ | Genre à l'inscription ; LGBTQIA+ seulement dans Ensemble (filtre, proposition, réglage) | Facultatifs, consentement exprès séparé, chiffrés, jamais utilisés pour la publicité ni visibles par les autres |
+| Préférence LGBTQIA+ | Seulement dans Ensemble (filtre, proposition, réglage) ; aucun genre n'est demandé à l'inscription | Facultatifs, consentement exprès séparé, chiffrés, jamais utilisés pour la publicité ni visibles par les autres |
 | Pièce d'identité et selfie | Ensemble | Traités par Stripe Identity ; Vamo ne garde que le résultat « vérifié » et la date |
 | Carte bancaire | Paiement | Jamais sur les serveurs de Vamo : saisie dans le module Stripe |
 | Photos d'avis et souvenirs | Fiche, Profil | Option « visages floutés » (déjà dans la maquette), modération automatique avant publication |
@@ -159,7 +199,41 @@ Vamo manipule des données plus sensibles qu'une app de sorties classique : adre
 
 ### Sécurité des personnes (Ensemble)
 
-Identité vérifiée obligatoire, lieux publics uniquement, adresse donnée après validation, signalement traité sous 24 h, bannissement définitif lié à l'identité vérifiée, et rappel du 112 dans le Support. Une option « partager ma sortie avec un proche » est à ajouter.
+Identité vérifiée obligatoire, lieux publics uniquement, adresse donnée après validation, signalement traité en moins d'1 h, bannissement définitif lié à l'identité vérifiée, et rappel du 112 dans le Support. Un contact à prévenir, facultatif, et « Je suis bien rentré » sont déjà dans la maquette.
+
+### Du prototype au vrai produit : les limites du vibe coding
+
+Le prototype actuel est une maquette : aucune donnée réelle, aucun serveur, aucun compte. Ce code ne doit pas être réutilisé tel quel pour la vraie app.
+
+Le code généré par l'IA fonctionne souvent du premier coup mais contient fréquemment des failles : Veracode en a trouvé dans 45 % des cas sur plus de 100 modèles testés. Les failles typiques d'une app vibecodée sont les clés secrètes laissées dans l'app, les tables accessibles à tous, les contrôles faits côté téléphone au lieu du serveur, et les dépendances jamais mises à jour.
+
+La règle retenue : l'IA écrit, un humain qualifié vérifie.
+
+- **Le périmètre sensible n'est jamais vibecodé seul :** comptes, paiement, vérification d'identité, règles d'accès aux données et chat. On s'appuie sur des briques éprouvées (Supabase Auth, Stripe, prestataire d'identité) au lieu de les réinventer.
+- **Un développeur freelance confirmé** relit le code et les règles d'accès à la fin de chaque phase (budget indicatif 2 à 4 k€).
+- **Un test d'intrusion** par une société spécialisée avant le lancement public (budget indicatif 3 à 6 k€).
+- **Des scanners automatiques** branchés sur GitHub dès le départ : secrets, dépendances vulnérables, analyse du code.
+
+### Hébergement en France
+
+- **Option simple, retenue pour le MVP :** Supabase dans sa région Paris (eu-west-3). Les données restent physiquement en France, mais l'hébergeur sous-jacent est américain (AWS), ce qui laisse un risque d'accès extraterritorial à mentionner dans l'AIPD.
+- **Option souveraine, à viser dès qu'Ensemble grandit :** base PostgreSQL et serveurs chez un hébergeur français (OVHcloud ou Scaleway, région Paris). Plus de travail de mise en place, mais un argument fort auprès des utilisateurs et des partenaires.
+- Les autres prestataires (e-mails, mesure d'audience, IA du support) sont choisis avec un hébergement dans l'Union européenne et un contrat de sous-traitance signé.
+
+### Garantir le bon traitement des données
+
+- **AIPD obligatoire :** la CNIL l'impose notamment aux applications mobiles qui collectent la géolocalisation des utilisateurs, et Vamo y ajoute la vérification d'identité.
+- **Un référent RGPD** désigné (le fondateur au départ, accompagné d'un DPO externalisé pour quelques centaines d'euros par mois).
+- **Une page « Tes données » en langage clair** dans l'app : ce qui est collecté, pourquoi, combien de temps, où c'est hébergé, et les boutons export et suppression.
+- **Aucune vente de données personnelles**, écrit noir sur blanc dans les CGU.
+
+### Données et IA : ce que Vamo peut licencier
+
+Les accès payés aux données existent : Google verserait environ 60 M$ par an à Reddit pour accéder à ses contenus. Pour Vamo, la ligne est nette :
+
+- **Jamais licencié :** les données personnelles des utilisateurs (profils, ADN de sortie, géolocalisation, messages, identité). Les vendre exigerait un consentement spécifique, détruirait la confiance et contredirait la promesse de l'app.
+- **Licenciable, sous contrat :** le catalogue des sorties et des lieux, les horaires, les prix et des tendances agrégées et anonymisées (« les sorties qui montent à Paris ce mois-ci »), avec l'accord des partenaires pour leurs fiches.
+- **Comment :** une API payante plutôt que du scraping, dont on garde le contrôle (volume, usage, durée). C'est un revenu à envisager à partir de 2030, une fois le catalogue riche dans plusieurs villes, pas avant.
 
 Pour les balades depuis chez soi, mieux vaut ne jamais qualifier un quartier de « pas sûr », ce qui serait stigmatisant et juridiquement risqué : on propose simplement des parcours curés là où il en existe.
 
@@ -213,6 +287,116 @@ Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente
 
 Le back-office de Vamo, réservé à toi, partage cette base : validation des activités, modération des avis et photos, traitement des signalements Ensemble, remboursements exceptionnels.
 
+**Plusieurs lieux sous un même compte :** une structure qui a plusieurs adresses (réseau de salles d'escalade, chaîne d'ateliers, franchise) déclare chaque lieu avec sa fiche, ses activités, son agenda et son équipe. Un sélecteur en haut de l'espace affiche tous les lieux ou un seul ; un responsable de lieu ne voit que le sien. Les ventes vont sur un compte commun ou sur un compte par lieu, et une activité peut être copiée d'un lieu à l'autre. Côté base de données, chaque activité, créneau, réservation et virement est rattaché à un lieu, et chaque lieu à une structure : c'est à prévoir dès le MVP, car l'ajouter après coup oblige à reprendre toutes les tables.
+
+**Comptes et rôles :** chaque personne crée son propre compte Vamo Pro et le rattache à la structure par invitation ; personne ne partage de mot de passe. Six rôles : Propriétaire (un seul, seul à toucher la banque), Admin, Gestion, Finance (pour le comptable), Consultation (lecture seule) et Accueil (scanner les billets du jour de son lieu). Chaque rôle peut être limité à certains lieux. Aucun rôle ne voit l'e-mail ni le téléphone des clients, seulement le prénom et l'initiale. Double authentification obligatoire pour Propriétaire, Admin et Finance, et journal d'activité gardé 12 mois.
+
+**Campagnes événement au prix affiché :** le devis disparaît. Le prix se calcule tout seul : zone (quartier 29 €, alentours 59 €, tout Paris 119 € pour 7 jours), durée (× 0,6 pour 3 jours, × 1,7 pour 14 jours) et options (notification la veille +39 €, « À la une » +25 €, newsletter +49 €, groupes Ensemble +15 €), ou paiement au résultat à 1,50 € par réservation, plafonné au forfait. Tarifs HT de départ, à valider pendant la bêta. La campagne se paie en ligne et se lance seule, sans intervention de l'équipe.
+
+**Notifications :** réservations, annulations, paiements, avis, validations et équipe, dans l'espace, par e-mail ou par SMS, réglables par personne et par lieu, avec des heures calmes.
+
+**Principes retenus pour l'espace partenaire :** la simplicité d'abord. Une seule action principale par page, en orange. Tout ce qui peut être automatique l'est : rappels aux clients la veille, demandes d'avis, liste d'attente quand une place se libère, factures envoyées au comptable, bilans d'événement, conseils du lundi, alertes de créneau peu rempli ; le partenaire ne devrait jamais avoir à écrire à l'équipe Vamo. Un mode Accueil très simple sert à l'entrée (gros boutons, contraste fort, fonctionne sans réseau). Une recherche globale (Ctrl K) et des raccourcis clavier font gagner du temps aux structures qui ont plusieurs lieux.
+
+## Habitants et partenaires : lancer les deux en même temps
+
+Sans habitants, pas de partenaires ; sans offre, pas d'habitants. La parade : remplir l'app avant de demander quoi que ce soit, puis avancer quartier par quartier en montrant à chaque camp les chiffres de l'autre.
+
+- **L'app n'est jamais vide :** les 300 activités issues des données ouvertes sont en ligne avant le premier partenaire signé.
+- **Les inscrits convainquent les pros :** la liste d'attente est suivie par arrondissement, pour pouvoir dire « 400 personnes du 11e attendent l'app ».
+- **Les pros convainquent les inscrits :** « 40 lieux du quartier, et des bons plans réservés aux membres ».
+- **Un quartier à la fois :** on ouvre 3 arrondissements voisins (par exemple 10e, 11e et 20e), et on passe aux suivants à partir de 30 partenaires actifs et 1 000 inscrits par zone.
+
+## Convaincre les professionnels
+
+### Le pitch en 30 secondes
+
+« Vamo vous amène des habitants du quartier qui aiment déjà ce que vous proposez. Vous ne payez que sur ce qui est vendu, et la première année, l'outil est offert aux 100 partenaires fondateurs. »
+
+- Remplir les créneaux creux, grâce aux offres de dernière minute de l'onglet Maintenant.
+- Une clientèle locale qui revient, pas des touristes d'un soir.
+- Aucun abonnement la première année, une commission seulement sur les ventes (7 % pour les fondateurs).
+- Un portail simple, avec les statistiques de leur public.
+
+### Qui démarcher, et dans quel ordre
+
+| Priorité | Cible | Pourquoi | Comment |
+| --- | --- | --- | --- |
+| A, dès janvier 2027 | Activités de niche : ateliers, cours, escape games et salles de sport indépendants, clubs | Besoin fort de visibilité, décision prise par le gérant | Visite sur place et démo sur téléphone |
+| B, à partir de mars 2027 | Bars et restaurants à animation, salles de concert et théâtres indépendants | Volume de sorties | Associations de commerçants, recommandations des partenaires A |
+| C, après 6 mois d'activité | Musées, grandes enseignes, réseaux de salles | Notoriété | Rendez-vous avec les chiffres de l'année 1 |
+
+En parallèle : les mairies d'arrondissement, les offices de tourisme et Paris&Co, pour la visibilité et les programmes d'accompagnement.
+
+### La méthode
+
+C'est le terrain où ton expérience commerciale fait la différence.
+
+1. Lister 300 cibles dans les 3 premiers arrondissements, classées A, B ou C dans un CRM gratuit.
+2. Faire 10 visites par semaine avec la démo sur téléphone, et repartir avec une lettre d'intention signée.
+3. Proposer un pilote gratuit de 4 semaines, conclu par un bilan chiffré (réservations, nouveaux clients).
+4. Faire jouer la recommandation : chaque partenaire satisfait présente 2 voisins, contre un mois de mise en avant offert.
+5. Animer un club des fondateurs : un apéro par trimestre chez un partenaire, et leurs retours dans la feuille de route.
+
+### Les objections, et quoi répondre
+
+| Objection | Réponse |
+| --- | --- |
+| « Encore une plateforme qui prend une commission. » | 10 % seulement sur ce qui est vendu, 7 % pour les fondateurs, aucun frais fixe la première année. |
+| « Je n'ai pas le temps. » | Vamo crée la fiche à partir de leur site ; il leur reste 10 minutes de validation. |
+| « Combien de clients vous m'apportez ? » | Le nombre d'inscrits dans leur arrondissement, et le pilote gratuit pour le vérifier. |
+| « Et mes clients, ils deviennent les vôtres ? » | Non : les réservations s'exportent, et la relation client reste la leur. |
+
+**Indicateurs :** partenaires actifs (au moins une réservation par mois), taux de signature après une visite (cible 30 %), partenaires qui restent après l'offre fondateurs (cible 70 %).
+
+### Budget selon l'hypothèse (année 1)
+
+| Poste | Prudente | Réaliste | Ambitieuse |
+| --- | --- | --- | --- |
+| Supports : plaquette, autocollants QR, kit vitrine | 300 € | 1 000 € | 3 000 € |
+| Déplacements, cafés, apéros des fondateurs | 200 € | 1 500 € | 5 000 € |
+| Commercial terrain (alternant ou freelance) | 0 € | 0 € | 25 000 € |
+| **Total** | **environ 500 €** | **environ 2 500 €** | **environ 33 000 €** |
+
+## Faire venir les habitants
+
+**Le message :** « Sors de ta routine, pas de ta ville » : des sorties qui te ressemblent, près de chez toi, et des bons plans réservés aux membres. **La cible :** les 25-40 ans actifs, en couple ou entre amis, qui se demandent chaque semaine « on fait quoi ce week-end ? ».
+
+### Avant le lancement : créer l'attente (déc. 2026 – août 2027)
+
+- **La newsletter du jeudi**, « 3 sorties pour toi ce week-end » : le produit avant le produit, gratuite.
+- **La liste d'attente avec parrainage :** chaque ami inscrit fait remonter dans la file et donne des points au lancement.
+- **Instagram et TikTok :** 3 vidéos courtes par semaine (« 3 sorties à moins de 10 € dans le 11e »), tournées chez les futurs partenaires, qui les repartagent.
+- **200 bêta-testeurs** choisis parmi les lecteurs les plus actifs de la newsletter.
+
+### Le lancement : faire du bruit dans 3 arrondissements (sept. 2027)
+
+- Une soirée de lancement chez un partenaire, réservée à la liste d'attente.
+- 15 à 30 micro-influenceurs du quartier (moins de 50 000 abonnés), payés surtout en sorties offertes.
+- Des affiches et autocollants QR chez tous les partenaires : leur clientèle découvre l'app sur place.
+- Un code de groupe avec points bonus pour les associations étudiantes, comités d'entreprise et clubs sportifs du quartier.
+- Un communiqué aux médias de sorties parisiens et à la presse locale, porté par l'histoire du fondateur.
+- Une fiche soignée sur les stores (captures, mots-clés « sorties Paris », « que faire ce week-end ») : gratuit et durable.
+
+### Après : faire revenir et faire parler
+
+- La notification du jeudi personnalisée, les défis de la semaine et le Rewind du mois à partager, déjà dans la maquette.
+- Le parrainage : un ami qui fait sa première sortie rapporte des points aux deux.
+- La publicité payante seulement sur ce qui marche : un test à 200 €, poursuivi si un utilisateur actif coûte moins de 5 €. Repère : sur Apple Ads, le coût médian par installation est de 0,51 $ sur 90 pays, et la moyenne pondérée par les dépenses de 1,34 $ ; une app de sorties en France coûtera plutôt plus.
+
+**Indicateurs :** inscrits, activation (une première sortie réservée sous 7 jours, cible 30 %), rétention (actifs à 30 jours, cible 25 %), coût par utilisateur actif, note sur les stores supérieure à 4,5.
+
+### Budget selon l'hypothèse
+
+| Poste (année 1) | Prudente | Réaliste | Ambitieuse |
+| --- | --- | --- | --- |
+| Contenus pour les réseaux | 0 € (téléphone) | 500 € | 6 000 € (monteur freelance) |
+| Micro-influenceurs | 500 € | 3 000 € | 15 000 € |
+| Soirée de lancement, affiches, autocollants | 500 € | 2 000 € | 8 000 € |
+| Publicité Instagram, TikTok, Apple Ads | 500 € | 5 000 € | 30 000 € |
+| Points et bons de parrainage non financés par les partenaires | 500 € | 1 500 € | 6 000 € |
+| **Total année 1** | **environ 2 000 €** | **environ 12 000 €** | **environ 65 000 €** |
+| Années 2 et 3 | 8 k€ puis 20 k€ | 40 k€ puis 100 k€ | 150 k€ puis 300 k€ |
+
 ## Budget et investissements
 
 Compter **environ 2 500 à 4 000 € jusqu'au lancement**, puis **150 à 350 € par mois** de frais fixes. C'est la version économe, pensée pour un projet parallèle : on ne paie un professionnel que là où un modèle ou le temps ne suffit pas. Montants indicatifs, hors TVA, à vérifier au moment de s'abonner.
@@ -255,11 +439,68 @@ La première estimation (12 à 24 k€) supposait de tout confier à des profess
 
 **Coûts variables, qui ne tombent que si Vamo encaisse :** Stripe prélève 1,5 % + 0,25 € par paiement (déjà compté dans la commission), et la vérification d'identité coûte 1,50 $ par personne, seulement à l'ouverture d'Ensemble. Le marketing reste un choix, de 0 à quelques centaines d'euros par mois. L'hébergement ne passe à quelques centaines d'euros par mois qu'au-delà de quelques dizaines de milliers d'utilisateurs.
 
-**Financements à activer :** Prix Moovjee (jusqu'à 10 k€ et un mentor), Bourse French Tech de Bpifrance (jusqu'à 30 k€, pour une société de moins d'un an), prêt d'honneur de Réseau Entreprendre Paris après la bêta. Si tu crées la société en étant inscrit à France Travail, renseigne-toi sur l'ACRE et l'ARCE. Ces dispositifs évoluent : vérifie les conditions au moment de déposer.
+**Financements :** les dispositifs, leurs montants et ce qu'on peut espérer selon l'hypothèse sont dans la partie « Comment trouver du financement ».
+
+## Les coûts détaillés : ce que tu gères, ce que tu délègues
+
+**Toi :** tu peux le faire seul, avec l'IA. **Vérifié :** tu le fais, un professionnel relit. **Délégué :** un professionnel le fait.
+
+### Services et API
+
+| Poste | Coût | Qui |
+| --- | --- | --- |
+| Base de données, comptes, stockage (Supabase) | Gratuit, puis 25 $/mois jusqu'à 100 000 utilisateurs actifs par mois, plus l'usage au-delà | Toi, règles d'accès vérifiées |
+| Paiements (Stripe) | 1,5 % + 0,25 € par carte européenne standard | Toi, parcours vérifié |
+| Vérification d'identité | Environ 1,50 $ par vérification, à l'ouverture d'Ensemble | Toi, réglages vérifiés |
+| Cartes et lieux (Mapbox, ou Google Maps si besoin) | Google : 10 000 appels gratuits par mois pour chaque service de base, payant au-delà | Toi |
+| Comptes développeur | 99 $ par an chez Apple, 25 $ une fois chez Google | Toi |
+| Assistant Lou, e-mails, mesure d'audience, suivi des bugs | 0 à 50 €/mois au début | Toi |
+
+### Production, maintenance et suivi
+
+| Poste | Coût | Qui |
+| --- | --- | --- |
+| Écrire l'app (vibe coding) | 20 à 40 €/mois d'outils d'IA | Toi, relu |
+| Relecture du code à la fin de chaque phase | 2 à 4 k€ | Délégué |
+| Mises à jour, correctifs, nouvelles versions sur les stores | 4 à 8 h par mois | Toi, avec des scanners automatiques |
+| Sauvegardes | Incluses dans Supabase Pro (quotidiennes, gardées 7 jours) | Toi, restauration testée chaque trimestre |
+| Support utilisateurs | Assistant Lou, puis toi | Toi |
+| Modération d'Ensemble | Toi au début, un modérateur au-delà d'environ 2 000 utilisateurs actifs | Délégué ensuite |
+| Comptabilité et TVA | 80 à 150 €/mois | Délégué |
+
+### Sécurité et données personnelles
+
+| Poste | Coût | Qui |
+| --- | --- | --- |
+| Scanners de secrets et de dépendances sur GitHub | Gratuit | Toi |
+| Test d'intrusion avant le lancement | 3 à 6 k€ | Délégué |
+| Assurance responsabilité civile pro | Environ 200 à 300 €/an en phase d'amorçage, cyber en option | Délégué à un courtier |
+| Registre des traitements, page « Tes données » | 0 € | Toi |
+| Analyse d'impact (AIPD) | 0 € faite par toi, plus si accompagnée | Vérifié par le DPO |
+| DPO externalisé | Quelques centaines d'euros par mois | Délégué |
+| CGU, CGV partenaires, politique de confidentialité | 500 à 800 € de relecture au forfait | Vérifié par un avocat |
+
+Total de l'année 1, marketing compris : environ 8 k€ dans l'hypothèse prudente, 30 k€ dans la réaliste et 130 k€ dans l'ambitieuse (détail dans le plan financier).
+
+## Démarches administratives indispensables
+
+- ☐ **Déc. 2026 :** vérifier la marque (INPI, EUIPO), puis la déposer (190 à 310 €).
+- ☐ **Avant de créer la société :** si tu es inscrit à France Travail, présente le projet à ton conseiller et compare l'ARCE (60 % des droits restants, versés en capital en deux fois) et le maintien mensuel de l'allocation.
+- ☐ **Janv. 2027 :** créer la SASU (statuts, dépôt du capital, immatriculation au guichet unique de l'INPI). Frais obligatoires : environ 292 € TTC. Un capital de 1 000 € ouvre la porte aux aides de la Ville de Paris.
+- ☐ **Dans les 60 jours après la création :** demander l'ACRE à l'URSSAF ; elle n'est plus automatique et conditionne l'ARCE.
+- ☐ Ouvrir le compte bancaire pro, puis le compte Stripe (vérification de la société et du dirigeant).
+- ☐ Ouvrir les comptes développeur Apple et Google au nom de la société, avec un numéro D-U-N-S gratuit, à demander tôt.
+- ☐ Souscrire l'assurance responsabilité civile pro avant la bêta.
+- ☐ RGPD : registre des traitements, AIPD, contrat de sous-traitance avec chaque prestataire, gestion des cookies et traceurs.
+- ☐ Documents légaux : mentions légales, CGU, CGV partenaires, politique de confidentialité, et un médiateur de la consommation, obligatoire dès qu'on vend à des particuliers.
+- ☐ Plateforme en ligne (règlement européen DSA) : point de contact, signalement des contenus, explication des retraits.
+- ☐ Facturation électronique : depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques. Choisir un outil compatible dès la création.
+- ☐ Faire valider par le comptable la TVA sur la commission prélevée sur les ventes des partenaires.
+- ☐ Billetterie : ne vendre que des billets mis en vente par l'organisateur lui-même ou avec son accord écrit.
 
 ## Modèle économique et projections
 
-Vamo reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % sur les paiements dans l'app, l'affiliation des billetteries, les Bons plans sponsorisés et, à partir de l'année 2, un abonnement Vamo Pro à 39 € par mois pour les partenaires qui veulent être mis en avant. Le revenu passe d'environ 42 k€ la première année à 550 k€ la troisième si l'app s'étend à d'autres villes.
+Vamo reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % sur les paiements dans l'app, l'affiliation des billetteries, les Bons plans sponsorisés et, à partir de l'année 2, un abonnement Vamo Pro à 39 € par mois pour les partenaires qui veulent être mis en avant. Le revenu passe d'environ 42 k€ la première année à 550 k€ la troisième, avec l'ouverture de Lyon et Bordeaux à la rentrée 2029. Ce tableau sert de référence au calendrier des villes plus bas.
 
 | Année (sept. à août) | Périmètre | Inscrits | Réservations payées par mois | Volume payé dans l'app | Commission 10 % | Affiliation | Sponsors | Vamo Pro | Revenu total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -268,6 +509,81 @@ Vamo reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % 
 | 3 (2029-30) | + Lyon et Bordeaux | 150 000 | 14 000 | 3,0 M€ | 302 k€ | 60 k€ | 120 k€ | 70 k€ (150 partenaires) | 552 k€ |
 
 Hypothèses : panier moyen de 18 €, environ 1 réservation payante par mois pour 3 à 4 utilisateurs actifs sur 10. Ces chiffres sont des ordres de grandeur à recalculer avec les vrais résultats de la bêta. L'année 1 ne couvre pas un salaire : soit Vamo reste un projet parallèle jusqu'à la fin de la bêta, soit une levée d'amorçage (150 à 300 k€) se prépare dès que les critères de la phase 3 sont atteints.
+
+## Plan financier : 3 hypothèses
+
+Le tableau précédent est l'hypothèse réaliste. Les deux autres encadrent ce qui peut se passer. Le calendrier des villes est le même ; seules la vitesse d'adoption et les dépenses changent. Mêmes règles de calcul : panier moyen de 18 €, commission de 10 %, Vamo Pro à 39 € par mois.
+
+| Hypothèse | Ce qu'elle suppose | Année 1 (2027-28) | Année 2 (2028-29) | Année 3 (2029-30) |
+| --- | --- | --- | --- | --- |
+| **Prudente** | Projet parallèle, tu restes seul ; Lyon et Bordeaux reportés | 6 000 inscrits, 400 réservations par mois | 20 000 inscrits, 1 500 réservations | 45 000 inscrits, 3 500 réservations |
+| **Réaliste** | Subventions et prêts d'honneur obtenus, tu te rémunères à partir de l'année 2 | 15 000 inscrits, 1 200 réservations | 60 000 inscrits, 5 000 réservations | 150 000 inscrits, 14 000 réservations |
+| **Ambitieuse** | Levée auprès de business angels après la bêta, petite équipe dès l'année 1 | 30 000 inscrits, 2 500 réservations | 110 000 inscrits, 9 000 réservations | 280 000 inscrits, 25 000 réservations |
+
+| En milliers d'euros | Prudente A1 | A2 | A3 | Réaliste A1 | A2 | A3 | Ambitieuse A1 | A2 | A3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Revenu total | 14 | 57 | 145 | 42 | 187 | 552 | 87 | 341 | 1 010 |
+| Dépenses | 8 | 30 | 100 | 30 | 170 | 480 | 130 | 400 | 850 |
+| **Résultat** | **+6** | **+27** | **+45** | **+12** | **+17** | **+72** | **−43** | **−59** | **+160** |
+
+Ce que contiennent les dépenses :
+
+- **Prudente :** les frais fixes, le marketing de la partie habitants, la relecture de sécurité et le comptable. Pas de salaire avant l'année 3.
+- **Réaliste :** ton salaire à partir de l'année 2, un développeur et une modération à temps partiel, puis une équipe de 5 à 6 personnes pour 2 villes en année 3.
+- **Ambitieuse :** un développeur et un commercial dès l'année 1 et un marketing fort. Les pertes des deux premières années sont couvertes par la levée de fonds.
+
+**Comment choisir :** à l'été 2028, on compare les vrais chiffres de l'année 1 à ce tableau. Moins de 500 réservations par mois, on suit la prudente ; autour de 1 200, la réaliste ; plus de 2 500 avec une bonne rétention, on peut lever des fonds. Ces chiffres sont des ordres de grandeur, à recalculer avec les résultats de la bêta.
+
+## Comment trouver du financement
+
+La règle : l'argent public et les prêts d'honneur d'abord, car ils ne coûtent aucune part de la société ; les investisseurs seulement si l'hypothèse ambitieuse se confirme. Les montants ci-dessous viennent des barèmes publiés. Aucun n'est acquis, et les conditions changent : vérifie-les au moment de déposer.
+
+| Dispositif | Montant | Conditions | Chances pour Vamo |
+| --- | --- | --- | --- |
+| ARCE (France Travail) | 60 % des droits restants, en deux versements | Être indemnisé et avoir obtenu l'ACRE | Acquise si tu as des droits ouverts |
+| Prêt d'honneur Initiative France | Généralement 5 000 à 25 000 €, sans intérêt ni garantie | Accompagnement, souvent couplé à un prêt bancaire | Bonne |
+| Prêt d'honneur Réseau Entreprendre | À partir de 15 000 € | Moins de 18 mois après la création, projet mûr, comité de chefs d'entreprise | Moyenne, après la bêta |
+| Prêt d'honneur Création-Reprise de Bpifrance | En complément | Avoir déjà un prêt Initiative France ou Réseau Entreprendre | Bonne si le premier est obtenu |
+| Bourse French Tech (Bpifrance) | Jusqu'à 30 000 €, au plus 70 % des dépenses | Société de moins d'un an, projet innovant | Incertaine : il faut démontrer une vraie innovation (recommandation, sécurité d'Ensemble) |
+| Fonds parisien pour l'innovation | Subvention de 15 000 à 30 000 € | Être accueilli dans un des 25 incubateurs labellisés par la Ville ; priorité aux projets à impact | Moyenne : mettre en avant les commerces de quartier et le lien social |
+| Prix et concours (Moovjee, etc.) | Quelques milliers d'euros et un mentor | Selon le règlement | Moyenne |
+| Business angels | Paris Business Angels finance 10 à 15 dossiers par an sur plus de 1 200 reçus, 250 000 à 300 000 € en moyenne | Traction prouvée | Faible avant d'avoir un an de chiffres |
+| Prêt d'amorçage Bpifrance | 100 000 € à 1 M€, au plus la moitié de la levée | Accompagner une levée de fonds | Seulement avec une levée |
+
+Le prêt bancaire classique est peu probable pour une app sans chiffre d'affaires : ne compte pas dessus avant l'année 2.
+
+### Ce que tu peux espérer, honnêtement
+
+| Hypothèse | Combinaison | Montant total | Quand |
+| --- | --- | --- | --- |
+| Prudente | ARCE (si droits) et un prêt d'honneur Initiative | 5 à 15 k€, plus l'ARCE | Début 2027 |
+| Réaliste | La prudente, plus un second prêt d'honneur et une subvention (Bourse French Tech ou Fonds parisien) | 35 à 70 k€, plus l'ARCE | Au cours de 2027 |
+| Ambitieuse | La réaliste, plus une levée auprès de business angels et un prêt d'amorçage | 250 à 500 k€ | Fin 2027 à 2028, après la bêta |
+
+Les prêts d'honneur sont personnels et se remboursent : ils financent le lancement, pas un salaire. L'hypothèse réaliste suffit pour lancer Paris ; elle ne paie pas d'équipe avant l'année 2.
+
+### Incubateurs et accélérateurs
+
+Un incubateur apporte rarement de l'argent lui-même, mais il ouvre des portes : plusieurs aides exigent d'y être accueilli, et les jurys de prêts d'honneur regardent qui t'accompagne.
+
+| Structure | Ce qu'elle apporte | Conditions | Intérêt pour Vamo |
+| --- | --- | --- | --- |
+| **KEDGE Entrepreneurship**, campus de Paris | Pré-incubation, incubation et accélération labellisées French Tech ; mentorat par des diplômés ; un réseau de 170 business angels diplômés ; un fonds de prêt d'honneur géré par l'école | Ouvert aux diplômés ; l'incubation demande un premier prototype ; tarif à demander | **Priorité 1** : à Paris, dans ton réseau, et la maquette suffit pour démarrer |
+| **SquareLab**, Clermont School of Business (ex-ESC Clermont) | Accompagnement structuré : 94 startups créées, 91 % encore en activité après 3 ans | Entretien devant un comité ; soutenu par la métropole de Clermont, donc tourné vers son territoire | Pour le réseau et les conseils, pas comme lieu d'incubation : Vamo se lance à Paris |
+| **STATION F**, Founders Program | Le programme phare du campus, très sélectif ; accès aux investisseurs | Être à plein temps et avoir un MVP ; STATION F prend 1 % du capital | Après la bêta, si tu passes à plein temps. La Landing Zone permet de découvrir le campus avant |
+| **WILCO** (Île-de-France) | Accélération et prêt d'honneur de 10 000 à 50 000 € par associé, jusqu'à 150 000 € par startup | Siège en Île-de-France, société de moins de 3 ans, sélection dans un de ses programmes | **Très intéressant** après la création et les premiers chiffres |
+| **Incubateurs labellisés par la Ville de Paris** (Paris&Co, Schoolab, Créatis, La Ruche…) | Seule porte d'accès à la subvention du Fonds parisien pour l'innovation (15 000 à 30 000 €) | Être accueilli par l'un des 25 incubateurs de la liste | Utile si tu vises cette subvention |
+
+**Ce que je te conseille :**
+
+1. **Dès décembre 2026**, prends rendez-vous avec l'incubateur KEDGE de Paris. Demande leurs tarifs, leurs dates, leur fonds de prêt d'honneur et s'ils travaillent avec le Fonds parisien pour l'innovation : KEDGE n'est pas dans la liste des 25 incubateurs labellisés.
+2. **Contacte le SquareLab** pour son réseau de diplômés et un avis sur ton modèle, sans t'y faire incuber.
+3. **Après la création et la bêta**, candidate à WILCO pour son prêt d'honneur.
+4. **Si tu passes à plein temps**, vise le Founders Program de STATION F.
+
+Avec WILCO, l'hypothèse réaliste peut monter à 60 à 100 k€ de financement, puisque son prêt d'honneur remplace ou complète celui d'Initiative France.
+
+Le programme Fighters de STATION F et French Tech Tremplin sont réservés à des parcours peu représentés dans l'entrepreneuriat. Avec deux diplômes d'école de commerce, Vamo n'y est probablement pas éligible.
 
 ## Risques et parades
 
@@ -341,8 +657,8 @@ Ce qui rend la duplication simple :
 | Étape | Villes | Horizon indicatif |
 | --- | --- | --- |
 | 1 | Paris et petite couronne | Rentrée 2027 |
-| 2 | Lyon, Bordeaux, Marseille, Lille | 2028, une ville par trimestre |
-| 3 | Bruxelles, Barcelone, Lisbonne, Berlin | À partir de fin 2028 |
+| 2 | Lyon, Bordeaux, Marseille, Lille | Lyon et Bordeaux à la rentrée 2029, puis Marseille et Lille en 2030-31 |
+| 3 | Bruxelles, Barcelone, Lisbonne, Berlin | À partir de 2031 |
 
 L'application montre déjà cette ambition : la liste des villes, accessible depuis l'en-tête de Sorties, affiche Paris en service et les villes à venir avec un bouton « Préviens-moi ». Ces inscriptions mesurent la demande et indiquent quelle ville ouvrir en premier.
 
@@ -394,7 +710,7 @@ Le risque : créer de fausses sorties entre amis pour accumuler des points. Les 
 Quatre règles pour une app cohérente, simple et rapide à construire :
 
 - **Couleurs :** l'orange (#FF5B2E) pour les boutons et les infos importantes, le rouge pour l'urgence (minuteurs, dernières places, départ imminent), le noir pour l'information.
-- **Icônes :** des emojis pour le contenu ludique (catégories, choix, promesses), des icônes au trait pour les commandes (menu, retour, réglages, actions).
+- **Icônes :** des icônes au trait pour les commandes et l'écran d'accueil, pour un rendu professionnel ; les emojis sont réservés au contenu ludique (catégories, choix du questionnaire), jamais dans les filtres.
 - **Titres :** trois tailles seulement, 30 px pour la page, 22 px pour les sections et les cartes, le texte courant en Inter.
 - **Mode sombre :** la maquette inverse les couleurs pour la démo. La V1 aura une palette sombre dédiée, avec le même orange, à prévoir dans le budget design de la phase 2.
 
@@ -407,6 +723,21 @@ La cible (jeune, attentive au budget, spontanée, soucieuse de sa sécurité) gu
 ### Ensemble : un modèle économique
 
 Les lieux partenaires peuvent proposer un **« tarif groupe Vamo »** aux sorties Ensemble (par exemple −10 % à partir de 4 personnes), en option payante dans Vamo Pro. Le lieu remplit ses créneaux creux, les participants paient moins cher, et Vamo touche l'abonnement ou une commission sur les réservations de groupe. C'est aussi une réponse directe à la question « comment Ensemble rapporte-t-il de l'argent ? ».
+
+## Les indispensables à ne pas oublier
+
+1. **Trouver un développeur référent ou un associé technique dès la phase 2.** Il relit le code vibecodé, et les financeurs regardent d'abord l'équipe.
+2. **Mesurer les sorties réellement faites** (QR scannés) dès le premier jour, plutôt que les téléchargements.
+3. **Ne pas lancer tout Paris d'un coup :** 3 arrondissements, puis les suivants quand les critères sont atteints.
+4. **Ne pas payer de publicité tant que la rétention est faible :** on remplit un seau percé.
+5. **Garder la promesse de sécurité :** Ensemble n'ouvre qu'avec l'identité vérifiée et la modération prête.
+6. **Garder un revenu pendant l'année 1 :** Vamo démarre en projet parallèle ; on ne quitte un emploi que lorsque l'hypothèse réaliste est confirmée.
+7. **Séparer comptes perso et pro dès la création**, et garder de côté 6 mois de frais fixes.
+8. **Préparer la fuite de données avant qu'elle arrive :** qui fait quoi, et notification à la CNIL sous 72 h.
+9. **Protéger les accès :** gestionnaire de mots de passe et double authentification sur tous les comptes (GitHub, Supabase, Stripe, stores).
+10. **Rendre l'app accessible dès la V1 :** contrastes, tailles de texte, lecteur d'écran. C'est une obligation européenne pour les services en ligne au-delà des micro-entreprises.
+11. **Écouter les partenaires chaque trimestre**, et leur montrer ce qui a changé grâce à eux.
+12. **Documenter au fil de l'eau** les décisions, les accès et le README, pour qu'un développeur puisse reprendre le projet en une journée.
 
 ## Les 4 prochaines semaines
 
@@ -445,3 +776,22 @@ Objectif d'ici le 20 décembre 2026 : savoir si la marque est libre, avoir parl�
 - Applications nommées Vamo : liens dans la section sur la marque
 - [Didit : comparatif Didit et Veriff, prix par vérification](https://didit.me/fr/blog/didit-vs-veriff-differences-fr/)
 - [Didit : coût réel de la vérification d'identité en 2026](https://didit.me/fr/blog/identity-verification-cost-comparison-fr/)
+- [France Travail : ARE, ARCE et ACRE pour créer son entreprise en 2026](https://www.francetravail.fr/actualites/a-laffiche/2026/are-arce-acre-creer-son-entrepri.html)
+- [Service-Public : l'ARCE](https://entreprendre.service-public.gouv.fr/vosdroits/F15252?language=fr)
+- [Bourse French Tech : montant et conditions en 2026](https://hayot-expertise.fr/blog/bourse-french-tech-bpifrance-conditions)
+- [Ville de Paris : le Fonds parisien pour l'innovation](https://www.paris.fr/pages/le-fonds-parisien-pour-l-innovation-25999)
+- [Prêt d'honneur : Initiative France et Réseau Entreprendre](https://propulsebyca.fr/financement/pret-honneur)
+- [Prêt d'honneur Création-Reprise de Bpifrance](https://les-aides.fr/aide/YGgPIJwSwWyI4y8/bpifrance/pret-d-honneur-creation-reprise.html)
+- [Prêt d'amorçage investissement de Bpifrance](https://les-aides.fr/aide/OEhfGSwMDA4v/bpifrance.pret-d-amorcage-investissement.pdf)
+- [Paris Business Angels : dossiers financés et tickets moyens](https://www.maddyness.com/?p=1420756)
+- [Coût de création d'une SAS en 2026](https://qonto.com/fr/blog/creation-entreprise/sas/cout-creation-sas)
+- [Tarifs Supabase](https://supabase.com/docs/pricing)
+- [Google Maps Platform : seuils gratuits](https://developers.google.com/maps/billing-and-pricing/pricing-categories)
+- [Apple Developer Program](https://developer.apple.com/fr/support/compare-memberships/)
+- [Prix d'une RC pro pour une startup](https://www.coover.fr/?p=34038)
+- [Benchmarks Apple Ads : coût par installation](https://adapty.io/fr/apple-ads-for-subscription-apps/)
+- [KEDGE Entrepreneurship : programmes et chiffres clés](https://entrepreneurship.kedge.edu/en/who-we-are)
+- [SquareLab, Clermont School of Business : bilan décembre 2025](https://clermont-sb.fr/CP/ClermontSchoolOfBusiness_CP_SquareLab_Dec2025.pdf)
+- [STATION F : programmes internes](https://faq.stationf.co/hc/en-us/articles/14706543850130-STATION-F-In-House-Programs)
+- [WILCO : Prêt Entrepreneurs](https://les-aides.fr/aide/NxUf3w/wilco-initiative.pret-d-honneur-pour-creation-d-entreprise-innovante.pdf)
+- [Ville de Paris : les 25 incubateurs labellisés](https://www.paris.fr/pages/decouvrez-les-25-incubateurs-labellises-fonds-parisien-pour-l-innovation-23057)

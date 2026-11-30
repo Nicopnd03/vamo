@@ -5,9 +5,9 @@
 - **Présentation :** https://nicopnd03.github.io/vamo/
 - **Prototype :** https://nicopnd03.github.io/vamo/app/Bienvenue.html
 - **Démo guidée (pas à pas) :** https://nicopnd03.github.io/vamo/app/Bienvenue.html?demo=1
-- **Vamo Pro, site partenaires :** https://nicopnd03.github.io/vamo/pro/ (lettre d'intention, simulateur de revenus, devis événementiel)
-- **Espace partenaire (maquette) :** https://nicopnd03.github.io/vamo/pro/espace/
-- **Plan de lancement :** [version web](https://nicopnd03.github.io/vamo/docs/plan-de-lancement.html) · [Markdown](docs/plan-de-lancement.md)
+- **Vamo Pro, site partenaires :** https://nicopnd03.github.io/vamo/pro/ (lettre d'intention, simulateur de revenus, calculateur de prix des campagnes événement)
+- **Espace partenaire (maquette : multi-lieux, notifications, rôles, statistiques, calculateur de campagne, mode Accueil, recherche globale) :** https://nicopnd03.github.io/vamo/pro/espace/
+- **Plan de lancement (3 hypothèses financières, financements, stratégie habitants et partenaires, rétroplanning sur 3 ans) :** [version web](https://nicopnd03.github.io/vamo/docs/plan-de-lancement.html) · [Markdown](docs/plan-de-lancement.md)
 
 <p>
 <img src="captures/swipe.jpg" width="180" alt="Swipe">
@@ -22,11 +22,11 @@ Sur ordinateur, le prototype affiche le menu des écrans à gauche, le télépho
 
 | Écran | Ce qu'on peut tester |
 | --- | --- |
-| Bienvenue | Une phrase et 4 promesses, animation de moins de 2 s, bouton de démo guidée (maquette uniquement) |
+| Bienvenue | La promesse en une phrase et ce que fait l'app, animation de moins de 2 s, bouton de démo guidée (maquette uniquement) |
 | Connexion | E-mail et mot de passe avec clavier simulé, Face ID et Touch ID à côté de « Se connecter », Apple et Google |
 | Inscription | Pseudo, e-mail, mot de passe en 30 secondes avec clavier simulé, prénom privé, pas de genre demandé |
 | Swipe | 18 cartes tirées parmi 60 activités expliquées simplement, trois gestes, « C'est quoi ? », 4 questions à choix multiples, profil de sortie en un mot |
-| Sorties | Les activités en priorité ; recherche, filtres (type, pour qui, budget, distance, accessibilité), « En couple » et météo en un coup d'œil ; fiche détaillée, avis, réservation |
+| Sorties | Les activités en priorité, triées selon la météo sans le signaler ; recherche, filtres (type, pour qui, budget, distance, accessibilité), « En couple » et « Gratuit » en accès direct ; fiche détaillée, avis, réservation |
 | Maintenant | Dernière minute : ce qui commence dans l'heure à quelques minutes à pied, prix cassés, balades sans points |
 | Ensemble | Trouver des partenaires pour ne pas sortir seul : identité vérifiée, page organisateur, page participant (adresse après validation, agenda, itinéraire), profil public, signalement, blocage, option « Sortie entre femmes » |
 | Bons plans | Points échangés contre des coupons (10 par jour), fenêtre qui explique comment en profiter, points « Boosté par le lieu » |
@@ -49,7 +49,7 @@ La maquette montre la vision complète. La V1 lancée à Paris garde le swipe, S
 ## Charte graphique
 
 - **Couleurs :** l'orange (#FF5B2E) pour les boutons et les infos importantes, le rouge pour l'urgence (minuteurs, dernières places, départ imminent), le noir pour l'information.
-- **Icônes :** des emojis pour le contenu ludique (catégories, choix, promesses), des icônes au trait pour les commandes (menu, retour, réglages, actions).
+- **Icônes :** des icônes au trait pour les commandes et l'accueil, des emojis réservés au contenu ludique (catégories, choix) ; pas d'emoji dans les filtres.
 - **Titres :** trois tailles seulement, en Bricolage Grotesque : 30 px pour la page, 22 px pour les sections et les cartes, le texte courant en Inter.
 - **Mode sombre :** dans la maquette, il inverse les couleurs pour la démo ; la vraie app aura sa propre palette sombre, avec le même orange.
 
@@ -65,7 +65,7 @@ app/img/                   photos des activités
 captures/                  captures d'écran au format smartphone (390 × 844)
 docs/                      plan de lancement (Markdown et version web)
 pro/index.html             site partenaires Vamo Pro et lettre d'intention
-pro/devis.html             demande de devis One shot pour un événement
+pro/devis.html             calculateur du prix d'une campagne événement
 pro/espace/                maquette du back-office partenaire
 pro/config.js              réglages : adresse Formspree, lien de rendez-vous
 pro/*.html (légal)         mentions légales, CGV partenaires, confidentialité (modèles à compléter)
@@ -75,7 +75,7 @@ fonts/, icons/             polices et icônes
 
 ## Recevoir les formulaires
 
-Crée un formulaire gratuit sur formspree.io, puis colle son adresse dans `pro/config.js` (`FORM_ENDPOINT`). La lettre d'intention et la demande de devis arrivent alors dans ta boîte mail, avec l'e-mail du partenaire en adresse de réponse. Pour le bouton de rendez-vous, colle ton lien Calendly ou Cal.com dans `RDV_URL`.
+Crée un formulaire gratuit sur formspree.io, puis colle son adresse dans `pro/config.js` (`FORM_ENDPOINT`). La lettre d'intention arrive alors dans ta boîte mail, avec l'e-mail du partenaire en adresse de réponse. Pour le bouton de rendez-vous, colle ton lien Calendly ou Cal.com dans `RDV_URL`.
 
 ## Mettre à jour le site
 
