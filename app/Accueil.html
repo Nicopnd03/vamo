@@ -28,7 +28,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="stage">
 <nav class="menu" aria-label="Écrans du prototype"><a class="back" href="../index.html">← Présentation</a><a class="back" href="Bienvenue.html?demo=1" style="color:#FF5B2E">▶ Démo guidée</a><div class="menu-title">Écrans</div><a href="Bienvenue.html" data-f="Bienvenue">Bienvenue</a><a href="Connexion.html" data-f="Connexion">Connexion</a><a href="Inscription.html" data-f="Inscription">Inscription</a><a href="Main.html" data-f="Main">Swipe</a><a href="Accueil.html" data-f="Accueil">Sorties</a><a href="Quartier.html" data-f="Quartier">Maintenant</a><a href="Binome.html" data-f="Binome">Ensemble</a><a href="Defis.html" data-f="Defis">Bons plans</a><a href="Profil.html" data-f="Profil">Profil</a><a href="Story.html" data-f="Story">Story à partager</a><a href="Permissions.html" data-f="Permissions">Vérification e-mail</a><a href="Notifications.html" data-f="Notifications">Notifications</a><a href="Compte.html" data-f="Compte">Compte et données</a><a href="Apres.html" data-f="Apres">Le jour J</a><a href="Etats.html" data-f="Etats">États particuliers</a><a href="Messages.html" data-f="Messages">Messages</a><a href="Reel.html" data-f="Reel">Vidéo souvenirs</a></nav>
 <div class="phone" style="--w:390px;--h:844px"><div class="screen"><div id="dc-root"></div></div></div>
-<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 5 sur 17</span><h2>Sorties</h2><p>Les activités et événements choisis pour toi, en grand. Recherche, filtres, météo et « En couple » restent discrets en haut.</p><span class="try">À essayer</span><ul><li>Touche « 💑 En couple »</li><li>Ouvre les filtres</li><li>Ouvre une sortie et réserve ta place</li></ul><div class="nav2"><a href="Main.html">← Précédent</a><a class="next" href="Quartier.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
+<aside class="explain" aria-label="À propos de cet écran"><div class="bubble"><span class="kick">Écran 5 sur 17</span><h2>Sorties</h2><p>Les activités et événements choisis pour toi, en grand. Quand il pleut, les sorties à l’abri remontent toutes seules. Recherche, filtres, « En couple » et « Gratuit » restent discrets en haut.</p><span class="try">À essayer</span><ul><li>Touche « En couple » ou « Gratuit »</li><li>Ouvre les filtres</li><li>Ouvre une sortie et réserve ta place</li></ul><div class="nav2"><a href="Main.html">← Précédent</a><a class="next" href="Quartier.html">Suivant →</a></div></div><a class="demo-cta" href="Bienvenue.html?demo=1">▶ Lancer la démo guidée</a></aside>
 </div>
 <button class="mini" type="button" aria-label="Changer d'écran">Écrans</button>
 <template id="dc-tpl">
@@ -70,18 +70,15 @@ button{font-family:inherit;cursor:pointer}
 <div style="display: flex; gap: 18px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
 </div>
-<sc-if value="{{rainOn}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{toggleDry}}" aria-pressed="{{dryOn}}" aria-label="Pluie jusqu'à 18 h : mettre les sorties au sec en premier" style="height: 32px; padding: 0 10px; border-radius: 999px; border: none; background: {{dryBg}}; color: {{dryInk}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-shrink: 0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 15a4 4 0 1 1 .9-7.9A5 5 0 0 1 17.5 9 3.5 3.5 0 0 1 17 16H7z M8 19l-1 2 M12 19l-1 2 M16 19l-1 2"></path></svg>{{dryLabel}}</button>
-</sc-if>
 </div>
 <div style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 2px">
-<button onClick="{{toggleDuo}}" aria-pressed="{{duoOn}}" aria-label="En couple : sorties romantiques à deux" style="{{duoChip}}">💑 En couple</button>
-<button onClick="{{toggleFree}}" aria-pressed="{{freeOn}}" style="{{freeChip}}">🆓 Gratuit</button>
+<button onClick="{{toggleDuo}}" aria-pressed="{{duoOn}}" aria-label="En couple : sorties romantiques à deux" style="{{duoChip}}">En couple</button>
+<button onClick="{{toggleFree}}" aria-pressed="{{freeOn}}" style="{{freeChip}}">Gratuit</button>
 <sc-for list="{{periods}}" as="p" hint-placeholder-count="3"><button onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button></sc-for>
 <sc-if value="{{isPourToi}}" hint-placeholder-val="{{ true }}"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></sc-if>
 </div>
-<sc-if value="{{isDecouverte}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #2B2B31">✨ Hors de tes habitudes · <b style="color: #D9431A">points ×3</b></span></sc-if>
-<sc-if value="{{duoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #2B2B31">💑 Sorties romantiques à deux, avec au moins 2 places libres.</span></sc-if>
+<sc-if value="{{isDecouverte}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #2B2B31">Hors de tes habitudes · <b style="color: #D9431A">points ×3</b></span></sc-if>
+<sc-if value="{{duoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #2B2B31">Sorties romantiques à deux, avec au moins 2 places libres.</span></sc-if>
 <sc-if value="{{tripOn}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: #E8DDFF">
 <span style="width: 40px; height: 40px; border-radius: 13px; background: #7B5CE0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg></span>
@@ -103,10 +100,8 @@ button{font-family:inherit;cursor:pointer}
 <span>Éco</span>
 </span>
 </sc-if>
-<sc-if value="{{r.duo}}" hint-placeholder-val="{{ false }}"><span style="background: #E0457B; color: #FFFFFF; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800">💑 À deux</span></sc-if>
-<sc-if value="{{r.dry}}" hint-placeholder-val="{{ false }}">
-<span style="background: #D9E4FF; color: #16233F; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800">Au sec</span>
-</sc-if>
+<sc-if value="{{r.duo}}" hint-placeholder-val="{{ false }}"><span style="background: #E0457B; color: #FFFFFF; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800">À deux</span></sc-if>
+
 </span>
 <sc-if value="{{r.hasPromo}}" hint-placeholder-val="{{ false }}">
 <span style="position: absolute; right: 14px; top: 14px; display: flex; align-items: center; gap: 5px; background: #FF5B2E; color: #16161A; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800">
@@ -723,7 +718,7 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { booking: null, step: 1, qty: 1, dIdx: 0, period: 'weekend', day: null, cal: false, review: false, rv: {}, vis: 'ambiance', tags: { lea: true }, tab: 'pour', wx: 'pluie', cat: 'Tout', going: {}, sheet: false, size: 1, guests: {}, open: null, duo: false, kind: 'all', fOpen: false, f: { budget: 'all', dist: 'any', city: 'Paris', access: {} }, dry: true, ph: 0, dcal: false, pick: null, star: 0, rec: null };
+    this.state = { booking: null, step: 1, qty: 1, dIdx: 0, period: 'weekend', day: null, cal: false, review: false, rv: {}, vis: 'ambiance', tags: { lea: true }, tab: 'pour', wx: 'pluie', dry: true, cat: 'Tout', going: {}, sheet: false, size: 1, guests: {}, open: null, duo: false, kind: 'all', fOpen: false, f: { budget: 'all', dist: 'any', city: 'Paris', access: {} }, dry: true, ph: 0, dcal: false, pick: null, star: 0, rec: null };
   }
   renderVals() {
     var self = this;
@@ -1070,7 +1065,7 @@ class Component extends DCLogic {
       closeFilters: function () { self.setState({ fOpen: false }); },
       resetFilters: function () { self.setState({ duo: false, kind: 'all', f: { budget: 'all', dist: 'any', city: 'Paris', who: 'any', access: {} } }); },
       citiesOpen: !!st.cities, openCities: function () { self.setState({ cities: true }); }, closeCities: function () { self.setState({ cities: false }); },
-      cities: [['Disponible', [['Paris', 'Toute l’Île-de-France', 'on']]], ['Bientôt en France · 2027', [['Lyon', 'Préviens-moi'], ['Bordeaux', 'Préviens-moi'], ['Marseille', 'Préviens-moi'], ['Lille', 'Préviens-moi']]], ['Ensuite en Europe · 2028', [['Bruxelles', 'Préviens-moi'], ['Barcelone', 'Préviens-moi'], ['Lisbonne', 'Préviens-moi'], ['Berlin', 'Préviens-moi']]]].map(function (g) { return { label: g[0], items: g[1].map(function (c) { var live = c[2] === 'on'; var notif = !!(st.notify || {})[c[0]]; return { name: c[0], on: live || notif, sub: live ? '✓ ' + c[1] : (notif ? '✓ On te prévient' : c[1]), subInk: live || notif ? '#1F5B3A' : '#D9431A', style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 16px; text-align: left; cursor: pointer; color: #16161A; ' + (live ? 'background: #DDF2D8; border: 2px solid #3FB58A' : 'background: #FFFFFF; border: 2px solid ' + (notif ? '#3FB58A' : '#FFFFFF')), pick: function () { if (!live) { var n = Object.assign({}, st.notify || {}); n[c[0]] = !notif; self.setState({ notify: n }); } } }; }) }; }),
+      cities: [['Disponible', [['Paris', 'Paris et petite couronne', 'on']]], ['Bientôt en France · dès 2029', [['Lyon', 'Préviens-moi'], ['Bordeaux', 'Préviens-moi'], ['Marseille', 'Préviens-moi'], ['Lille', 'Préviens-moi']]], ['Ensuite en Europe · dès 2031', [['Bruxelles', 'Préviens-moi'], ['Barcelone', 'Préviens-moi'], ['Lisbonne', 'Préviens-moi'], ['Berlin', 'Préviens-moi']]]].map(function (g) { return { label: g[0], items: g[1].map(function (c) { var live = c[2] === 'on'; var notif = !!(st.notify || {})[c[0]]; return { name: c[0], on: live || notif, sub: live ? '✓ ' + c[1] : (notif ? '✓ On te prévient' : c[1]), subInk: live || notif ? '#1F5B3A' : '#D9431A', style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 16px; text-align: left; cursor: pointer; color: #16161A; ' + (live ? 'background: #DDF2D8; border: 2px solid #3FB58A' : 'background: #FFFFFF; border: 2px solid ' + (notif ? '#3FB58A' : '#FFFFFF')), pick: function () { if (!live) { var n = Object.assign({}, st.notify || {}); n[c[0]] = !notif; self.setState({ notify: n }); } } }; }) }; }),
       fCount: (st.kind !== 'all' ? 1 : 0) + (F.budget !== 'all' ? 1 : 0) + (F.dist !== 'any' ? 1 : 0) + ((F.who && F.who !== 'any') || st.duo ? 1 : 0) + Object.keys(F.access).filter(function (k) { return F.access[k]; }).length,
       nResults: recos.length,
       fGroups: (function () {

@@ -3,14 +3,14 @@
 (function () {
   var KEY = 'vamo-demo';
   var BEATS = [
-    { page: 'Bienvenue', t: 'Bienvenue', say: 'Premier lancement de Vamo. En une phrase et 4 promesses : des sorties choisies pour toi, la dernière minute, ne jamais sortir seul, et des points à dépenser.', run: [['focus', 'h1']] },
+    { page: 'Bienvenue', t: 'Bienvenue', say: 'Premier lancement de Vamo. La promesse en une phrase : des sorties qui te ressemblent, des points à échanger, et jamais seul si tu n’en as pas envie.', run: [['focus', 'h1']] },
     { page: 'Inscription', t: 'Créer son compte', say: 'Un compte en 30 secondes : un pseudo, un e-mail, un mot de passe. Pas de genre demandé, et le prénom reste privé.', run: [['wait', 900], ['clickText', 'LunaDuCanal'], ['wait', 700], ['clickSel', '#email'], ['wait', 600], ['type', 'luna@vamo.fr'], ['wait', 500], ['key', 'OK']] },
     { page: 'Permissions', t: 'Vérifier et autoriser', say: 'Vamo vérifie l’e-mail avec un code, puis demande la localisation et les notifications en expliquant à quoi elles servent.', run: [['wait', 1200], ['clickText', 'Remplir le code'], ['wait', 1300], ['clickText', 'Continuer'], ['wait', 1600], ['focus', 'button']] },
     { page: 'Main', t: 'Le swipe', say: '18 cartes pour comprendre tes goûts. Trois gestes : pas pour moi, j’aime, c’est une passion. « C’est quoi ? » explique une activité qu’on ne connaît pas.', run: [['wait', 900], ['clickText', 'C\'est parti'], ['wait', 900], ['swipes', 5, 1500]] },
     { page: 'Main', t: 'Le swipe', say: 'On accélère pour la démo… Un vrai utilisateur met environ 30 secondes.', run: [['swipes', 13, 450]] },
     { page: 'Main', t: 'Quelques préférences', say: 'Dernière étape, facultative : quand, avec qui, quel budget, comment tu te déplaces. Plusieurs choix possibles.', run: [['wait', 800], ['clickText', 'Soirs de semaine'], ['wait', 600], ['clickText', 'Entre potes'], ['wait', 600], ['clickText', 'Moins de 15 €'], ['wait', 600], ['clickText', 'En transports']] },
     { page: 'Main', t: 'Ton profil de sortie', say: 'Ton profil en un mot, et ton mix d’envies. Il évolue ensuite avec chaque sortie.', run: [['clickText', 'Voir mon profil'], ['wait', 1600], ['scroll', 260]] },
-    { page: 'Accueil', t: 'Sorties', say: 'L’écran principal : les activités et événements choisis pour toi. Recherche, filtres et « En couple » restent discrets en haut.', run: [['wait', 1400], ['scroll', 320]] },
+    { page: 'Accueil', t: 'Sorties', say: 'L’écran principal : les activités et événements choisis pour toi. S’il pleut, les sorties à l’abri remontent toutes seules. Recherche, filtres, « En couple » et « Gratuit » restent discrets en haut.', run: [['wait', 1400], ['scroll', 320]] },
     { page: 'Accueil', t: 'Une sortie', say: 'Chaque sortie s’ouvre en grand : photos, prochaines dates, avis, puis réservation en 2 taps.', run: [['clickSel', '[aria-label^="Voir le détail"]'], ['wait', 1500], ['scroll', 420]] },
     { page: 'Quartier', t: 'Maintenant', say: 'Envie de sortir tout de suite ? Tout ce qui commence dans moins de 2 h, à quelques minutes à pied, souvent moins cher.', run: [['wait', 1400], ['scroll', 300]] },
     { page: 'Binome', t: 'Ensemble', say: 'Pas envie d’y aller seul ? Ensemble aide à trouver des partenaires de sortie. Identités vérifiées, toujours dans un lieu public.', run: [['wait', 1200], ['scroll', 420]] },
