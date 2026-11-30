@@ -275,15 +275,19 @@ Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente
 
 | Fonction du portail | Pourquoi | Version |
 | --- | --- | --- |
-| Inscription, SIRET, ouverture du compte Stripe | Le partenaire peut être payé ; Stripe vérifie son identité | v1 |
-| Création d'une activité avec les mêmes champs que les fiches (photo, description, prix, durée, dates, récurrence, places, promo, pictogramme éco) | Des fiches homogènes, comme dans la maquette | v1 |
+| Compte personnel, structure (SIRET, vérification Stripe), plusieurs lieux sous un même compte | Le partenaire peut être payé ; les réseaux de salles ou d'ateliers sont gérés dès le départ | v1 |
+| Équipe avec rôles (Propriétaire, Admin, Gestion, Finance, Consultation, Accueil), limités à certains lieux | Chacun voit seulement ce dont il a besoin | v1 |
+| Création d'une activité ou d'un événement : photos, accroche, description, programme, inclus, bon à savoir, tarifs, créneaux, lieux, avec aperçu en direct | Des fiches complètes et homogènes | v1 |
 | Gestion des créneaux et du nombre de places | Affiche « plus que 3 places » sans surréservation | v1 |
-| Liste des réservations et scan du QR depuis un téléphone | Contrôle à l'entrée sans matériel | v1 |
-| Virements, factures, remboursements | Suivi de l'argent | v1 |
+| Réservations, scan du QR code et mode Accueil simplifié (gros boutons, sans réseau) | Contrôle à l'entrée sans matériel ni formation | v1 |
+| Virements (compte commun ou par lieu), factures, remboursements | Suivi de l'argent | v1 |
+| Notifications : réservations, paiements, avis, annulations, équipe | Ne rien rater sans surveiller l'écran | v1 |
+| Automatisations : rappels, demandes d'avis, liste d'attente, factures au comptable, bilans | Le partenaire n'a jamais à écrire à l'équipe Vamo | v1 |
 | Réponse aux avis | Relation avec les clients | v1 |
-| Statistiques : vues, clics, réservations, taux de conversion | Prouver la valeur de Vamo au partenaire | v1.1 |
+| Statistiques : conversion, fidélité, effet des promos, saisonnalité, comparaison avec les activités similaires, comparatif des lieux, conseils du lundi | Prouver la valeur de Vamo et aider à mieux programmer | v1.1 |
+| Recherche globale et raccourcis clavier | Gagner du temps pour les gros comptes | v1.1 |
 | Import depuis un agenda, un fichier ou OpenAgenda | Gagner du temps pour les lieux à forte programmation | v1.1 |
-| Mise en avant payante, campagnes Bons plans | Revenu Vamo Pro | v2 |
+| Campagnes événement au prix affiché, mise en avant, Bons plans sponsorisés | Revenu Vamo Pro | v2 |
 
 Le back-office de Vamo, réservé à toi, partage cette base : validation des activités, modération des avis et photos, traitement des signalements Ensemble, remboursements exceptionnels.
 
