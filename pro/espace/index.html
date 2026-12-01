@@ -312,6 +312,15 @@ tr:last-child td{border-bottom:none}
 /* finances */
 .money{background:var(--ink);color:#fff;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .money small{color:#9A9AA2;font-weight:600}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+.mcols h4{margin:0 0 8px;font-size:13px;color:#C9C9CF;text-transform:uppercase;letter-spacing:.06em}
+.ml{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ml span{color:#E4E2DB}.ml b{white-space:nowrap;text-align:right}.ml b i{display:block;font-style:normal;font-weight:500;font-size:11.5px;color:#9A9AA2}
+.ml.tot b{color:var(--coral);font-size:16px}
+.roi{display:flex;gap:14px;align-items:center;background:rgba(255,91,46,.14);border-radius:18px;padding:14px 16px}
+.roi b{font-family:'Bricolage Grotesque',sans-serif;font-size:36px;color:var(--coral);white-space:nowrap}
+.roi span{font-size:14px;color:#E4E2DB}
+@media (max-width:640px){.mcols{grid-template-columns:1fr}}
 .money .big{font-family:'Bricolage Grotesque',sans-serif;font-size:48px;font-weight:800;line-height:1;color:var(--coral)}
 .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
 .flow span{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px}
@@ -553,6 +562,35 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 .emptyst .ic svg.i{width:26px;height:26px}
 .emptyst b{font-family:'Bricolage Grotesque',sans-serif;font-size:22px}
 .emptyst p{margin:0;max-width:440px;color:var(--ink2);font-size:14px}
+.linked{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.linked a{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--cream);border-radius:999px;padding:5px 10px;text-decoration:none}
+.linked a:hover{background:var(--coral-l)}
+.lieupick{display:flex;flex-direction:column;gap:8px}
+.lieupick label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer}
+.lieupick input{width:18px;height:18px;accent-color:var(--coral);margin-top:2px;flex-shrink:0}
+.lieupick b{display:block;font-size:14px}.lieupick small{display:block;font-size:12.5px;color:var(--grey)}
+.lieupick em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;background:var(--cream);border-radius:999px;padding:2px 8px;margin-top:4px}
+.lieupick label:has(input:checked){border-color:var(--coral);background:#FFF6F2}
+@media (max-width:640px){
+ body{font-size:16px}
+ .main{padding:14px 14px 96px}
+ .head h1{font-size:26px}
+ .card h3{font-size:20px}
+ .why{font-size:14px}
+ .ctx{padding:10px;gap:8px}
+ .ctx label{display:none}
+ .ctx select{flex:1 1 100%;font-size:15px;height:46px}
+ .ctx .note{display:none}
+ .ctx .tools{margin-left:0;width:100%;justify-content:flex-end}
+ .demo-bar{font-size:12px;gap:8px;flex-wrap:wrap;justify-content:center}
+ .btn{min-height:46px}
+ .btn.sm{min-height:40px}
+ .slot .n small,.cap,.hint{font-size:13.5px}
+ table{font-size:14px}
+ .tour{left:10px;right:10px;bottom:84px;width:auto}
+ .tour-pill{bottom:84px}
+ .phone{width:min(272px,78vw)}
+}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .25s;z-index:60}
 .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
 
@@ -865,9 +903,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   </div>
   <div class="sp"></div>
   <div class="acts">
-    <div class="act"><div class="img" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="tag ok">En ligne</span></div><div class="body"><b>Atelier Bastille</b><div class="meta"><span>12 rue Saint-Maur, 11e</span><span>Resp. Marie D.</span></div><div class="meta"><span>3 activités</span><span>24 réservations</span><span>86 % rempli</span><span>94 % recommandent</span></div><div class="foot"><button class="btn sm coral" type="button" onclick="pilot('bastille')">Piloter ce lieu</button><a class="btn sm light" href="#lieu-new">Fiche</a></div></div></div>
-    <div class="act"><div class="img" style="background-image:url('../../app/img/83bbd5a02c4259cd120513d48c5afe95.jpg')"><span class="tag ok">En ligne</span></div><div class="body"><b>Atelier Montmartre</b><div class="meta"><span>8 rue Lepic, 18e</span><span>Resp. Hugo L.</span></div><div class="meta"><span>3 activités</span><span>17 réservations</span><span>74 % rempli</span><span>91 % recommandent</span></div><div class="foot"><button class="btn sm coral" type="button" onclick="pilot('montmartre')">Piloter ce lieu</button><a class="btn sm light" href="#lieu-new">Fiche</a></div></div></div>
-    <div class="act"><div class="img" style="background-image:url('../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg');filter:grayscale(.6)"><span class="tag amber">En préparation</span></div><div class="body"><b>Atelier Denfert</b><div class="meta"><span>21 av. du Général-Leclerc, 14e</span><span>Resp. Inès T.</span></div><small style="color:var(--grey);font-size:12px">Fiche complète à 60 % · ouverture prévue le 9 janvier</small><div class="bar"><i style="width:60%"></i></div><div class="foot"><button class="btn sm coral" type="button" onclick="pilot('denfert')">Piloter ce lieu</button><a class="btn sm light" href="#lieu-new">Compléter</a></div></div></div>
+    <div class="act"><div class="img" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="tag ok">En ligne</span></div><div class="body"><b>Atelier Bastille</b><div class="meta"><span>12 rue Saint-Maur, 11e</span><span>Resp. Marie D.</span></div><div class="meta"><span>24 réservations</span><span>86 % rempli</span><span>94 % recommandent</span></div><div class="linked"><a href="#activites" onclick="setSite('bastille')">3 activités</a><a href="#evenements" onclick="setSite('bastille')">1 événement</a><a href="#parametres" onclick="setTimeout(function(){openTab('equipe')},30)">2 membres</a></div><div class="foot"><button class="btn sm coral" type="button" onclick="pilot('bastille')">Piloter ce lieu</button><a class="btn sm light" href="#lieu-new" onclick="editLieu('bastille')">Fiche du lieu</a></div></div></div>
+    <div class="act"><div class="img" style="background-image:url('../../app/img/83bbd5a02c4259cd120513d48c5afe95.jpg')"><span class="tag ok">En ligne</span></div><div class="body"><b>Atelier Montmartre</b><div class="meta"><span>8 rue Lepic, 18e</span><span>Resp. Hugo L.</span></div><div class="meta"><span>17 réservations</span><span>74 % rempli</span><span>91 % recommandent</span></div><div class="linked"><a href="#activites" onclick="setSite('montmartre')">3 activités</a><a href="#evenements" onclick="setSite('montmartre')">1 événement</a><a href="#parametres" onclick="setTimeout(function(){openTab('equipe')},30)">2 membres</a></div><div class="foot"><button class="btn sm coral" type="button" onclick="pilot('montmartre')">Piloter ce lieu</button><a class="btn sm light" href="#lieu-new" onclick="editLieu('montmartre')">Fiche du lieu</a></div></div></div>
+    <div class="act"><div class="img" style="background-image:url('../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg');filter:grayscale(.6)"><span class="tag amber">En préparation</span></div><div class="body"><b>Atelier Denfert</b><div class="meta"><span>21 av. du Général-Leclerc, 14e</span><span>Resp. Inès T.</span></div><small style="color:var(--grey);font-size:12px">Fiche complète à 60 % · ouverture prévue le 9 janvier</small><div class="bar"><i style="width:60%"></i></div><div class="linked"><a href="#activites" onclick="setSite('denfert')">0 activité</a><a href="#evenements" onclick="setSite('denfert')">1 événement</a></div><div class="foot"><button class="btn sm coral" type="button" onclick="pilot('denfert')">Piloter ce lieu</button><a class="btn sm light" href="#lieu-new" onclick="editLieu('denfert')">Compléter la fiche</a></div></div></div>
     <a class="act new" href="#lieu-new"><span class="plus">+</span>Ajouter un lieu</a>
   </div>
   <div class="sp"></div>
@@ -901,7 +939,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- NOUVEAU LIEU -->
 <section class="view" id="v-lieu-new">
-  <div class="head"><div><h1>Fiche du lieu</h1><div class="why"><span class="q">?</span><span>Un lieu = une adresse où les clients viennent. L'équipe Vamo vérifie l'adresse et les photos avant la mise en ligne, sous 48 h.</span></div></div><div class="actions"><a class="btn light" href="#lieux">Annuler</a><button class="btn coral" type="button" onclick="toast('Lieu envoyé en validation · réponse sous 48 h');go('lieux')">Envoyer en validation</button></div></div>
+  <div class="head"><div><h1 id="l-h1">Fiche du lieu</h1><div class="why"><span class="q">?</span><span>Tout ce qui concerne l'adresse se règle ici, une seule fois : accès, accueil, équipements, équipe, compte. Chaque activité et chaque événement du lieu le reprend automatiquement. L'équipe Vamo vérifie l'adresse et les photos sous 48 h.</span></div></div><div class="actions"><a class="btn light" href="#lieux">Annuler</a><button class="btn coral" type="button" onclick="toast('Lieu envoyé en validation · réponse sous 48 h');go('lieux')">Envoyer en validation</button></div></div>
   <div class="grid g2" style="align-items:start">
     <div class="card formcard">
       <h3><span class="n">1</span>Le lieu</h3>
@@ -909,20 +947,27 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="f"><label for="l-adr">Adresse</label><input id="l-adr" value="21 avenue du Général-Leclerc, 75014 Paris"><span class="hint">Les clients voient le quartier et la distance ; l'adresse exacte après réservation.</span></div>
       <div class="row2"><div class="f"><label for="l-h">Horaires d'ouverture</label><input id="l-h" value="Mar. – dim., 10:00 – 21:00"></div><div class="f"><label for="l-tel">Téléphone d'accueil</label><input id="l-tel" value="01 45 00 00 00"></div></div>
       <div class="upload"><img src="../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg" alt=""><span class="add">+</span><span>Ajoutez au moins 3 photos du lieu</span></div>
-      <div class="switch"><div><b>Accessible PMR</b><small>Plain-pied ou ascenseur, toilettes adaptées</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Accessible PMR"></button></div>
+    </div>
+    <div class="card formcard">
+      <h3><span class="n">2</span>Accès et accueil</h3>
+      <div class="f"><label for="l-meet">Point de rendez-vous</label><input id="l-meet" value="Sonner à « Atelier », fond de cour, rez-de-chaussée"><span class="hint">Envoyé aux clients avec leur billet et dans le rappel de la veille.</span></div>
+      <div class="row2"><div class="f"><label for="l-metro">Transports</label><input id="l-metro" value="Métro Mouton-Duvernet (ligne 4)"></div><div class="f"><label for="l-code">Code d'entrée</label><input id="l-code" value="B4721"><span class="hint">Visible seulement par l'équipe, dans le mode Accueil.</span></div></div>
+      <div class="f"><label for="l-cons">Consignes pour l'accueil</label><textarea id="l-cons" style="min-height:70px">Ouvrir 15 min avant. Tabliers dans l'armoire de gauche. En cas de souci : Inès, 06 00 00 00 00.</textarea><span class="hint">Affichées dans le mode Accueil de l'app, pour la personne à l'entrée.</span></div>
+      <div class="f"><span class="lab">Équipements du lieu</span><div class="know"><label><input type="checkbox" checked>Accessible PMR</label><label><input type="checkbox" checked>Vestiaire</label><label><input type="checkbox">Toilettes</label><label><input type="checkbox">Animaux acceptés</label><label><input type="checkbox" checked>Wi-Fi</label></div><span class="hint">Repris sur toutes les fiches du lieu, inutile de les recocher dans chaque activité.</span></div>
     </div>
     <div class="grid">
       <div class="card formcard">
-        <h3><span class="n">2</span>Équipe du lieu</h3>
+        <h3><span class="n">3</span>Équipe du lieu</h3>
         <div class="f"><label for="l-resp">Responsable</label><select id="l-resp"><option>Inès T.</option><option>Hugo L.</option><option>Marie Dupont</option><option>Inviter une nouvelle personne…</option></select><span class="hint">Elle gère les activités, l'agenda et les réservations de ce lieu, et ne voit pas les autres.</span></div>
         <div class="f"><label for="l-acc">Accès « Accueil » pour scanner les billets</label><input id="l-acc" value="accueil.denfert@terreetfil.fr"></div>
       </div>
       <div class="card formcard">
-        <h3><span class="n">3</span>Argent</h3>
+        <h3><span class="n">4</span>Argent</h3>
         <div class="f"><span class="lab">Où verser les ventes de ce lieu ?</span><div class="segc" data-seg><button type="button" aria-pressed="true">Compte principal</button><button type="button" aria-pressed="false">Compte propre à ce lieu</button></div><span class="hint">Un compte par lieu simplifie la comptabilité si chaque lieu est une société ou une franchise. Les factures Vamo suivent le même choix.</span></div>
       </div>
       <div class="card formcard">
-        <h3><span class="n">4</span>Démarrer vite</h3>
+        <h3><span class="n">5</span>Démarrer vite</h3>
+        <div class="f"><span class="lab">Ce qui se passe dans ce lieu</span><div class="linked" id="l-linked"><a href="#activites">0 activité</a><a href="#evenements">1 événement : Portes ouvertes, 9 janv.</a></div></div>
         <div class="f"><label for="l-copy">Copier les activités d'un autre lieu</label><select id="l-copy"><option>Atelier Bastille (3 activités)</option><option>Atelier Montmartre (3 activités)</option><option>Ne rien copier</option></select><span class="hint">Les activités sont copiées en brouillon : vous ajustez prix, places et créneaux avant de les publier.</span></div>
       </div>
     </div>
@@ -967,7 +1012,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 18:30 · Modelage de votre pièce
 19:30 · Fin, rendez-vous la semaine suivante pour la récupérer</textarea><span class="hint">Une étape par ligne, avec l'heure si possible.</span></div>
         <div class="row2"><div class="f"><label for="a-inc">Inclus</label><input id="a-inc" value="Terre, outils, tablier, cuisson, une boisson"></div><div class="f"><label for="a-bring">À apporter</label><input id="a-bring" value="Rien, des vêtements qui ne craignent rien"></div></div>
-        <div class="f"><span class="lab">Bon à savoir</span><div class="know" id="a-know"><label><input type="checkbox" value="Matériel fourni" checked onchange="pv()">Matériel fourni</label><label><input type="checkbox" value="Verre offert" checked onchange="pv()">Verre offert</label><label><input type="checkbox" value="Tous niveaux" checked onchange="pv()">Tous niveaux</label><label><input type="checkbox" value="Accessible PMR" onchange="pv()">Accessible PMR</label><label><input type="checkbox" value="Enfants bienvenus" onchange="pv()">Enfants bienvenus</label><label><input type="checkbox" value="Vestiaire" onchange="pv()">Vestiaire</label><label><input type="checkbox" value="Animaux acceptés" onchange="pv()">Animaux acceptés</label><label><input type="checkbox" value="Aussi en anglais" onchange="pv()">Aussi en anglais</label></div><span class="hint">Les 3 premières cochées s'affichent sur la fiche.</span></div>
+        <div class="f"><span class="lab">Bon à savoir</span><div class="know" id="a-know"><label><input type="checkbox" value="Matériel fourni" checked onchange="pv()">Matériel fourni</label><label><input type="checkbox" value="Verre offert" checked onchange="pv()">Verre offert</label><label><input type="checkbox" value="Tous niveaux" checked onchange="pv()">Tous niveaux</label><label><input type="checkbox" value="Enfants bienvenus" onchange="pv()">Enfants bienvenus</label><label><input type="checkbox" value="Aussi en anglais" onchange="pv()">Aussi en anglais</label></div><span class="hint">Propre à cette activité. Les équipements (PMR, vestiaire…) viennent automatiquement de la fiche du lieu.</span></div>
       </div>
       <div class="card formcard">
         <h3><span class="n">4</span>Prix et places</h3>
@@ -988,13 +1033,12 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div class="row2"><div class="f"><label for="a-limit">Réservation possible jusqu'à</label><select id="a-limit"><option>2 h avant</option><option>La veille</option><option>Le début</option></select></div><div class="f"><label for="a-cancel">Annulation par le client</label><select id="a-cancel"><option>Gratuite jusqu'à 48 h avant</option><option>Gratuite jusqu'à 24 h avant</option><option>Non remboursable</option></select></div></div>
       </div>
       <div class="card formcard">
-        <h3><span class="n">6</span>Lieux et accès</h3>
-        <div class="f"><span class="lab">Dans quel lieu ?</span><div class="checks" id="a-sites">
-          <label><input type="checkbox" value="bastille" checked>Atelier Bastille<small>12 rue Saint-Maur, 11e</small></label>
-          <label><input type="checkbox" value="montmartre">Atelier Montmartre<small>8 rue Lepic, 18e</small></label>
-          <label><input type="checkbox" value="denfert">Atelier Denfert<small>En préparation</small></label>
-        </div><span class="hint">L'adresse vient de la fiche du lieu ; elle est visible après réservation. Dans plusieurs lieux, chaque lieu garde ses créneaux et ses places.</span></div>
-        <div class="f"><label for="a-meet">Point de rendez-vous</label><input id="a-meet" value="Sonner à « Atelier », fond de cour, rez-de-chaussée"></div>
+        <h3><span class="n">6</span>Où ?</h3>
+        <div class="f"><span class="lab">Lieu ou lieux</span><div class="lieupick" id="a-sites">
+          <label><input type="checkbox" value="bastille" checked onchange="pv()"><span><b>Atelier Bastille</b><small>12 rue Saint-Maur, 11e · Mar.–dim. 10:00–21:00</small><small>Rendez-vous : sonner à « Atelier », fond de cour</small><em>PMR · Vestiaire · Wi-Fi</em></span></label>
+          <label><input type="checkbox" value="montmartre" onchange="pv()"><span><b>Atelier Montmartre</b><small>8 rue Lepic, 18e · Mer.–dim. 11:00–20:00</small><small>Rendez-vous : 1er étage, porte rouge</small><em>Vestiaire · Wi-Fi</em></span></label>
+          <label><input type="checkbox" value="denfert" onchange="pv()"><span><b>Atelier Denfert</b><small>21 av. du Général-Leclerc, 14e · ouverture le 9 janv.</small><small>Rendez-vous : sonner à « Atelier », fond de cour</small><em>PMR · Vestiaire · Wi-Fi</em></span></label>
+        </div><span class="hint">Adresse, horaires, point de rendez-vous et équipements viennent de la fiche du lieu : rien à ressaisir. <a href="#lieu-new" onclick="editLieu('bastille')">Modifier une fiche de lieu</a></span></div>
         <div class="switch"><div><b>Ouverte à « Ensemble »</b><small>Les membres peuvent venir à plusieurs</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Ouverte à Ensemble"></button></div>
         <div class="switch"><div><b>Éco-responsable</b><small>Pictogramme vert, vérifié par l'équipe</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Éco-responsable"></button></div>
       </div>
@@ -1090,12 +1134,38 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="big" data-k="nextv">680 €</div>
       <div class="flow"><span>Ventes<b data-k="fv">731 €</b></span><em>−</em><span>Commission 7 %<b data-k="fc">51 €</b></span><em>=</em><span style="background:var(--coral);color:var(--ink)">Pour vous<b data-k="nextv">680 €</b></span></div>
       <small>Vers <span data-k="iban">2 comptes : un par lieu</span> · via Stripe · 2 jours après l'activité</small>
+      <div class="mcols">
+        <div><h4>Ce que Vamo vous coûte en décembre</h4>
+          <div class="ml"><span>Commission 7 % sur vos ventes</span><b data-k="comm">162 €</b></div>
+          <div class="ml"><span>Frais bancaires</span><b>inclus</b></div>
+          <div class="ml"><span>Abonnement Vamo Pro</span><b>0 € <i>offert jusqu'au 1er mars</i></b></div>
+          <div class="ml"><span>Campagnes événement</span><b>0 €</b></div>
+          <div class="ml tot"><span>Total</span><b data-k="comm">162 €</b></div>
+        </div>
+        <div><h4>Ce que Vamo vous rapporte</h4>
+          <div class="ml"><span>Ventes passées par Vamo</span><b data-k="ventes">2 310 €</b></div>
+          <div class="ml"><span>dont nouveaux clients</span><b data-k="newv">1 480 €</b></div>
+          <div class="ml"><span>Créneaux remplis par une promo</span><b data-k="promov">640 €</b></div>
+          <div class="ml"><span>Places annulées revendues</span><b data-k="waitv">105 €</b></div>
+          <div class="ml"><span>Temps gagné (rappels, factures, scan)</span><b data-k="time">≈ 6 h</b></div>
+        </div>
+      </div>
+      <div class="roi"><b data-k="roi">14 €</b><span>de ventes pour 1 € versé à Vamo ce mois-ci. Pas de frais fixes cachés : vous ne payez que sur ce qui est vendu.</span></div>
     </div>
     <div class="grid">
       <div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-euro"/></svg></span><small>Ventes de décembre</small><strong data-k="ventes">2 310 €</strong><em data-k="billets">87 billets</em></div>
       <div class="card kpi"><span class="ic c-green"><svg class="i"><use href="#i-down"/></svg></span><small>Déjà reçu en décembre</small><strong data-k="recu">1 396 €</strong><em data-k="recuE">4 virements</em></div>
     </div>
   </div>
+  <div class="sp"></div>
+  <div class="card tablebox"><h3>Les coûts Vamo, sans surprise</h3><p class="cap">Tout ce que vous pouvez payer, et quand</p><table>
+    <thead><tr><th>Coût</th><th>Montant</th><th>Quand</th><th>Ce que vous évitez</th></tr></thead><tbody>
+    <tr><td><b>Commission sur les billets vendus</b></td><td>7 % fondateur jusqu'au 1er sept. 2028, puis 10 %</td><td>Retenue sur chaque virement</td><td>Frais bancaires (inclus), terminal de paiement, billetterie</td></tr>
+    <tr><td><b>Réservations gratuites ou sur votre billetterie</b></td><td>0 €</td><td>Jamais</td><td>—</td></tr>
+    <tr><td><b>Abonnement Vamo Pro</b> (facultatif)</td><td>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois</td><td>Prélevé chaque mois, sans engagement</td><td>Agence de communication, outil de statistiques</td></tr>
+    <tr><td><b>Campagne événement</b> (facultative)</td><td>Dès 17 € HT, prix affiché avant de payer</td><td>Au lancement, ou au résultat</td><td>Publicité sans ciblage</td></tr>
+    <tr><td><b>Annulation par vous</b></td><td>0 € : client remboursé, commission non facturée</td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
   <div class="sp"></div>
   <div class="grid g21">
     <div class="card tablebox"><h3>Virements</h3><p class="cap">Chaque ligne regroupe les activités d'une journée</p><table>
@@ -1160,7 +1230,6 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="card"><h3>Vos emplacements</h3><p class="cap">Activez ou coupez à tout moment</p>
         <div class="switch"><div><b>« Pour toi »</b><small>En tête chez les profils Créatif, 25-40 ans, 11e, 20e et 3e</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Pour toi"></button></div>
         <div class="switch"><div><b>« Découverte »</b><small>Montré aux curieux hors de leurs habitudes (points x3 pour eux)</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Découverte"></button></div>
-        <div class="switch"><div><b>Boost de points x2</b><small>Vos sorties rapportent 2 fois plus de points ce week-end · 1 boost restant ce mois</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Boost de points"></button></div>
         <div class="switch"><div><b>Newsletter du jeudi</b><small>1 place par mois dans « 3 sorties pour ce week-end »</small></div><span class="tag amber">Jeudi 17 déc.</span></div>
       </div>
       <div class="card" style="background:var(--coral);border-color:var(--coral)"><h3>Un événement à faire connaître ?</h3><p style="margin:6px 0 14px;font-size:14px">Choisissez la zone, la durée et les options : le prix s'affiche tout de suite, sans devis. Dès 17 € HT.</p><a class="btn dark" href="#evenements" onclick="setTimeout(function(){document.getElementById('calc').scrollIntoView()},80)">Calculer le prix</a></div>
@@ -1735,12 +1804,26 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     var sel = document.getElementById('site-sel'); sel.disabled = role === 'accueil'; if (role === 'accueil') setSite('bastille');
     if (ok) go(ok[0]); else { go('parametres'); setTimeout(function () { openTab('equipe'); }, 20); }
   };
+
+  var LIEUX = {
+    bastille: ['Atelier Bastille', '12 rue Saint-Maur, 75011 Paris', 'Métro Parmentier (ligne 3)', 'Sonner à « Atelier », fond de cour, rez-de-chaussée', 'Marie Dupont', ['3 activités', '1 événement : Marché des créateurs, 20 déc.']],
+    montmartre: ['Atelier Montmartre', '8 rue Lepic, 75018 Paris', 'Métro Blanche (ligne 2)', '1er étage, porte rouge', 'Hugo L.', ['3 activités', '1 événement : Soirée raku, 15 janv.']],
+    denfert: ['Atelier Denfert', '21 avenue du Général-Leclerc, 75014 Paris', 'Métro Mouton-Duvernet (ligne 4)', 'Sonner à « Atelier », fond de cour, rez-de-chaussée', 'Inès T.', ['0 activité', '1 événement : Portes ouvertes, 9 janv.']]
+  };
+  window.editLieu = function (k) {
+    var l = LIEUX[k]; setTimeout(function () {
+      document.getElementById('l-h1').textContent = 'Fiche du lieu · ' + l[0];
+      document.getElementById('l-nom').value = l[0]; document.getElementById('l-adr').value = l[1]; document.getElementById('l-metro').value = l[2]; document.getElementById('l-meet').value = l[3];
+      var r = document.getElementById('l-resp'); for (var i = 0; i < r.options.length; i++) if (r.options[i].text === l[4]) r.selectedIndex = i;
+      document.getElementById('l-linked').innerHTML = '<a href="#activites" onclick="setSite(\'' + k + '\')">' + l[5][0] + '</a><a href="#evenements" onclick="setSite(\'' + k + '\')">' + l[5][1] + '</a>';
+    }, 30);
+  };
   // lieux
   var SITES = {
-    all: { name: 'Tous les lieux', slots: '4 créneaux', people: '41 personnes', ventes: '2 310 €', ventesE: '+15 % vs novembre', resa: '41', resaE: '+9 vs semaine passée', fill: '81 %', fillE: '+3 points', rec: '93 %', recE: '61 avis', nextv: '680 €', fv: '731 €', fc: '51 €', iban: '2 comptes, un par lieu', billets: '87 billets', recu: '1 396 €', recuE: '4 virements' },
-    bastille: { name: 'Atelier Bastille', slots: '2 créneaux', people: '24 personnes', ventes: '1 240 €', ventesE: '+18 % vs novembre', resa: '24', resaE: '+6 vs semaine passée', fill: '86 %', fillE: '+4 points', rec: '94 %', recE: '38 avis', nextv: '412 €', fv: '443 €', fc: '31 €', iban: 'FR76 •••• 4021', billets: '48 billets', recu: '741 €', recuE: '2 virements' },
-    montmartre: { name: 'Atelier Montmartre', slots: '2 créneaux', people: '17 personnes', ventes: '1 070 €', ventesE: '+11 % vs novembre', resa: '17', resaE: '+3 vs semaine passée', fill: '74 %', fillE: '+1 point', rec: '91 %', recE: '23 avis', nextv: '268 €', fv: '288 €', fc: '20 €', iban: 'FR76 •••• 7730 (compte du lieu)', billets: '39 billets', recu: '655 €', recuE: '2 virements' },
-    denfert: { name: 'Atelier Denfert', slots: '0 créneau', people: '0 personne', ventes: '0 €', ventesE: 'Ouverture le 9 janvier', resa: '0', resaE: 'Ouverture le 9 janvier', fill: '—', fillE: 'Pas encore de créneau', rec: '—', recE: 'Pas encore d’avis', nextv: '0 €', fv: '0 €', fc: '0 €', iban: 'compte principal', billets: '0 billet', recu: '0 €', recuE: 'Aucun virement' }
+    all: { name: 'Tous les lieux', comm: '162 €', newv: '1 480 €', promov: '640 €', waitv: '105 €', time: '≈ 6 h', roi: '14 €', slots: '4 créneaux', people: '41 personnes', ventes: '2 310 €', ventesE: '+15 % vs novembre', resa: '41', resaE: '+9 vs semaine passée', fill: '81 %', fillE: '+3 points', rec: '93 %', recE: '61 avis', nextv: '680 €', fv: '731 €', fc: '51 €', iban: '2 comptes, un par lieu', billets: '87 billets', recu: '1 396 €', recuE: '4 virements' },
+    bastille: { name: 'Atelier Bastille', comm: '87 €', newv: '740 €', promov: '280 €', waitv: '70 €', time: '≈ 3 h 30', roi: '14 €', slots: '2 créneaux', people: '24 personnes', ventes: '1 240 €', ventesE: '+18 % vs novembre', resa: '24', resaE: '+6 vs semaine passée', fill: '86 %', fillE: '+4 points', rec: '94 %', recE: '38 avis', nextv: '412 €', fv: '443 €', fc: '31 €', iban: 'FR76 •••• 4021', billets: '48 billets', recu: '741 €', recuE: '2 virements' },
+    montmartre: { name: 'Atelier Montmartre', comm: '75 €', newv: '740 €', promov: '360 €', waitv: '35 €', time: '≈ 2 h 30', roi: '14 €', slots: '2 créneaux', people: '17 personnes', ventes: '1 070 €', ventesE: '+11 % vs novembre', resa: '17', resaE: '+3 vs semaine passée', fill: '74 %', fillE: '+1 point', rec: '91 %', recE: '23 avis', nextv: '268 €', fv: '288 €', fc: '20 €', iban: 'FR76 •••• 7730 (compte du lieu)', billets: '39 billets', recu: '655 €', recuE: '2 virements' },
+    denfert: { name: 'Atelier Denfert', comm: '0 €', newv: '0 €', promov: '0 €', waitv: '0 €', time: '—', roi: '—', slots: '0 créneau', people: '0 personne', ventes: '0 €', ventesE: 'Ouverture le 9 janvier', resa: '0', resaE: 'Ouverture le 9 janvier', fill: '—', fillE: 'Pas encore de créneau', rec: '—', recE: 'Pas encore d’avis', nextv: '0 €', fv: '0 €', fc: '0 €', iban: 'compte principal', billets: '0 billet', recu: '0 €', recuE: 'Aucun virement' }
   };
   var NOTES = { promotions: 'Une promotion s’applique aux activités du lieu affiché.', visibilite: 'La mise en avant se règle lieu par lieu.', stats: 'Chiffres de l’ensemble du réseau. La comparaison par lieu est dans Lieux.', lieux: 'Cette page présente tous vos lieux.', 'lieu-new': '' };
   var site = 'all';
@@ -1818,7 +1901,8 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   setSite(site);
 
   show();
-  if (!location.hash || location.hash === '#tableau') setTimeout(tourStart, 500);
+  var seenTour = false; try { seenTour = sessionStorage.getItem('vamo-pro-tour') === '1'; sessionStorage.setItem('vamo-pro-tour', '1'); } catch (e) {}
+  if (!seenTour && window.innerWidth > 880 && (!location.hash || location.hash === '#tableau')) setTimeout(tourStart, 500);
 })();
 </script>
 </body>

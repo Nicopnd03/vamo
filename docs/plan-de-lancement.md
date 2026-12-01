@@ -1,6 +1,6 @@
 # Vamo · Plan de lancement détaillé
 
-Nicolas Pinaud · mis à jour le 30 novembre 2026
+Nicolas Pinaud · mis à jour le 1er décembre 2026
 
 ## Point de départ
 
@@ -279,7 +279,7 @@ Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente
 | Équipe avec rôles (Propriétaire, Admin, Gestion, Finance, Consultation, Accueil), limités à certains lieux | Chacun voit seulement ce dont il a besoin | v1 |
 | Création d'une activité ou d'un événement : photos, accroche, description, programme, inclus, bon à savoir, tarifs, créneaux, lieux, avec aperçu en direct | Des fiches complètes et homogènes | v1 |
 | Gestion des créneaux et du nombre de places | Affiche « plus que 3 places » sans surréservation | v1 |
-| Réservations, scan du QR code et mode Accueil simplifié (gros boutons, sans réseau) | Contrôle à l'entrée sans matériel ni formation | v1 |
+| Réservations, scan du QR code et mode Accueil simplifié (gros boutons, sans réseau), aussi dans l'app Vamo par un accès pro discret | Contrôle à l'entrée sans matériel ni formation | v1 |
 | Virements (compte commun ou par lieu), factures, remboursements | Suivi de l'argent | v1 |
 | Notifications : réservations, paiements, avis, annulations, équipe | Ne rien rater sans surveiller l'écran | v1 |
 | Automatisations : rappels, demandes d'avis, liste d'attente, factures au comptable, bilans | Le partenaire n'a jamais à écrire à l'équipe Vamo | v1 |
@@ -300,6 +300,14 @@ Le back-office de Vamo, réservé à toi, partage cette base : validation des ac
 **Notifications :** réservations, annulations, paiements, avis, validations et équipe, dans l'espace, par e-mail ou par SMS, réglables par personne et par lieu, avec des heures calmes.
 
 **Principes retenus pour l'espace partenaire :** la simplicité d'abord. Une seule action principale par page, en orange. Tout ce qui peut être automatique l'est : rappels aux clients la veille, demandes d'avis, liste d'attente quand une place se libère, factures envoyées au comptable, bilans d'événement, conseils du lundi, alertes de créneau peu rempli ; le partenaire ne devrait jamais avoir à écrire à l'équipe Vamo. Un mode Accueil très simple sert à l'entrée (gros boutons, contraste fort, fonctionne sans réseau). Une recherche globale (Ctrl K) et des raccourcis clavier font gagner du temps aux structures qui ont plusieurs lieux.
+
+**La fiche du lieu, source unique :** adresse, horaires, point de rendez-vous, code d'entrée, consignes d'accueil, équipements, équipe et compte de virement se saisissent une seule fois, dans la fiche du lieu. Chaque activité et chaque événement choisit simplement son ou ses lieux et reprend ces informations ; rien n'est ressaisi, et une modification du lieu s'applique partout.
+
+**Transparence des coûts :** la page Finances montre chaque mois ce que Vamo coûte (commission, abonnement, campagnes, frais bancaires inclus) face à ce qu'il rapporte (ventes, nouveaux clients, créneaux remplis par une promo, places revendues, temps gagné), avec un indicateur simple : les ventes obtenues pour 1 € versé à Vamo.
+
+**Pas de points boostés payants :** les points des utilisateurs sont financés par Vamo et s'échangent librement contre des bons plans. Un partenaire ne peut pas acheter plus de points pour ses activités : l'abonnement Vamo Pro apporte de la visibilité, des statistiques et des conseils, pas des points. Seul le bonus « Découverte » (points × 3), qui pousse à essayer des activités hors de ses habitudes, reste, et il ne dépend pas de l'abonnement.
+
+**Simulateur du site Vamo Pro :** il ajoute l'effet de la mise en avant (par défaut +30 % de réservations, réglable) pour comparer Essentiel et Vamo Pro. Ce chiffre est une hypothèse à mesurer pendant la bêta, en comparant les partenaires avec et sans abonnement.
 
 ## Habitants et partenaires : lancer les deux en même temps
 
@@ -638,7 +646,7 @@ La maquette montre la vision complète. L'application lancée à la rentrée 202
 | Découverte | Swipe de 18 cartes, profil en un mot, Sorties avec filtres (budget, distance, pour qui, accessibilité), filtre En couple | Recommandations affinées par l'IA à partir des avis |
 | Dernière minute | Onglet Maintenant : ce qui commence dans moins de 2 h à moins de 15 min à pied | Alertes « place libérée » géolocalisées |
 | Ensemble | Sorties de groupe, vérification d'identité, messages ouverts 48 h avant et fermés 24 h après, bouton « Je suis bien rentré » | Organisateurs certifiés, groupes récurrents |
-| Récompenses | Points au scan du QR, niveaux, 10 bons plans par jour, points boostés signalés | Trophées, défis hebdomadaires, quartiers explorés |
+| Récompenses | Points au scan du QR, niveaux, 10 bons plans par jour | Trophées, défis hebdomadaires, quartiers explorés |
 | Partage | Story à partager | Vidéo souvenirs Reel et TikTok : levier majeur de notoriété une fois la base d'utilisateurs installée |
 | Balades | Balades guidées depuis sa porte, sans points | Points sur les balades si une validation fiable existe (risque de triche par fausse position GPS) |
 | Villes | Paris et petite couronne | Lyon, Bordeaux, Marseille, Lille, puis Europe (voir ci-dessous) |

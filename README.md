@@ -2,12 +2,17 @@
 
 **Sors de ta routine, pas de ta ville.** Vamo est un concept d'application qui propose à chaque habitant les sorties qui lui correspondent, près de chez lui, selon ses passions, la météo, son budget et les personnes avec qui il sort. Elle donne aussi de la visibilité aux activités de niche. Paris d'abord (lancement visé à la rentrée 2027), puis d'autres grandes villes de France et d'Europe : tout repose sur la géolocalisation.
 
-- **Présentation :** https://nicopnd03.github.io/vamo/
-- **Prototype :** https://nicopnd03.github.io/vamo/app/Bienvenue.html
-- **Démo guidée (pas à pas) :** https://nicopnd03.github.io/vamo/app/Bienvenue.html?demo=1
-- **Vamo Pro, site partenaires :** https://nicopnd03.github.io/vamo/pro/ (lettre d'intention, simulateur de revenus, calculateur de prix des campagnes événement)
-- **Espace partenaire (maquette : multi-lieux, notifications, rôles, statistiques, calculateur de campagne, mode Accueil, recherche globale) :** https://nicopnd03.github.io/vamo/pro/espace/
-- **Plan de lancement (3 hypothèses financières, financements, stratégie habitants et partenaires, rétroplanning sur 3 ans) :** [version web](https://nicopnd03.github.io/vamo/docs/plan-de-lancement.html) · [Markdown](docs/plan-de-lancement.md)
+## Les 5 liens
+
+| | Lien |
+| --- | --- |
+| **Présentation du produit** | https://nicopnd03.github.io/vamo/ |
+| **Prototype de l'application** | https://nicopnd03.github.io/vamo/app/Bienvenue.html |
+| **Prototype du site Vamo Pro** | https://nicopnd03.github.io/vamo/pro/ |
+| **Prototype de la plateforme Vamo Pro** | https://nicopnd03.github.io/vamo/pro/espace/ |
+| **Plan de lancement** | https://nicopnd03.github.io/vamo/docs/plan-de-lancement.html |
+
+La démo guidée se lance depuis le prototype de l'application.
 
 <p>
 <img src="captures/swipe.jpg" width="180" alt="Swipe">
@@ -29,7 +34,7 @@ Sur ordinateur, le prototype affiche le menu des écrans à gauche, le télépho
 | Sorties | Les activités en priorité, triées selon la météo sans le signaler ; recherche, filtres (type, pour qui, budget, distance, accessibilité), « En couple » et « Gratuit » en accès direct ; fiche détaillée, avis, réservation |
 | Maintenant | Dernière minute : ce qui commence dans l'heure à quelques minutes à pied, prix cassés, balades sans points |
 | Ensemble | Trouver des partenaires pour ne pas sortir seul : identité vérifiée, page organisateur, page participant (adresse après validation, agenda, itinéraire), profil public, signalement, blocage, option « Sortie entre femmes » |
-| Bons plans | Points échangés contre des coupons (10 par jour), fenêtre qui explique comment en profiter, points « Boosté par le lieu » |
+| Bons plans | Points échangés contre des coupons (10 par jour), fenêtre qui explique comment en profiter |
 | Profil | ADN de sortie, progression, mes coupons, souvenirs ; réglages avec contact à prévenir et mode sombre |
 | Story | Visuel à partager sur ses réseaux après une sortie |
 | Vérification e-mail | Code par e-mail, localisation et notifications |
@@ -39,6 +44,7 @@ Sur ordinateur, le prototype affiche le menu des écrans à gauche, le télépho
 | États | Chargement, hors connexion, erreurs |
 | Messages | Une conversation par sortie, ouverte 48 h avant et fermée 24 h après, « Je suis bien rentré » épinglé |
 | Vidéo souvenirs | Rewind du mois ou photos d'une sortie, en vidéo ou carrousel, à partager (évolution prévue après la V1) |
+| Accueil pro | Pour le personnel d'un lieu partenaire, par un lien discret sur Bienvenue : planning du jour, scan des billets, infos du lieu |
 
 Les activités, prix, lieux et personnes sont fictifs.
 
@@ -66,7 +72,7 @@ captures/                  captures d'écran au format smartphone (390 × 844)
 docs/                      plan de lancement (Markdown et version web)
 pro/index.html             site partenaires Vamo Pro et lettre d'intention
 pro/devis.html             calculateur du prix d'une campagne événement
-pro/espace/                maquette du back-office partenaire
+pro/espace/                prototype de la plateforme partenaire
 pro/config.js              réglages : adresse Formspree, lien de rendez-vous
 pro/*.html (légal)         mentions légales, CGV partenaires, confidentialité (modèles à compléter)
 manifest.webmanifest, sw.js  installation sur l'écran d'accueil et mode hors ligne
@@ -83,7 +89,7 @@ GitHub accepte 100 fichiers par envoi : envoie d'abord le dossier `app`, puis le
 
 ## Méthode
 
-Projet conçu par Nicolas Pinaud en pilotant Claude, l'assistant IA d'Anthropic : business plan, plan de lancement, maquette de 17 écrans, démo guidée, site et espace partenaires, prototype. L'IA a produit la recherche, les maquettes et le code ; Nicolas a fixé la vision, tranché les choix produit et dirigé les itérations.
+Projet conçu par Nicolas Pinaud en pilotant Claude, l'assistant IA d'Anthropic : business plan, plan de lancement, maquette de 18 écrans, démo guidée, site et espace partenaires, prototype. L'IA a produit la recherche, les maquettes et le code ; Nicolas a fixé la vision, tranché les choix produit et dirigé les itérations.
 
 ## Crédits
 

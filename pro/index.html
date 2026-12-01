@@ -31,6 +31,9 @@ h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02e
 .top nav{display:flex;gap:22px;font-size:14px;font-weight:500}
 .top nav a{text-decoration:none;color:#C9C9CF}
 .top nav a:hover{color:#fff}
+.topbtns{display:flex;gap:10px;align-items:center}
+.login{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.login:hover{background:rgba(255,255,255,.08)}
 .top .btn{height:42px;font-size:14px;padding:0 16px;border-radius:12px}
 
 /* hero */
@@ -111,6 +114,8 @@ section.alt .who span{background:var(--cream);border-color:transparent}
 .qr{width:44px;height:44px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,#fff 4px 7px),var(--ink);-webkit-mask:repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 6px);flex-shrink:0}
 .promo-price s{color:var(--grey);font-weight:500;margin-right:6px}
 .promo-price b{color:var(--coral-d)}
+.cmpbox{background:rgba(255,91,46,.14);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}
+.cmpbox b{color:var(--coral)}
 .boost{display:flex;gap:10px;align-items:center}
 .boost i{width:40px;height:40px;border-radius:10px;background:var(--coral);flex-shrink:0;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:800}
 
@@ -278,9 +283,8 @@ footer .legal a{margin-left:10px}
       <a href="#tarifs">Tarifs</a>
       <a href="#exemple">Exemple</a>
       <a href="#faq">Questions</a>
-      <a href="espace/index.html">Espace partenaire</a>
     </nav>
-    <a class="btn coral" href="#lettre">Devenir partenaire fondateur</a>
+    <div class="topbtns"><a class="login" href="espace/index.html#connexion"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Se connecter</a><a class="btn coral" href="#lettre">Devenir partenaire fondateur</a></div>
   </div>
 </header>
 
@@ -292,7 +296,7 @@ footer .legal a{margin-left:10px}
       <p class="lead">Vamo recommande votre activité aux habitants dont les goûts vous correspondent, près de chez vous. Ils réservent et paient dans l'app, vous scannez leur billet à l'entrée.</p>
       <div class="btns">
         <a class="btn coral" href="#lettre">Signer la lettre d'intention</a>
-        <a class="btn ghost" href="espace/index.html#tableau">Voir l'espace partenaire</a>
+        <a class="btn ghost" href="espace/index.html#tableau">Voir la démo de l'espace</a>
       </div>
       <div class="fine"><span>Publication gratuite</span><span>Campagnes événement au prix affiché</span><span>Abonnement pour les lieux</span></div>
     </div>
@@ -318,7 +322,7 @@ footer .legal a{margin-left:10px}
     <div class="grid3">
       <div class="card"><span class="num">1</span><h3>Vamo apprend leurs goûts</h3><p>À l'inscription, chaque habitant indique ce qu'il aime en quelques gestes. Son profil s'affine à chaque sortie et chaque avis.</p></div>
       <div class="card"><span class="num">2</span><h3>Votre activité leur est proposée</h3><p>Aux bonnes personnes, à 1, 3 ou 5 km, selon la météo, leur budget et le jour. Votre activité de niche trouve enfin son public.</p></div>
-      <div class="card"><span class="num">3</span><h3>Ils réservent, vous accueillez</h3><p>Paiement dans l'app ou sur votre billetterie. À l'entrée, vous scannez leur QR code depuis votre téléphone. C'est tout.</p></div>
+      <div class="card"><span class="num">3</span><h3>Ils réservent, vous accueillez</h3><p>Paiement dans l'app ou sur votre billetterie. À l'entrée, votre équipe scanne leur QR code avec son téléphone, depuis l'app Vamo (accès pro) : planning du jour et infos du lieu au même endroit.</p></div>
     </div>
     <div class="who" aria-label="Pour qui">
       <span>Ateliers créatifs</span><span>Clubs et salles de sport</span><span>Petites salles de concert</span><span>Lieux culturels</span><span>Cours et initiations</span><span>Balades guidées</span><span>Associations</span><span>Initiatives éco</span>
@@ -406,7 +410,6 @@ footer .legal a{margin-left:10px}
           <li>Offre de bienvenue pour les nouveaux clients</li>
           <li>Codes promo à partager sur vos réseaux</li>
           <li>Participation aux « Bons plans » de Vamo, échangés contre les points des utilisateurs</li>
-          <li>Boost de points : vos sorties rapportent x2 ou x3 points, idéal pour remplir un créneau calme</li>
         </ul>
       </div>
       <div class="mock">
@@ -477,7 +480,6 @@ footer .legal a{margin-left:10px}
           <li>Billets QR et scan à l'entrée</li>
           <li>Virements et factures automatiques</li>
           <li>Promotions simples</li>
-          <li>Boost de points à la carte : 15 € le week-end</li>
         </ul>
         <a class="btn light" href="#lettre">Je suis intéressé</a>
       </div>
@@ -492,7 +494,7 @@ footer .legal a{margin-left:10px}
           <li>Une place par mois dans la newsletter du jeudi</li>
           <li>Statistiques détaillées et provenance des clients</li>
           <li>Promotions avancées et dernière minute ciblée</li>
-          <li>2 boosts de points x2 inclus chaque mois</li>
+          <li>Conseils chaque lundi et comparaison avec les activités similaires</li>
           <li>Support prioritaire, sans engagement</li>
         </ul>
         <a class="btn coral" href="#lettre">Devenir partenaire fondateur</a>
@@ -505,7 +507,7 @@ footer .legal a{margin-left:10px}
           <li>Vamo Pro offert pendant 6 mois, ou une première campagne événement offerte</li>
           <li>Commission réduite à 7 % pendant 12 mois</li>
           <li>Badge « Partenaire fondateur » permanent</li>
-          <li>Boosts de points x3 offerts pendant le lancement</li>
+          <li>Un accompagnement personnalisé pendant le lancement</li>
           <li>Mise en avant au lancement de la rentrée 2027</li>
           <li>Accès à la bêta et voix au chapitre sur les fonctionnalités</li>
         </ul>
@@ -529,16 +531,19 @@ footer .legal a{margin-left:10px}
         <label for="s-seats">Places par créneau <output id="o-seats">10</output></label><input type="range" id="s-seats" min="2" max="40" step="1" value="10">
         <label for="s-slots">Créneaux par semaine <output id="o-slots">3</output></label><input type="range" id="s-slots" min="1" max="14" step="1" value="3">
         <label for="s-fill">Places vendues via Vamo <output id="o-fill">30 %</output></label><input type="range" id="s-fill" min="5" max="100" step="5" value="30">
-        <div><div style="font-size:14px;font-weight:700;margin-bottom:8px">Formule</div><div class="seg" id="s-plan"><button type="button" aria-pressed="true" data-c="0.10" data-sub="0">Essentiel</button><button type="button" aria-pressed="false" data-c="0.10" data-sub="39">Vamo Pro</button><button type="button" aria-pressed="false" data-c="0.07" data-sub="0">Fondateur</button></div></div>
+        <label for="s-vis">Réservations en plus grâce à la mise en avant Vamo Pro <output id="o-vis">+30 %</output></label><input type="range" id="s-vis" min="0" max="80" step="5" value="30">
+        <div><div style="font-size:14px;font-weight:700;margin-bottom:8px">Formule</div><div class="seg" id="s-plan"><button type="button" aria-pressed="false" data-c="0.10" data-sub="0" data-pro="0">Essentiel</button><button type="button" aria-pressed="true" data-c="0.10" data-sub="39" data-pro="1">Vamo Pro</button><button type="button" aria-pressed="false" data-c="0.07" data-sub="0" data-pro="1">Fondateur</button></div></div>
       </div>
       <div class="out" aria-live="polite">
         <small>Chaque mois, grâce à Vamo, vous recevez</small>
         <div class="big" id="r-net">0 €</div>
         <div class="line"><span>Billets vendus via Vamo</span><b id="r-tix">0</b></div>
+        <div class="line" id="r-visl"><span>dont grâce à la mise en avant</span><b id="r-vis">0</b></div>
         <div class="line"><span>Ventes</span><b id="r-gross">0 €</b></div>
         <div class="line"><span id="r-clab">Commission Vamo (10 %)</span><b id="r-com">0 €</b></div>
         <div class="line"><span>Abonnement</span><b id="r-sub">0 €</b></div>
-        <small>Estimation hors taxes sur 4,3 semaines. Les réservations gratuites ou faites sur votre billetterie ne sont pas commissionnées.</small>
+        <div class="cmpbox" id="r-cmp"></div>
+        <small>Estimation hors taxes sur 4,3 semaines. Le gain de visibilité est une hypothèse à mesurer pendant la bêta. Les réservations gratuites ou faites sur votre billetterie ne sont pas commissionnées.</small>
       </div>
     </div>
     <p class="note">Les réservations gratuites et celles faites sur votre propre billetterie ne sont jamais commissionnées. Les points gagnés par les utilisateurs sont financés par Vamo, pas par vous.</p>
@@ -779,9 +784,16 @@ var FORM_ENDPOINT = CFG.FORM_ENDPOINT || '';
   plan.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; plan.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); sim(); });
   function sim() {
     var v = function (id) { return +document.getElementById(id).value; };
-    var price = v('s-price'), seats = v('s-seats'), slots = v('s-slots'), fill = v('s-fill') / 100;
-    var b = plan.querySelector('[aria-pressed="true"]'), c = +b.dataset.c, sub = +b.dataset.sub;
-    var tix = Math.round(seats * slots * 4.3 * fill), gross = tix * price, com = gross * c;
+    var price = v('s-price'), seats = v('s-seats'), slots = v('s-slots'), fill = v('s-fill') / 100, vis = v('s-vis') / 100;
+    var b = plan.querySelector('[aria-pressed="true"]'), c = +b.dataset.c, sub = +b.dataset.sub, pro = +b.dataset.pro;
+    var cap = seats * slots * 4.3, base = Math.round(cap * fill);
+    var calc = function (isPro, cc, ss) { var t = Math.min(Math.round(cap), Math.round(cap * fill * (isPro ? 1 + vis : 1))); var g = t * price; return { t: t, g: g, net: g - g * cc - ss }; };
+    var r = calc(pro, c, sub), ess = calc(0, 0.10, 0), vp = calc(1, 0.10, 39);
+    var tix = r.t, gross = r.g, com = gross * c;
+    document.getElementById('o-vis').textContent = '+' + Math.round(vis * 100) + ' %';
+    document.getElementById('r-vis').textContent = pro ? '+' + (tix - base) : '—';
+    var d = Math.round(vp.net - ess.net);
+    document.getElementById('r-cmp').innerHTML = d > 0 ? 'Avec Vamo Pro, vous gagnez <b>' + fmt(d) + ' de plus par mois</b> qu’avec Essentiel : ' + (vp.t - ess.t) + ' billets en plus couvrent largement les 39 € d’abonnement.' : 'À ce niveau, Essentiel suffit : Vamo Pro devient rentable dès ' + Math.ceil(39 / (price * 0.9)) + ' billets vendus en plus par mois.';
     document.getElementById('o-price').textContent = price + ' €';
     document.getElementById('o-seats').textContent = seats;
     document.getElementById('o-slots').textContent = slots;
@@ -793,7 +805,7 @@ var FORM_ENDPOINT = CFG.FORM_ENDPOINT || '';
     document.getElementById('r-sub').textContent = sub ? '−' + fmt(sub) : (b.textContent === 'Fondateur' ? 'offert 6 mois' : '0 €');
     document.getElementById('r-net').textContent = fmt(Math.max(0, gross - com - sub));
   }
-  ['s-price', 's-seats', 's-slots', 's-fill'].forEach(function (id) { document.getElementById(id).addEventListener('input', sim); });
+  ['s-price', 's-seats', 's-slots', 's-fill', 's-vis'].forEach(function (id) { document.getElementById(id).addEventListener('input', sim); });
   sim();
 
   document.getElementById('print').addEventListener('click', function () { try { window.print(); } catch (e) {} });
