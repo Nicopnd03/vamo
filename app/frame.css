@@ -7,7 +7,7 @@ body { background: #E9E6DE; overflow: hidden; -webkit-font-smoothing: antialiase
 #dc-root { width: 100%; height: 100%; }
 #dc-root > div:first-child { height: var(--fit-h, var(--h)) !important; }
 
-.menu { display: flex; flex-direction: column; gap: 4px; width: 190px; flex-shrink: 0; max-height: calc(100vh - 48px); overflow-y: auto; font-family: Inter, system-ui, sans-serif; }
+.menu { display: flex; flex-direction: column; gap: 4px; width: 190px; flex-shrink: 0; max-height: calc(100vh - 48px); overflow-y: auto; font-family: Figtree, system-ui, sans-serif; }
 .menu a { color: #16161A; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 10px; }
 .menu a:hover { background: rgba(22, 22, 26, .06); }
 .menu a.on { background: #16161A; color: #FFFFFF; }
@@ -35,12 +35,12 @@ body.handheld.menu-open .menu a { font-size: 17px; padding: 12px 14px; }
 body.handheld .menu .install { display: none; }
 body.handheld.menu-open .menu .install { display: block; margin-top: 18px; padding: 14px; border-radius: 16px; background: #FFFFFF; font-size: 14px; line-height: 1.45; color: #2B2B31; }
 body.standalone .menu .install { display: none !important; }
-.hint-menu { position: fixed; top: calc(env(safe-area-inset-top) + 28px); left: 50%; transform: translateX(-50%); z-index: 55; background: #16161A; color: #FFFFFF; font: 600 12px Inter, system-ui, sans-serif;
+.hint-menu { position: fixed; top: calc(env(safe-area-inset-top) + 28px); left: 50%; transform: translateX(-50%); z-index: 55; background: #16161A; color: #FFFFFF; font: 600 12px Figtree, system-ui, sans-serif;
   padding: 7px 12px; border-radius: 999px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .hint-menu.on { opacity: 1; }
 
 /* Demo layout: menu on the left, the phone, an explanation bubble on the right. */
-.explain { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; color: #16161A; }
+.explain { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; font-family: Figtree, system-ui, sans-serif; color: #16161A; }
 .explain .bubble { position: relative; background: #FFFFFF; border-radius: 26px; padding: 22px 22px 18px; box-shadow: 0 18px 40px rgba(22, 22, 26, .10); display: flex; flex-direction: column; gap: 8px; }
 .explain .bubble::before { content: ""; position: absolute; left: -10px; top: 46px; width: 22px; height: 22px; background: #FFFFFF; transform: rotate(45deg); border-radius: 4px; }
 .explain .kick { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #D9431A; }
@@ -56,3 +56,16 @@ body.standalone .menu .install { display: none !important; }
 .explain .demo-cta { align-self: flex-start; height: 44px; padding: 0 18px; border-radius: 14px; background: #16161A; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; }
 @media (max-width: 1099px) { .explain { display: none; } }
 body.handheld .explain { display: none; }
+
+/* Transitions douces entre les écrans et à l'ouverture des fenêtres */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vamo-out .16s ease both; }
+::view-transition-new(root) { animation: vamo-in .24s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes vamo-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes vamo-out { to { opacity: 0; } }
+@supports not (view-transition-name: a) { .screen { animation: vamo-in .26s cubic-bezier(.2, .8, .2, 1) both; } }
+@keyframes vamo-pop { from { opacity: 0; transform: translateY(14px); } }
+#dc-root [role="dialog"] { animation: vamo-pop .24s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), .screen, #dc-root [role="dialog"] { animation: none !important; }
+}
