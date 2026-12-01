@@ -16,7 +16,8 @@
   function fit() {
     var vv = window.visualViewport;
     var vw = window.innerWidth, vh = vv ? Math.round(vv.height) : window.innerHeight;
-    var handheld = vw <= 560;
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var handheld = vw <= 560 || (coarse && Math.min(vw, vh) <= 500);
     body.classList.toggle('handheld', handheld);
     var s;
     if (handheld) {
