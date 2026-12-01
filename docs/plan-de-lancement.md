@@ -279,7 +279,7 @@ Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente
 | Équipe avec rôles (Propriétaire, Admin, Gestion, Finance, Consultation, Accueil), limités à certains lieux | Chacun voit seulement ce dont il a besoin | v1 |
 | Création d'une activité ou d'un événement : photos, accroche, description, programme, inclus, bon à savoir, tarifs, créneaux, lieux, avec aperçu en direct | Des fiches complètes et homogènes | v1 |
 | Gestion des créneaux et du nombre de places | Affiche « plus que 3 places » sans surréservation | v1 |
-| Réservations, scan du QR code et mode Accueil simplifié (gros boutons, sans réseau), aussi dans l'app Vamo par un accès pro discret | Contrôle à l'entrée sans matériel ni formation | v1 |
+| Réservations, scan du QR code et mode Accueil simplifié (gros boutons, sans réseau), aussi dans l'app Vamo par un accès pro discret : recherche du client par nom s'il a oublié son téléphone, agenda de la semaine, vérification des coupons Vamo par leur code (le client n'a rien à justifier) assistante Lou pour les imprévus, réglages (lieu du jour, scan, alertes), mot de passe oublié sans Face ID (les équipes tournent) et bouton « Devenir partenaire » vers le site Vamo Pro | Contrôle à l'entrée sans matériel ni formation | v1 |
 | Virements (compte commun ou par lieu), factures, remboursements | Suivi de l'argent | v1 |
 | Notifications : réservations, paiements, avis, annulations, équipe | Ne rien rater sans surveiller l'écran | v1 |
 | Automatisations : rappels, demandes d'avis, liste d'attente, factures au comptable, bilans | Le partenaire n'a jamais à écrire à l'équipe Vamo | v1 |
@@ -302,6 +302,8 @@ Le back-office de Vamo, réservé à toi, partage cette base : validation des ac
 **Principes retenus pour l'espace partenaire :** la simplicité d'abord. Une seule action principale par page, en orange. Tout ce qui peut être automatique l'est : rappels aux clients la veille, demandes d'avis, liste d'attente quand une place se libère, factures envoyées au comptable, bilans d'événement, conseils du lundi, alertes de créneau peu rempli ; le partenaire ne devrait jamais avoir à écrire à l'équipe Vamo. Un mode Accueil très simple sert à l'entrée (gros boutons, contraste fort, fonctionne sans réseau). Une recherche globale (Ctrl K) et des raccourcis clavier font gagner du temps aux structures qui ont plusieurs lieux.
 
 **La fiche du lieu, source unique :** adresse, horaires, point de rendez-vous, code d'entrée, consignes d'accueil, équipements, équipe et compte de virement se saisissent une seule fois, dans la fiche du lieu. Chaque activité et chaque événement choisit simplement son ou ses lieux et reprend ces informations ; rien n'est ressaisi, et une modification du lieu s'applique partout.
+
+**Inscription vérifiée, puis premiers pas :** l'inscription se fait en 4 étapes (structure, justificatifs, paiements, vérification). Le SIRET ou le RNA est contrôlé au registre officiel, le partenaire dépose un justificatif du lieu (Kbis, bail ou attestation) et son assurance responsabilité civile pro, puis un humain valide la structure sous 48 h : c'est le rempart contre les fausses activités. Pendant la vérification, une page « Premiers pas » guide trois actions seulement, avec une barre de progression : compléter la fiche du lieu, créer une première activité, inviter la personne de l'accueil. Dans les avis, des réponses prêtes et modifiables font gagner du temps aux petits lieux.
 
 **Transparence des coûts :** la page Finances montre chaque mois ce que Vamo coûte (commission, abonnement, campagnes, frais bancaires inclus) face à ce qu'il rapporte (ventes, nouveaux clients, créneaux remplis par une promo, places revendues, temps gagné), avec un indicateur simple : les ventes obtenues pour 1 € versé à Vamo.
 
@@ -512,7 +514,7 @@ Total de l'année 1, marketing compris : environ 8 k€ dans l'hypothèse pruden
 
 ## Modèle économique et projections
 
-Vamo reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % sur les paiements dans l'app, l'affiliation des billetteries, les Bons plans sponsorisés et, à partir de l'année 2, un abonnement Vamo Pro à 39 € par mois pour les partenaires qui veulent être mis en avant. Le revenu passe d'environ 42 k€ la première année à 550 k€ la troisième, avec l'ouverture de Lyon et Bordeaux à la rentrée 2029. Ce tableau sert de référence au calendrier des villes plus bas.
+Vamo reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % sur les paiements dans l'app, l'affiliation des billetteries, les Bons plans sponsorisés et, à partir de l'année 2, un abonnement Vamo Pro à 39 € par mois et par lieu pour les partenaires qui veulent être mis en avant. Le revenu passe d'environ 42 k€ la première année à 550 k€ la troisième, avec l'ouverture de Lyon et Bordeaux à la rentrée 2029. Ce tableau sert de référence au calendrier des villes plus bas.
 
 | Année (sept. à août) | Périmètre | Inscrits | Réservations payées par mois | Volume payé dans l'app | Commission 10 % | Affiliation | Sponsors | Vamo Pro | Revenu total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -524,7 +526,7 @@ Hypothèses : panier moyen de 18 €, environ 1 réservation payante par mois po
 
 ## Plan financier : 3 hypothèses
 
-Le tableau précédent est l'hypothèse réaliste. Les deux autres encadrent ce qui peut se passer. Le calendrier des villes est le même ; seules la vitesse d'adoption et les dépenses changent. Mêmes règles de calcul : panier moyen de 18 €, commission de 10 %, Vamo Pro à 39 € par mois.
+Le tableau précédent est l'hypothèse réaliste. Les deux autres encadrent ce qui peut se passer. Le calendrier des villes est le même ; seules la vitesse d'adoption et les dépenses changent. Mêmes règles de calcul : panier moyen de 18 €, commission de 10 %, Vamo Pro à 39 € par mois et par lieu.
 
 | Hypothèse | Ce qu'elle suppose | Année 1 (2027-28) | Année 2 (2028-29) | Année 3 (2029-30) |
 | --- | --- | --- | --- | --- |
@@ -703,6 +705,7 @@ Le risque : créer de fausses sorties entre amis pour accumuler des points. Les 
 
 - **Publication libre, points limités :** chacun peut proposer autant de sorties qu'il veut (au lancement, le vrai risque est le manque de propositions), mais les points d'organisateur ne sont crédités que pour une sortie par semaine.
 - **Points de l'organisateur seulement si la sortie a lieu :** au moins 2 participants vérifiés, chacun scanne son QR sur place, à proximité du lieu (géolocalisation au moment du scan).
+- **Points selon la sortie :** une sortie payante rapporte plus (40 à 150 pts) qu'une sortie gratuite (20 pts au plus) ; les balades n'en rapportent aucun, pour éviter la triche par fausse position GPS.
 - **Pas de points pour une sortie annulée,** et une annulation à moins de 24 h apparaît sur le profil.
 - **Groupes qui tournent en rond :** quand les mêmes personnes sortent ensemble plus de 2 fois dans le mois, les points suivants sont divisés par deux.
 - **Plafond mensuel** de points gagnés via Ensemble, et points des comptes de moins de 30 jours validés seulement après leur deuxième sortie.
@@ -723,6 +726,8 @@ Quatre règles pour une app cohérente, simple et rapide à construire :
 
 - **Couleurs :** l'orange (#FF5B2E) pour les boutons et les infos importantes, le rouge pour l'urgence (minuteurs, dernières places, départ imminent), le noir pour l'information.
 - **Icônes :** des icônes au trait pour les commandes et l'écran d'accueil, pour un rendu professionnel ; les emojis sont réservés au contenu ludique (catégories, choix du questionnaire), jamais dans les filtres.
+- **Polices :** Bricolage Grotesque pour les titres, Figtree pour le texte (lisible et professionnelle, aux formes arrondies, douce et amicale) ; toutes deux gratuites et embarquées dans l'app.
+- **Style d'écriture :** tu pour les utilisateurs, vous pour les pros ; phrases courtes et verbes d'action (« Réserve », « Montre ce code ») ; des chiffres concrets plutôt que des adjectifs ; au plus un clin d'œil par écran, jamais sur le paiement ni la sécurité.
 - **Titres :** trois tailles seulement, 30 px pour la page, 22 px pour les sections et les cartes, le texte courant en Inter.
 - **Mode sombre :** la maquette inverse les couleurs pour la démo. La V1 aura une palette sombre dédiée, avec le même orange, à prévoir dans le budget design de la phase 2.
 

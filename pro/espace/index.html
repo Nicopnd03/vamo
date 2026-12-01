@@ -82,7 +82,7 @@ html,body{overflow-x:hidden}
 .slots{display:block;overflow-x:auto}
 .tablebox{overflow-x:auto}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1,h2,h3,.disp{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -107,7 +107,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .side{background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:18px;align-self:stretch;min-height:calc(100vh - 38px)}
 .logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;display:flex;align-items:baseline;gap:7px;text-decoration:none;letter-spacing:-.03em}
 .logo .dot{color:var(--coral)}
-.logo .pro{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:var(--ink);color:#fff;padding:3px 7px;border-radius:6px;position:relative;top:-3px}
+.logo .pro{font:800 10px Figtree,sans-serif;letter-spacing:.1em;background:var(--ink);color:#fff;padding:3px 7px;border-radius:6px;position:relative;top:-3px}
 .org{display:flex;gap:12px;align-items:center;background:var(--cream);border-radius:18px;padding:10px}
 .org img{width:42px;height:42px;border-radius:12px;object-fit:cover}
 .org b{display:block;font-size:14px;line-height:1.2}
@@ -209,7 +209,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .cells div{background:var(--cream);border-radius:9px;padding:5px 6px;display:flex;flex-direction:column}
 .cells small{font-size:8.5px;color:var(--grey);font-weight:700;text-transform:uppercase}
-.cells b{font-size:11px !important;font-family:Inter,sans-serif !important}
+.cells b{font-size:11px !important;font-family:Figtree,sans-serif !important}
 .pbtn{background:var(--ink);color:#fff;border-radius:999px;text-align:center;font-size:11px;font-weight:800;padding:8px}
 .mini-row{display:flex;gap:8px;align-items:center;margin:0 12px 10px;background:#fff;border-radius:16px;padding:8px}
 .mini-row img{width:40px;height:40px;border-radius:10px;object-fit:cover}
@@ -245,7 +245,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .editor{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.8fr);gap:24px;align-items:start}
 .formcard{display:flex;flex-direction:column;gap:16px}
 .formcard h3{display:flex;align-items:center;gap:10px}
-.formcard h3 .n{width:26px;height:26px;border-radius:50%;background:var(--coral);color:var(--ink);font:800 13px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.formcard h3 .n{width:26px;height:26px;border-radius:50%;background:var(--coral);color:var(--ink);font:800 13px Figtree,sans-serif;display:flex;align-items:center;justify-content:center}
 .sticky{position:sticky;top:24px}
 .net{background:var(--green-l);color:#1F6B4D;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700}
 
@@ -383,6 +383,13 @@ tr:last-child td{border-bottom:none}
 .auth-main{display:flex;align-items:center;justify-content:center;padding:40px 24px}
 .auth-card{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
 .auth-card h1{font-size:34px}
+.prereq{background:var(--cream2);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.45}.prereq ul{margin:8px 0;padding-left:18px}.prereq li{margin:3px 0}.prereq small{color:var(--grey);font-size:12.5px}
+.docrow{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}.docrow>div{flex:1;min-width:0}.docrow small{display:block;color:var(--grey);font-size:12.5px}.docrow.ok{border-color:var(--green)}
+.pp-bar{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.pp-bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:99px;transition:width .4s}
+.pp-step{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;border:1.5px solid var(--line)}.pp-step>div{flex:1;min-width:0}.pp-step small{display:block;color:var(--grey);font-size:13px;margin-top:2px}.pp-step .num{width:36px;height:36px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.pp-step.done{background:var(--green-l);border-color:transparent}.pp-step.done .num{background:var(--green);color:#fff}.pp-step.done button{background:#fff;color:var(--ink)}
+.ppban{display:flex;align-items:center;gap:14px;background:#16161A;color:#fff;text-decoration:none;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:14px}.ppban .pp-bar{background:rgba(255,255,255,.2)}
+.tpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tpl button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:600 12.5px Figtree,sans-serif;cursor:pointer}.tpl button:hover{border-color:var(--ink)}
 .obar{display:flex;gap:6px}
 .obar span{flex:1;height:6px;border-radius:99px;background:var(--line)}
 .obar span.on{background:var(--coral)}
@@ -522,7 +529,7 @@ td.low{background:#FFF1CC}
 .pal-box{background:#fff;border-radius:22px;width:min(640px,100%);box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
 .pal-in{display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
 .pal-in input{flex:1;border:none;font-size:17px;outline:none;background:none}
-.pal-in kbd,.keys kbd{font:700 11px Inter,sans-serif;background:#EEECE6;border-radius:6px;padding:3px 7px;color:var(--ink2)}
+.pal-in kbd,.keys kbd{font:700 11px Figtree,sans-serif;background:#EEECE6;border-radius:6px;padding:3px 7px;color:var(--ink2)}
 .pal-res{overflow-y:auto;padding:8px}
 .pal-res h5{margin:10px 10px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}
 .pal-res button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:none;background:none;padding:10px;border-radius:12px;cursor:pointer;font-size:14px}
@@ -640,7 +647,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z M9 12l2 2 4-4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20l5-13 8 8z"/><path d="M14 4v2M19 9h2M16.5 6.5L18 5"/></symbol>
@@ -680,7 +687,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div class="auth">
     <div class="auth-side">
       <a class="logo" href="#tableau"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
-      <div><h2>En ligne en 4 étapes, environ 15 minutes.</h2><p style="color:#DDD;margin:0">Vous pouvez enregistrer et reprendre plus tard. L'équipe Vamo relit votre fiche sous 48 h. Ensuite, invitez votre équipe : chacun a son compte et son rôle.</p></div>
+      <div><h2>Inscription en 4 étapes, environ 10 minutes.</h2><p style="color:#DDD;margin:0">Vous pouvez enregistrer et reprendre plus tard. L'équipe Vamo relit votre fiche sous 48 h. Ensuite, invitez votre équipe : chacun a son compte et son rôle.</p></div>
       <small style="color:#C9C9CF">Une question ? Un membre de l'équipe vous rappelle.</small>
     </div>
     <div class="auth-main">
@@ -689,6 +696,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div data-step="1"><div style="display:flex;flex-direction:column;gap:14px">
           <span class="tag mute" style="align-self:flex-start">Étape 1 sur 4 · Votre structure</span>
           <h1>Qui êtes-vous ?</h1>
+          <div class="prereq"><b>Avant de commencer, gardez sous la main</b><ul><li>Votre <b>SIRET</b> (ou RNA pour une association), vérifié automatiquement dans le registre officiel</li><li>Un <b>justificatif du lieu</b> : Kbis, bail, ou attestation du propriétaire</li><li>Votre <b>assurance responsabilité civile pro</b></li><li>Une <b>pièce d'identité</b> du responsable, pour recevoir les paiements</li></ul><small>Chaque structure est vérifiée par un humain avant sa mise en ligne : c'est ce qui protège vos clients, et vous, des fausses activités.</small></div>
           <div class="f"><span class="lab">Votre compte personnel est créé. Et maintenant ?</span><div class="segc" data-seg><button type="button" aria-pressed="true">Créer ma structure</button><button type="button" aria-pressed="false" onclick="toast('Collez le lien ou le code reçu dans l’invitation (démo)')">Rejoindre une structure</button></div><span class="hint">Un salarié ne crée pas de structure : il rejoint la vôtre depuis l'invitation que vous lui envoyez.</span></div>
           <div class="f"><label for="o-nom">Nom de la structure</label><input id="o-nom" value="Terre & Fil"></div>
           <div class="f"><span class="lab">Statut</span><div class="segc" data-seg><button type="button" aria-pressed="true">Entreprise</button><button type="button" aria-pressed="false">Auto-entrepreneur</button><button type="button" aria-pressed="false">Association</button></div></div>
@@ -697,25 +705,28 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
           <div class="f"><span class="lab">Votre activité</span><div class="segc" data-seg><button type="button" aria-pressed="true">Lieu ouvert toute l'année</button><button type="button" aria-pressed="false">Événements ponctuels</button><button type="button" aria-pressed="false">Les deux</button></div></div>
         </div></div>
         <div data-step="2" hidden><div style="display:flex;flex-direction:column;gap:14px">
-          <span class="tag mute" style="align-self:flex-start">Étape 2 sur 4 · Paiements</span>
+          <span class="tag mute" style="align-self:flex-start">Étape 2 sur 4 · Justificatifs</span>
+          <h1>Prouvez que votre lieu existe</h1>
+          <p style="margin:0;color:var(--grey);font-size:14px">Trois documents, une seule fois. Ils restent privés : seule l'équipe Vamo les voit, le temps de la vérification.</p>
+          <div class="docrow ok"><span class="ic c-green"><svg class="i"><use href="#i-check"/></svg></span><div><b>SIRET 912 345 678 00012</b><small>Trouvé au registre : Terre &amp; Fil, activité « enseignement culturel », active depuis 2019</small></div><span class="tag ok">Vérifié</span></div>
+          <div class="docrow"><span class="ic c-blue"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Justificatif du lieu</b><small>Kbis, bail ou attestation du propriétaire · PDF ou photo</small></div><button class="btn sm light" type="button" onclick="docUp(this,'bail-atelier-bastille.pdf')">Ajouter</button></div>
+          <div class="docrow"><span class="ic c-violet"><svg class="i"><use href="#i-shield"/></svg></span><div><b>Assurance responsabilité civile pro</b><small>L'attestation de l'année en cours</small></div><button class="btn sm light" type="button" onclick="docUp(this,'attestation-RC-2026.pdf')">Ajouter</button></div>
+          <div class="f"><label for="o-web">Site ou réseau social du lieu</label><input id="o-web" value="instagram.com/terreetfil"><span class="hint">Aide l'équipe à vérifier que le lieu accueille déjà du public.</span></div>
+          <div class="net" style="background:var(--cream2);color:var(--ink)">Pas encore de local, ou un lieu prêté ? Choisissez « Événements ponctuels » à l'étape 1 : on vous demandera l'accord du lieu pour chaque date.</div>
+        </div></div>
+        <div data-step="3" hidden><div style="display:flex;flex-direction:column;gap:14px">
+          <span class="tag mute" style="align-self:flex-start">Étape 3 sur 4 · Paiements</span>
           <h1>Où recevoir votre argent ?</h1>
           <p style="margin:0;color:var(--grey);font-size:14px">Vos clients paient dans l'app, Stripe vous reverse l'argent 2 jours après chaque activité. Vamo ne voit jamais vos coordonnées bancaires complètes.</p>
           <div class="stripe-box"><span style="width:46px;height:46px;border-radius:14px;background:#635BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">S</span><div style="flex:1"><b style="display:block">Compte Stripe</b><small style="color:var(--grey)">Pièce d'identité et IBAN · 5 min</small></div><button class="btn sm coral" type="button" onclick="this.outerHTML='<span class=&quot;tag ok&quot;>Vérifié</span>';toast('Compte de paiement activé (démo)')">Ouvrir</button></div>
           <div class="f"><span class="lab">Comment vos clients réservent-ils ?</span><div class="segc" data-seg><button type="button" aria-pressed="true">Paiement dans Vamo</button><button type="button" aria-pressed="false">Ma billetterie</button><button type="button" aria-pressed="false">Gratuit</button></div><span class="hint">Modifiable activité par activité.</span></div>
         </div></div>
-        <div data-step="3" hidden><div style="display:flex;flex-direction:column;gap:14px">
-          <span class="tag mute" style="align-self:flex-start">Étape 3 sur 4 · Première activité</span>
-          <h1>Que proposez-vous ?</h1>
-          <div class="f"><label for="o-act">Titre</label><input id="o-act" value="Tournage débutant"></div>
-          <div class="row3"><div class="f"><label for="o-p">Prix</label><input id="o-p" value="35 €"></div><div class="f"><label for="o-d">Durée</label><input id="o-d" value="2 h"></div><div class="f"><label for="o-pl">Places</label><input id="o-pl" value="8"></div></div>
-          <div class="upload"><img src="../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg" alt=""><span class="add">+</span><span>1 à 5 photos · la première sert de couverture</span></div>
-        </div></div>
         <div data-step="4" hidden><div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
           <span style="width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center"><svg class="i" style="width:30px;height:30px;color:#fff;stroke-width:3" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <h1>C'est envoyé !</h1>
-          <p style="margin:0;color:var(--grey)">L'équipe Vamo relit votre fiche et la met en ligne sous 48 h. Vous recevez un e-mail dès qu'elle est visible.</p>
+          <p style="margin:0;color:var(--grey)">L'équipe Vamo vérifie vos justificatifs sous 48 h. Vous recevez un e-mail dès que votre structure est validée. En attendant, préparez votre espace en 3 étapes : rien n'est visible par les clients avant la validation.</p>
           <div class="net" style="width:100%">Partenaire fondateur : Vamo Pro offert 6 mois et commission à 7 % pendant un an.</div>
-          <button class="btn coral" type="button" onclick="go('tableau')">Découvrir mon espace</button>
+          <button class="btn coral" type="button" onclick="go('premiers-pas')">Préparer mon espace</button>
         </div></div>
         <div style="display:flex;justify-content:space-between;gap:10px" id="ob-nav">
           <button class="btn light" type="button" onclick="obStep(-1)">Retour</button>
@@ -751,8 +762,22 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 <div class="rolebar" id="rolebar"><span id="role-txt"></span><button class="btn sm coral" type="button" onclick="setRole('')">Revenir à mon rôle</button></div>
 <div class="prep" id="prep" hidden><span><b>Atelier Denfert est en préparation.</b> Il n'apparaît pas encore dans l'app : il reste à ajouter les photos et une première activité.</span><a class="btn sm coral" href="#lieu-new">Compléter la fiche</a></div>
 
+<!-- PREMIERS PAS -->
+<section class="view" id="v-premiers-pas">
+  <div class="head"><div><h1>Bienvenue, Marie&nbsp;! Trois étapes et c'est prêt.</h1><p class="cap" style="font-size:15px">Le reste de l'espace attendra : ces trois choses suffisent pour recevoir vos premiers clients dès la validation.</p></div></div>
+  <div class="card" style="max-width:760px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><b id="pp-txt">0 sur 3 terminées</b><a href="#tableau" style="font-size:14px;color:var(--grey)">Plus tard, voir tout l'espace</a></div>
+    <div class="pp-bar"><i id="pp-fill"></i></div>
+    <div class="pp-step" data-pp="0"><span class="num">1</span><div><b>Compléter la fiche du lieu</b><small>Photos, accès, code d'entrée, consignes. Saisi une fois, repris partout.</small></div><button class="btn coral" type="button" onclick="ppDo(0,'lieux')">Compléter</button></div>
+    <div class="pp-step" data-pp="1"><span class="num">2</span><div><b>Créer une première activité</b><small>Titre, prix, créneaux : l'aperçu montre ce que verront vos clients.</small></div><button class="btn coral" type="button" onclick="ppDo(1,'activite-new')">Créer</button></div>
+    <div class="pp-step" data-pp="2"><span class="num">3</span><div><b>Inviter la personne de l'accueil</b><small>Elle scanne les billets sur son téléphone, avec son propre compte.</small></div><button class="btn coral" type="button" onclick="ppDo(2,'equipe')">Inviter</button></div>
+    <div class="net" id="pp-done" hidden>Tout est prêt ! Votre structure passera en ligne dès la fin de la vérification.</div>
+  </div>
+</section>
+
 <!-- TABLEAU DE BORD -->
 <section class="view" id="v-tableau">
+  <a class="ppban" id="pp-ban" href="#premiers-pas" hidden><span><b>Premiers pas</b> · <span id="pp-ban-n">0 sur 3</span></span><span class="pp-bar" style="flex:1;max-width:220px"><i id="pp-ban-fill"></i></span><span style="font-weight:700">Continuer →</span></a>
   <div class="hero">
     <div>
       <span class="tag" style="background:rgba(255,255,255,.1);color:#fff">Samedi 12 décembre · <span data-k="slots">4 créneaux</span> aujourd'hui · <span data-k="name">Tous les lieux</span></span>
@@ -1112,6 +1137,8 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     <button class="big go" type="button" onclick="accScan('ok')"><svg class="i"><use href="#i-scan"/></svg>Scanner un billet</button>
     <div class="res" id="acc-res"><span id="acc-ic" style="font-size:40px;display:inline"></span><div><div id="acc-t"></div><span id="acc-s"></span></div></div>
     <button class="big code" type="button" onclick="accScan('warn')">Taper le code du billet</button>
+    <input id="acc-q" type="search" placeholder="Client sans téléphone ? Prénom ou nom" oninput="accFind(this.value)" style="height:52px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:16px Figtree,sans-serif">
+    <div style="display:flex;gap:8px"><input id="acc-c" placeholder="Code coupon · VAMO-T327" style="flex:1;min-width:0;height:52px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:700 16px Figtree,sans-serif;text-transform:uppercase"><button class="btn" type="button" onclick="accCoupon()" style="height:52px">Vérifier</button></div>
     <div class="cren now"><div><b>10:00 · Tournage débutant</b><small>En cours</small></div><strong id="acc-n">6 / 8</strong></div>
     <div class="cren"><div><b>18:00 · Afterwork modelage</b><small>Ouvre à 17:45</small></div><strong>0 / 4</strong></div>
     <div>
@@ -1119,7 +1146,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="who"><span>Sofiane K. · 1 place</span><i id="acc-sk">À scanner</i></div>
       <div class="who"><span>Groupe Ensemble · 4 places</span><i class="y">Arrivé</i></div>
     </div>
-    <p style="font-size:15px;color:var(--grey);margin:0">Démo : « Scanner » simule un billet valide, « Taper le code » un billet déjà utilisé. Fonctionne sans réseau : les scans se synchronisent au retour de la connexion.</p>
+    <p style="font-size:15px;color:var(--grey);margin:0">Démo : « Scanner » simule un billet valide, « Taper le code » un billet déjà utilisé, le coupon VAMO-T327 est valide. Fonctionne sans réseau : les scans se synchronisent au retour de la connexion.</p>
     <button class="exit" type="button" onclick="setRole('')">Quitter le mode Accueil (démo)</button>
   </div>
 </section>
@@ -1138,7 +1165,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div><h4>Ce que Vamo vous coûte en décembre</h4>
           <div class="ml"><span>Commission 7 % sur vos ventes</span><b data-k="comm">162 €</b></div>
           <div class="ml"><span>Frais bancaires</span><b>inclus</b></div>
-          <div class="ml"><span>Abonnement Vamo Pro</span><b>0 € <i>offert jusqu'au 1er mars</i></b></div>
+          <div class="ml"><span>Abonnement Vamo Pro</span><b>0 € <i>offert, puis 78 €/mois</i></b></div>
           <div class="ml"><span>Campagnes événement</span><b>0 €</b></div>
           <div class="ml tot"><span>Total</span><b data-k="comm">162 €</b></div>
         </div>
@@ -1162,7 +1189,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     <thead><tr><th>Coût</th><th>Montant</th><th>Quand</th><th>Ce que vous évitez</th></tr></thead><tbody>
     <tr><td><b>Commission sur les billets vendus</b></td><td>7 % fondateur jusqu'au 1er sept. 2028, puis 10 %</td><td>Retenue sur chaque virement</td><td>Frais bancaires (inclus), terminal de paiement, billetterie</td></tr>
     <tr><td><b>Réservations gratuites ou sur votre billetterie</b></td><td>0 €</td><td>Jamais</td><td>—</td></tr>
-    <tr><td><b>Abonnement Vamo Pro</b> (facultatif)</td><td>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois</td><td>Prélevé chaque mois, sans engagement</td><td>Agence de communication, outil de statistiques</td></tr>
+    <tr><td><b>Abonnement Vamo Pro</b> (facultatif)</td><td>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par lieu en ligne (un lieu en préparation n'est pas facturé)</td><td>Prélevé chaque mois, sans engagement</td><td>Agence de communication, outil de statistiques</td></tr>
     <tr><td><b>Campagne événement</b> (facultative)</td><td>Dès 17 € HT, prix affiché avant de payer</td><td>Au lancement, ou au résultat</td><td>Publicité sans ciblage</td></tr>
     <tr><td><b>Annulation par vous</b></td><td>0 € : client remboursé, commission non facturée</td><td>—</td><td>—</td></tr>
     </tbody></table></div>
@@ -1309,12 +1336,12 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- AVIS -->
 <section class="view" id="v-avis">
-  <div class="head"><div><h1>Avis</h1><div class="why"><span class="q">?</span><span>Seuls les clients venus (billet scanné) peuvent donner leur avis. Répondre publiquement montre que vous êtes à l'écoute.</span></div></div></div>
+  <div class="head"><div><h1>Avis</h1><div class="why"><span class="q">?</span><span>Seuls les clients venus (billet scanné) peuvent donner leur avis. Répondre publiquement montre que vous êtes à l'écoute. Des réponses prêtes, modifiables, vous font gagner du temps.</span></div></div></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-green"><svg class="i"><use href="#i-chat"/></svg></span><b>Pas encore d'avis</b><p>Vamo demande automatiquement leur avis aux clients le lendemain de leur venue. Rien à faire de votre côté.</p><button class="btn light" type="button" onclick="openTab('auto')">Voir les automatisations</button></div>
   <div class="editor">
     <div class="card">
-      <div class="review" data-site="bastille"><div class="top"><span class="av c-coral">S</span><div><b>Sarah</b><br><small style="color:var(--grey)">Tournage débutant · il y a 2 jours</small></div><span class="tag ok" style="margin-left:auto">Recommande</span></div><p>« Super accueil, Marie est hyper pédagogue. On revient pour le tricot ! »</p><div class="reply"><textarea aria-label="Répondre à Sarah" placeholder="Répondre publiquement…"></textarea><div style="margin-top:8px"><button class="btn sm coral" type="button" onclick="this.closest('.reply').innerHTML='<b>Votre réponse :</b> Merci Sarah, à très vite !';toast('Réponse publiée')">Publier la réponse</button></div></div></div>
-      <div class="review" data-site="bastille"><div class="top"><span class="av c-amber">T</span><div><b>Thomas</b><br><small style="color:var(--grey)">Afterwork modelage · il y a 5 jours</small></div><span class="tag hot" style="margin-left:auto">Mitigé</span></div><p>« Sympa mais on était un peu serrés, et le verre n'était pas prévu pour tout le monde. »</p><div class="reply"><textarea aria-label="Répondre à Thomas" placeholder="Répondre publiquement…"></textarea><div style="margin-top:8px"><button class="btn sm coral" type="button" onclick="this.closest('.reply').innerHTML='<b>Votre réponse :</b> Merci pour ce retour, nous passons à 8 places le vendredi.';toast('Réponse publiée')">Publier la réponse</button></div></div></div>
+      <div class="review" data-site="bastille"><div class="top"><span class="av c-coral">S</span><div><b>Sarah</b><br><small style="color:var(--grey)">Tournage débutant · il y a 2 jours</small></div><span class="tag ok" style="margin-left:auto">Recommande</span></div><p>« Super accueil, Marie est hyper pédagogue. On revient pour le tricot ! »</p><div class="reply"><div class="tpl"><span style="font-size:12px;color:var(--grey);align-self:center">Réponses prêtes :</span><button type="button" onclick="tplUse(this,'Merci Sarah, ça nous fait très plaisir ! À très vite à l’atelier.')">Merci</button><button type="button" onclick="tplUse(this,'Merci Sarah ! Le prochain atelier a lieu samedi : on vous garde une place si vous voulez.')">Invitation</button><button type="button" onclick="tplUse(this,'Merci Sarah, je transmets à toute l’équipe, ils vont être ravis.')">Équipe</button></div><textarea aria-label="Répondre à Sarah" placeholder="Répondre publiquement…"></textarea><div style="margin-top:8px"><button class="btn sm coral" type="button" onclick="var r=this.closest('.reply'),v=r.querySelector('textarea').value.trim();if(!v){toast('Écrivez ou choisissez une réponse');return;}r.innerHTML='<b>Votre réponse :</b> '+v.replace(/</g,'&lt;');toast('Réponse publiée')">Publier la réponse</button></div></div></div>
+      <div class="review" data-site="bastille"><div class="top"><span class="av c-amber">T</span><div><b>Thomas</b><br><small style="color:var(--grey)">Afterwork modelage · il y a 5 jours</small></div><span class="tag hot" style="margin-left:auto">Mitigé</span></div><p>« Sympa mais on était un peu serrés, et le verre n'était pas prévu pour tout le monde. »</p><div class="reply"><div class="tpl"><span style="font-size:12px;color:var(--grey);align-self:center">Réponses prêtes :</span><button type="button" onclick="tplUse(this,'Merci Thomas pour ce retour honnête, et désolés pour ce moment. ')">Excuses</button><button type="button" onclick="tplUse(this,'Merci Thomas, vous avez raison : nous passons à 8 places le vendredi pour être plus à l’aise.')">Correctif</button><button type="button" onclick="tplUse(this,'Merci Thomas. Revenez quand vous voulez, on vous offre le verre la prochaine fois.')">Revenir</button></div><textarea aria-label="Répondre à Thomas" placeholder="Répondre publiquement…"></textarea><div style="margin-top:8px"><button class="btn sm coral" type="button" onclick="var r=this.closest('.reply'),v=r.querySelector('textarea').value.trim();if(!v){toast('Écrivez ou choisissez une réponse');return;}r.innerHTML='<b>Votre réponse :</b> '+v.replace(/</g,'&lt;');toast('Réponse publiée')">Publier la réponse</button></div></div></div>
       <div class="review" data-site="montmartre"><div class="top"><span class="av c-violet">N</span><div><b>Nadia</b><br><small style="color:var(--grey)">Tricot du samedi · il y a 1 semaine</small></div><span class="tag ok" style="margin-left:auto">Recommande</span></div><p>« Parfait pour un samedi tranquille, le thé était top. »</p><div class="reply"><b>Votre réponse :</b> Merci Nadia !</div></div>
     </div>
     <div class="grid sticky">
@@ -1343,7 +1370,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div class="card"><h3>Connexion</h3>
           <div class="slot"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-lock"/></svg></span><div class="n"><b>Mot de passe</b><small>Modifié il y a 3 mois</small></div><button class="btn sm light" type="button" onclick="toast('Lien envoyé par e-mail')">Modifier</button></div>
           <div class="slot"><span class="ic c-green" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-check"/></svg></span><div class="n"><b>Double authentification</b><small>Application d'authentification · obligatoire pour votre rôle</small></div><span class="tag ok">Active</span></div>
-          <div class="switch"><div><b>Face ID et Touch ID</b><small>Sur l’app mobile Vamo Pro</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Face ID et Touch ID"></button></div><div class="switch"><div><b>Connexion avec Google</b><small>marie@terreetfil.fr</small></div><button class="sw" type="button" aria-pressed="false" aria-label="Connexion avec Google"></button></div>
+          <div class="switch"><div><b>Connexion avec Google</b><small>marie@terreetfil.fr</small></div><button class="sw" type="button" aria-pressed="false" aria-label="Connexion avec Google"></button></div>
         </div>
         <div class="card"><h3>Mes structures</h3><p class="cap">Un même compte peut appartenir à plusieurs structures</p>
           <div class="slot"><img src="../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg" alt=""><div class="n"><b>Terre &amp; Fil</b><small>3 lieux · Propriétaire</small></div><span class="tag ok">Active</span></div>
@@ -1453,7 +1480,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div class="ptab" data-p="formule" hidden>
     <div class="grid g2" style="align-items:start">
       <div class="card"><h3>Formule</h3>
-        <div class="slot"><div class="n"><b>Vamo Pro · partenaire fondateur</b><small>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par structure</small></div><span class="tag ok">Active</span></div>
+        <div class="slot"><div class="n"><b>Vamo Pro · partenaire fondateur</b><small>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par lieu · 78 € pour Bastille et Montmartre, Denfert offert tant qu'il est en préparation</small></div><span class="tag ok">Active</span></div>
         <div class="slot"><div class="n"><b>Commission</b><small>7 % jusqu'au 1er sept. 2028, puis 10 %</small></div></div>
         <div class="slot"><div class="n"><b>Campagnes événement</b><small>1re campagne offerte · grille publique dans Événements</small></div><a class="btn sm light" href="#evenements">Voir</a></div>
       </div>
@@ -1543,6 +1570,20 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   window.toast = function (msg) { t.textContent = msg; t.classList.add('on'); clearTimeout(tm); tm = setTimeout(function () { t.classList.remove('on'); }, 2200); };
 
   var step = 1;
+  var ppS = [false, false, false];
+  function ppRender() {
+    var n = ppS.filter(Boolean).length, pc = Math.round(n / 3 * 100) + '%';
+    document.querySelectorAll('.pp-step').forEach(function (el) { var i = +el.getAttribute('data-pp'); el.classList.toggle('done', ppS[i]); el.querySelector('button').textContent = ppS[i] ? 'Revoir' : ['Compléter', 'Créer', 'Inviter'][i]; el.querySelector('.num').textContent = ppS[i] ? '✓' : i + 1; });
+    document.getElementById('pp-txt').textContent = n + ' sur 3 terminée' + (n > 1 ? 's' : '');
+    document.getElementById('pp-fill').style.width = pc; document.getElementById('pp-ban-fill').style.width = pc;
+    document.getElementById('pp-ban-n').textContent = n + ' sur 3';
+    document.getElementById('pp-done').hidden = n < 3; document.getElementById('pp-ban').hidden = !ppOn || n === 3;
+  }
+  var ppOn = false;
+  window.ppDo = function (i, where) { ppS[i] = true; ppRender(); if (where === 'equipe') { openTab('equipe'); } else if (where === 'lieux') { editLieu('bastille'); } else { go(where); if (where === 'activite-new') newItem('act'); } toast(['Fiche du lieu ouverte', 'Nouvelle activité', 'Invitez votre équipe'][i]); };
+  window.addEventListener('hashchange', function () { if (location.hash === '#premiers-pas') { ppOn = true; ppRender(); } });
+  window.docUp = function (b, name) { var r = b.closest('.docrow'); r.classList.add('ok'); b.outerHTML = '<span class="tag ok">Ajouté</span>'; r.querySelector('small').textContent = name + ' · en attente de vérification'; };
+  window.tplUse = function (b, txt) { var ta = b.closest('.reply').querySelector('textarea'); ta.value = txt; ta.focus(); };
   window.obStep = function (d) {
     step = Math.max(1, Math.min(4, step + d));
     document.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = +s.getAttribute('data-step') !== step; });
@@ -1781,6 +1822,17 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     document.getElementById('acc-ic').textContent = m[0]; document.getElementById('acc-t').textContent = m[1]; document.getElementById('acc-s').textContent = m[2];
     if (k === 'ok' && accN < 8) { accN++; document.getElementById('acc-n').textContent = accN + ' / 8'; } if (k === 'ok') { var sk = document.getElementById('acc-sk'); sk.textContent = 'Arrivé'; sk.className = 'y'; }
     if (navigator.vibrate) navigator.vibrate(k === 'ok' ? 80 : [60, 60, 60]);
+  };
+  window.accFind = function (q) {
+    q = (q || '').trim().toLowerCase();
+    document.querySelectorAll('#v-accueil .who').forEach(function (w) { w.style.display = !q || w.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
+  };
+  window.accCoupon = function () {
+    var c = (document.getElementById('acc-c').value || '').trim().toUpperCase(), ok = c === 'VAMO-T327';
+    var r = document.getElementById('acc-res'); r.className = 'res on ' + (ok ? 'ok' : 'warn');
+    document.getElementById('acc-ic').textContent = ok ? '✓' : '!';
+    document.getElementById('acc-t').textContent = ok ? 'Coupon valide · −20 % sur un atelier' : 'Code inconnu, expiré ou déjà utilisé';
+    document.getElementById('acc-s').textContent = ok ? 'Camille R. · jusqu’au 31 déc. · rien à justifier, appliquez la réduction' : 'Vérifiez l’orthographe avec le client';
   };
   // paramètres : onglets et aperçu des rôles
   window.openTab = function (t) {

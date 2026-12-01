@@ -13,7 +13,7 @@
 <style>
 :root{--cream:#F6F5F1;--ink:#16161A;--coral:#FF5B2E;--coral-dark:#D9431A;--grey:#5E5E66;--line:#E4E2DB;--green:#DDF2D8}
 *{box-sizing:border-box}
-body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
@@ -152,21 +152,21 @@ footer p{margin:4px 0}
     <a href="app/Bienvenue.html"><img src="captures/bienvenue.jpg" alt="Écran d'accueil de Vamo" loading="lazy"><b>Bienvenue</b><span>Première ouverture, démo guidée</span></a>
     <a href="app/Connexion.html"><img src="captures/connexion.jpg" alt="Connexion et mot de passe oublié" loading="lazy"><b>Connexion</b><span>Face ID et Touch ID à côté de « Se connecter »</span></a>
     <a href="app/Inscription.html"><img src="captures/inscription.jpg" alt="Création de compte" loading="lazy"><b>Inscription</b><span>30 secondes, clavier simulé</span></a>
+    <a href="app/Permissions.html"><img src="captures/permissions.jpg" alt="Vérification de l'e-mail et autorisations" loading="lazy"><b>Autorisations</b><span>Code e-mail, localisation, notifications</span></a>
     <a href="app/Main.html"><img src="captures/swipe.jpg" alt="Swipe des activités" loading="lazy"><b>Swipe</b><span>18 cartes, 4 questions, profil en un mot</span></a>
     <a href="app/Accueil.html"><img src="captures/sorties.jpg" alt="Liste des sorties recommandées" loading="lazy"><b>Sorties</b><span>Les activités d’abord, filtres discrets</span></a>
     <a href="app/Quartier.html"><img src="captures/autour.jpg" alt="Sorties de dernière minute" loading="lazy"><b>Maintenant</b><span>Dernière minute, à moins de 15 min à pied</span></a>
     <a href="app/Binome.html"><img src="captures/ensemble.jpg" alt="Sorties à plusieurs" loading="lazy"><b>Ensemble</b><span>Partenaires de sortie, agenda, signalement</span></a>
     <a href="app/Defis.html"><img src="captures/bons-plans.jpg" alt="Bons plans à points" loading="lazy"><b>Bons plans</b><span>Points échangés contre des coupons</span></a>
     <a href="app/Profil.html"><img src="captures/profil.jpg" alt="Profil et réservations" loading="lazy"><b>Profil</b><span>ADN, progression, coupons, mode sombre</span></a>
+    <a href="app/Messages.html"><img src="captures/messages.jpg" alt="Messages de groupe" loading="lazy"><b>Messages</b><span>Ouverts 48 h avant, « Je suis bien rentré »</span></a>
+    <a href="app/Apres.html"><img src="captures/apres.jpg" alt="Billet scanné puis avis" loading="lazy"><b>Le jour J</b><span>Billet QR, scan, points</span></a>
     <a href="app/Story.html"><img src="captures/story.jpg" alt="Story à partager" loading="lazy"><b>Story</b><span>Partager sa sortie sur ses réseaux</span></a>
-    <a href="app/Permissions.html"><img src="captures/permissions.jpg" alt="Vérification de l'e-mail et autorisations" loading="lazy"><b>Autorisations</b><span>Code e-mail, localisation, notifications</span></a>
+    <a href="app/Reel.html"><img src="captures/reel.jpg" alt="Vidéo souvenirs" loading="lazy"><b>Vidéo souvenirs</b><span>Rewind du mois ou une sortie · après la V1</span></a>
     <a href="app/Notifications.html"><img src="captures/notifications.jpg" alt="Centre de notifications" loading="lazy"><b>Notifications</b><span>Places libérées, demandes, rappels</span></a>
     <a href="app/Compte.html"><img src="captures/compte.jpg" alt="Compte et données personnelles" loading="lazy"><b>Compte</b><span>Sécurité, aide, bloqués, données</span></a>
-    <a href="app/Apres.html"><img src="captures/apres.jpg" alt="Billet scanné puis avis" loading="lazy"><b>Le jour J</b><span>Billet QR, scan, points</span></a>
     <a href="app/Etats.html"><img src="captures/etats.jpg" alt="États particuliers" loading="lazy"><b>États</b><span>Chargement, hors connexion, erreurs</span></a>
-    <a href="app/Messages.html"><img src="captures/messages.jpg" alt="Messages de groupe" loading="lazy"><b>Messages</b><span>Ouverts 48 h avant, « Je suis bien rentré »</span></a>
-    <a href="app/Reel.html"><img src="captures/reel.jpg" alt="Vidéo souvenirs" loading="lazy"><b>Vidéo souvenirs</b><span>Rewind du mois ou une sortie · après la V1</span></a>
-    <a href="app/ProAccueil.html"><img src="captures/accueil-pro.jpg" alt="Accueil d'un lieu partenaire" loading="lazy"><b>Accueil pro</b><span>Planning du jour, scan, infos du lieu</span></a>
+    <a href="app/ProAccueil.html"><img src="captures/accueil-pro.jpg" alt="Accueil d'un lieu partenaire" loading="lazy"><b>Accueil pro</b><span>Scan, recherche par nom, agenda, coupons</span></a>
   </div>
 </div></section>
 
@@ -175,13 +175,13 @@ footer p{margin:4px 0}
     <div>
       <span class="tagpro">VAMO PRO</span>
       <h2>Et pour les lieux et les organisateurs ?</h2>
-      <p>Vamo Pro, c'est l'espace partenaires : publier ses activités et ses événements, gérer un ou plusieurs lieux, ses réservations et ses paiements, lancer des promotions et des campagnes au prix affiché, avec une équipe où chacun a son rôle. Les premiers partenaires peuvent déjà signer une lettre d'intention.</p>
+      <p>Vamo Pro, c'est l'espace partenaires : publier ses activités et ses événements, gérer un ou plusieurs lieux, ses réservations et ses paiements, lancer des promotions et des campagnes au prix affiché, avec une équipe où chacun a son rôle. Chaque structure est vérifiée avant sa mise en ligne (SIRET, justificatif du lieu, assurance), et l'accueil se fait depuis l'app Vamo : scan, recherche par nom, coupons. Les premiers partenaires peuvent déjà signer une lettre d'intention.</p>
       <a class="btn coral" href="pro/index.html">Découvrir Vamo Pro →</a>
       <a class="btn light" href="pro/espace/index.html#tableau" style="margin:8px 0 0 8px;color:#16161A">Voir l'espace partenaire</a>
     </div>
     <ul>
       <li><b>Essentiel</b> · publication gratuite, 10 % seulement sur les ventes dans l'app</li>
-      <li><b>Vamo Pro</b> · 39 € par mois pour les lieux ouverts toute l'année</li>
+      <li><b>Vamo Pro</b> · 39 € par mois et par lieu, pour les lieux ouverts toute l'année</li>
       <li><b>Campagne événement</b> · dès 17 € HT, prix affiché sans devis</li>
       <li><b>Partenaires fondateurs</b> · 100 places avant le lancement</li>
     </ul>
@@ -250,7 +250,7 @@ footer p{margin:4px 0}
 <footer><div class="wrap">
   <p><b style="color:var(--ink)">vamo<span style="color:var(--coral)">.</span></b> · concept d'application, prototype non commercial. Les activités, prix et lieux affichés sont fictifs.</p>
   <p>Vous organisez des activités à Paris ? <a href="pro/index.html">Découvrir Vamo Pro et devenir partenaire fondateur</a></p>
-  <p>Code source : <a href="https://github.com/Nicopnd03/vamo">github.com/Nicopnd03/vamo</a> · Photos : Unsplash · Polices Bricolage Grotesque et Inter, sous licence SIL Open Font License.</p>
+  <p>Code source : <a href="https://github.com/Nicopnd03/vamo">github.com/Nicopnd03/vamo</a> · Photos : Unsplash · Polices Bricolage Grotesque et Figtree, sous licence SIL Open Font License.</p>
 </div></footer>
 </body>
 </html>

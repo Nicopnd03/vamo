@@ -23,28 +23,28 @@ La démo guidée se lance depuis le prototype de l'application.
 
 ## Les écrans
 
-Sur ordinateur, le prototype affiche le menu des écrans à gauche, le téléphone au centre et une bulle à droite qui explique chaque écran et ce qu'on peut y essayer. Sur téléphone, il s'ouvre en plein écran comme une vraie application. Le mode sombre s'active dans Profil › Réglages et s'applique à tous les écrans.
+Sur ordinateur, le prototype affiche le menu des écrans à gauche, le téléphone au centre et une bulle à droite qui explique chaque écran et ce qu'on peut y essayer. Sur téléphone, il s'ouvre en plein écran comme une vraie application. Titres en Bricolage Grotesque, texte en Figtree. L'onglet actif de la barre du bas est surligné, les transitions entre écrans sont douces. Le mode sombre (une vraie palette sombre, contrastée) s'active dans Profil › Réglages et s'applique à tous les écrans. Une sortie payante rapporte plus de points qu'une gratuite, les balades n'en rapportent pas.
 
 | Écran | Ce qu'on peut tester |
 | --- | --- |
 | Bienvenue | La promesse en une phrase et ce que fait l'app, animation de moins de 2 s, bouton de démo guidée (maquette uniquement) |
 | Connexion | E-mail et mot de passe avec clavier simulé, Face ID et Touch ID à côté de « Se connecter », Apple et Google |
 | Inscription | Pseudo, e-mail, mot de passe en 30 secondes avec clavier simulé, prénom privé, pas de genre demandé |
+| Vérification e-mail | Code par e-mail, localisation et notifications |
 | Swipe | 18 cartes tirées parmi 60 activités expliquées simplement, trois gestes, « C'est quoi ? », 4 questions à choix multiples, profil de sortie en un mot |
 | Sorties | Les activités en priorité, triées selon la météo sans le signaler ; recherche, filtres (type, pour qui, budget, distance, accessibilité), « En couple » et « Gratuit » en accès direct ; fiche détaillée, avis, réservation |
-| Maintenant | Dernière minute : ce qui commence dans l'heure à quelques minutes à pied, prix cassés, balades sans points |
+| Maintenant | Dernière minute : ce qui commence dans l'heure à quelques minutes à pied, prix cassés ; balades avec leur page (carte, étapes, anecdotes, mode guidé) |
 | Ensemble | Trouver des partenaires pour ne pas sortir seul : identité vérifiée, page organisateur, page participant (adresse après validation, agenda, itinéraire), profil public, signalement, blocage, option « Sortie entre femmes » |
 | Bons plans | Points échangés contre des coupons (10 par jour), fenêtre qui explique comment en profiter |
-| Profil | ADN de sortie, progression, mes coupons, souvenirs ; réglages avec contact à prévenir et mode sombre |
+| Profil | Coupons en cours en haut, affichés en plein écran au comptoir, ADN de sortie, progression, souvenirs ; réglages avec contact à prévenir et mode sombre |
+| Messages | Une conversation par sortie, ouverte 48 h avant et fermée 24 h après, « Je suis bien rentré » épinglé |
+| Le jour J | Billet QR, scan, points crédités |
 | Story | Visuel à partager sur ses réseaux après une sortie |
-| Vérification e-mail | Code par e-mail, localisation et notifications |
+| Vidéo souvenirs | Rewind du mois ou photos d'une sortie, en vidéo ou carrousel, à partager (évolution prévue après la V1) |
 | Notifications | Places libérées, demandes Ensemble, rappels |
 | Compte | Connexion et sécurité, engagements sécurité, aide et questions fréquentes, utilisateurs bloqués, paiement, données, lien Vamo Pro |
-| Le jour J | Billet QR, scan, points crédités |
 | États | Chargement, hors connexion, erreurs |
-| Messages | Une conversation par sortie, ouverte 48 h avant et fermée 24 h après, « Je suis bien rentré » épinglé |
-| Vidéo souvenirs | Rewind du mois ou photos d'une sortie, en vidéo ou carrousel, à partager (évolution prévue après la V1) |
-| Accueil pro | Pour le personnel d'un lieu partenaire, par un lien discret sur Bienvenue : planning du jour, scan des billets, infos du lieu |
+| Accueil pro | Pour le personnel d'un lieu partenaire, par un lien discret sur Bienvenue : scan des billets, recherche par nom, agenda de la semaine, vérification des coupons, assistante Lou pour les imprévus, réglages (lieu du jour, scan, alertes, compte), bouton « Devenir partenaire » ; mot de passe oublié, sans Face ID car les équipes tournent |
 
 Les activités, prix, lieux et personnes sont fictifs.
 
