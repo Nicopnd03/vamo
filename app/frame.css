@@ -43,7 +43,7 @@ body.standalone .menu .install { display: none !important; }
 .explain { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; font-family: Figtree, system-ui, sans-serif; color: #16161A; }
 .explain .bubble { position: relative; background: #FFFFFF; border-radius: 26px; padding: 22px 22px 18px; box-shadow: 0 18px 40px rgba(22, 22, 26, .10); display: flex; flex-direction: column; gap: 8px; }
 .explain .bubble::before { content: ""; position: absolute; left: -10px; top: 46px; width: 22px; height: 22px; background: #FFFFFF; transform: rotate(45deg); border-radius: 4px; }
-.explain .kick { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #D9431A; }
+.explain .kick { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #C23A14; }
 .explain h2 { margin: 0; font: 800 26px/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -.5px; }
 .explain p { margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B31; }
 .explain .try { margin-top: 6px; font-size: 12px; font-weight: 800; color: #5E5E66; text-transform: uppercase; letter-spacing: .06em; }
@@ -52,7 +52,7 @@ body.standalone .menu .install { display: none !important; }
 .explain li::before { content: "👉"; position: absolute; left: 0; top: 0; font-size: 14px; }
 .explain .nav2 { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 12px; border-top: 1px solid #EEECE6; }
 .explain .nav2 a { font-size: 14px; font-weight: 700; color: #16161A; text-decoration: none; padding: 6px 2px; }
-.explain .nav2 a.next { color: #D9431A; }
+.explain .nav2 a.next { color: #C23A14; }
 .explain .demo-cta { align-self: flex-start; height: 44px; padding: 0 18px; border-radius: 14px; background: #16161A; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; }
 @media (max-width: 1099px) { .explain { display: none; } }
 body.handheld .explain { display: none; }
@@ -69,3 +69,4 @@ body.handheld .explain { display: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root), .screen, #dc-root [role="dialog"] { animation: none !important; }
 }
+.screen:has(.vamo-dark-root){background:#121215}
