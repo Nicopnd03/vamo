@@ -35,7 +35,7 @@ On ne passe à la phase suivante que si son critère est atteint : c'est ce qui 
 | Quand | Étape | Importance | Difficulté | Jalon à atteindre |
 | --- | --- | --- | --- | --- |
 | Déc. 2026 | Vérifier la marque, ouvrir la liste d'attente et la newsletter | ●●● | ● | Marque libre, 300 inscrits fin janvier |
-| Déc. 2026 – janv. 2027 | 30 entretiens habitants, 10 entretiens organisateurs | ●●● | ●● | 10 lettres d'intention signées |
+| Déc. 2026 – janv. 2027 | 20 entretiens (10 particuliers, 10 lieux et organisateurs), du 8 déc. au 31 janv. | ●●● | ●● | 10 lettres d'intention signées |
 | Janv. 2027 | Créer la société et faire les démarches de départ (voir « Démarches administratives ») | ●●● | ● | Kbis, compte pro, assurance |
 | Févr. 2027 | Déposer les demandes de financement | ●● | ●● | Au moins un accord |
 | Févr. – mai 2027 | Construire le MVP, relu par un développeur | ●●● | ●●● | Parcours complet testé sans faille bloquante |
@@ -74,7 +74,7 @@ Chaque phase se termine par un critère de passage chiffré : s'il n'est pas att
 
 1. Rechercher l'antériorité de la marque, puis déposer à l'INPI si elle est libre.
 2. Réserver le nom de domaine et les comptes Instagram, TikTok et LinkedIn.
-3. Mener 20 entretiens avec des habitants de 25 à 40 ans : comment ils choisissent une sortie, ce qu'ils paient, ce qui les bloque.
+3. Mener 10 entretiens avec des habitants de profils variés (nouvel arrivant, couple, organisateur de bande, budget serré, curieux du quartier) : comment ils choisissent une sortie, ce qu'ils paient, ce qui les bloque.
 4. Mener 10 entretiens avec des organisateurs « de niche » : ateliers céramique, clubs d'escalade, petites salles de concert, associations éco.
 5. Mettre en ligne une page vitrine avec liste d'attente, et y renvoyer la maquette testable.
 6. Tester 200 à 300 € de publicité Instagram ciblée Paris pour mesurer le coût d'un inscrit.
@@ -728,8 +728,10 @@ Quatre règles pour une app cohérente, simple et rapide à construire :
 - **Icônes :** des icônes au trait pour les commandes et l'écran d'accueil, pour un rendu professionnel ; les emojis sont réservés au contenu ludique (catégories, choix du questionnaire), jamais dans les filtres.
 - **Polices :** Bricolage Grotesque pour les titres, Figtree pour le texte (lisible et professionnelle, aux formes arrondies, douce et amicale) ; toutes deux gratuites et embarquées dans l'app.
 - **Style d'écriture :** tu pour les utilisateurs, vous pour les pros ; phrases courtes et verbes d'action (« Réserve », « Montre ce code ») ; des chiffres concrets plutôt que des adjectifs ; au plus un clin d'œil par écran, jamais sur le paiement ni la sécurité.
+- **Identité « ami du quartier » :** crème, orange vif et noir ; signature en forme de ticket (deux encoches rondes sur les coupons et billets ; icônes maison au trait arrondi ; écrans vides illustrés) ; photos réelles et lumineuses, sans filtre. Le guide complet est dans le Google Doc « Vamo · Identité visuelle ».
+- **Simplicité (retours des premiers entretiens) :** Sorties, Maintenant et Ensemble n'affichent qu'un seul bouton Filtres avec compteur ; jamais plus d'une rangée de commandes au-dessus du contenu.
 - **Titres :** trois tailles seulement, 30 px pour la page, 22 px pour les sections et les cartes, le texte courant en Inter.
-- **Mode sombre :** la maquette inverse les couleurs pour la démo. La V1 aura une palette sombre dédiée, avec le même orange, à prévoir dans le budget design de la phase 2.
+- **Mode sombre :** la maquette a déjà sa palette sombre dédiée (fond #121215, même orange), sur tous les écrans sauf l'accueil, qui reste clair. À reprendre telle quelle dans la V1.
 
 La cible (jeune, attentive au budget, spontanée, soucieuse de sa sécurité) guide les choix : prix et distance visibles d'un coup d'œil, « Gratuit » en accès direct, sécurité présente mais calme, contrastes conformes aux normes d'accessibilité.
 
@@ -758,7 +760,7 @@ Les lieux partenaires peuvent proposer un **« tarif groupe Vamo »** aux sortie
 
 ## Les 4 prochaines semaines
 
-Objectif d'ici le 20 décembre 2026 : savoir si la marque est libre, avoir parlé à 30 personnes et ouvert la liste d'attente.
+Le suivi étape par étape, avec dates, critères, statuts et décisions, est désormais dans la Google Sheet « Vamo · Frise chronologique et jalons » du dossier VAMO. Objectif d'ici le 20 décembre 2026 : savoir si la marque est libre, avoir parlé à 30 personnes et ouvert la liste d'attente.
 
 **Semaine du 23 novembre**
 

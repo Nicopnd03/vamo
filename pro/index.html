@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#16161A">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-:root{--cream:#F6F5F1;--ink:#16161A;--coral:#FF5B2E;--coral-l:#FF8A66;--coral-d:#D9431A;--grey:#5E5E66;--line:#E4E2DB;--green:#3FB58A;--green-l:#DDF2D8;--white:#FFFFFF}
+:root{--cream:#F6F5F1;--ink:#16161A;--coral:#FF5B2E;--coral-l:#FF8A66;--coral-d:#C23A14;--grey:#5E5E66;--line:#E4E2DB;--green:#3FB58A;--green-l:#DDF2D8;--white:#FFFFFF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -121,8 +121,10 @@ section.alt .who span{background:var(--cream);border-color:transparent}
 
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan{background:#fff;border-radius:26px;padding:28px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.plan{background:#fff;border-radius:26px;padding:28px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:14px;position:relative;overflow:visible}
+.plan::before,.plan::after{content:"";position:absolute;top:132px;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--line)}.plan::before{clip-path:inset(-2px -2px -2px 50%)}.plan::after{clip-path:inset(-2px 50% -2px -2px)}.plan::before{left:-18px}.plan::after{right:-18px}
 .plan.feat{background:var(--ink);color:#fff;border-color:var(--ink);position:relative}
+.plan.feat{overflow:visible}.plan.feat::before,.plan.feat::after{border:none}
 .plan .badge{position:absolute;top:-12px;left:28px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
 .plan h3{font-size:22px}
 .plan .price{font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;line-height:1}
@@ -134,7 +136,7 @@ section.alt .who span{background:var(--cream);border-color:transparent}
 .plan li{display:flex;gap:10px}
 .plan li::before{content:"✓";color:var(--green);font-weight:800}
 .plan .btn{width:100%}
-.oneshot{margin-top:16px;background:var(--coral);color:var(--ink);border:none;border-radius:26px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) auto;gap:28px;align-items:center}
+.oneshot{margin-top:26px;background:var(--coral);color:var(--ink);border:none;border-radius:26px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) auto;gap:28px;align-items:center}
 .oneshot h3{font-size:22px;margin:6px 0 4px}
 .oneshot .price{font-family:'Bricolage Grotesque',sans-serif;font-size:32px;font-weight:800;line-height:1}
 .oneshot .price small{font-family:Figtree,sans-serif;font-size:14px;font-weight:600;color:var(--ink)}
@@ -540,16 +542,6 @@ footer .legal a{margin-left:10px}
         <a class="btn dark" href="#lettre">Signer la lettre</a>
       </div>
     </div>
-    <div class="oneshot">
-      <div class="os-price"><span class="os-tag">Événementiel</span><h3>Campagne événement</h3><div class="price">Dès 17 € HT</div><p>Sans abonnement ni devis, pour un concert, une soirée, un festival, une expo temporaire ou un marché. Vous choisissez la zone, la durée et les options : le prix s'affiche tout de suite.</p></div>
-      <ul>
-        <li><span><b>Visibilité</b> · mise en avant dans « Pour toi » et « Découverte » pendant les jours qui précèdent la date</span></li>
-        <li><span><b>Remplissage</b> · relance « dernières places » aux profils intéressés et promotion de dernière minute</span></li>
-        <li><span><b>Lancement</b> · newsletter du jeudi, Bons plans sponsorisés et ciblage par quartier ou centre d'intérêt</span></li>
-        <li><span>Bilan après l'événement : vues, réservations, présents</span></li>
-      </ul>
-      <a class="btn dark" href="devis.html" id="quote">Calculer le prix</a>
-    </div>
     <div class="sim" id="simulateur">
       <div class="ctl">
         <div><h3>Combien pourriez-vous gagner ?</h3><p style="margin:0;font-size:14px;color:var(--grey)">Bougez les curseurs : le calcul se fait avec la commission réelle.</p></div>
@@ -571,6 +563,16 @@ footer .legal a{margin-left:10px}
         <div class="cmpbox" id="r-cmp"></div>
         <small>Estimation hors taxes sur 4,3 semaines. Le gain de visibilité est une hypothèse à mesurer pendant la bêta. Les réservations gratuites ou faites sur votre billetterie ne sont pas commissionnées.</small>
       </div>
+    </div>
+    <div class="oneshot">
+      <div class="os-price"><span class="os-tag">Événementiel</span><h3>Campagne événement</h3><div class="price">Dès 17 € HT</div><p>Sans abonnement ni devis, pour un concert, une soirée, un festival, une expo temporaire ou un marché. Vous choisissez la zone, la durée et les options : le prix s'affiche tout de suite.</p></div>
+      <ul>
+        <li><span><b>Visibilité</b> · mise en avant dans « Pour toi » et « Découverte » pendant les jours qui précèdent la date</span></li>
+        <li><span><b>Remplissage</b> · relance « dernières places » aux profils intéressés et promotion de dernière minute</span></li>
+        <li><span><b>Lancement</b> · newsletter du jeudi, Bons plans sponsorisés et ciblage par quartier ou centre d'intérêt</span></li>
+        <li><span>Bilan après l'événement : vues, réservations, présents</span></li>
+      </ul>
+      <a class="btn dark" href="devis.html" id="quote">Calculer le prix</a>
     </div>
     <p class="note">Les réservations gratuites et celles faites sur votre propre billetterie ne sont jamais commissionnées. Les points gagnés par les utilisateurs sont financés par Vamo, pas par vous.</p>
   </div>
@@ -734,7 +736,7 @@ var FORM_ENDPOINT = CFG.FORM_ENDPOINT || '';
       var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
       if (el.type === 'email' && ok) ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      el.style.borderColor = ok ? '' : '#D9431A';
+      el.style.borderColor = ok ? '' : '#C23A14';
       if (!ok) missing.push(el);
     });
     return missing;

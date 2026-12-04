@@ -74,7 +74,7 @@
 .dcta{position:absolute;left:12px;right:12px;bottom:18px;background:var(--coral);color:var(--ink);border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:11px;z-index:3}
 .mrow{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:6px;margin-bottom:6px}
 .mrow img{width:34px;height:34px;border-radius:10px;object-fit:cover}.mrow b{display:block;font-size:9.5px}.mrow small{font-size:8.5px;color:var(--grey)}
-:root{--cream:#F6F5F1;--cream2:#EFEDE6;--ink:#16161A;--ink2:#2B2B31;--coral:#FF5B2E;--coral-l:#FFD9CC;--coral-d:#D9431A;--grey:#5E5E66;--line:#E4E2DB;--green:#3FB58A;--green-l:#DDF2D8;--red:#E5484D;--red-l:#FDE2E2;--blue:#3E63DD;--blue-l:#E4EBFF;--amber:#B7791F;--amber-l:#FFF1CC;--violet:#7B5CE0;--violet-l:#EEE8FF;--r:22px}
+:root{--cream:#F6F5F1;--cream2:#EFEDE6;--ink:#16161A;--ink2:#2B2B31;--coral:#FF5B2E;--coral-l:#FFD9CC;--coral-d:#C23A14;--grey:#5E5E66;--line:#E4E2DB;--green:#3FB58A;--green-l:#DDF2D8;--red:#E5484D;--red-l:#FDE2E2;--blue:#3E63DD;--blue-l:#E4EBFF;--amber:#B7791F;--amber-l:#FFF1CC;--violet:#7B5CE0;--violet-l:#EEE8FF;--r:22px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{overflow-x:hidden}
@@ -104,7 +104,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 /* layout */
 .shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 38px)}
 .shell>div{min-width:0}
-.side{background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:18px;align-self:stretch;min-height:calc(100vh - 38px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;scrollbar-width:thin}
 .logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;display:flex;align-items:baseline;gap:7px;text-decoration:none;letter-spacing:-.03em}
 .logo .dot{color:var(--coral)}
 .logo .pro{font:800 10px Figtree,sans-serif;letter-spacing:.1em;background:var(--ink);color:#fff;padding:3px 7px;border-radius:6px;position:relative;top:-3px}
@@ -118,20 +118,20 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .nav a.on{background:var(--ink);color:#fff}
 .nav a .badge{margin-left:auto;font-size:11px;font-weight:800;background:var(--coral);color:var(--ink);border-radius:999px;padding:1px 7px}
 .nav-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9A9AA2;padding:12px 12px 4px}
-.plan-box{margin-top:auto;background:var(--coral-l);border-radius:18px;padding:14px;font-size:13px}
+.plan-box{margin-top:4px;background:var(--coral-l);border-radius:18px;padding:14px;font-size:13px}
 .plan-box b{display:block;font-size:14px}
-.main{padding:30px 36px 80px;max-width:1240px}
+.main{padding:24px 32px 64px;max-width:1720px}
 .mobile-nav{display:none}
 
 /* entête de page */
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
 .head h1{font-size:30px;line-height:1.1}
 .why{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px;color:var(--ink2);max-width:640px}
 .why .q{width:24px;height:24px;border-radius:50%;background:var(--coral);color:var(--ink);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 
 /* cartes */
-.card{background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.card{background:#fff;border-radius:var(--r);padding:18px 20px;border:1px solid var(--line)}
 .card h3{font-size:22px;margin-bottom:4px}
 .card .cap{font-size:13px;color:var(--grey);margin:0 0 14px}
 .grid{display:grid;gap:16px}
@@ -139,10 +139,12 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g21{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
-.sp{height:16px}
+.kstrip .kpi{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;row-gap:3px;align-items:center;padding:14px 16px}.kstrip .kpi .ic{grid-row:span 3;align-self:start}.kstrip .kpi strong{font-size:24px}.kstrip .kpi em{justify-self:start}
+@media (max-width:640px){.kstrip .kpi{grid-template-columns:1fr;padding:12px 14px}.kstrip .kpi .ic{display:none}.kstrip .kpi strong{font-size:22px}}
+.sp{height:14px}
 
 /* hero tableau de bord */
-.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:24px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
 .hero h1{font-size:30px;line-height:1.1}
 .hero h1 span{color:var(--coral)}
 .hero p{color:#C9C9CF;margin:10px 0 18px;max-width:460px}
@@ -153,10 +155,10 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .hero .next .pbar i{display:block;height:100%;width:40%;background:var(--coral);border-radius:99px}
 
 /* KPI */
-.kpi{display:flex;flex-direction:column;gap:10px}
-.kpi .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.kpi{display:flex;flex-direction:column;gap:7px}
+.kpi .ic{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center}
 .kpi small{color:var(--grey);font-size:13px;font-weight:600}
-.kpi strong{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;line-height:1;letter-spacing:-.03em}
+.kpi strong{font-family:'Bricolage Grotesque',sans-serif;font-size:27px;line-height:1;letter-spacing:-.03em}
 .kpi em{font-style:normal;font-size:12px;font-weight:700;color:var(--green);background:var(--green-l);border-radius:999px;padding:2px 8px;align-self:flex-start}
 .kpi .spark{height:34px;width:100%}
 .c-coral{background:var(--coral-l);color:var(--coral-d)}
@@ -401,7 +403,9 @@ section.view.on{display:block}
 .ctx label{font-size:13px;color:var(--grey);font-weight:700;display:flex;align-items:center;gap:6px}
 .ctx label svg.i{width:16px;height:16px}
 .ctx select{font:inherit;font-size:14px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--cream);cursor:pointer}
-.ctx .note{font-size:12.5px;color:var(--grey);flex:1 1 220px}
+.ctx .note{font-size:12.5px;color:var(--grey);flex:1 1 220px}.ctx .note:empty{display:none}
+.spills{display:flex;align-items:center;gap:4px;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}.spills svg.i{width:16px;height:16px;color:var(--grey);margin:0 4px 0 6px;flex-shrink:0}.spills button{font:inherit;font-size:14px;font-weight:700;color:var(--ink2);background:transparent;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}.spills button:hover{background:#fff}.spills button.on{background:var(--ink);color:#fff}.prepdot{width:7px;height:7px;border-radius:50%;background:#E8A33D;display:inline-block}
+
 .ctx .tools{margin-left:auto;display:flex;gap:8px;align-items:center;position:relative}
 .icbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
 .icbtn .dotn{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
@@ -524,6 +528,8 @@ td.low{background:#FFF1CC}
 .auto div{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:16px;padding:12px}
 .auto .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .auto b{display:block;font-size:14px}.auto small{font-size:12.5px;color:var(--grey)}
+#v-tableau .auto{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#v-tableau .auto div{padding:16px 18px;gap:14px;align-items:center}#v-tableau .auto .ic{width:42px;height:42px;border-radius:12px}#v-tableau .auto .ic svg.i{width:21px;height:21px}#v-tableau .auto b{font-size:15.5px;margin-bottom:2px}#v-tableau .auto small{font-size:13.5px;line-height:1.4}
+@media (max-width:1100px){#v-tableau .auto{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){#v-tableau .auto{grid-template-columns:1fr}}
 .pal{position:fixed;inset:0;z-index:80;background:rgba(22,22,26,.4);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
 .pal.on{display:flex}
 .pal-box{background:#fff;border-radius:22px;width:min(640px,100%);box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
@@ -586,7 +592,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
  .why{font-size:14px}
  .ctx{padding:10px;gap:8px}
  .ctx label{display:none}
- .ctx select{flex:1 1 100%;font-size:15px;height:46px}
+ .spills{flex:1 1 100%}.spills button{padding:10px 12px}
  .ctx .note{display:none}
  .ctx .tools{margin-left:0;width:100%;justify-content:flex-end}
  .demo-bar{font-size:12px;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -750,7 +756,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div>
     <nav class="mobile-nav" aria-label="Sections" id="mnav"></nav>
     <main class="main">
-<div class="ctx" id="ctx"><label for="site-sel"><svg class="i"><use href="#i-pin"/></svg>Lieu affiché</label><select id="site-sel" onchange="setSite(this.value)"><option value="all">Tous les lieux (3)</option><option value="bastille">Atelier Bastille · 11e</option><option value="montmartre">Atelier Montmartre · 18e</option><option value="denfert">Atelier Denfert · 14e (en préparation)</option></select><span class="note" id="ctx-note"></span><div class="tools"><button class="icbtn" type="button" onclick="palOpen(true)" aria-label="Rechercher (Ctrl K)" title="Rechercher · Ctrl K"><svg class="i"><use href="#i-search"/></svg></button><button class="icbtn" type="button" onclick="notifOpen(true)" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="dotn" id="nbadge"></span></button><button class="btn coral sm" type="button" onclick="menuToggle()" aria-expanded="false" id="mk-btn"><svg class="i"><use href="#i-plus"/></svg>Créer</button>
+<div class="ctx" id="ctx"><div class="spills" role="group" aria-label="Lieu affiché"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><button type="button" data-s="all" onclick="setSite('all')">Tous les lieux</button><button type="button" data-s="bastille" onclick="setSite('bastille')">Bastille</button><button type="button" data-s="montmartre" onclick="setSite('montmartre')">Montmartre</button><button type="button" data-s="denfert" onclick="setSite('denfert')">Denfert<i class="prepdot" title="En préparation"></i></button></div><select id="site-sel" hidden aria-hidden="true" tabindex="-1" onchange="setSite(this.value)"><option value="all">Tous les lieux (3)</option><option value="bastille">Atelier Bastille · 11e</option><option value="montmartre">Atelier Montmartre · 18e</option><option value="denfert">Atelier Denfert · 14e (en préparation)</option></select><span class="note" id="ctx-note"></span><div class="tools"><button class="icbtn" type="button" onclick="palOpen(true)" aria-label="Rechercher (Ctrl K)" title="Rechercher · Ctrl K"><svg class="i"><use href="#i-search"/></svg></button><button class="icbtn" type="button" onclick="notifOpen(true)" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="dotn" id="nbadge"></span></button><button class="btn coral sm" type="button" onclick="menuToggle()" aria-expanded="false" id="mk-btn"><svg class="i"><use href="#i-plus"/></svg>Créer</button>
 <div class="menu" id="mk-menu" role="menu">
 <a href="#activite-new" onclick="menuToggle(false);newItem('act')"><svg class="i"><use href="#i-grid"/></svg><span>Une activité<small>Cours, atelier, séance régulière</small></span></a>
 <button type="button" onclick="menuToggle(false);newItem('event')"><svg class="i"><use href="#i-party"/></svg><span>Un événement<small>Concert, marché, soirée : une date</small></span></button>
@@ -809,7 +815,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     </div>
   </div>
   <div class="sp"></div>
-  <div class="grid g4">
+  <div class="grid g4 kstrip">
     <a class="card kpi" href="#finances" style="text-decoration:none"><span class="ic c-coral"><svg class="i"><use href="#i-euro"/></svg></span><small>Ventes en décembre</small><strong data-k="ventes">2 310 €</strong><em data-k="ventesE">+15 % vs novembre</em></a>
     <a class="card kpi" href="#reservations" style="text-decoration:none"><span class="ic c-blue"><svg class="i"><use href="#i-ticket"/></svg></span><small>Réservations cette semaine</small><strong data-k="resa">41</strong><em data-k="resaE">+9 vs semaine passée</em></a>
     <a class="card kpi" href="#agenda" style="text-decoration:none"><span class="ic c-violet"><svg class="i"><use href="#i-cal"/></svg></span><small>Remplissage moyen</small><strong data-k="fill">81 %</strong><em data-k="fillE">+3 points</em></a>
@@ -818,7 +824,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div class="sp"></div>
   <div class="grid g21" style="align-items:start">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center"><div><h3>Aujourd'hui</h3><p class="cap">Vos créneaux du jour et leur remplissage</p></div><a class="btn sm light" href="#agenda">Agenda</a></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="margin-bottom:14px">Aujourd'hui</h3></div><a class="btn sm light" href="#agenda">Agenda</a></div>
       <div class="emptyst" data-view="denfert" style="margin-top:8px;padding:22px"><b style="font-size:18px">Aucun créneau aujourd'hui</b><p>Le lieu ouvre le 9 janvier.</p><button class="btn sm coral" type="button" onclick="newItem('act')">Publier une première activité</button></div>
       <div class="slot" data-site="bastille"><img src="../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg" alt=""><span class="t">10:00</span><div class="n"><b>Tournage débutant <span class="lieu">Bastille</span></b><small>8 / 8 places · 6 personnes déjà arrivées</small><div class="bar"><i style="width:100%"></i></div></div><span class="tag ok">Complet</span></div>
       <div class="slot" data-site="montmartre"><img src="../../app/img/43d331e516e5da49b02e6fd78169fd82.jpg" alt=""><span class="t">11:00</span><div class="n"><b>Initiation émaillage <span class="lieu">Montmartre</span></b><small>3 / 8 places</small><div class="bar"><i style="width:38%"></i></div></div><span class="tag amber">À remplir</span></div>
@@ -826,13 +832,13 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="slot" data-site="bastille"><img src="../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg" alt=""><span class="t">18:00</span><div class="n"><b>Afterwork modelage <span class="lieu">Bastille</span></b><small>4 / 10 places</small><div class="bar"><i style="width:40%"></i></div></div><span class="tag amber">À remplir</span></div>
     </div>
     <div class="card" style="background:var(--cream2)">
-      <h3>Ce que voient vos clients</h3><p class="cap">Votre activité telle qu'elle apparaît dans l'app Vamo</p>
-      <div class="phone"><div class="scr"><div class="island"></div><div class="sb"><b>9:41</b><span class="sbi"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="pv"><div class="ah"><small><svg class="i"><use href="#i-pin"/></svg> Paris 11e · 11°</small><div class="ah-row"><b>On fait quoi ?</b><span class="bell"><svg class="i"><use href="#i-bell"/></svg><i></i></span></div><div class="search"><svg class="i"><use href="#i-search"/></svg><span>Une envie ? Jazz, padel…</span></div><div class="utabs"><span class="on">Pour toi</span><span>Découverte</span></div><div class="chips"><span class="pink">En couple</span><span class="green">Gratuit</span><span class="or">Ce week-end</span></div></div><div class="acard"><div class="im" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="badge">Créatif</span><span class="promo">−20 % ce soir</span><div class="ov"><b>Afterwork modelage</b><small>Les mains dans la terre après le travail, verre offert</small></div></div><div class="ab"><div class="ar"><b><s>30 €</s> <span>24 €</span></b><small>Atelier · 1 h 30 · 800 m</small></div><div class="pl"><span>Plus que 4 places</span><small>sur 10</small></div><div class="plb"><i style="width:60%"></i></div></div></div><div class="acard"><div class="im" style="background-image:url('../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg')"><span class="badge">Créatif</span><div class="ov"><b>Tournage débutant</b><small>Ton premier bol au tour, en 2 heures</small></div></div><div class="ab"><div class="ar"><b>35 €</b><small>Atelier · 2 h · 800 m</small></div></div></div></div><div class="tabbar"><span class="on"><svg class="i"><use href="#i-compass"/></svg>Sorties</span><span class=""><svg class="i"><use href="#i-bolt"/></svg>Maintenant</span><span class=""><svg class="i"><use href="#i-users"/></svg>Ensemble</span><span class=""><svg class="i"><use href="#i-ticket"/></svg>Bons plans</span><span class=""><svg class="i"><use href="#i-user"/></svg>Profil</span></div><div class="home"></div></div></div>
+      <h3 style="margin-bottom:14px">Ce que voient vos clients</h3>
+      <div class="phone" style="zoom:.74"><div class="scr"><div class="island"></div><div class="sb"><b>9:41</b><span class="sbi"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="pv"><div class="ah"><small><svg class="i"><use href="#i-pin"/></svg> Paris 11e · 11°</small><div class="ah-row"><b>On fait quoi ?</b><span class="bell"><svg class="i"><use href="#i-bell"/></svg><i></i></span></div><div class="search"><svg class="i"><use href="#i-search"/></svg><span>Une envie ? Jazz, padel…</span></div><div class="utabs"><span class="on">Pour toi</span><span>Découverte</span></div><div class="chips"><span class="pink">En couple</span><span class="green">Gratuit</span><span class="or">Ce week-end</span></div></div><div class="acard"><div class="im" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="badge">Créatif</span><span class="promo">−20 % ce soir</span><div class="ov"><b>Afterwork modelage</b><small>Les mains dans la terre après le travail, verre offert</small></div></div><div class="ab"><div class="ar"><b><s>30 €</s> <span>24 €</span></b><small>Atelier · 1 h 30 · 800 m</small></div><div class="pl"><span>Plus que 4 places</span><small>sur 10</small></div><div class="plb"><i style="width:60%"></i></div></div></div><div class="acard"><div class="im" style="background-image:url('../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg')"><span class="badge">Créatif</span><div class="ov"><b>Tournage débutant</b><small>Ton premier bol au tour, en 2 heures</small></div></div><div class="ab"><div class="ar"><b>35 €</b><small>Atelier · 2 h · 800 m</small></div></div></div></div><div class="tabbar"><span class="on"><svg class="i"><use href="#i-compass"/></svg>Sorties</span><span class=""><svg class="i"><use href="#i-bolt"/></svg>Maintenant</span><span class=""><svg class="i"><use href="#i-users"/></svg>Ensemble</span><span class=""><svg class="i"><use href="#i-ticket"/></svg>Bons plans</span><span class=""><svg class="i"><use href="#i-user"/></svg>Profil</span></div><div class="home"></div></div></div>
       <div class="annot"><svg class="i" style="width:16px;height:16px"><use href="#i-eye"/></svg>Vue 3 420 fois ce mois</div>
     </div>
   </div>
   <div class="sp"></div>
-  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h3>Ce que Vamo a fait pour vous cette semaine</h3><p class="cap">Automatique : rien à envoyer, rien à relancer</p></div><button class="btn sm light" type="button" onclick="openTab('auto')">Régler</button></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h3 style="margin-bottom:14px">Ce que Vamo a fait pour vous cette semaine</h3></div><button class="btn sm light" type="button" onclick="openTab('auto')">Régler</button></div>
     <div class="auto">
       <div><span class="ic c-blue"><svg class="i"><use href="#i-bell"/></svg></span><span><b>38 rappels envoyés</b><small>Aux clients, la veille de leur séance</small></span></div>
       <div><span class="ic c-green"><svg class="i"><use href="#i-chat"/></svg></span><span><b>21 demandes d'avis</b><small>Le lendemain, seulement aux clients venus</small></span></div>
@@ -844,7 +850,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   </div>
   <div class="sp"></div>
   <div class="card">
-    <h3>Comment Vamo vous apporte des clients</h3><p class="cap">Le parcours complet, en 4 étapes. Cliquez pour voir chaque outil.</p>
+    <h3 style="margin-bottom:14px">Comment Vamo vous apporte des clients</h3>
     <div class="journey">
       <a href="#activites"><span class="num">1</span><b>Vous publiez</b><small>Activité, prix, créneaux, photos. Relu par l'équipe sous 48 h.</small><span class="go">Activités →</span></a>
       <a href="#visibilite"><span class="num">2</span><b>Vamo vous recommande</b><small>Aux habitants proches dont les goûts vous correspondent.</small><span class="go">Mise en avant →</span></a>
@@ -856,7 +862,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- EVENEMENTS -->
 <section class="view" id="v-evenements">
-  <div class="head"><div><h1>Événements</h1><div class="why"><span class="q">?</span><span>Un concert, un marché, une soirée, des portes ouvertes : une date, une fiche. La publication est gratuite. Pour faire venir plus de monde, lancez une campagne : le prix s'affiche avant de payer, sans devis.</span></div></div><button class="btn coral" type="button" onclick="newItem('event')"><svg class="i"><use href="#i-plus"/></svg>Nouvel événement</button></div>
+  <div class="head"><div><h1>Événements</h1><div class="why"><span class="q">?</span><span>Une date, une fiche : publier est gratuit. Pour attirer plus de monde, lancez une campagne au prix affiché.</span></div></div><button class="btn coral" type="button" onclick="newItem('event')"><svg class="i"><use href="#i-plus"/></svg>Nouvel événement</button></div>
+  <div class="grid g4 kstrip"><div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-party"/></svg></span><small>Événements</small><strong data-k="evN">3</strong><em class="n" data-k="evE">1 en ligne · 1 brouillon · 1 à venir</em></div><div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-users"/></svg></span><small>Intéressés</small><strong data-k="evIns">86</strong><em class="n" data-k="evInsE">personnes intéressées</em></div><div class="card kpi"><span class="ic c-violet"><svg class="i"><use href="#i-eye"/></svg></span><small>Vues ce mois</small><strong>1 240</strong><em class="n">Marché des créateurs</em></div><div class="card kpi"><span class="ic c-green"><svg class="i"><use href="#i-euro"/></svg></span><small>Campagne dès</small><strong>17 € HT</strong><em class="n">prix affiché, sans devis</em></div></div>
+  <div class="sp"></div>
   <div class="acts">
     <div class="act" data-site="bastille"><div class="img" style="background-image:url('../../app/img/0b05ebf851c0715ce0d307ccee8efe22.jpg')"><span class="tag ok">En ligne</span></div><div class="body"><span class="lieux-tag">Bastille</span><b>Marché des créateurs</b><div class="meta"><span>Dim. 20 déc.</span><span>10:00 – 18:00</span><span>Gratuit</span></div><small style="color:var(--grey);font-size:12px">86 personnes intéressées · 1 240 vues</small><div class="foot"><button class="btn sm coral" type="button" onclick="boost(0)">Booster</button><button class="btn sm light" type="button" onclick="newItem('event')">Modifier</button></div></div></div>
     <div class="act" data-site="montmartre"><div class="img" style="background-image:url('../../app/img/43d331e516e5da49b02e6fd78169fd82.jpg')"><span class="tag mute">Brouillon</span></div><div class="body"><span class="lieux-tag">Montmartre</span><b>Soirée cuisson raku</b><div class="meta"><span>Ven. 15 janv.</span><span>19:00 – 22:30</span><span>45 €</span><span>20 places</span></div><small style="color:var(--grey);font-size:12px">Il manque 2 photos pour publier</small><div class="foot"><button class="btn sm coral" type="button" onclick="boost(1)">Booster</button><button class="btn sm light" type="button" onclick="newItem('event')">Modifier</button></div></div></div>
@@ -865,7 +873,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   </div>
   <div class="sp"></div>
   <h2 id="calc" style="font-size:30px;margin:8px 0 6px">Calculer le prix d'une campagne</h2>
-  <p style="margin:0 0 16px;color:var(--grey);max-width:720px">Trois choix, un prix tout de suite. Même grille pour tous, publiée sur le site Vamo Pro. La campagne démarre dès le paiement ; vous l'arrêtez quand vous voulez et les jours non utilisés sont remboursés.</p>
+  <p style="margin:0 0 16px;color:var(--grey);max-width:720px">Trois choix, un prix tout de suite. Arrêt possible à tout moment, jours non utilisés remboursés.</p>
   <div class="calc">
     <div class="grid">
       <div class="card formcard">
@@ -919,8 +927,8 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- LIEUX -->
 <section class="view" id="v-lieux">
-  <div class="head"><div><h1>Lieux</h1><div class="why"><span class="q">?</span><span>Tous les lieux de votre structure. Chacun a sa fiche, ses activités, son agenda, son équipe et, si vous le souhaitez, son propre compte de virement. « Piloter » affiche tout l'espace pour ce seul lieu.</span></div></div><a class="btn coral" href="#lieu-new"><svg class="i"><use href="#i-plus"/></svg>Ajouter un lieu</a></div>
-  <div class="grid g4">
+  <div class="head"><div><h1>Lieux</h1><div class="why"><span class="q">?</span><span>Chaque adresse a sa fiche, son agenda et son équipe. « Piloter » affiche l'espace pour ce seul lieu.</span></div></div><a class="btn coral" href="#lieu-new"><svg class="i"><use href="#i-plus"/></svg>Ajouter un lieu</a></div>
+  <div class="grid g4 kstrip">
     <div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-pin"/></svg></span><small>Lieux</small><strong>3</strong><em>2 en ligne · 1 en préparation</em></div>
     <div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-grid"/></svg></span><small>Activités en ligne</small><strong>4</strong><em>dont 1 dans 2 lieux</em></div>
     <div class="card kpi"><span class="ic c-violet"><svg class="i"><use href="#i-ticket"/></svg></span><small>Réservations cette semaine</small><strong>41</strong><em>Bastille 24 · Montmartre 17</em></div>
@@ -964,7 +972,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- NOUVEAU LIEU -->
 <section class="view" id="v-lieu-new">
-  <div class="head"><div><h1 id="l-h1">Fiche du lieu</h1><div class="why"><span class="q">?</span><span>Tout ce qui concerne l'adresse se règle ici, une seule fois : accès, accueil, équipements, équipe, compte. Chaque activité et chaque événement du lieu le reprend automatiquement. L'équipe Vamo vérifie l'adresse et les photos sous 48 h.</span></div></div><div class="actions"><a class="btn light" href="#lieux">Annuler</a><button class="btn coral" type="button" onclick="toast('Lieu envoyé en validation · réponse sous 48 h');go('lieux')">Envoyer en validation</button></div></div>
+  <div class="head"><div><h1 id="l-h1">Fiche du lieu</h1><div class="why"><span class="q">?</span><span>Remplissez l'adresse une seule fois : chaque activité du lieu la reprend. Vérification sous 48 h.</span></div></div><div class="actions"><a class="btn light" href="#lieux">Annuler</a><button class="btn coral" type="button" onclick="toast('Lieu envoyé en validation · réponse sous 48 h');go('lieux')">Envoyer en validation</button></div></div>
   <div class="grid g2" style="align-items:start">
     <div class="card formcard">
       <h3><span class="n">1</span>Le lieu</h3>
@@ -1001,7 +1009,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- ACTIVITES -->
 <section class="view" id="v-activites">
-  <div class="head"><div><h1>Activités</h1><div class="why"><span class="q">?</span><span>Tout ce que vous proposez sur Vamo. Une activité peut avoir plusieurs créneaux, et être proposée dans un ou plusieurs de vos lieux : chaque lieu garde alors son agenda et ses places.</span></div></div><a class="btn coral" href="#activite-new" onclick="newItem('act')"><svg class="i"><use href="#i-plus"/></svg>Nouvelle activité</a></div>
+  <div class="head"><div><h1>Activités</h1><div class="why"><span class="q">?</span><span>Ce que vous proposez. Une activité peut avoir plusieurs créneaux et plusieurs lieux.</span></div></div><a class="btn coral" href="#activite-new" onclick="newItem('act')"><svg class="i"><use href="#i-plus"/></svg>Nouvelle activité</a></div>
+  <div class="grid g4 kstrip"><div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-grid"/></svg></span><small>Activités en ligne</small><strong data-k="actsN">4</strong><em class="n" data-k="actsE">dont 1 dans 2 lieux</em></div><a class="card kpi" href="#agenda" style="text-decoration:none"><span class="ic c-violet"><svg class="i"><use href="#i-cal"/></svg></span><small>Remplissage moyen</small><strong data-k="fill">81 %</strong><em class="n" data-k="fillE">+3 points</em></a><a class="card kpi" href="#reservations" style="text-decoration:none"><span class="ic c-blue"><svg class="i"><use href="#i-ticket"/></svg></span><small>Réservations cette semaine</small><strong data-k="resa">41</strong><em class="n" data-k="resaE">+9 vs semaine passée</em></a><a class="card kpi" href="#promotions" style="text-decoration:none"><span class="ic c-amber"><svg class="i"><use href="#i-bolt"/></svg></span><small>À remplir cette semaine</small><strong data-k="slots">4 créneaux</strong><em class="n">une promo peut aider</em></a></div>
+  <div class="sp"></div>
   <div class="acts">
     <div class="act" data-site="bastille montmartre"><div class="img" style="background-image:url('../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg')"><span class="tag ok">En ligne</span></div><div class="body"><span class="lieux-tag">Bastille · Montmartre</span><b>Tournage débutant</b><div class="meta"><span>35 €</span><span>2 h</span><span>8 places</span><span>Chaque samedi</span></div><div class="bar"><i style="width:92%"></i></div><small style="color:var(--grey);font-size:12px">92 % de remplissage · 1 840 vues ce mois</small><div class="foot"><span class="tag blue">Prochain : sam. 19</span><a class="btn sm light" href="#activite-new" onclick="newItem('act')">Modifier</a></div></div></div>
     <div class="act" data-site="bastille"><div class="img" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="tag ok">En ligne</span></div><div class="body"><span class="lieux-tag">Bastille</span><b>Afterwork modelage</b><div class="meta"><span>30 €</span><span>1 h 30</span><span>10 places</span><span>Chaque vendredi</span></div><div class="bar"><i style="width:40%"></i></div><small style="color:var(--grey);font-size:12px">40 % de remplissage · promo active</small><div class="foot"><span class="tag hot">−20 % ce soir</span><a class="btn sm light" href="#activite-new" onclick="newItem('act')">Modifier</a></div></div></div>
@@ -1014,7 +1024,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- NOUVELLE ACTIVITE -->
 <section class="view" id="v-activite-new">
-  <div class="head"><div><h1 id="f-h">Nouvelle activité</h1><div class="why"><span class="q">?</span><span>Six blocs, dans l'ordre où les clients lisent une fiche. L'aperçu à droite se met à jour pendant que vous écrivez. L'équipe Vamo relit avant la mise en ligne, sous 48 h.</span></div></div><div class="actions"><a class="btn light" href="#activites" id="f-cancel">Annuler</a><button class="btn light" type="button" onclick="toast('Brouillon enregistré')">Enregistrer le brouillon</button><button class="btn coral" type="button" onclick="toast('Envoyée en validation · réponse sous 48 h');go(ftype==='event'?'evenements':'activites')">Envoyer en validation</button></div></div>
+  <div class="head"><div><h1 id="f-h">Nouvelle activité</h1><div class="why"><span class="q">?</span><span>Six blocs, dans l'ordre où les clients lisent. L'aperçu à droite suit ce que vous écrivez. Relu sous 48 h.</span></div></div><div class="actions"><a class="btn light" href="#activites" id="f-cancel">Annuler</a><button class="btn light" type="button" onclick="toast('Brouillon enregistré')">Enregistrer le brouillon</button><button class="btn coral" type="button" onclick="toast('Envoyée en validation · réponse sous 48 h');go(ftype==='event'?'evenements':'activites')">Envoyer en validation</button></div></div>
   <div class="editor">
     <div class="grid">
       <div class="card formcard">
@@ -1070,7 +1080,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     </div>
     <div class="sticky">
       <div class="card" style="background:var(--cream2)">
-        <h3>Aperçu dans l'app</h3><p class="cap">Mis à jour pendant que vous écrivez</p>
+        <h3 style="margin-bottom:14px">Aperçu dans l'app</h3>
         <div class="phone"><div class="scr"><div class="island"></div><div class="sb"><b>9:41</b><span class="sbi"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="pv"><div class="det"><div class="cov" id="pv-cover" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="back">‹</span><div class="dots" id="pv-dots"><i class="on"></i><i></i><i></i></div></div><div class="dt"><span class="badge" id="pv-cat">Créatif</span><h4 id="pv-title">Afterwork modelage</h4><p id="pv-desc">…</p><div class="cells"><div><small>Prix</small><b id="pv-price">30 €</b></div><div><small>Durée</small><b id="pv-dur">1 h 30</b></div><div><small>Places</small><b id="pv-pl">10</b></div></div><div class="know" id="pv-know"><span>Matériel fourni</span><span>Verre offert</span><span>Tous niveaux</span></div></div></div><div class="dcta">Réserver</div></div><div class="home"></div></div></div>
       </div>
       <div class="sp"></div>
@@ -1081,7 +1091,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- AGENDA -->
 <section class="view" id="v-agenda">
-  <div class="head"><div><h1>Agenda</h1><div class="why"><span class="q">?</span><span>Tous vos créneaux de la semaine. La couleur indique le remplissage : noir complet, corail bien rempli, jaune à remplir.</span></div></div><div class="actions"><button class="btn light sm" type="button">← Semaine préc.</button><button class="btn light sm" type="button">Semaine suiv. →</button><button class="btn coral sm" type="button" onclick="toast('Créneau ajouté (démo)')"><svg class="i"><use href="#i-plus"/></svg>Créneau</button></div></div>
+  <div class="head"><div><h1>Agenda</h1><div class="why"><span class="q">?</span><span>Vos créneaux de la semaine : noir complet, corail bien rempli, jaune à remplir.</span></div></div><div class="actions"><button class="btn light sm" type="button">← Semaine préc.</button><button class="btn light sm" type="button">Semaine suiv. →</button><button class="btn coral sm" type="button" onclick="toast('Créneau ajouté (démo)')"><svg class="i"><use href="#i-plus"/></svg>Créneau</button></div></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-violet"><svg class="i"><use href="#i-cal"/></svg></span><b>Aucun créneau cette semaine</b><p>Ajoutez un premier créneau, ou copiez ceux d'un autre lieu depuis la fiche du lieu.</p><button class="btn coral" type="button" onclick="toast('Créneau ajouté (démo)')">Ajouter un créneau</button></div>
   <div class="card" style="overflow-x:auto"><div class="cal" id="cal"></div>
   <div class="legend"><span style="--c:var(--ink)">Complet</span><span style="--c:var(--coral)">Plus de la moitié</span><span style="--c:#F2D488">Moins de la moitié</span></div></div>
@@ -1089,7 +1099,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- RESERVATIONS -->
 <section class="view" id="v-reservations">
-  <div class="head"><div><h1>Réservations</h1><div class="why"><span class="q">?</span><span>Qui vient, à quel créneau, et s'il a payé. Les clients sont déjà payés à la réservation : rien à encaisser sur place.</span></div></div><button class="btn light" type="button" onclick="toast('Export CSV téléchargé (démo)')"><svg class="i"><use href="#i-down"/></svg>Exporter</button></div>
+  <div class="head"><div><h1>Réservations</h1><div class="why"><span class="q">?</span><span>Qui vient, quand, et s'il a payé. Tout est payé à la réservation : rien à encaisser sur place.</span></div></div><button class="btn light" type="button" onclick="toast('Export CSV téléchargé (démo)')"><svg class="i"><use href="#i-down"/></svg>Exporter</button></div>
+  <div class="grid g4 kstrip" data-view="all bastille montmartre"><div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-ticket"/></svg></span><small>Réservations cette semaine</small><strong data-k="resa">41</strong><em class="n" data-k="resaE">+9 vs semaine passée</em></div><a class="card kpi" href="#scan" style="text-decoration:none"><span class="ic c-coral"><svg class="i"><use href="#i-scan"/></svg></span><small>À accueillir aujourd’hui</small><strong data-k="todayN">23</strong><em class="n" data-k="todayE">4 créneaux aujourd’hui</em></a><a class="card kpi" href="#agenda" style="text-decoration:none"><span class="ic c-violet"><svg class="i"><use href="#i-cal"/></svg></span><small>Remplissage moyen</small><strong data-k="fill">81 %</strong><em class="n" data-k="fillE">+3 points</em></a><div class="card kpi"><span class="ic c-amber"><svg class="i"><use href="#i-x"/></svg></span><small>Annulations</small><strong data-k="cancel">1</strong><em class="n" data-k="cancelE">remboursée automatiquement</em></div></div>
+  <div class="sp"></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-blue"><svg class="i"><use href="#i-ticket"/></svg></span><b>Pas encore de réservation</b><p>Atelier Denfert n'est pas encore en ligne. Les réservations arriveront dès que sa première activité sera publiée.</p><button class="btn coral" type="button" onclick="newItem('act')">Publier une activité</button></div>
   <div class="toolbar"><label class="search"><svg class="i" style="width:17px;height:17px"><use href="#i-search"/></svg><input type="search" placeholder="Participant ou n° de billet" aria-label="Rechercher"></label><div class="segc" data-seg><button type="button" aria-pressed="true">À venir · 18</button><button type="button" aria-pressed="false">Passées</button><button type="button" aria-pressed="false">Annulées · 1</button></div></div>
   <div class="card tablebox" style="padding:8px 10px"><table>
@@ -1108,7 +1120,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- SCAN -->
 <section class="view" id="v-scan">
-  <div class="head"><div><h1>Scanner un QR code</h1><div class="why"><span class="q">?</span><span>À l'entrée, ouvrez cette page sur votre téléphone et scannez le QR code du client. C'est ce qui valide sa venue et lui crédite ses points.</span></div></div><button class="btn coral" type="button" onclick="setRole('accueil')">Ouvrir le mode Accueil</button></div>
+  <div class="head"><div><h1>Scanner un QR code</h1><div class="why"><span class="q">?</span><span>Scannez le QR code du client à l'entrée : sa venue est validée et ses points crédités.</span></div></div><button class="btn coral" type="button" onclick="setRole('accueil')">Ouvrir le mode Accueil</button></div>
   <div class="scanwrap">
     <div class="scanner">
       <div style="display:flex;justify-content:space-between;font-size:13px"><b>Tournage débutant · 10:00</b><span id="scan-count">6 / 8 arrivés</span></div>
@@ -1153,7 +1165,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- FINANCES -->
 <section class="view" id="v-finances">
-  <div class="head"><div><h1>Finances</h1><div class="why"><span class="q">?</span><span>Ce que vous avez vendu, ce que Vamo a prélevé et ce qui arrive sur votre compte. Les factures sont générées automatiquement.</span></div></div><button class="btn light" type="button" onclick="toast('Export comptable téléchargé (démo)')"><svg class="i"><use href="#i-down"/></svg>Export comptable</button></div>
+  <div class="head"><div><h1>Finances</h1><div class="why"><span class="q">?</span><span>Vos ventes, la part Vamo et vos virements. Les factures sont automatiques.</span></div></div><button class="btn light" type="button" onclick="toast('Export comptable téléchargé (démo)')"><svg class="i"><use href="#i-down"/></svg>Export comptable</button></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-coral"><svg class="i"><use href="#i-euro"/></svg></span><b>Aucune vente pour l'instant</b><p>Les ventes d'Atelier Denfert iront sur le compte principal. Vous pouvez choisir un compte propre à ce lieu avant l'ouverture.</p><button class="btn coral" type="button" onclick="openTab('paiements')">Choisir le compte du lieu</button></div>
   <div class="grid g21">
     <div class="money">
@@ -1185,7 +1197,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     </div>
   </div>
   <div class="sp"></div>
-  <div class="card tablebox"><h3>Les coûts Vamo, sans surprise</h3><p class="cap">Tout ce que vous pouvez payer, et quand</p><table>
+  <div class="card tablebox"><h3 style="margin-bottom:14px">Les coûts Vamo, sans surprise</h3><table>
     <thead><tr><th>Coût</th><th>Montant</th><th>Quand</th><th>Ce que vous évitez</th></tr></thead><tbody>
     <tr><td><b>Commission sur les billets vendus</b></td><td>7 % fondateur jusqu'au 1er sept. 2028, puis 10 %</td><td>Retenue sur chaque virement</td><td>Frais bancaires (inclus), terminal de paiement, billetterie</td></tr>
     <tr><td><b>Réservations gratuites ou sur votre billetterie</b></td><td>0 €</td><td>Jamais</td><td>—</td></tr>
@@ -1195,7 +1207,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     </tbody></table></div>
   <div class="sp"></div>
   <div class="grid g21">
-    <div class="card tablebox"><h3>Virements</h3><p class="cap">Chaque ligne regroupe les activités d'une journée</p><table>
+    <div class="card tablebox"><h3 style="margin-bottom:14px">Virements</h3><table>
       <thead><tr><th>Date</th><th>Lieu</th><th>Détail</th><th>Ventes</th><th>Commission</th><th>Reçu</th><th></th></tr></thead>
       <tbody>
         <tr data-site="bastille"><td>14 déc.</td><td>Bastille</td><td>2 créneaux du 12 déc.</td><td>443 €</td><td>−31 €</td><td><b>412 €</b></td><td><span class="tag amber">Prévu</span></td></tr>
@@ -1205,7 +1217,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <tr data-site="bastille"><td>2 déc.</td><td>Bastille</td><td>3 créneaux du 30 nov.</td><td>472 €</td><td>−33 €</td><td><b>439 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
         <tr data-site="montmartre"><td>28 nov.</td><td>Montmartre</td><td>Remboursement Julien P.</td><td>−44 €</td><td>+3 €</td><td><b>−41 €</b></td><td><span class="tag mute">Déduit</span></td></tr>
       </tbody></table></div>
-    <div class="card"><h3>Factures Vamo</h3><p class="cap">À transmettre à votre comptable</p>
+    <div class="card"><h3 style="margin-bottom:14px">Factures Vamo</h3>
       <div class="slot" style="background:var(--cream)"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-down"/></svg></span><div class="n"><b>Novembre 2027</b><small>Commission · 87 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
       <div class="slot" style="background:var(--cream)"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-down"/></svg></span><div class="n"><b>Octobre 2027</b><small>Commission · 64 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
       <div class="slot" style="background:var(--cream)"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-down"/></svg></span><div class="n"><b>Septembre 2027</b><small>Commission · 41 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
@@ -1215,7 +1227,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- PROMOTIONS -->
 <section class="view" id="v-promotions">
-  <div class="head"><div><h1>Promotions</h1><div class="why"><span class="q">?</span><span>Remplir un créneau qui n'est pas complet : vous choisissez la réduction et à qui la montrer, Vamo l'affiche au bon moment.</span></div></div></div>
+  <div class="head"><div><h1>Promotions</h1><div class="why"><span class="q">?</span><span>Remplissez un créneau : choisissez la réduction et à qui la montrer.</span></div></div></div>
+  <div class="grid g4 kstrip" data-view="all bastille montmartre"><div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-tag"/></svg></span><small>Promotions</small><strong data-k="promoN">2</strong><em class="n" data-k="promoE">en cours</em></div><div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-users"/></svg></span><small>Places remplies grâce aux promos</small><strong data-k="promoPl">22</strong><em class="n" data-k="promoPlE">places remplies en 3 mois</em></div><a class="card kpi" href="#finances" style="text-decoration:none"><span class="ic c-green"><svg class="i"><use href="#i-euro"/></svg></span><small>Ventes générées</small><strong data-k="promov">640 €</strong><em class="n">en 3 mois</em></a><a class="card kpi" href="#agenda" style="text-decoration:none"><span class="ic c-amber"><svg class="i"><use href="#i-bolt"/></svg></span><small>À remplir cette semaine</small><strong data-k="slots">4 créneaux</strong><em class="n">créneaux sous 50 %</em></a></div>
+  <div class="sp"></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-coral"><svg class="i"><use href="#i-tag"/></svg></span><b>Rien à promouvoir pour l'instant</b><p>Une promotion s'applique à un créneau. Publiez d'abord une activité, ou boostez les portes ouvertes du 9 janvier.</p><button class="btn coral" type="button" onclick="boost(2)">Booster les portes ouvertes</button></div>
   <div class="editor">
     <div class="card formcard">
@@ -1230,7 +1244,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <p style="margin:0;font-size:12px;color:var(--grey)">La réduction est à votre charge. La commission Vamo se calcule sur le prix payé par le client.</p>
     </div>
     <div class="grid sticky">
-      <div class="card" style="background:var(--cream2)"><h3>Aperçu côté client</h3><p class="cap">Notification et carte dans l'app</p>
+      <div class="card" style="background:var(--cream2)"><h3 style="margin-bottom:14px">Aperçu côté client</h3>
         <div class="phone"><div class="scr"><div class="island"></div><div class="sb"><b>18:02</b><span class="sbi"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="pv"><div class="ios"><span class="app">v.</span><div><b>Dernières places −20 %</b><small>Afterwork modelage demain 18:00, à 800 m</small></div><em>maintenant</em></div><div style="height:54px"></div><div class="acard"><div class="im" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="badge">Créatif</span><span class="promo" id="pv-promo">−20 %</span><div class="ov"><b>Afterwork modelage</b><small>Verre offert, tous niveaux</small></div></div><div class="ab"><div class="ar"><b><s>30 €</s> <span id="pv-pp">24 €</span></b><small>Atelier · 1 h 30 · 800 m</small></div><div class="pl"><span>Plus que 3 places</span><small>sur 10</small></div><div class="plb"><i style="width:70%"></i></div></div></div></div><div class="tabbar"><span class="on"><svg class="i"><use href="#i-compass"/></svg>Sorties</span><span class=""><svg class="i"><use href="#i-bolt"/></svg>Maintenant</span><span class=""><svg class="i"><use href="#i-users"/></svg>Ensemble</span><span class=""><svg class="i"><use href="#i-ticket"/></svg>Bons plans</span><span class=""><svg class="i"><use href="#i-user"/></svg>Profil</span></div><div class="home"></div></div></div>
       </div>
       <div class="card"><h3>En cours et passées</h3>
@@ -1244,8 +1258,8 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- MISE EN AVANT -->
 <section class="view" id="v-visibilite">
-  <div class="head"><div><h1>Mise en avant</h1><div class="why"><span class="q">?</span><span>Être vu en priorité par les habitants qui aiment ce que vous faites. Inclus dans Vamo Pro, ou en campagne ponctuelle pour un événement.</span></div></div></div>
-  <div class="grid g4">
+  <div class="head"><div><h1>Mise en avant</h1><div class="why"><span class="q">?</span><span>Soyez vu en priorité par les habitants qui aiment ce que vous faites.</span></div></div></div>
+  <div class="grid g4 kstrip">
     <div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-eye"/></svg></span><small>Affichages · 30 jours</small><strong>12 400</strong></div>
     <div class="card kpi"><span class="ic c-violet"><svg class="i"><use href="#i-grid"/></svg></span><small>Ouvertures de fiche</small><strong>3 420</strong></div>
     <div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-ticket"/></svg></span><small>Réservations</small><strong>96</strong></div>
@@ -1254,14 +1268,14 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div class="sp"></div>
   <div class="editor">
     <div class="grid">
-      <div class="card"><h3>Vos emplacements</h3><p class="cap">Activez ou coupez à tout moment</p>
+      <div class="card"><h3 style="margin-bottom:14px">Vos emplacements</h3>
         <div class="switch"><div><b>« Pour toi »</b><small>En tête chez les profils Créatif, 25-40 ans, 11e, 20e et 3e</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Pour toi"></button></div>
         <div class="switch"><div><b>« Découverte »</b><small>Montré aux curieux hors de leurs habitudes (points x3 pour eux)</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Découverte"></button></div>
         <div class="switch"><div><b>Newsletter du jeudi</b><small>1 place par mois dans « 3 sorties pour ce week-end »</small></div><span class="tag amber">Jeudi 17 déc.</span></div>
       </div>
       <div class="card" style="background:var(--coral);border-color:var(--coral)"><h3>Un événement à faire connaître ?</h3><p style="margin:6px 0 14px;font-size:14px">Choisissez la zone, la durée et les options : le prix s'affiche tout de suite, sans devis. Dès 17 € HT.</p><a class="btn dark" href="#evenements" onclick="setTimeout(function(){document.getElementById('calc').scrollIntoView()},80)">Calculer le prix</a></div>
     </div>
-    <div class="card sticky" style="background:var(--cream2)"><h3>Où vous apparaissez</h3><p class="cap">Onglet « Pour toi » d'un habitant du 11e</p>
+    <div class="card sticky" style="background:var(--cream2)"><h3 style="margin-bottom:14px">Où vous apparaissez</h3>
       <div class="phone"><div class="scr"><div class="island"></div><div class="sb"><b>9:41</b><span class="sbi"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="pv"><div class="ah"><small><svg class="i"><use href="#i-pin"/></svg> Paris 11e · 11°</small><div class="ah-row"><b>On fait quoi ?</b><span class="bell"><svg class="i"><use href="#i-bell"/></svg><i></i></span></div><div class="search"><svg class="i"><use href="#i-search"/></svg><span>Une envie ? Jazz, padel…</span></div><div class="utabs"><span class="on">Pour toi</span><span>Découverte</span></div><div class="chips"><span class="pink">En couple</span><span class="green">Gratuit</span><span class="or">Ce week-end</span></div></div><div class="acard"><div class="im" style="background-image:url('../../app/img/f986b587676c3692ac938289fdf3c9e0.jpg')"><span class="badge">Pour toi · 94 %</span><div class="ov"><b>Tournage débutant</b><small>Atelier Bastille · ton premier bol</small></div></div><div class="ab"><div class="ar"><b>35 €</b><small>Atelier · 2 h · 800 m</small></div><div class="pl"><span>Plus que 3 places</span><small>sur 8</small></div><div class="plb"><i style="width:62%"></i></div></div></div><div class="mrow"><img src="../../app/img/0b05ebf851c0715ce0d307ccee8efe22.jpg" alt=""><div><b>Atelier sérigraphie</b><small>Autre lieu · 1,2 km</small></div></div><div class="mrow"><img src="../../app/img/43d331e516e5da49b02e6fd78169fd82.jpg" alt=""><div><b>Marché couvert</b><small>Autre lieu · 2 km</small></div></div></div><div class="tabbar"><span class="on"><svg class="i"><use href="#i-compass"/></svg>Sorties</span><span class=""><svg class="i"><use href="#i-bolt"/></svg>Maintenant</span><span class=""><svg class="i"><use href="#i-users"/></svg>Ensemble</span><span class=""><svg class="i"><use href="#i-ticket"/></svg>Bons plans</span><span class=""><svg class="i"><use href="#i-user"/></svg>Profil</span></div><div class="home"></div></div></div>
       <div class="annot">Votre activité passe en premier</div>
     </div>
@@ -1270,9 +1284,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- STATISTIQUES -->
 <section class="view" id="v-stats">
-  <div class="head"><div><h1>Statistiques</h1><div class="why"><span class="q">?</span><span>Ce qui marche, qui revient et quand programmer. Données anonymes, affichées dès 10 participants. Les comparaisons utilisent des activités similaires à Paris, anonymisées, d'au moins 10 structures.</span></div></div><div class="segc" data-seg><button type="button" aria-pressed="false">30 jours</button><button type="button" aria-pressed="true">3 mois</button><button type="button" aria-pressed="false">Depuis l'ouverture</button></div></div>
+  <div class="head"><div><h1>Statistiques</h1><div class="why"><span class="q">?</span><span>Ce qui marche, qui revient, quand programmer. Données anonymes, dès 10 participants.</span></div></div><div class="segc" data-seg><button type="button" aria-pressed="false">30 jours</button><button type="button" aria-pressed="true">3 mois</button><button type="button" aria-pressed="false">Depuis l'ouverture</button></div></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-amber"><svg class="i"><use href="#i-chart"/></svg></span><b>Les statistiques arrivent avec les premiers clients</b><p>Elles s'affichent dès 10 participants, pour garder les données anonymes. En attendant, vous voyez celles du réseau.</p><button class="btn light" type="button" onclick="setSite('all')">Voir tout le réseau</button></div>
-  <div class="grid g4">
+  <div class="grid g4 kstrip">
     <div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-users"/></svg></span><small>Clients différents</small><strong>412</strong><em>64 % de nouveaux ce mois</em></div>
     <div class="card kpi"><span class="ic c-green"><svg class="i"><use href="#i-check"/></svg></span><small>Clients revenus au moins 2 fois</small><strong>38 %</strong><em>similaires : 29 %</em></div>
     <div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-tag"/></svg></span><small>Réservations avec une promo</small><strong>22 %</strong><em class="n">dont 71 % de nouveaux clients</em></div>
@@ -1307,7 +1321,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     <div class="card"><h3>Saisonnalité</h3><p class="cap">Tendance des ateliers créatifs à Paris, mois par mois (100 = mois moyen), et vos 4 premiers mois</p><div class="season" id="season"></div>
       <div class="legend" style="margin-top:10px"><span style="--c:#D7D4CC">Activités similaires</span><span style="--c:var(--coral)">Vous</span></div>
       <p style="margin:10px 0 0;font-size:13px;color:var(--ink2)"><b>Pic attendu :</b> janvier à mars (jusqu'à +28 %). <b>Creux :</b> juillet et août (−40 %) : prévoyez des stages d'été ou des fermetures.</p></div>
-    <div class="card"><h3>Quand ils réservent</h3><p class="cap">Part des réservations par jour et moment</p><div class="heat" id="heat"></div><p style="margin:10px 0 0;font-size:13px;color:var(--ink2)">Vos meilleurs moments : <b>samedi matin</b> et <b>vendredi soir</b>.</p></div>
+    <div class="card"><h3 style="margin-bottom:14px">Quand ils réservent</h3><div class="heat" id="heat"></div><p style="margin:10px 0 0;font-size:13px;color:var(--ink2)">Vos meilleurs moments : <b>samedi matin</b> et <b>vendredi soir</b>.</p></div>
   </div>
   <div class="sp"></div>
   <div class="grid g3">
@@ -1336,7 +1350,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- AVIS -->
 <section class="view" id="v-avis">
-  <div class="head"><div><h1>Avis</h1><div class="why"><span class="q">?</span><span>Seuls les clients venus (billet scanné) peuvent donner leur avis. Répondre publiquement montre que vous êtes à l'écoute. Des réponses prêtes, modifiables, vous font gagner du temps.</span></div></div></div>
+  <div class="head"><div><h1>Avis</h1><div class="why"><span class="q">?</span><span>Seuls les clients venus peuvent noter. Répondez en un clic avec une réponse prête.</span></div></div></div>
+  <div class="grid g4 kstrip" data-view="all bastille montmartre"><div class="card kpi"><span class="ic c-green"><svg class="i"><use href="#i-star"/></svg></span><small>Recommandent</small><strong data-k="rec">93 %</strong><em class="n" data-k="recE">61 avis</em></div><div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-chat"/></svg></span><small>En attente de réponse</small><strong data-k="avWait">2</strong><em class="n" data-k="avWaitE">à traiter cette semaine</em></div><div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-check"/></svg></span><small>Ce qui plaît le plus</small><strong>Accueil · 97 %</strong><em class="n">d’après les tags clients</em></div><div class="card kpi"><span class="ic c-amber"><svg class="i"><use href="#i-bulb"/></svg></span><small>À améliorer</small><strong data-k="avLow">Place · 61 %</strong><em class="n" data-k="avLowE">le point le moins bien noté</em></div></div>
+  <div class="sp"></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-green"><svg class="i"><use href="#i-chat"/></svg></span><b>Pas encore d'avis</b><p>Vamo demande automatiquement leur avis aux clients le lendemain de leur venue. Rien à faire de votre côté.</p><button class="btn light" type="button" onclick="openTab('auto')">Voir les automatisations</button></div>
   <div class="editor">
     <div class="card">
@@ -1345,7 +1361,6 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="review" data-site="montmartre"><div class="top"><span class="av c-violet">N</span><div><b>Nadia</b><br><small style="color:var(--grey)">Tricot du samedi · il y a 1 semaine</small></div><span class="tag ok" style="margin-left:auto">Recommande</span></div><p>« Parfait pour un samedi tranquille, le thé était top. »</p><div class="reply"><b>Votre réponse :</b> Merci Nadia !</div></div>
     </div>
     <div class="grid sticky">
-      <div class="card"><div class="score"><div class="ring"><div><b data-k="rec">93 %</b><small>recommandent</small></div></div><div><b style="font-size:16px" data-k="recE">61 avis</b><br><small style="color:var(--grey)">2 en attente de réponse</small></div></div></div>
       <div class="card"><h3>Ce qui ressort</h3><p class="cap">Tags choisis par les clients</p><div class="hbar"><span>Accueil</span><div class="bar"><i style="width:97%;background:var(--green)"></i></div><b>97 %</b></div><div class="hbar"><span>Ambiance</span><div class="bar"><i style="width:94%;background:var(--green)"></i></div><b>94 %</b></div><div class="hbar"><span>Qualité-prix</span><div class="bar"><i style="width:88%;background:var(--green)"></i></div><b>88 %</b></div><div class="hbar"><span>Place</span><div class="bar"><i style="width:61%"></i></div><b>61 %</b></div></div>
     </div>
   </div>
@@ -1353,7 +1368,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
 <!-- PARAMETRES -->
 <section class="view" id="v-parametres">
-  <div class="head"><div><h1>Paramètres</h1><div class="why"><span class="q">?</span><span>Votre compte personnel, la structure, l'équipe et la sécurité. Chaque personne a son propre compte, rattaché à la structure avec un rôle : personne ne partage de mot de passe.</span></div></div></div>
+  <div class="head"><div><h1>Paramètres</h1><div class="why"><span class="q">?</span><span>Votre compte, la structure, l'équipe et la sécurité. Chacun son compte, personne ne partage de mot de passe.</span></div></div></div>
   <div class="ptabs" id="ptabs" role="tablist">
     <button type="button" data-t="compte" aria-selected="true">Mon compte</button><button type="button" data-t="structure" aria-selected="false">Structure</button><button type="button" data-t="equipe" aria-selected="false">Équipe et rôles</button><button type="button" data-t="paiements" aria-selected="false">Paiements et factures</button><button type="button" data-t="notifs" aria-selected="false">Notifications</button><button type="button" data-t="auto" aria-selected="false">Automatisations</button><button type="button" data-t="securite" aria-selected="false">Sécurité et données</button><button type="button" data-t="formule" aria-selected="false">Formule et outils</button>
   </div>
@@ -1449,7 +1464,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="card"><h3>Avec vos clients</h3><p class="cap">Envoyés par Vamo, à votre nom</p>
         <div class="switch"><div><b>Rappel la veille</b><small>Heure, adresse, point de rendez-vous et règle d’annulation</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Rappel la veille"></button></div><div class="switch"><div><b>Demande d’avis</b><small>Le lendemain, seulement si le billet a été scanné</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Demande d’avis"></button></div><div class="switch"><div><b>Liste d’attente</b><small>Une place annulée est proposée aux suivants, sans action de votre part</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Liste d’attente"></button></div><div class="switch"><div><b>Message de bienvenue</b><small>Aux nouveaux clients, avec vos infos pratiques</small></div><button class="sw" type="button" aria-pressed="false" aria-label="Message de bienvenue"></button></div>
       </div>
-      <div class="card"><h3>Pour vous</h3><p class="cap">Gestion et suivi</p>
+      <div class="card"><h3 style="margin-bottom:14px">Pour vous</h3>
         <div class="switch"><div><b>Factures au comptable</b><small>Chaque 1er du mois, à compta@cabinet-b.fr</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Factures au comptable"></button></div><div class="switch"><div><b>Bilan après chaque événement</b><small>Vues, réservations, présents, avis, le lendemain</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Bilan après chaque événement"></button></div><div class="switch"><div><b>Conseils du lundi</b><small>Dans Statistiques et par e-mail</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Conseils du lundi"></button></div><div class="switch"><div><b>Alerte créneau peu rempli</b><small>48 h avant, avec une promo prête à lancer en un clic</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Alerte créneau peu rempli"></button></div><div class="switch"><div><b>Rappel des documents</b><small>Attestation d’assurance, Kbis : 30 jours avant l’expiration</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Rappel des documents"></button></div>
       </div>
     </div>
@@ -1872,12 +1887,12 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   };
   // lieux
   var SITES = {
-    all: { name: 'Tous les lieux', comm: '162 €', newv: '1 480 €', promov: '640 €', waitv: '105 €', time: '≈ 6 h', roi: '14 €', slots: '4 créneaux', people: '41 personnes', ventes: '2 310 €', ventesE: '+15 % vs novembre', resa: '41', resaE: '+9 vs semaine passée', fill: '81 %', fillE: '+3 points', rec: '93 %', recE: '61 avis', nextv: '680 €', fv: '731 €', fc: '51 €', iban: '2 comptes, un par lieu', billets: '87 billets', recu: '1 396 €', recuE: '4 virements' },
-    bastille: { name: 'Atelier Bastille', comm: '87 €', newv: '740 €', promov: '280 €', waitv: '70 €', time: '≈ 3 h 30', roi: '14 €', slots: '2 créneaux', people: '24 personnes', ventes: '1 240 €', ventesE: '+18 % vs novembre', resa: '24', resaE: '+6 vs semaine passée', fill: '86 %', fillE: '+4 points', rec: '94 %', recE: '38 avis', nextv: '412 €', fv: '443 €', fc: '31 €', iban: 'FR76 •••• 4021', billets: '48 billets', recu: '741 €', recuE: '2 virements' },
-    montmartre: { name: 'Atelier Montmartre', comm: '75 €', newv: '740 €', promov: '360 €', waitv: '35 €', time: '≈ 2 h 30', roi: '14 €', slots: '2 créneaux', people: '17 personnes', ventes: '1 070 €', ventesE: '+11 % vs novembre', resa: '17', resaE: '+3 vs semaine passée', fill: '74 %', fillE: '+1 point', rec: '91 %', recE: '23 avis', nextv: '268 €', fv: '288 €', fc: '20 €', iban: 'FR76 •••• 7730 (compte du lieu)', billets: '39 billets', recu: '655 €', recuE: '2 virements' },
-    denfert: { name: 'Atelier Denfert', comm: '0 €', newv: '0 €', promov: '0 €', waitv: '0 €', time: '—', roi: '—', slots: '0 créneau', people: '0 personne', ventes: '0 €', ventesE: 'Ouverture le 9 janvier', resa: '0', resaE: 'Ouverture le 9 janvier', fill: '—', fillE: 'Pas encore de créneau', rec: '—', recE: 'Pas encore d’avis', nextv: '0 €', fv: '0 €', fc: '0 €', iban: 'compte principal', billets: '0 billet', recu: '0 €', recuE: 'Aucun virement' }
+    all: { name: 'Tous les lieux', comm: '162 €', newv: '1 480 €', promov: '640 €', waitv: '105 €', time: '≈ 6 h', roi: '14 €', slots: '4 créneaux', people: '41 personnes', ventes: '2 310 €', ventesE: '+15 % vs novembre', resa: '41', resaE: '+9 vs semaine passée', fill: '81 %', fillE: '+3 points', rec: '93 %', recE: '61 avis', nextv: '680 €', fv: '731 €', fc: '51 €', iban: '2 comptes, un par lieu', billets: '87 billets', recu: '1 396 €', recuE: '4 virements', actsN: '4', actsE: 'dont 1 dans 2 lieux', evN: '3', evE: '1 en ligne · 1 brouillon · 1 à venir', evIns: '86', evInsE: 'personnes intéressées', todayN: '23', todayE: '4 créneaux aujourd’hui', cancel: '1', cancelE: 'remboursée automatiquement', promoN: '2', promoE: 'en cours', promoPl: '22', promoPlE: 'places remplies en 3 mois', avWait: '2', avWaitE: 'à traiter cette semaine', avLow: 'Place · 61 %', avLowE: 'le point le moins bien noté' },
+    bastille: { name: 'Atelier Bastille', comm: '87 €', newv: '740 €', promov: '280 €', waitv: '70 €', time: '≈ 3 h 30', roi: '14 €', slots: '2 créneaux', people: '24 personnes', ventes: '1 240 €', ventesE: '+18 % vs novembre', resa: '24', resaE: '+6 vs semaine passée', fill: '86 %', fillE: '+4 points', rec: '94 %', recE: '38 avis', nextv: '412 €', fv: '443 €', fc: '31 €', iban: 'FR76 •••• 4021', billets: '48 billets', recu: '741 €', recuE: '2 virements', actsN: '2', actsE: 'dont 1 partagée avec Montmartre', evN: '1', evE: 'en ligne', evIns: '86', evInsE: 'personnes intéressées', todayN: '14', todayE: '2 créneaux aujourd’hui', cancel: '0', cancelE: 'aucune cette semaine', promoN: '1', promoE: 'en cours', promoPl: '10', promoPlE: 'places remplies en 3 mois', avWait: '1', avWaitE: 'à traiter cette semaine', avLow: 'Place · 58 %', avLowE: 'le point le moins bien noté' },
+    montmartre: { name: 'Atelier Montmartre', comm: '75 €', newv: '740 €', promov: '360 €', waitv: '35 €', time: '≈ 2 h 30', roi: '14 €', slots: '2 créneaux', people: '17 personnes', ventes: '1 070 €', ventesE: '+11 % vs novembre', resa: '17', resaE: '+3 vs semaine passée', fill: '74 %', fillE: '+1 point', rec: '91 %', recE: '23 avis', nextv: '268 €', fv: '288 €', fc: '20 €', iban: 'FR76 •••• 7730 (compte du lieu)', billets: '39 billets', recu: '655 €', recuE: '2 virements', actsN: '3', actsE: 'dont 1 partagée avec Bastille', evN: '1', evE: 'brouillon', evIns: '0', evInsE: 'publiez pour être vu', todayN: '9', todayE: '2 créneaux aujourd’hui', cancel: '1', cancelE: 'remboursée automatiquement', promoN: '1', promoE: 'en cours', promoPl: '12', promoPlE: 'places remplies en 3 mois', avWait: '1', avWaitE: 'à traiter cette semaine', avLow: 'Place · 66 %', avLowE: 'le point le moins bien noté' },
+    denfert: { name: 'Atelier Denfert', comm: '0 €', newv: '0 €', promov: '0 €', waitv: '0 €', time: '—', roi: '—', slots: '0 créneau', people: '0 personne', ventes: '0 €', ventesE: 'Ouverture le 9 janvier', resa: '0', resaE: 'Ouverture le 9 janvier', fill: '—', fillE: 'Pas encore de créneau', rec: '—', recE: 'Pas encore d’avis', nextv: '0 €', fv: '0 €', fc: '0 €', iban: 'compte principal', billets: '0 billet', recu: '0 €', recuE: 'Aucun virement', actsN: '0', actsE: 'ouverture le 9 janvier', evN: '1', evE: 'portes ouvertes le 9 janvier', evIns: '0', evInsE: 'en préparation', todayN: '0', todayE: 'pas encore ouvert', cancel: '0', cancelE: '—', promoN: '0', promoE: '—', promoPl: '0', promoPlE: '—', avWait: '0', avWaitE: '—', avLow: '—', avLowE: 'pas encore d’avis' }
   };
-  var NOTES = { promotions: 'Une promotion s’applique aux activités du lieu affiché.', visibilite: 'La mise en avant se règle lieu par lieu.', stats: 'Chiffres de l’ensemble du réseau. La comparaison par lieu est dans Lieux.', lieux: 'Cette page présente tous vos lieux.', 'lieu-new': '' };
+  var NOTES = { promotions: 'Une promotion s’applique aux activités du lieu affiché.', visibilite: 'La mise en avant se règle lieu par lieu.', stats: 'Chiffres de l’ensemble du réseau. La comparaison par lieu est dans Lieux.', 'lieu-new': '' };
   var site = 'all';
   try { site = localStorage.getItem('vamo-pro-site') || 'all'; } catch (e) {}
   if (!SITES[site]) site = 'all';
@@ -1886,6 +1901,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     try { localStorage.setItem('vamo-pro-site', site); } catch (e) {}
     var d = SITES[site];
     document.getElementById('site-sel').value = site;
+    document.querySelectorAll('.spills button').forEach(function (b) { var on = b.getAttribute('data-s') === site; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     document.body.classList.toggle('site-all', site === 'all');
     document.querySelectorAll('[data-k]').forEach(function (el) { var k = el.getAttribute('data-k'); if (d[k] != null) el.textContent = d[k]; });
     document.querySelectorAll('[data-site]').forEach(function (el) { var l = el.getAttribute('data-site').split(' '); el.classList.toggle('off', site !== 'all' && l.indexOf(site) < 0); });
@@ -1947,7 +1963,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   window.pilot = function (v) { setSite(v); go('tableau'); toast('Vous pilotez ' + SITES[v].name); };
   function ctxNote() {
     var v = (location.hash || '#tableau').slice(1) || 'tableau';
-    document.getElementById('ctx-note').textContent = NOTES[v] || (site === 'all' ? 'Vue d’ensemble de vos 3 lieux.' : 'Seules les données du lieu « ' + SITES[site].name + ' » sont affichées.');
+    document.getElementById('ctx-note').textContent = NOTES[v] || (site === 'all' ? '' : '');
   }
   window.addEventListener('hashchange', ctxNote);
   setSite(site);

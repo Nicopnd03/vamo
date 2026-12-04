@@ -23,7 +23,7 @@ La démo guidée se lance depuis le prototype de l'application.
 
 ## Les écrans
 
-Sur ordinateur, le prototype affiche le menu des écrans à gauche, le téléphone au centre et une bulle à droite qui explique chaque écran et ce qu'on peut y essayer. Sur téléphone, il s'ouvre en plein écran comme une vraie application. Titres en Bricolage Grotesque, texte en Figtree. L'onglet actif de la barre du bas est surligné, les transitions entre écrans sont douces. Le mode sombre (une vraie palette sombre, contrastée) s'active dans Profil › Réglages et s'applique à tous les écrans. Une sortie payante rapporte plus de points qu'une gratuite, les balades n'en rapportent pas.
+Sur ordinateur, le prototype affiche le menu des écrans à gauche, le téléphone au centre et une bulle à droite qui explique chaque écran et ce qu'on peut y essayer. Sur téléphone, il s'ouvre en plein écran comme une vraie application. Identité « ami du quartier » : crème, orange vif et noir, titres en Bricolage Grotesque, texte en Figtree, coupons en forme de ticket (encoches), icônes maison au trait arrondi, écrans vides illustrés autour du ticket, photos réelles et lumineuses, sans filtre. L'onglet actif de la barre du bas est surligné, les transitions entre écrans sont douces. Le mode sombre (une vraie palette sombre, contrastée) s'active dans Profil › Réglages et s'applique à tous les écrans. Une sortie payante rapporte plus de points qu'une gratuite, les balades n'en rapportent pas.
 
 | Écran | Ce qu'on peut tester |
 | --- | --- |
@@ -32,9 +32,9 @@ Sur ordinateur, le prototype affiche le menu des écrans à gauche, le télépho
 | Inscription | Pseudo, e-mail, mot de passe en 30 secondes avec clavier simulé, prénom privé, pas de genre demandé |
 | Vérification e-mail | Code par e-mail, localisation et notifications |
 | Swipe | 18 cartes tirées parmi 60 activités expliquées simplement, trois gestes, « C'est quoi ? », 4 questions à choix multiples, profil de sortie en un mot |
-| Sorties | Les activités en priorité, triées selon la météo sans le signaler ; recherche, filtres (type, pour qui, budget, distance, accessibilité), « En couple » et « Gratuit » en accès direct ; fiche détaillée, avis, réservation |
-| Maintenant | Dernière minute : ce qui commence dans l'heure à quelques minutes à pied, prix cassés ; balades avec leur page (carte, étapes, anecdotes, mode guidé) |
-| Ensemble | Trouver des partenaires pour ne pas sortir seul : identité vérifiée, page organisateur, page participant (adresse après validation, agenda, itinéraire), profil public, signalement, blocage, option « Sortie entre femmes » |
+| Sorties | Les activités en priorité, triées selon la météo sans le signaler ; page épurée : recherche et un seul bouton Filtres (quand, envie, pour qui, budget, distance, accessibilité) ; fiche détaillée, avis, réservation |
+| Maintenant | Dernière minute : ce qui commence dans l'heure à quelques minutes à pied, prix cassés ; créneau et bouton Filtres sur une ligne ; balades avec leur page (carte, étapes, anecdotes, mode guidé) |
+| Ensemble | Trouver des partenaires pour ne pas sortir seul, avec un seul bouton Filtres : identité vérifiée, page organisateur, page participant (adresse après validation, agenda, itinéraire), profil public, signalement, blocage, option « Sortie entre femmes » |
 | Bons plans | Points échangés contre des coupons (10 par jour), fenêtre qui explique comment en profiter |
 | Profil | Coupons en cours en haut, affichés en plein écran au comptoir, ADN de sortie, progression, souvenirs ; réglages avec contact à prévenir et mode sombre |
 | Messages | Une conversation par sortie, ouverte 48 h avant et fermée 24 h après, « Je suis bien rentré » épinglé |
@@ -57,7 +57,8 @@ La maquette montre la vision complète. La V1 lancée à Paris garde le swipe, S
 - **Couleurs :** l'orange (#FF5B2E) pour les boutons et les infos importantes, le rouge pour l'urgence (minuteurs, dernières places, départ imminent), le noir pour l'information.
 - **Icônes :** des icônes au trait pour les commandes et l'accueil, des emojis réservés au contenu ludique (catégories, choix) ; pas d'emoji dans les filtres.
 - **Titres :** trois tailles seulement, en Bricolage Grotesque : 30 px pour la page, 22 px pour les sections et les cartes, le texte courant en Inter.
-- **Mode sombre :** dans la maquette, il inverse les couleurs pour la démo ; la vraie app aura sa propre palette sombre, avec le même orange.
+- **Mode sombre :** palette sombre dédiée (fond #121215, même orange), activable dans les réglages du Profil, sur tous les écrans sauf l'accueil Bienvenue, qui reste toujours clair.
+- **Espace partenaire :** le lieu affiché se choisit en un clic dans la barre du haut (Tous les lieux, ou un lieu), sur toutes les pages, Activités et Événements compris ; chaque page se lit comme un entonnoir : quatre chiffres clés en haut, puis les actions, puis le détail ; sur grand écran, la page occupe toute la largeur avec plus de colonnes, sans grossir les blocs, et le menu reste visible en défilant.
 
 ## Structure du dépôt
 
