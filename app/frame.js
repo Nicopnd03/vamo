@@ -42,7 +42,7 @@
   // First visit on a phone: show once where the screen switcher is.
   if (body.classList.contains('handheld')) {
     var seen = false;
-    try { seen = sessionStorage.getItem('vamo-hint') === '1'; sessionStorage.setItem('vamo-hint', '1'); } catch (e) {}
+    try { seen = sessionStorage.getItem('flano-hint') === '1'; sessionStorage.setItem('flano-hint', '1'); } catch (e) {}
     if (!seen) {
       var h = document.createElement('div'); h.className = 'hint-menu'; h.textContent = 'Touchez la barre en haut pour changer d\u2019écran';
       body.appendChild(h);

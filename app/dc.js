@@ -1,4 +1,4 @@
-/* Vamo prototype runtime — small template renderer for the exported screens.
+/* Flano prototype runtime — small template renderer for the exported screens.
    Each screen holds a <template id="dc-tpl"> with {{holes}}, <sc-if> and <sc-for>,
    plus a <script type="text/x-dc"> that defines `class Component extends DCLogic`. */
 (function () {

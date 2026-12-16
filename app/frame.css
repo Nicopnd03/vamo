@@ -59,14 +59,14 @@ body.handheld .explain { display: none; }
 
 /* Transitions douces entre les écrans et à l'ouverture des fenêtres */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vamo-out .16s ease both; }
-::view-transition-new(root) { animation: vamo-in .24s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes vamo-in { from { opacity: 0; transform: translateY(10px); } }
-@keyframes vamo-out { to { opacity: 0; } }
-@supports not (view-transition-name: a) { .screen { animation: vamo-in .26s cubic-bezier(.2, .8, .2, 1) both; } }
-@keyframes vamo-pop { from { opacity: 0; transform: translateY(14px); } }
-#dc-root [role="dialog"] { animation: vamo-pop .24s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-old(root) { animation: flano-out .16s ease both; }
+::view-transition-new(root) { animation: flano-in .24s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes flano-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes flano-out { to { opacity: 0; } }
+@supports not (view-transition-name: a) { .screen { animation: flano-in .26s cubic-bezier(.2, .8, .2, 1) both; } }
+@keyframes flano-pop { from { opacity: 0; transform: translateY(14px); } }
+#dc-root [role="dialog"] { animation: flano-pop .24s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root), .screen, #dc-root [role="dialog"] { animation: none !important; }
 }
-.screen:has(.vamo-dark-root){background:#121215}
+.screen:has(.flano-dark-root){background:#121215}
