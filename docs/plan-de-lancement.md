@@ -1,10 +1,10 @@
-# Vamo · Plan de lancement détaillé
+# Flano · Plan de lancement détaillé
 
-Nicolas Pinaud · mis à jour le 1er décembre 2026
+Nicolas Pinaud · mis à jour le 16 décembre 2026
 
 ## Point de départ
 
-Vamo a une maquette cliquable complète. Il reste 5 phases avant un lancement public à Paris visé en **septembre 2027**, pour un budget d'environ 2,5 à 4 k€ en version économe (au lieu de **12 à 24 k€** si tout est confié à des professionnels), hors salaire. Le plan suppose un rythme de projet parallèle, environ 10 h par semaine, et se cale sur la rentrée, pic des sorties.
+Flano a une maquette cliquable complète. Il reste 5 phases avant un lancement public à Paris visé en **septembre 2027**, pour un budget d'environ 2,5 à 4 k€ en version économe (au lieu de **12 à 24 k€** si tout est confié à des professionnels), hors salaire. Le plan suppose un rythme de projet parallèle, environ 10 h par semaine, et se cale sur la rentrée, pic des sorties.
 
 
 | Écran de la maquette | État aujourd'hui | Ce qu'il faut pour le rendre réel |
@@ -19,16 +19,17 @@ Vamo a une maquette cliquable complète. Il reste 5 phases avant un lancement pu
 | Profil (ADN, progression), Compte, aide | Maquette finie | Réservations réelles, suppression de compte, assistant IA |
 | Story à partager | Maquette finie | Export image vers Instagram |
 
-**Marque :** « Vamo » est déjà utilisé par plusieurs applications, dont une app d'événements street food aux États-Unis, et « Vamoos » est une app de voyage disponible en France. Aucun blocage certain, mais une recherche d'antériorité s'impose avant de dépenser en branding (détail en fin de document).
+**Marque :** « Vamo » étant déjà pris, le projet s'appelle **Flano** depuis le 16 décembre 2026. Une app open source « Flano » existe à Vienne (art dans l'espace public), sans société identifiée : une recherche d'antériorité INPI et TMview s'impose avant le dépôt (détail en fin de document).
 
 ## Feuille de route
 
+*Diagram: Cinq phases, cinq critères de passage avant la rentrée 2027 (feuille de route Flano · 5 phases, 5 critères de passage)*
 
 On ne passe à la phase suivante que si son critère est atteint : c'est ce qui évite de dépenser le budget marketing sur une app que personne ne garde.
 
 ## Rétroplanning et étapes clés sur 3 ans
 
-**Importance :** ●●● indispensable, ●● important, ● utile. **Difficulté :** ●●● demande des compétences ou de l'argent extérieurs, ●● demande surtout du temps, ● simple. Le détail semaine par semaine, à cocher, est dans l'onglet Rétroplanning du document de travail.
+**Importance :** ●●● indispensable, ●● important, ● utile. **Difficulté :** ●●● demande des compétences ou de l'argent extérieurs, ●● demande surtout du temps, ● simple. Le détail semaine par semaine, à cocher, est dans l'onglet Rétroplanning.
 
 ### Avant le lancement (déc. 2026 – août 2027)
 
@@ -61,7 +62,7 @@ On ne passe à la phase suivante que si son critère est atteint : c'est ce qui 
 | Janv. – juin 2028 | Bons plans sponsorisés, premiers revenus réguliers | ●● | ●● | Revenu mensuel en hausse 3 mois de suite |
 | Mars 2028 | Fin de l'offre fondateurs : les partenaires commencent à payer | ●●● | ●● | 70 % des fondateurs restent |
 | Été 2028 | Bilan de l'année 1, choix de l'hypothèse à suivre | ●●● | ● | Décision écrite : prudente, réaliste ou ambitieuse |
-| Sept. 2028 | Ouverture de toute l'Île-de-France, abonnement Vamo Pro | ●● | ●● | 30 partenaires Pro |
+| Sept. 2028 | Ouverture de toute l'Île-de-France, abonnement Flano Pro | ●● | ●● | 30 partenaires Pro |
 | 2028 – 2029 | Recrutement (développeur, modération) ou levée de fonds selon l'hypothèse | ●● | ●●● | Équipe en place avant l'ouverture d'autres villes |
 | Sept. 2029 | Lyon et Bordeaux, si les critères d'ouverture sont atteints | ●● | ●●● | 150 partenaires actifs par ville |
 | 2030 | Rentabilité dans l'hypothèse réaliste, préparation de Marseille et Lille | ●● | ●● | Résultat positif sur l'année |
@@ -97,7 +98,7 @@ Chaque phase se termine par un critère de passage chiffré : s'il n'est pas att
 | Maintenant (dernière minute) | Oui, sans balades depuis chez soi | Balades curées par quartier |
 | Points (crédités au scan du QR à l'entrée) et 2 défis hebdo | Oui |  |
 | Bons plans sponsorisés | Non | Dès 3 000 utilisateurs actifs |
-| Ensemble | Oui, avec vérification d'identité et modération | Organisateurs certifiés, tarif groupe Vamo |
+| Ensemble | Oui, avec vérification d'identité et modération | Organisateurs certifiés, tarif groupe Flano |
 | Assistant Lou | FAQ simple | IA complète |
 | Story à partager | Oui |  |
 
@@ -131,7 +132,7 @@ Ensemble passe après le lancement : c'est la fonction la plus risquée (sécuri
 
 ### Phase 5 · Grandir (oct. 2027 – 2030)
 
-Ensemble en V1.1 et Bons plans sponsorisés pendant l'année 1. À la rentrée 2028 : abonnement Vamo Pro pour les partenaires et ouverture de toute l'Île-de-France. À la rentrée 2029 : Lyon et Bordeaux, si les critères d'ouverture d'une ville sont atteints.
+Ensemble en V1.1 et Bons plans sponsorisés pendant l'année 1. À la rentrée 2028 : abonnement Flano Pro pour les partenaires et ouverture de toute l'Île-de-France. À la rentrée 2029 : Lyon et Bordeaux, si les critères d'ouverture d'une ville sont atteints.
 
 ## Architecture technique et API indispensables
 
@@ -161,7 +162,7 @@ Le moteur de recommandation v1 n'a pas besoin d'IA : un score par catégorie iss
 
 ## Sécurité et protection des données
 
-Vamo manipule des données plus sensibles qu'une app de sorties classique : adresse de domicile, identité vérifiée, et des champs facultatifs (genre, LGBTQIA+) qui relèvent des données sensibles du RGPD. La règle : ne stocker que le strict nécessaire, et le faire valider par un avocat avant la bêta.
+Flano manipule des données plus sensibles qu'une app de sorties classique : adresse de domicile, identité vérifiée, et des champs facultatifs (genre, LGBTQIA+) qui relèvent des données sensibles du RGPD. La règle : ne stocker que le strict nécessaire, et le faire valider par un avocat avant la bêta.
 
 ### Données par écran et traitement
 
@@ -170,8 +171,8 @@ Vamo manipule des données plus sensibles qu'une app de sorties classique : adre
 | Adresse de résidence | Inscription, Maintenant | Stocker les coordonnées arrondies (environ 200 m) pour les distances ; l'adresse exacte reste chiffrée et n'est jamais montrée à personne |
 | Date de naissance | Inscription (18 ans et +) | Conserver seulement l'année et le statut « majeur » après contrôle |
 | Préférence LGBTQIA+ | Seulement dans Ensemble (filtre, proposition, réglage) ; aucun genre n'est demandé à l'inscription | Facultatifs, consentement exprès séparé, chiffrés, jamais utilisés pour la publicité ni visibles par les autres |
-| Pièce d'identité et selfie | Ensemble | Traités par Stripe Identity ; Vamo ne garde que le résultat « vérifié » et la date |
-| Carte bancaire | Paiement | Jamais sur les serveurs de Vamo : saisie dans le module Stripe |
+| Pièce d'identité et selfie | Ensemble | Traités par Stripe Identity ; Flano ne garde que le résultat « vérifié » et la date |
+| Carte bancaire | Paiement | Jamais sur les serveurs de Flano : saisie dans le module Stripe |
 | Photos d'avis et souvenirs | Fiche, Profil | Option « visages floutés » (déjà dans la maquette), modération automatique avant publication |
 | Messages du chat Ensemble | Ensemble | Supprimés automatiquement 30 jours après la fermeture, sauf signalement en cours |
 | Signalements | Ensemble, avis | Conservés le temps de l'instruction, puis anonymisés |
@@ -222,14 +223,14 @@ La règle retenue : l'IA écrit, un humain qualifié vérifie.
 
 ### Garantir le bon traitement des données
 
-- **AIPD obligatoire :** la CNIL l'impose notamment aux applications mobiles qui collectent la géolocalisation des utilisateurs, et Vamo y ajoute la vérification d'identité.
+- **AIPD obligatoire :** la CNIL l'impose notamment aux applications mobiles qui collectent la géolocalisation des utilisateurs, et Flano y ajoute la vérification d'identité.
 - **Un référent RGPD** désigné (le fondateur au départ, accompagné d'un DPO externalisé pour quelques centaines d'euros par mois).
 - **Une page « Tes données » en langage clair** dans l'app : ce qui est collecté, pourquoi, combien de temps, où c'est hébergé, et les boutons export et suppression.
 - **Aucune vente de données personnelles**, écrit noir sur blanc dans les CGU.
 
-### Données et IA : ce que Vamo peut licencier
+### Données et IA : ce que Flano peut licencier
 
-Les accès payés aux données existent : Google verserait environ 60 M$ par an à Reddit pour accéder à ses contenus. Pour Vamo, la ligne est nette :
+Les accès payés aux données existent : Google verserait environ 60 M$ par an à Reddit pour accéder à ses contenus. Pour Flano, la ligne est nette :
 
 - **Jamais licencié :** les données personnelles des utilisateurs (profils, ADN de sortie, géolocalisation, messages, identité). Les vendre exigerait un consentement spécifique, détruirait la confiance et contredirait la promesse de l'app.
 - **Licenciable, sous contrat :** le catalogue des sorties et des lieux, les horaires, les prix et des tendances agrégées et anonymisées (« les sorties qui montent à Paris ce mois-ci »), avec l'accord des partenaires pour leurs fiches.
@@ -239,17 +240,17 @@ Pour les balades depuis chez soi, mieux vaut ne jamais qualifier un quartier de 
 
 ## Paiement dans l'app
 
-Le paiement passe par Stripe Connect : l'utilisateur paie Vamo, Stripe reverse la part du partenaire et garde l'argent en transit, si bien que Vamo ne détient jamais les fonds. Apple et Google ne prennent pas leur commission de 15 à 30 %, car leurs règles imposent un autre moyen de paiement pour les services consommés hors de l'app, comme une sortie ([règle 3.1.3(e) d'Apple](https://developer.apple.com/app-store/review/guidelines/#goods-and-services-outside-of-the-app)).
+Le paiement passe par Stripe Connect : l'utilisateur paie Flano, Stripe reverse la part du partenaire et garde l'argent en transit, si bien que Flano ne détient jamais les fonds. Apple et Google ne prennent pas leur commission de 15 à 30 %, car leurs règles imposent un autre moyen de paiement pour les services consommés hors de l'app, comme une sortie ([règle 3.1.3(e) d'Apple](https://developer.apple.com/app-store/review/guidelines/#goods-and-services-outside-of-the-app)).
 
 ### Les trois parcours de la maquette
 
-| Parcours | Ce que voit l'utilisateur | Ce qui se passe derrière | Revenu Vamo |
+| Parcours | Ce que voit l'utilisateur | Ce qui se passe derrière | Revenu Flano |
 | --- | --- | --- | --- |
 | Gratuit | « J'y vais », puis QR | Place réservée dans le stock du partenaire, QR signé | Aucun (sert l'engagement et les points) |
 | Billetterie partenaire | Redirection vers le site de billetterie | Lien d'affiliation suivi | Commission versée par la billetterie, souvent 3 à 8 % |
 | Paiement dans l'app | Formulaire carte, Apple Pay ou Google Pay, puis QR | Paiement Stripe, commission prélevée, reversement au partenaire après l'activité | Commission de 10 % (à tester entre 8 et 12 %) |
 
-Exemple pour un atelier à 20 € payé avec une carte européenne standard : frais Stripe 0,55 €, commission Vamo 2,00 €, le partenaire reçoit 18,00 € et Vamo garde 1,45 € après frais, hors TVA.
+Exemple pour un atelier à 20 € payé avec une carte européenne standard : frais Stripe 0,55 €, commission Flano 2,00 €, le partenaire reçoit 18,00 € et Flano garde 1,45 € après frais, hors TVA.
 
 ### Règles à fixer avant la bêta
 
@@ -257,13 +258,13 @@ Exemple pour un atelier à 20 € payé avec une carte européenne standard : fr
 2. **Annulation par l'utilisateur** : gratuite jusqu'à 48 h avant, puis selon la règle choisie par le partenaire et affichée sur la fiche.
 3. **Annulation par le partenaire** : remboursement automatique et intégral, et points offerts en dédommagement.
 4. **Authentification forte** : la double validation bancaire (3-D Secure) est gérée par Stripe.
-5. **Factures** : Stripe émet les reçus. Vamo facture chaque mois sa commission aux partenaires, TVA à 20 % incluse.
+5. **Factures** : Stripe émet les reçus. Flano facture chaque mois sa commission aux partenaires, TVA à 20 % incluse.
 6. **Points et Bons plans** : les points n'ont aucune valeur monétaire, ne s'achètent pas et ne s'échangent pas contre de l'argent (à écrire dans les CGU). Les réductions sont financées par les sponsors.
-7. **Abonnement payant futur** (par exemple « Vamo+ ») : s'il donne accès à des fonctions de l'app, il devra passer par l'achat intégré d'Apple et Google, avec leur commission.
+7. **Abonnement payant futur** (par exemple « Flano+ ») : s'il donne accès à des fonctions de l'app, il devra passer par l'achat intégré d'Apple et Google, avec leur commission.
 
-Stripe porte l'agrément d'établissement de paiement, ce qui dispense normalement Vamo d'en demander un : à confirmer avec l'avocat lors de la phase 1.
+Stripe porte l'agrément d'établissement de paiement, ce qui dispense normalement Flano d'en demander un : à confirmer avec l'avocat lors de la phase 1.
 
-## Le portail partenaires « Vamo Pro »
+## Le portail partenaires « Flano Pro »
 
 Oui, il faut un site web pour les partenaires, en parallèle de l'app : c'est lui qui alimente le catalogue et encaisse l'argent. Mais il ne doit pas être construit avant d'en avoir besoin.
 
@@ -271,7 +272,7 @@ Oui, il faut un site web pour les partenaires, en parallèle de l'app : c'est lu
 - **Fin de phase 2** : portail v1, sur le même back-end que l'app (site web Next.js, mêmes comptes Supabase et Stripe).
 - **Après le lancement** : outils avancés et abonnement payant.
 
-Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente, maquette testable) suffit pour les phases 0 et 1. Elle deviendra le site vamo, avec des pages « que faire à Paris ce week-end » pour être trouvé sur Google.
+Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente, maquette testable) suffit pour les phases 0 et 1. Elle deviendra le site flano, avec des pages « que faire à Paris ce week-end » pour être trouvé sur Google.
 
 | Fonction du portail | Pourquoi | Version |
 | --- | --- | --- |
@@ -279,37 +280,39 @@ Ce qui existe déjà : une page vitrine publique (présentation, liste d'attente
 | Équipe avec rôles (Propriétaire, Admin, Gestion, Finance, Consultation, Accueil), limités à certains lieux | Chacun voit seulement ce dont il a besoin | v1 |
 | Création d'une activité ou d'un événement : photos, accroche, description, programme, inclus, bon à savoir, tarifs, créneaux, lieux, avec aperçu en direct | Des fiches complètes et homogènes | v1 |
 | Gestion des créneaux et du nombre de places | Affiche « plus que 3 places » sans surréservation | v1 |
-| Réservations, scan du QR code et mode Accueil simplifié (gros boutons, sans réseau), aussi dans l'app Vamo par un accès pro discret : recherche du client par nom s'il a oublié son téléphone, agenda de la semaine, vérification des coupons Vamo par leur code (le client n'a rien à justifier) assistante Lou pour les imprévus, réglages (lieu du jour, scan, alertes), mot de passe oublié sans Face ID (les équipes tournent) et bouton « Devenir partenaire » vers le site Vamo Pro | Contrôle à l'entrée sans matériel ni formation | v1 |
+| Réservations, scan du QR code et mode Accueil simplifié (gros boutons, sans réseau), aussi dans l'app Flano par un accès pro discret : recherche du client par nom s'il a oublié son téléphone, agenda de la semaine, vérification des coupons Flano par leur code (le client n'a rien à justifier), assistante Lou pour les imprévus (après la V1), réglages (lieu du jour, scan, alertes), mot de passe oublié sans Face ID (les équipes tournent) et bouton « Devenir partenaire » vers le site Flano Pro | Contrôle à l'entrée sans matériel ni formation | v1 |
 | Virements (compte commun ou par lieu), factures, remboursements | Suivi de l'argent | v1 |
 | Notifications : réservations, paiements, avis, annulations, équipe | Ne rien rater sans surveiller l'écran | v1 |
-| Automatisations : rappels, demandes d'avis, liste d'attente, factures au comptable, bilans | Le partenaire n'a jamais à écrire à l'équipe Vamo | v1 |
+| Automatisations : rappels, demandes d'avis, liste d'attente, factures au comptable, bilans | Le partenaire n'a jamais à écrire à l'équipe Flano | v1 |
 | Réponse aux avis | Relation avec les clients | v1 |
-| Statistiques : conversion, fidélité, effet des promos, saisonnalité, comparaison avec les activités similaires, comparatif des lieux, conseils du lundi | Prouver la valeur de Vamo et aider à mieux programmer | v1.1 |
+| Statistiques : conversion, fidélité, effet des promos, saisonnalité, comparaison avec les activités similaires, comparatif des lieux, conseils du lundi | Prouver la valeur de Flano et aider à mieux programmer | v1.1 |
 | Recherche globale et raccourcis clavier | Gagner du temps pour les gros comptes | v1.1 |
 | Import depuis un agenda, un fichier ou OpenAgenda | Gagner du temps pour les lieux à forte programmation | v1.1 |
-| Campagnes événement au prix affiché, mise en avant, Bons plans sponsorisés | Revenu Vamo Pro | v2 |
+| Campagnes événement au prix affiché, mise en avant, Bons plans sponsorisés | Revenu Flano Pro | v2 |
 
-Le back-office de Vamo, réservé à toi, partage cette base : validation des activités, modération des avis et photos, traitement des signalements Ensemble, remboursements exceptionnels.
+Le back-office de Flano, réservé à toi, partage cette base : validation des activités, modération des avis et photos, traitement des signalements Ensemble, remboursements exceptionnels.
 
 **Plusieurs lieux sous un même compte :** une structure qui a plusieurs adresses (réseau de salles d'escalade, chaîne d'ateliers, franchise) déclare chaque lieu avec sa fiche, ses activités, son agenda et son équipe. Un sélecteur en haut de l'espace affiche tous les lieux ou un seul ; un responsable de lieu ne voit que le sien. Les ventes vont sur un compte commun ou sur un compte par lieu, et une activité peut être copiée d'un lieu à l'autre. Côté base de données, chaque activité, créneau, réservation et virement est rattaché à un lieu, et chaque lieu à une structure : c'est à prévoir dès le MVP, car l'ajouter après coup oblige à reprendre toutes les tables.
 
-**Comptes et rôles :** chaque personne crée son propre compte Vamo Pro et le rattache à la structure par invitation ; personne ne partage de mot de passe. Six rôles : Propriétaire (un seul, seul à toucher la banque), Admin, Gestion, Finance (pour le comptable), Consultation (lecture seule) et Accueil (scanner les billets du jour de son lieu). Chaque rôle peut être limité à certains lieux. Aucun rôle ne voit l'e-mail ni le téléphone des clients, seulement le prénom et l'initiale. Double authentification obligatoire pour Propriétaire, Admin et Finance, et journal d'activité gardé 12 mois.
+**Comptes et rôles :** chaque personne crée son propre compte Flano Pro et le rattache à la structure par invitation ; personne ne partage de mot de passe. Six rôles : Propriétaire (un seul, seul à toucher la banque), Admin, Gestion, Finance (pour le comptable), Consultation (lecture seule) et Accueil (scanner les billets du jour de son lieu). Chaque rôle peut être limité à certains lieux. Aucun rôle ne voit l'e-mail ni le téléphone des clients, seulement le prénom et l'initiale. Double authentification obligatoire pour Propriétaire, Admin et Finance, et journal d'activité gardé 12 mois.
 
 **Campagnes événement au prix affiché :** le devis disparaît. Le prix se calcule tout seul : zone (quartier 29 €, alentours 59 €, tout Paris 119 € pour 7 jours), durée (× 0,6 pour 3 jours, × 1,7 pour 14 jours) et options (notification la veille +39 €, « À la une » +25 €, newsletter +49 €, groupes Ensemble +15 €), ou paiement au résultat à 1,50 € par réservation, plafonné au forfait. Tarifs HT de départ, à valider pendant la bêta. La campagne se paie en ligne et se lance seule, sans intervention de l'équipe.
 
 **Notifications :** réservations, annulations, paiements, avis, validations et équipe, dans l'espace, par e-mail ou par SMS, réglables par personne et par lieu, avec des heures calmes.
 
-**Principes retenus pour l'espace partenaire :** la simplicité d'abord. Une seule action principale par page, en orange. Tout ce qui peut être automatique l'est : rappels aux clients la veille, demandes d'avis, liste d'attente quand une place se libère, factures envoyées au comptable, bilans d'événement, conseils du lundi, alertes de créneau peu rempli ; le partenaire ne devrait jamais avoir à écrire à l'équipe Vamo. Un mode Accueil très simple sert à l'entrée (gros boutons, contraste fort, fonctionne sans réseau). Une recherche globale (Ctrl K) et des raccourcis clavier font gagner du temps aux structures qui ont plusieurs lieux.
+**Intégrations voulues (page « Outils connectés ») :** au lancement, la synchronisation d'agenda (Google, Outlook, Apple, iCal) et l'export comptable ; en 2028, par ordre de demande des pros, les billetteries (Weezevent, Billetweb, HelloAsso), les logiciels de réservation d'activités (Bookeo, Regiondo, elloha), le sport et le bien-être (Deciplus, bsport), les caisses (SumUp, Zettle), Qonto, la fiche Google et Instagram. Les votes des pros dans l'espace partenaire fixent l'ordre.
+
+**Principes retenus pour l'espace partenaire :** la simplicité d'abord. Une seule action principale par page, en orange. Tout ce qui peut être automatique l'est : rappels aux clients la veille, demandes d'avis, liste d'attente quand une place se libère, factures envoyées au comptable, bilans d'événement, conseils du lundi, alertes de créneau peu rempli ; le partenaire ne devrait jamais avoir à écrire à l'équipe Flano. Un mode Accueil très simple sert à l'entrée (gros boutons, contraste fort, fonctionne sans réseau). Une recherche globale (Ctrl K) et des raccourcis clavier font gagner du temps aux structures qui ont plusieurs lieux.
 
 **La fiche du lieu, source unique :** adresse, horaires, point de rendez-vous, code d'entrée, consignes d'accueil, équipements, équipe et compte de virement se saisissent une seule fois, dans la fiche du lieu. Chaque activité et chaque événement choisit simplement son ou ses lieux et reprend ces informations ; rien n'est ressaisi, et une modification du lieu s'applique partout.
 
 **Inscription vérifiée, puis premiers pas :** l'inscription se fait en 4 étapes (structure, justificatifs, paiements, vérification). Le SIRET ou le RNA est contrôlé au registre officiel, le partenaire dépose un justificatif du lieu (Kbis, bail ou attestation) et son assurance responsabilité civile pro, puis un humain valide la structure sous 48 h : c'est le rempart contre les fausses activités. Pendant la vérification, une page « Premiers pas » guide trois actions seulement, avec une barre de progression : compléter la fiche du lieu, créer une première activité, inviter la personne de l'accueil. Dans les avis, des réponses prêtes et modifiables font gagner du temps aux petits lieux.
 
-**Transparence des coûts :** la page Finances montre chaque mois ce que Vamo coûte (commission, abonnement, campagnes, frais bancaires inclus) face à ce qu'il rapporte (ventes, nouveaux clients, créneaux remplis par une promo, places revendues, temps gagné), avec un indicateur simple : les ventes obtenues pour 1 € versé à Vamo.
+**Transparence des coûts :** la page Finances montre chaque mois ce que Flano coûte (commission, abonnement, campagnes, frais bancaires inclus) face à ce qu'il rapporte (ventes, nouveaux clients, créneaux remplis par une promo, places revendues, temps gagné), avec un indicateur simple : les ventes obtenues pour 1 € versé à Flano.
 
-**Pas de points boostés payants :** les points des utilisateurs sont financés par Vamo et s'échangent librement contre des bons plans. Un partenaire ne peut pas acheter plus de points pour ses activités : l'abonnement Vamo Pro apporte de la visibilité, des statistiques et des conseils, pas des points. Seul le bonus « Découverte » (points × 3), qui pousse à essayer des activités hors de ses habitudes, reste, et il ne dépend pas de l'abonnement.
+**Pas de points boostés payants :** les points des utilisateurs sont financés par Flano et s'échangent librement contre des bons plans. Un partenaire ne peut pas acheter plus de points pour ses activités : l'abonnement Flano Pro apporte de la visibilité, des statistiques et des conseils, pas des points. Seul le bonus « Découverte » (points × 1,5), qui pousse à essayer des activités hors de ses habitudes, reste, et il ne dépend pas de l'abonnement.
 
-**Simulateur du site Vamo Pro :** il ajoute l'effet de la mise en avant (par défaut +30 % de réservations, réglable) pour comparer Essentiel et Vamo Pro. Ce chiffre est une hypothèse à mesurer pendant la bêta, en comparant les partenaires avec et sans abonnement.
+**Simulateur du site Flano Pro :** il ajoute l'effet de la mise en avant (par défaut +30 % de réservations, réglable) pour comparer Essentiel et Flano Pro. Ce chiffre est une hypothèse à mesurer pendant la bêta, en comparant les partenaires avec et sans abonnement.
 
 ## Habitants et partenaires : lancer les deux en même temps
 
@@ -324,7 +327,7 @@ Sans habitants, pas de partenaires ; sans offre, pas d'habitants. La parade : re
 
 ### Le pitch en 30 secondes
 
-« Vamo vous amène des habitants du quartier qui aiment déjà ce que vous proposez. Vous ne payez que sur ce qui est vendu, et la première année, l'outil est offert aux 100 partenaires fondateurs. »
+« Flano vous amène des habitants du quartier qui aiment déjà ce que vous proposez. Vous ne payez que sur ce qui est vendu, et la première année, l'outil est offert aux 100 partenaires fondateurs. »
 
 - Remplir les créneaux creux, grâce aux offres de dernière minute de l'onglet Maintenant.
 - Une clientèle locale qui revient, pas des touristes d'un soir.
@@ -356,7 +359,7 @@ C'est le terrain où ton expérience commerciale fait la différence.
 | Objection | Réponse |
 | --- | --- |
 | « Encore une plateforme qui prend une commission. » | 10 % seulement sur ce qui est vendu, 7 % pour les fondateurs, aucun frais fixe la première année. |
-| « Je n'ai pas le temps. » | Vamo crée la fiche à partir de leur site ; il leur reste 10 minutes de validation. |
+| « Je n'ai pas le temps. » | Flano crée la fiche à partir de leur site ; il leur reste 10 minutes de validation. |
 | « Combien de clients vous m'apportez ? » | Le nombre d'inscrits dans leur arrondissement, et le pilote gratuit pour le vérifier. |
 | « Et mes clients, ils deviennent les vôtres ? » | Non : les réservations s'exportent, et la relation client reste la leur. |
 
@@ -451,7 +454,7 @@ La première estimation (12 à 24 k€) supposait de tout confier à des profess
 | Banque pro, domaine et Apple répartis sur l'année | environ 20 € |
 | **Total des frais fixes** | **environ 150 à 350 €** |
 
-**Coûts variables, qui ne tombent que si Vamo encaisse :** Stripe prélève 1,5 % + 0,25 € par paiement (déjà compté dans la commission), et la vérification d'identité coûte 1,50 $ par personne, seulement à l'ouverture d'Ensemble. Le marketing reste un choix, de 0 à quelques centaines d'euros par mois. L'hébergement ne passe à quelques centaines d'euros par mois qu'au-delà de quelques dizaines de milliers d'utilisateurs.
+**Coûts variables, qui ne tombent que si Flano encaisse :** Stripe prélève 1,5 % + 0,25 € par paiement (déjà compté dans la commission), et la vérification d'identité coûte 1,50 $ par personne, seulement à l'ouverture d'Ensemble. Le marketing reste un choix, de 0 à quelques centaines d'euros par mois. L'hébergement ne passe à quelques centaines d'euros par mois qu'au-delà de quelques dizaines de milliers d'utilisateurs.
 
 **Financements :** les dispositifs, leurs montants et ce qu'on peut espérer selon l'hypothèse sont dans la partie « Comment trouver du financement ».
 
@@ -514,19 +517,19 @@ Total de l'année 1, marketing compris : environ 8 k€ dans l'hypothèse pruden
 
 ## Modèle économique et projections
 
-Vamo reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % sur les paiements dans l'app, l'affiliation des billetteries, les Bons plans sponsorisés et, à partir de l'année 2, un abonnement Vamo Pro à 39 € par mois et par lieu pour les partenaires qui veulent être mis en avant. Le revenu passe d'environ 42 k€ la première année à 550 k€ la troisième, avec l'ouverture de Lyon et Bordeaux à la rentrée 2029. Ce tableau sert de référence au calendrier des villes plus bas.
+Flano reste gratuit pour les habitants et gagne sa vie sur quatre sources : 10 % sur les paiements dans l'app, l'affiliation des billetteries, les Bons plans sponsorisés et, à partir de l'année 2, un abonnement Flano Pro à 39 € par mois et par lieu pour les partenaires qui veulent être mis en avant. Le revenu passe d'environ 42 k€ la première année à 550 k€ la troisième, avec l'ouverture de Lyon et Bordeaux à la rentrée 2029. Ce tableau sert de référence au calendrier des villes plus bas.
 
-| Année (sept. à août) | Périmètre | Inscrits | Réservations payées par mois | Volume payé dans l'app | Commission 10 % | Affiliation | Sponsors | Vamo Pro | Revenu total |
+| Année (sept. à août) | Périmètre | Inscrits | Réservations payées par mois | Volume payé dans l'app | Commission 10 % | Affiliation | Sponsors | Flano Pro | Revenu total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 (2027-28) | Paris | 15 000 | 1 200 | 259 k€ | 26 k€ | 6 k€ | 10 k€ | 0 | 42 k€ |
 | 2 (2028-29) | Île-de-France | 60 000 | 5 000 | 1,08 M€ | 108 k€ | 25 k€ | 40 k€ | 14 k€ (30 partenaires) | 187 k€ |
 | 3 (2029-30) | + Lyon et Bordeaux | 150 000 | 14 000 | 3,0 M€ | 302 k€ | 60 k€ | 120 k€ | 70 k€ (150 partenaires) | 552 k€ |
 
-Hypothèses : panier moyen de 18 €, environ 1 réservation payante par mois pour 3 à 4 utilisateurs actifs sur 10. Ces chiffres sont des ordres de grandeur à recalculer avec les vrais résultats de la bêta. L'année 1 ne couvre pas un salaire : soit Vamo reste un projet parallèle jusqu'à la fin de la bêta, soit une levée d'amorçage (150 à 300 k€) se prépare dès que les critères de la phase 3 sont atteints.
+Hypothèses : panier moyen de 18 €, environ 1 réservation payante par mois pour 3 à 4 utilisateurs actifs sur 10. Ces chiffres sont des ordres de grandeur à recalculer avec les vrais résultats de la bêta. L'année 1 ne couvre pas un salaire : soit Flano reste un projet parallèle jusqu'à la fin de la bêta, soit une levée d'amorçage (150 à 300 k€) se prépare dès que les critères de la phase 3 sont atteints.
 
 ## Plan financier : 3 hypothèses
 
-Le tableau précédent est l'hypothèse réaliste. Les deux autres encadrent ce qui peut se passer. Le calendrier des villes est le même ; seules la vitesse d'adoption et les dépenses changent. Mêmes règles de calcul : panier moyen de 18 €, commission de 10 %, Vamo Pro à 39 € par mois et par lieu.
+Le tableau précédent est l'hypothèse réaliste. Les deux autres encadrent ce qui peut se passer. Le calendrier des villes est le même ; seules la vitesse d'adoption et les dépenses changent. Mêmes règles de calcul : panier moyen de 18 €, commission de 10 %, Flano Pro à 39 € par mois et par lieu.
 
 | Hypothèse | Ce qu'elle suppose | Année 1 (2027-28) | Année 2 (2028-29) | Année 3 (2029-30) |
 | --- | --- | --- | --- | --- |
@@ -552,7 +555,7 @@ Ce que contiennent les dépenses :
 
 La règle : l'argent public et les prêts d'honneur d'abord, car ils ne coûtent aucune part de la société ; les investisseurs seulement si l'hypothèse ambitieuse se confirme. Les montants ci-dessous viennent des barèmes publiés. Aucun n'est acquis, et les conditions changent : vérifie-les au moment de déposer.
 
-| Dispositif | Montant | Conditions | Chances pour Vamo |
+| Dispositif | Montant | Conditions | Chances pour Flano |
 | --- | --- | --- | --- |
 | ARCE (France Travail) | 60 % des droits restants, en deux versements | Être indemnisé et avoir obtenu l'ACRE | Acquise si tu as des droits ouverts |
 | Prêt d'honneur Initiative France | Généralement 5 000 à 25 000 €, sans intérêt ni garantie | Accompagnement, souvent couplé à un prêt bancaire | Bonne |
@@ -580,10 +583,10 @@ Les prêts d'honneur sont personnels et se remboursent : ils financent le lancem
 
 Un incubateur apporte rarement de l'argent lui-même, mais il ouvre des portes : plusieurs aides exigent d'y être accueilli, et les jurys de prêts d'honneur regardent qui t'accompagne.
 
-| Structure | Ce qu'elle apporte | Conditions | Intérêt pour Vamo |
+| Structure | Ce qu'elle apporte | Conditions | Intérêt pour Flano |
 | --- | --- | --- | --- |
 | **KEDGE Entrepreneurship**, campus de Paris | Pré-incubation, incubation et accélération labellisées French Tech ; mentorat par des diplômés ; un réseau de 170 business angels diplômés ; un fonds de prêt d'honneur géré par l'école | Ouvert aux diplômés ; l'incubation demande un premier prototype ; tarif à demander | **Priorité 1** : à Paris, dans ton réseau, et la maquette suffit pour démarrer |
-| **SquareLab**, Clermont School of Business (ex-ESC Clermont) | Accompagnement structuré : 94 startups créées, 91 % encore en activité après 3 ans | Entretien devant un comité ; soutenu par la métropole de Clermont, donc tourné vers son territoire | Pour le réseau et les conseils, pas comme lieu d'incubation : Vamo se lance à Paris |
+| **SquareLab**, Clermont School of Business (ex-ESC Clermont) | Accompagnement structuré : 94 startups créées, 91 % encore en activité après 3 ans | Entretien devant un comité ; soutenu par la métropole de Clermont, donc tourné vers son territoire | Pour le réseau et les conseils, pas comme lieu d'incubation : Flano se lance à Paris |
 | **STATION F**, Founders Program | Le programme phare du campus, très sélectif ; accès aux investisseurs | Être à plein temps et avoir un MVP ; STATION F prend 1 % du capital | Après la bêta, si tu passes à plein temps. La Landing Zone permet de découvrir le campus avant |
 | **WILCO** (Île-de-France) | Accélération et prêt d'honneur de 10 000 à 50 000 € par associé, jusqu'à 150 000 € par startup | Siège en Île-de-France, société de moins de 3 ans, sélection dans un de ses programmes | **Très intéressant** après la création et les premiers chiffres |
 | **Incubateurs labellisés par la Ville de Paris** (Paris&Co, Schoolab, Créatis, La Ruche…) | Seule porte d'accès à la subvention du Fonds parisien pour l'innovation (15 000 à 30 000 €) | Être accueilli par l'un des 25 incubateurs de la liste | Utile si tu vises cette subvention |
@@ -597,7 +600,7 @@ Un incubateur apporte rarement de l'argent lui-même, mais il ouvre des portes :
 
 Avec WILCO, l'hypothèse réaliste peut monter à 60 à 100 k€ de financement, puisque son prêt d'honneur remplace ou complète celui d'Initiative France.
 
-Le programme Fighters de STATION F et French Tech Tremplin sont réservés à des parcours peu représentés dans l'entrepreneuriat. Avec deux diplômes d'école de commerce, Vamo n'y est probablement pas éligible.
+Le programme Fighters de STATION F et French Tech Tremplin sont réservés à des parcours peu représentés dans l'entrepreneuriat. Avec deux diplômes d'école de commerce, Flano n'y est probablement pas éligible.
 
 ## Risques et parades
 
@@ -616,28 +619,24 @@ Le risque principal n'est pas technique : c'est d'ouvrir une app vide, sans asse
 | Annulations, absents, contestations de paiement | Moyenne | Paiement à la réservation, règle d'annulation affichée, reversement après l'activité |
 | Manque de temps à côté d'un emploi | Moyenne | Critères de passage par phase, périmètre réduit, associé technique dès la phase 2 si possible |
 
-## La marque Vamo est-elle disponible ?
+## La marque Flano est-elle disponible ?
 
-Pas de réponse certaine pour l'instant : je n'ai pas pu interroger directement les bases INPI et EUIPO. Le nom est déjà utilisé par plusieurs applications, dont deux proches du domaine de Vamo. Le risque est moyen, et il faut le lever avant d'investir dans le logo ou le marketing.
+Le premier nom, Vamo, était déjà utilisé par plusieurs applications : le projet s'appelle Flano depuis le 16 décembre 2026. Flano évoque la flânerie, ce qui colle aux balades et à l'onglet Maintenant. Première recherche, sans accès direct aux bases INPI et EUIPO :
 
-| Utilisation trouvée | Activité | Proximité avec Vamo |
+| Utilisation trouvée | Activité | Proximité avec Flano |
 | --- | --- | --- |
-| [Vamo - Discover Street Food](https://apps.apple.com/us/app/-/id6737868193) (App Store, États-Unis) | Suivi des vendeurs de street food et de leurs événements éphémères | Forte : application, événements locaux |
-| [Vamoos](https://apps.apple.com/fr/app/vamoos/id887836850?l=en-GB) (App Store France, société britannique) | App de voyage pour agences : itinéraires, activités, points d'intérêt | Moyenne : nom très proche, application, activités |
-| [Vamo Drivers](https://apps.apple.com/us/app/vamo-drivers/id6479733194) (Brésil) | VTC et mobilité urbaine | Faible à moyenne : application urbaine |
-| [Vamo](https://mwm.ai/apps/vamo/6759148631) (Sénégal) | Trajets longue distance | Faible |
-| [Vamo](https://play.google.com/store/apps/details?id=de.vamo) (Allemagne) | Pilotage de pompes à chaleur | Faible |
-| [VAMO TRADEMARKS](https://www.trademarkelite.com/europe/trademark/trademark-detail/017558842/VAMO-TRADEMARKS), marque de l'Union européenne enregistrée | Cabinet suédois de conseil en marques | Faible : autre secteur |
+| [Flano](https://github.com/flanoapp/flano) (projet open source, Vienne) | App gratuite pour découvrir les œuvres d'art dans l'espace public, iOS et Android | Moyenne : application, découverte de la ville ; aucune société identifiée, pas en France |
+| Sociétés françaises nommées Flano | Aucune trouvée | À confirmer sur data.inpi.fr et l'annuaire des entreprises |
 
 ### Comment vérifier et déposer
 
-1. **Recherche gratuite** sur [data.inpi.fr](https://data.inpi.fr) et sur TMview (tmdn.org), qui couvre la France, l'Union européenne et d'autres pays. Chercher « VAMO », « VAMOS » et « VAMOOS » dans les classes 9 (logiciel, application), 35 (publicité, mise en relation commerciale), 39 (voyages et réservations), 41 (divertissement, activités culturelles et sportives, réservation de places) et 42 (logiciel en ligne pour les partenaires).
+1. **Recherche gratuite** sur [data.inpi.fr](https://data.inpi.fr) et sur TMview (tmdn.org), qui couvre la France, l'Union européenne et d'autres pays. Chercher « FLANO » et les noms proches (« FLANEO », « FLANER ») dans les classes 9 (logiciel, application), 35 (publicité, mise en relation commerciale), 39 (voyages et réservations), 41 (divertissement, activités culturelles et sportives, réservation de places) et 42 (logiciel en ligne pour les partenaires).
 2. **Avis d'un conseil en propriété industrielle** si une marque proche apparaît dans ces classes : il dira si le risque d'opposition est réel.
-3. **Dépôt à l'INPI** si la voie est libre : 190 € pour une classe, puis 40 € par classe supplémentaire, soit 310 € pour 9, 35, 41 et 42, protégés 10 ans ([tarifs INPI](https://www.captaincontrat.com/protection-des-creations/depot-de-marque/cout-depot-marque-inpi)). Déposer « Vamo » avec son logo renforce la distinction avec les autres « Vamo ».
+3. **Dépôt à l'INPI** si la voie est libre : 190 € pour une classe, puis 40 € par classe supplémentaire, soit 310 € pour 9, 35, 41 et 42, protégés 10 ans ([tarifs INPI](https://www.captaincontrat.com/protection-des-creations/depot-de-marque/cout-depot-marque-inpi)). Déposer « Flano » avec son logo renforce la distinction.
 4. **Extension européenne** à l'EUIPO dans les 6 mois, avant la deuxième ville ou une levée. Compter environ 850 € pour une classe (tarif à vérifier sur le site de l'EUIPO).
-5. **Nom de domaine** : vamo.fr et vamo.app sont probablement déjà pris. Prévoir une variante comme getvamo.app, vamo.paris ou govamo.fr, et les mêmes comptes sur les réseaux.
+5. **Nom de domaine** : vérifier flano.fr et flano.app ; variantes possibles getflano.app ou flano.paris, et les mêmes comptes sur les réseaux.
 
-Si la recherche révèle un blocage, Lokal était l'alternative la plus cohérente parmi celles étudiées.
+Si la recherche révèle un blocage, il faudra choisir un autre nom avant tout dépôt ou dépense de communication.
 
 ## Ce qui est dans la V1, et ce qui vient ensuite
 
@@ -655,14 +654,14 @@ La maquette montre la vision complète. L'application lancée à la rentrée 202
 
 ## Une application pensée pour d'autres villes
 
-Vamo ne contient aucune donnée « codée en dur » pour Paris. Tout part de la position de l'utilisateur : les sorties, les distances, la météo, les quartiers et les bons plans sont rattachés à une ville et à des coordonnées. Ouvrir une nouvelle ville revient donc à y recruter des partenaires et à charger son catalogue, sans redévelopper l'application.
+Flano ne contient aucune donnée « codée en dur » pour Paris. Tout part de la position de l'utilisateur : les sorties, les distances, la météo, les quartiers et les bons plans sont rattachés à une ville et à des coordonnées. Ouvrir une nouvelle ville revient donc à y recruter des partenaires et à charger son catalogue, sans redévelopper l'application.
 
 Ce qui rend la duplication simple :
 
 - un modèle de données par ville : partenaires, lieux, quartiers, zones de balade, fuseau horaire et langue ;
 - une détection automatique de la ville par géolocalisation, avec un écran « Bientôt chez toi » pour s'inscrire sur liste d'attente ;
 - des textes prêts pour la traduction dès la V1 (français, puis anglais, espagnol, portugais, allemand) ;
-- un back-office Vamo Pro identique partout, seule la devise et la TVA changent hors zone euro.
+- un back-office Flano Pro identique partout, seule la devise et la TVA changent hors zone euro.
 
 **Pourquoi Paris seul au départ :** une ville sans offre locale solide affiche des pages vides et décourage. On n'ouvre une ville que lorsque ces critères sont réunis : au moins 150 partenaires actifs, 300 sorties proposées par semaine, un ambassadeur local et 1 000 personnes sur la liste d'attente.
 
@@ -678,7 +677,7 @@ L'application montre déjà cette ambition : la liste des villes, accessible dep
 
 ## Modération et sécurité des échanges
 
-Dès qu'on fait sortir des inconnus ensemble, la modération n'est pas optionnelle : c'est elle qui protège les utilisateurs et la réputation de Vamo. Elle doit être budgétée dès la phase 2.
+Dès qu'on fait sortir des inconnus ensemble, la modération n'est pas optionnelle : c'est elle qui protège les utilisateurs et la réputation de Flano. Elle doit être budgétée dès la phase 2.
 
 - **Messages limités dans le temps :** une conversation par sortie, ouverte 48 h avant, fermée 24 h après, aucun message privé en dehors d'une sortie.
 - **Filtres automatiques :** détection des numéros, adresses, comptes de réseaux sociaux et insultes, avec un avertissement avant l'envoi.
@@ -728,7 +727,7 @@ Quatre règles pour une app cohérente, simple et rapide à construire :
 - **Icônes :** des icônes au trait pour les commandes et l'écran d'accueil, pour un rendu professionnel ; les emojis sont réservés au contenu ludique (catégories, choix du questionnaire), jamais dans les filtres.
 - **Polices :** Bricolage Grotesque pour les titres, Figtree pour le texte (lisible et professionnelle, aux formes arrondies, douce et amicale) ; toutes deux gratuites et embarquées dans l'app.
 - **Style d'écriture :** tu pour les utilisateurs, vous pour les pros ; phrases courtes et verbes d'action (« Réserve », « Montre ce code ») ; des chiffres concrets plutôt que des adjectifs ; au plus un clin d'œil par écran, jamais sur le paiement ni la sécurité.
-- **Identité « ami du quartier » :** crème, orange vif et noir ; signature en forme de ticket (deux encoches rondes sur les coupons et billets ; icônes maison au trait arrondi ; écrans vides illustrés) ; photos réelles et lumineuses, sans filtre. Le guide complet est dans le Google Doc « Vamo · Identité visuelle ».
+- **Identité « ami du quartier » :** crème, orange vif et noir ; signature en forme de ticket (deux encoches rondes sur les coupons et billets ; icônes maison au trait arrondi ; écrans vides illustrés) ; photos réelles et lumineuses, sans filtre. Le guide complet est dans le Google Doc « Flano · Identité visuelle ».
 - **Simplicité (retours des premiers entretiens) :** Sorties, Maintenant et Ensemble n'affichent qu'un seul bouton Filtres avec compteur ; jamais plus d'une rangée de commandes au-dessus du contenu.
 - **Titres :** trois tailles seulement, 30 px pour la page, 22 px pour les sections et les cartes, le texte courant en Inter.
 - **Mode sombre :** la maquette a déjà sa palette sombre dédiée (fond #121215, même orange), sur tous les écrans sauf l'accueil, qui reste clair. À reprendre telle quelle dans la V1.
@@ -741,7 +740,7 @@ La cible (jeune, attentive au budget, spontanée, soucieuse de sa sécurité) gu
 
 ### Ensemble : un modèle économique
 
-Les lieux partenaires peuvent proposer un **« tarif groupe Vamo »** aux sorties Ensemble (par exemple −10 % à partir de 4 personnes), en option payante dans Vamo Pro. Le lieu remplit ses créneaux creux, les participants paient moins cher, et Vamo touche l'abonnement ou une commission sur les réservations de groupe. C'est aussi une réponse directe à la question « comment Ensemble rapporte-t-il de l'argent ? ».
+Les lieux partenaires peuvent proposer un **« tarif groupe Flano »** aux sorties Ensemble (par exemple −10 % à partir de 4 personnes), en option payante dans Flano Pro. Le lieu remplit ses créneaux creux, les participants paient moins cher, et Flano touche l'abonnement ou une commission sur les réservations de groupe. C'est aussi une réponse directe à la question « comment Ensemble rapporte-t-il de l'argent ? ».
 
 ## Les indispensables à ne pas oublier
 
@@ -750,7 +749,7 @@ Les lieux partenaires peuvent proposer un **« tarif groupe Vamo »** aux sortie
 3. **Ne pas lancer tout Paris d'un coup :** 3 arrondissements, puis les suivants quand les critères sont atteints.
 4. **Ne pas payer de publicité tant que la rétention est faible :** on remplit un seau percé.
 5. **Garder la promesse de sécurité :** Ensemble n'ouvre qu'avec l'identité vérifiée et la modération prête.
-6. **Garder un revenu pendant l'année 1 :** Vamo démarre en projet parallèle ; on ne quitte un emploi que lorsque l'hypothèse réaliste est confirmée.
+6. **Garder un revenu pendant l'année 1 :** Flano démarre en projet parallèle ; on ne quitte un emploi que lorsque l'hypothèse réaliste est confirmée.
 7. **Séparer comptes perso et pro dès la création**, et garder de côté 6 mois de frais fixes.
 8. **Préparer la fuite de données avant qu'elle arrive :** qui fait quoi, et notification à la CNIL sous 72 h.
 9. **Protéger les accès :** gestionnaire de mots de passe et double authentification sur tous les comptes (GitHub, Supabase, Stripe, stores).
@@ -760,12 +759,12 @@ Les lieux partenaires peuvent proposer un **« tarif groupe Vamo »** aux sortie
 
 ## Les 4 prochaines semaines
 
-Le suivi étape par étape, avec dates, critères, statuts et décisions, est désormais dans la Google Sheet « Vamo · Frise chronologique et jalons » du dossier VAMO. Objectif d'ici le 20 décembre 2026 : savoir si la marque est libre, avoir parlé à 30 personnes et ouvert la liste d'attente.
+Le suivi étape par étape, avec dates, critères, statuts et décisions, est désormais dans la Google Sheet « Flano · Frise chronologique et jalons » du dossier FLANO. Objectif d'ici le 20 décembre 2026 : savoir si la marque est libre, avoir parlé à 30 personnes et ouvert la liste d'attente.
 
 **Semaine du 23 novembre**
 
-- ☐ Rechercher VAMO, VAMOS et VAMOOS sur data.inpi.fr et TMview dans les classes 9, 35, 39, 41 et 42
-- ☐ Réserver les comptes @vamo (ou variante) sur Instagram et TikTok, et un nom de domaine
+- ☐ Rechercher FLANO et les noms proches (FLANEO, FLANER) sur data.inpi.fr et TMview dans les classes 9, 35, 39, 41 et 42
+- ☐ Réserver les comptes @flano (ou variante) sur Instagram et TikTok, et un nom de domaine
 - ☐ Publier la page vitrine et la maquette testable sur GitHub Pages
 
 **Semaine du 30 novembre**
@@ -792,7 +791,7 @@ Le suivi étape par étape, avec dates, critères, statuts et décisions, est d�
 - [Coût d'un dépôt de marque à l'INPI](https://www.captaincontrat.com/protection-des-creations/depot-de-marque/cout-depot-marque-inpi)
 - [Base des marques de l'INPI](https://www.inpi.fr/base-marques)
 - [Comparatif des applications de sorties](https://onivapp.com/blog/applications-les-plus-utilisees-pour-sortir) (concurrents)
-- Applications nommées Vamo : liens dans la section sur la marque
+- Application Flano à Vienne et ancien nom Vamo : lien dans la section sur la marque
 - [Didit : comparatif Didit et Veriff, prix par vérification](https://didit.me/fr/blog/didit-vs-veriff-differences-fr/)
 - [Didit : coût réel de la vérification d'identité en 2026](https://didit.me/fr/blog/identity-verification-cost-comparison-fr/)
 - [France Travail : ARE, ARCE et ACRE pour créer son entreprise en 2026](https://www.francetravail.fr/actualites/a-laffiche/2026/are-arce-acre-creer-son-entrepri.html)

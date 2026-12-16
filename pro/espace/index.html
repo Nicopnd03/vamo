@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vamo Pro · Espace partenaire (maquette)</title>
+<title>Flano Pro · Espace partenaire (maquette)</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
@@ -140,6 +140,13 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g21{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .kstrip .kpi{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;row-gap:3px;align-items:center;padding:14px 16px}.kstrip .kpi .ic{grid-row:span 3;align-self:start}.kstrip .kpi strong{font-size:24px}.kstrip .kpi em{justify-self:start}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px;align-items:start}
+.tcat{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.tcat .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.tcat h3{font-size:17px}.tcat small{color:var(--grey);font-size:13px}
+.tool{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.tini{width:36px;height:36px;border-radius:10px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0}.tn{flex:1;min-width:0;display:flex;flex-direction:column}.tn b{font-size:14px}.tn small{font-size:12.5px;color:var(--grey)}.tool .tv{flex-shrink:0}.tool .tv.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sync{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:center}.sync ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}.syncb{background:var(--cream2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}.syncb small{color:var(--grey)}
+.task{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.task small{color:var(--grey)}.tform{display:flex;gap:8px;flex:1 1 320px;max-width:480px}.tform input{flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:inherit}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}.sync{grid-template-columns:1fr}.tool{flex-wrap:wrap}.tool .tag{margin-left:48px}}
+
 @media (max-width:640px){.kstrip .kpi{grid-template-columns:1fr;padding:12px 14px}.kstrip .kpi .ic{display:none}.kstrip .kpi strong{font-size:22px}}
 .sp{height:14px}
 
@@ -486,10 +493,11 @@ body.site-all .lieu{display:inline-block}
 .todo li{display:flex;gap:8px;align-items:center}.todo li i{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;background:var(--green-l);color:#1F6B4D}.todo li.no i{background:#EEECE6;color:var(--grey)}.todo li.no{color:var(--grey)}
 @media (max-width:540px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .kpi em.n{color:var(--ink2);background:#EEECE6}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tip{flex-direction:column}
 .tip{display:flex;gap:12px;background:var(--cream);border-radius:18px;padding:14px}
 .tip .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .tip b{display:block;font-size:15px}.tip p{margin:4px 0 10px;font-size:13px;color:var(--ink2)}
+.tip>div{display:flex;flex-direction:column;flex:1;min-width:0}.tip>div>.btn{margin-top:auto;align-self:flex-start}
 .season{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:170px;padding-top:10px}
 .season div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:11px;color:var(--grey);position:relative}
 .season i{display:block;width:100%;max-width:30px;background:#D7D4CC;border-radius:8px 8px 4px 4px}
@@ -658,19 +666,19 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20l5-13 8 8z"/><path d="M14 4v2M19 9h2M16.5 6.5L18 5"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
 </svg>
 
-<div class="demo-bar"><span><b>Maquette interactive</b> · données fictives</span><button type="button" onclick="tourStart()">Visite guidée</button><a href="../index.html">← Site Vamo Pro</a></div>
+<div class="demo-bar"><span><b>Maquette interactive</b> · données fictives</span><button type="button" onclick="tourStart()">Visite guidée</button><a href="../index.html">← Site Flano Pro</a></div>
 
 <!-- ============ CONNEXION ============ -->
 <section class="view" id="v-connexion">
   <div class="auth">
     <div class="auth-side">
-      <a class="logo" href="#tableau"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
+      <a class="logo" href="#tableau"><span>flano<span class="dot">.</span></span><span class="pro">PRO</span></a>
       <div>
         <h2>Vos créneaux, vos clients, votre argent. Au même endroit.</h2>
-        <ul><li><i>1</i>Publiez vos activités en 10 minutes</li><li><i>2</i>Vamo les montre aux bons habitants</li><li><i>3</i>Ils réservent et paient dans l'app</li><li><i>4</i>Vous scannez, vous êtes payé</li></ul>
+        <ul><li><i>1</i>Publiez vos activités en 10 minutes</li><li><i>2</i>Flano les montre aux bons habitants</li><li><i>3</i>Ils réservent et paient dans l'app</li><li><i>4</i>Vous scannez, vous êtes payé</li></ul>
       </div>
       <small style="color:#C9C9CF">Paiements sécurisés par Stripe · données hébergées en Europe</small>
     </div>
@@ -692,8 +700,8 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 <section class="view" id="v-inscription">
   <div class="auth">
     <div class="auth-side">
-      <a class="logo" href="#tableau"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
-      <div><h2>Inscription en 4 étapes, environ 10 minutes.</h2><p style="color:#DDD;margin:0">Vous pouvez enregistrer et reprendre plus tard. L'équipe Vamo relit votre fiche sous 48 h. Ensuite, invitez votre équipe : chacun a son compte et son rôle.</p></div>
+      <a class="logo" href="#tableau"><span>flano<span class="dot">.</span></span><span class="pro">PRO</span></a>
+      <div><h2>Inscription en 4 étapes, environ 10 minutes.</h2><p style="color:#DDD;margin:0">Vous pouvez enregistrer et reprendre plus tard. L'équipe Flano relit votre fiche sous 48 h. Ensuite, invitez votre équipe : chacun a son compte et son rôle.</p></div>
       <small style="color:#C9C9CF">Une question ? Un membre de l'équipe vous rappelle.</small>
     </div>
     <div class="auth-main">
@@ -713,7 +721,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div data-step="2" hidden><div style="display:flex;flex-direction:column;gap:14px">
           <span class="tag mute" style="align-self:flex-start">Étape 2 sur 4 · Justificatifs</span>
           <h1>Prouvez que votre lieu existe</h1>
-          <p style="margin:0;color:var(--grey);font-size:14px">Trois documents, une seule fois. Ils restent privés : seule l'équipe Vamo les voit, le temps de la vérification.</p>
+          <p style="margin:0;color:var(--grey);font-size:14px">Trois documents, une seule fois. Ils restent privés : seule l'équipe Flano les voit, le temps de la vérification.</p>
           <div class="docrow ok"><span class="ic c-green"><svg class="i"><use href="#i-check"/></svg></span><div><b>SIRET 912 345 678 00012</b><small>Trouvé au registre : Terre &amp; Fil, activité « enseignement culturel », active depuis 2019</small></div><span class="tag ok">Vérifié</span></div>
           <div class="docrow"><span class="ic c-blue"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Justificatif du lieu</b><small>Kbis, bail ou attestation du propriétaire · PDF ou photo</small></div><button class="btn sm light" type="button" onclick="docUp(this,'bail-atelier-bastille.pdf')">Ajouter</button></div>
           <div class="docrow"><span class="ic c-violet"><svg class="i"><use href="#i-shield"/></svg></span><div><b>Assurance responsabilité civile pro</b><small>L'attestation de l'année en cours</small></div><button class="btn sm light" type="button" onclick="docUp(this,'attestation-RC-2026.pdf')">Ajouter</button></div>
@@ -723,15 +731,15 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div data-step="3" hidden><div style="display:flex;flex-direction:column;gap:14px">
           <span class="tag mute" style="align-self:flex-start">Étape 3 sur 4 · Paiements</span>
           <h1>Où recevoir votre argent ?</h1>
-          <p style="margin:0;color:var(--grey);font-size:14px">Vos clients paient dans l'app, Stripe vous reverse l'argent 2 jours après chaque activité. Vamo ne voit jamais vos coordonnées bancaires complètes.</p>
+          <p style="margin:0;color:var(--grey);font-size:14px">Vos clients paient dans l'app, Stripe vous reverse l'argent 2 jours après chaque activité. Flano ne voit jamais vos coordonnées bancaires complètes.</p>
           <div class="stripe-box"><span style="width:46px;height:46px;border-radius:14px;background:#635BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">S</span><div style="flex:1"><b style="display:block">Compte Stripe</b><small style="color:var(--grey)">Pièce d'identité et IBAN · 5 min</small></div><button class="btn sm coral" type="button" onclick="this.outerHTML='<span class=&quot;tag ok&quot;>Vérifié</span>';toast('Compte de paiement activé (démo)')">Ouvrir</button></div>
-          <div class="f"><span class="lab">Comment vos clients réservent-ils ?</span><div class="segc" data-seg><button type="button" aria-pressed="true">Paiement dans Vamo</button><button type="button" aria-pressed="false">Ma billetterie</button><button type="button" aria-pressed="false">Gratuit</button></div><span class="hint">Modifiable activité par activité.</span></div>
+          <div class="f"><span class="lab">Comment vos clients réservent-ils ?</span><div class="segc" data-seg><button type="button" aria-pressed="true">Paiement dans Flano</button><button type="button" aria-pressed="false">Ma billetterie</button><button type="button" aria-pressed="false">Gratuit</button></div><span class="hint">Modifiable activité par activité.</span></div>
         </div></div>
         <div data-step="4" hidden><div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
           <span style="width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center"><svg class="i" style="width:30px;height:30px;color:#fff;stroke-width:3" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <h1>C'est envoyé !</h1>
-          <p style="margin:0;color:var(--grey)">L'équipe Vamo vérifie vos justificatifs sous 48 h. Vous recevez un e-mail dès que votre structure est validée. En attendant, préparez votre espace en 3 étapes : rien n'est visible par les clients avant la validation.</p>
-          <div class="net" style="width:100%">Partenaire fondateur : Vamo Pro offert 6 mois et commission à 7 % pendant un an.</div>
+          <p style="margin:0;color:var(--grey)">L'équipe Flano vérifie vos justificatifs sous 48 h. Vous recevez un e-mail dès que votre structure est validée. En attendant, préparez votre espace en 3 étapes : rien n'est visible par les clients avant la validation.</p>
+          <div class="net" style="width:100%">Partenaire fondateur : Flano Pro offert 6 mois et commission à 7 % pendant un an.</div>
           <button class="btn coral" type="button" onclick="go('premiers-pas')">Préparer mon espace</button>
         </div></div>
         <div style="display:flex;justify-content:space-between;gap:10px" id="ob-nav">
@@ -746,11 +754,11 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 <!-- ============ ESPACE ============ -->
 <div class="shell" id="shell" hidden>
   <aside class="side">
-    <a class="logo" href="#tableau" style="padding:0 8px"><span>vamo<span class="dot">.</span></span><span class="pro">PRO</span></a>
+    <a class="logo" href="#tableau" style="padding:0 8px"><span>flano<span class="dot">.</span></span><span class="pro">PRO</span></a>
     <a class="org" href="#lieux" style="text-decoration:none;color:inherit"><img src="../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg" alt=""><div><b>Terre &amp; Fil</b><small>3 lieux · Marie D.</small></div></a>
     <a class="scanbtn" href="#scan" data-v="scan"><svg class="i"><use href="#i-scan"/></svg>Scanner un QR code</a>
     <nav class="nav" aria-label="Espace partenaire" id="nav"></nav>
-    <div class="plan-box"><b>Partenaire fondateur</b>Vamo Pro offert jusqu'au 1er mars 2028 · commission 7 %</div>
+    <div class="plan-box"><b>Partenaire fondateur</b>Flano Pro offert jusqu'au 1er mars 2028 · commission 7 %</div>
     <a href="#connexion" style="font-size:13px;color:var(--grey);padding:0 8px">Se déconnecter</a>
   </aside>
   <div>
@@ -809,7 +817,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     <div class="next" data-view="denfert">
       <small>À faire maintenant</small>
       <b>Finir la fiche du lieu</b>
-      <span style="font-size:13px;color:#C9C9CF">Photos et première activité. L'équipe Vamo valide ensuite le lieu sous 48 h.</span>
+      <span style="font-size:13px;color:#C9C9CF">Photos et première activité. L'équipe Flano valide ensuite le lieu sous 48 h.</span>
       <div class="pbar"><i style="width:60%"></i></div>
       <a class="btn coral sm" href="#lieu-new" style="align-self:flex-start">Compléter la fiche</a>
     </div>
@@ -838,7 +846,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     </div>
   </div>
   <div class="sp"></div>
-  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h3 style="margin-bottom:14px">Ce que Vamo a fait pour vous cette semaine</h3></div><button class="btn sm light" type="button" onclick="openTab('auto')">Régler</button></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h3 style="margin-bottom:14px">Ce que Flano a fait pour vous cette semaine</h3></div><button class="btn sm light" type="button" onclick="openTab('auto')">Régler</button></div>
     <div class="auto">
       <div><span class="ic c-blue"><svg class="i"><use href="#i-bell"/></svg></span><span><b>38 rappels envoyés</b><small>Aux clients, la veille de leur séance</small></span></div>
       <div><span class="ic c-green"><svg class="i"><use href="#i-chat"/></svg></span><span><b>21 demandes d'avis</b><small>Le lendemain, seulement aux clients venus</small></span></div>
@@ -850,10 +858,10 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   </div>
   <div class="sp"></div>
   <div class="card">
-    <h3 style="margin-bottom:14px">Comment Vamo vous apporte des clients</h3>
+    <h3 style="margin-bottom:14px">Comment Flano vous apporte des clients</h3>
     <div class="journey">
       <a href="#activites"><span class="num">1</span><b>Vous publiez</b><small>Activité, prix, créneaux, photos. Relu par l'équipe sous 48 h.</small><span class="go">Activités →</span></a>
-      <a href="#visibilite"><span class="num">2</span><b>Vamo vous recommande</b><small>Aux habitants proches dont les goûts vous correspondent.</small><span class="go">Mise en avant →</span></a>
+      <a href="#visibilite"><span class="num">2</span><b>Flano vous recommande</b><small>Aux habitants proches dont les goûts vous correspondent.</small><span class="go">Mise en avant →</span></a>
       <a href="#scan"><span class="num">3</span><b>Vous accueillez</b><small>Les clients montrent leur billet QR, vous le scannez.</small><span class="go">Scanner →</span></a>
       <a href="#finances"><span class="num">4</span><b>Vous êtes payé</b><small>Virement 2 jours après l'activité, facture automatique.</small><span class="go">Finances →</span></a>
     </div>
@@ -885,7 +893,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
           <label><input type="radio" name="zone" value="1" onchange="calc()"><b>Les alentours</b><small>Arrondissement + voisins</small><em>59 €</em></label>
           <label><input type="radio" name="zone" value="2" onchange="calc()"><b>Tout Paris</b><small>Et la petite couronne</small><em>119 €</em></label>
         </div>
-        <span class="hint">Prix pour 7 jours. Vamo montre l'événement aux personnes dont les goûts correspondent, pas à tout le monde.</span>
+        <span class="hint">Prix pour 7 jours. Flano montre l'événement aux personnes dont les goûts correspondent, pas à tout le monde.</span>
         <h3><span class="n">3</span>Pendant combien de temps ?</h3>
         <div class="opt" id="c-dur">
           <label><input type="radio" name="dur" value="0.6" onchange="calc()"><b>3 jours</b><small>Dernière ligne droite</small><em>× 0,6</em></label>
@@ -996,7 +1004,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       </div>
       <div class="card formcard">
         <h3><span class="n">4</span>Argent</h3>
-        <div class="f"><span class="lab">Où verser les ventes de ce lieu ?</span><div class="segc" data-seg><button type="button" aria-pressed="true">Compte principal</button><button type="button" aria-pressed="false">Compte propre à ce lieu</button></div><span class="hint">Un compte par lieu simplifie la comptabilité si chaque lieu est une société ou une franchise. Les factures Vamo suivent le même choix.</span></div>
+        <div class="f"><span class="lab">Où verser les ventes de ce lieu ?</span><div class="segc" data-seg><button type="button" aria-pressed="true">Compte principal</button><button type="button" aria-pressed="false">Compte propre à ce lieu</button></div><span class="hint">Un compte par lieu simplifie la comptabilité si chaque lieu est une société ou une franchise. Les factures Flano suivent le même choix.</span></div>
       </div>
       <div class="card formcard">
         <h3><span class="n">5</span>Démarrer vite</h3>
@@ -1051,7 +1059,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       </div>
       <div class="card formcard">
         <h3><span class="n">4</span>Prix et places</h3>
-        <div class="f"><span class="lab">Réservation</span><div class="segc" data-seg><button type="button" aria-pressed="true">Paiement dans Vamo</button><button type="button" aria-pressed="false">Ma billetterie</button><button type="button" aria-pressed="false">Gratuite</button></div></div>
+        <div class="f"><span class="lab">Réservation</span><div class="segc" data-seg><button type="button" aria-pressed="true">Paiement dans Flano</button><button type="button" aria-pressed="false">Ma billetterie</button><button type="button" aria-pressed="false">Gratuite</button></div></div>
         <div class="row3"><div class="f"><label for="a-price">Prix par personne (€)</label><input id="a-price" value="30" inputmode="decimal" oninput="pv()"></div><div class="f"><label for="a-dur">Durée</label><input id="a-dur" value="1 h 30" oninput="pv()"></div><div class="f"><label for="a-places">Places par créneau</label><input id="a-places" value="10" inputmode="numeric" oninput="pv()"></div></div>
         <div class="row2"><div class="f"><label for="a-red">Tarif réduit (étudiants, chômeurs)</label><input id="a-red" value="24" inputmode="decimal"></div><div class="f"><label for="a-grp">Tarif groupe Ensemble (dès 4)</label><input id="a-grp" value="27" inputmode="decimal"></div></div>
         <div class="net" id="a-net">Vous recevez 27,90 € par place (commission fondateur 7 %)</div>
@@ -1115,7 +1123,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <tr data-site="montmartre"><td><div class="who"><span class="av" style="background:#EEECE6">JP</span><b>Julien P.</b></div></td><td>Tricot du samedi</td><td>Montmartre</td><td>Sam. 5 · 14:30</td><td>2</td><td>44 €</td><td><span class="tag" style="background:#FDE2E2;color:#B42318">Annulée · remboursée</span></td><td><button class="btn sm light" type="button">Détails</button></td></tr>
     </tbody>
   </table></div>
-  <p style="font-size:13px;color:var(--grey)">Vous voyez le prénom, l'initiale et le nombre de places. Pour prévenir d'un changement, passez par la messagerie Vamo : les coordonnées des clients restent protégées.</p>
+  <p style="font-size:13px;color:var(--grey)">Vous voyez le prénom, l'initiale et le nombre de places. Pour prévenir d'un changement, passez par la messagerie Flano : les coordonnées des clients restent protégées.</p>
 </section>
 
 <!-- SCAN -->
@@ -1137,7 +1145,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div><i>1</i><span><b>Le client ouvre son billet</b><small>Dans l'onglet Profil de l'app, avec la luminosité au maximum.</small></span></div>
       <div><i>2</i><span><b>Vous scannez</b><small>Vert : c'est bon. Jaune : déjà utilisé. Rouge : mauvais créneau ou faux billet.</small></span></div>
       <div><i>3</i><span><b>Ses points sont crédités</b><small>Il reçoit +40 pts et pourra laisser un avis le lendemain.</small></span></div>
-      <div><i style="background:var(--ink);color:#fff">+</i><span><b>Pas de réseau ?</b><small>Tapez le code écrit sous le QR, ex. VAMO-7F3K. Un compte « Accueil » suffit pour scanner.</small></span></div>
+      <div><i style="background:var(--ink);color:#fff">+</i><span><b>Pas de réseau ?</b><small>Tapez le code écrit sous le QR, ex. FLANO-7F3K. Un compte « Accueil » suffit pour scanner.</small></span></div>
     </div>
   </div>
 </section>
@@ -1150,7 +1158,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     <div class="res" id="acc-res"><span id="acc-ic" style="font-size:40px;display:inline"></span><div><div id="acc-t"></div><span id="acc-s"></span></div></div>
     <button class="big code" type="button" onclick="accScan('warn')">Taper le code du billet</button>
     <input id="acc-q" type="search" placeholder="Client sans téléphone ? Prénom ou nom" oninput="accFind(this.value)" style="height:52px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:16px Figtree,sans-serif">
-    <div style="display:flex;gap:8px"><input id="acc-c" placeholder="Code coupon · VAMO-T327" style="flex:1;min-width:0;height:52px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:700 16px Figtree,sans-serif;text-transform:uppercase"><button class="btn" type="button" onclick="accCoupon()" style="height:52px">Vérifier</button></div>
+    <div style="display:flex;gap:8px"><input id="acc-c" placeholder="Code coupon · FLANO-T327" style="flex:1;min-width:0;height:52px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:700 16px Figtree,sans-serif;text-transform:uppercase"><button class="btn" type="button" onclick="accCoupon()" style="height:52px">Vérifier</button></div>
     <div class="cren now"><div><b>10:00 · Tournage débutant</b><small>En cours</small></div><strong id="acc-n">6 / 8</strong></div>
     <div class="cren"><div><b>18:00 · Afterwork modelage</b><small>Ouvre à 17:45</small></div><strong>0 / 4</strong></div>
     <div>
@@ -1158,14 +1166,14 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="who"><span>Sofiane K. · 1 place</span><i id="acc-sk">À scanner</i></div>
       <div class="who"><span>Groupe Ensemble · 4 places</span><i class="y">Arrivé</i></div>
     </div>
-    <p style="font-size:15px;color:var(--grey);margin:0">Démo : « Scanner » simule un billet valide, « Taper le code » un billet déjà utilisé, le coupon VAMO-T327 est valide. Fonctionne sans réseau : les scans se synchronisent au retour de la connexion.</p>
+    <p style="font-size:15px;color:var(--grey);margin:0">Démo : « Scanner » simule un billet valide, « Taper le code » un billet déjà utilisé, le coupon FLANO-T327 est valide. Fonctionne sans réseau : les scans se synchronisent au retour de la connexion.</p>
     <button class="exit" type="button" onclick="setRole('')">Quitter le mode Accueil (démo)</button>
   </div>
 </section>
 
 <!-- FINANCES -->
 <section class="view" id="v-finances">
-  <div class="head"><div><h1>Finances</h1><div class="why"><span class="q">?</span><span>Vos ventes, la part Vamo et vos virements. Les factures sont automatiques.</span></div></div><button class="btn light" type="button" onclick="toast('Export comptable téléchargé (démo)')"><svg class="i"><use href="#i-down"/></svg>Export comptable</button></div>
+  <div class="head"><div><h1>Finances</h1><div class="why"><span class="q">?</span><span>Vos ventes, la part Flano et vos virements. Les factures sont automatiques.</span></div></div><button class="btn light" type="button" onclick="toast('Export comptable téléchargé (démo)')"><svg class="i"><use href="#i-down"/></svg>Export comptable</button></div>
   <div class="emptyst" data-view="denfert"><span class="ic c-coral"><svg class="i"><use href="#i-euro"/></svg></span><b>Aucune vente pour l'instant</b><p>Les ventes d'Atelier Denfert iront sur le compte principal. Vous pouvez choisir un compte propre à ce lieu avant l'ouverture.</p><button class="btn coral" type="button" onclick="openTab('paiements')">Choisir le compte du lieu</button></div>
   <div class="grid g21">
     <div class="money">
@@ -1174,22 +1182,22 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="flow"><span>Ventes<b data-k="fv">731 €</b></span><em>−</em><span>Commission 7 %<b data-k="fc">51 €</b></span><em>=</em><span style="background:var(--coral);color:var(--ink)">Pour vous<b data-k="nextv">680 €</b></span></div>
       <small>Vers <span data-k="iban">2 comptes : un par lieu</span> · via Stripe · 2 jours après l'activité</small>
       <div class="mcols">
-        <div><h4>Ce que Vamo vous coûte en décembre</h4>
+        <div><h4>Ce que Flano vous coûte en décembre</h4>
           <div class="ml"><span>Commission 7 % sur vos ventes</span><b data-k="comm">162 €</b></div>
           <div class="ml"><span>Frais bancaires</span><b>inclus</b></div>
-          <div class="ml"><span>Abonnement Vamo Pro</span><b>0 € <i>offert, puis 78 €/mois</i></b></div>
+          <div class="ml"><span>Abonnement Flano Pro</span><b>0 € <i>offert, puis 78 €/mois</i></b></div>
           <div class="ml"><span>Campagnes événement</span><b>0 €</b></div>
           <div class="ml tot"><span>Total</span><b data-k="comm">162 €</b></div>
         </div>
-        <div><h4>Ce que Vamo vous rapporte</h4>
-          <div class="ml"><span>Ventes passées par Vamo</span><b data-k="ventes">2 310 €</b></div>
+        <div><h4>Ce que Flano vous rapporte</h4>
+          <div class="ml"><span>Ventes passées par Flano</span><b data-k="ventes">2 310 €</b></div>
           <div class="ml"><span>dont nouveaux clients</span><b data-k="newv">1 480 €</b></div>
           <div class="ml"><span>Créneaux remplis par une promo</span><b data-k="promov">640 €</b></div>
           <div class="ml"><span>Places annulées revendues</span><b data-k="waitv">105 €</b></div>
           <div class="ml"><span>Temps gagné (rappels, factures, scan)</span><b data-k="time">≈ 6 h</b></div>
         </div>
       </div>
-      <div class="roi"><b data-k="roi">14 €</b><span>de ventes pour 1 € versé à Vamo ce mois-ci. Pas de frais fixes cachés : vous ne payez que sur ce qui est vendu.</span></div>
+      <div class="roi"><b data-k="roi">14 €</b><span>de ventes pour 1 € versé à Flano ce mois-ci. Pas de frais fixes cachés : vous ne payez que sur ce qui est vendu.</span></div>
     </div>
     <div class="grid">
       <div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-euro"/></svg></span><small>Ventes de décembre</small><strong data-k="ventes">2 310 €</strong><em data-k="billets">87 billets</em></div>
@@ -1197,11 +1205,11 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     </div>
   </div>
   <div class="sp"></div>
-  <div class="card tablebox"><h3 style="margin-bottom:14px">Les coûts Vamo, sans surprise</h3><table>
+  <div class="card tablebox"><h3 style="margin-bottom:14px">Les coûts Flano, sans surprise</h3><table>
     <thead><tr><th>Coût</th><th>Montant</th><th>Quand</th><th>Ce que vous évitez</th></tr></thead><tbody>
     <tr><td><b>Commission sur les billets vendus</b></td><td>7 % fondateur jusqu'au 1er sept. 2028, puis 10 %</td><td>Retenue sur chaque virement</td><td>Frais bancaires (inclus), terminal de paiement, billetterie</td></tr>
     <tr><td><b>Réservations gratuites ou sur votre billetterie</b></td><td>0 €</td><td>Jamais</td><td>—</td></tr>
-    <tr><td><b>Abonnement Vamo Pro</b> (facultatif)</td><td>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par lieu en ligne (un lieu en préparation n'est pas facturé)</td><td>Prélevé chaque mois, sans engagement</td><td>Agence de communication, outil de statistiques</td></tr>
+    <tr><td><b>Abonnement Flano Pro</b> (facultatif)</td><td>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par lieu en ligne (un lieu en préparation n'est pas facturé)</td><td>Prélevé chaque mois, sans engagement</td><td>Agence de communication, outil de statistiques</td></tr>
     <tr><td><b>Campagne événement</b> (facultative)</td><td>Dès 17 € HT, prix affiché avant de payer</td><td>Au lancement, ou au résultat</td><td>Publicité sans ciblage</td></tr>
     <tr><td><b>Annulation par vous</b></td><td>0 € : client remboursé, commission non facturée</td><td>—</td><td>—</td></tr>
     </tbody></table></div>
@@ -1217,7 +1225,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <tr data-site="bastille"><td>2 déc.</td><td>Bastille</td><td>3 créneaux du 30 nov.</td><td>472 €</td><td>−33 €</td><td><b>439 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
         <tr data-site="montmartre"><td>28 nov.</td><td>Montmartre</td><td>Remboursement Julien P.</td><td>−44 €</td><td>+3 €</td><td><b>−41 €</b></td><td><span class="tag mute">Déduit</span></td></tr>
       </tbody></table></div>
-    <div class="card"><h3 style="margin-bottom:14px">Factures Vamo</h3>
+    <div class="card"><h3 style="margin-bottom:14px">Factures Flano</h3>
       <div class="slot" style="background:var(--cream)"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-down"/></svg></span><div class="n"><b>Novembre 2027</b><small>Commission · 87 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
       <div class="slot" style="background:var(--cream)"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-down"/></svg></span><div class="n"><b>Octobre 2027</b><small>Commission · 64 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
       <div class="slot" style="background:var(--cream)"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-down"/></svg></span><div class="n"><b>Septembre 2027</b><small>Commission · 41 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
@@ -1241,11 +1249,11 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       <div class="row2"><div class="f"><label for="p-who">Public</label><select id="p-who" onchange="reach()"><option value="1800">Profils « Créatif » à moins de 3 km</option><option value="4200">Tous les profils à moins de 5 km</option><option value="900">Personnes qui ont l'activité en favori</option></select></div><div class="f"><label for="p-start">À partir de</label><select id="p-start"><option>La veille à 18:00</option><option>2 jours avant</option><option>Le jour même</option></select></div></div>
       <div class="net" id="reach">≈ 1 800 personnes verront la promo · environ 3 places remplies</div>
       <button class="btn coral" type="button" onclick="toast('Promotion programmée')" style="align-self:flex-start"><svg class="i"><use href="#i-bolt"/></svg>Programmer la promotion</button>
-      <p style="margin:0;font-size:12px;color:var(--grey)">La réduction est à votre charge. La commission Vamo se calcule sur le prix payé par le client.</p>
+      <p style="margin:0;font-size:12px;color:var(--grey)">La réduction est à votre charge. La commission Flano se calcule sur le prix payé par le client.</p>
     </div>
     <div class="grid sticky">
       <div class="card" style="background:var(--cream2)"><h3 style="margin-bottom:14px">Aperçu côté client</h3>
-        <div class="phone"><div class="scr"><div class="island"></div><div class="sb"><b>18:02</b><span class="sbi"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="pv"><div class="ios"><span class="app">v.</span><div><b>Dernières places −20 %</b><small>Afterwork modelage demain 18:00, à 800 m</small></div><em>maintenant</em></div><div style="height:54px"></div><div class="acard"><div class="im" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="badge">Créatif</span><span class="promo" id="pv-promo">−20 %</span><div class="ov"><b>Afterwork modelage</b><small>Verre offert, tous niveaux</small></div></div><div class="ab"><div class="ar"><b><s>30 €</s> <span id="pv-pp">24 €</span></b><small>Atelier · 1 h 30 · 800 m</small></div><div class="pl"><span>Plus que 3 places</span><small>sur 10</small></div><div class="plb"><i style="width:70%"></i></div></div></div></div><div class="tabbar"><span class="on"><svg class="i"><use href="#i-compass"/></svg>Sorties</span><span class=""><svg class="i"><use href="#i-bolt"/></svg>Maintenant</span><span class=""><svg class="i"><use href="#i-users"/></svg>Ensemble</span><span class=""><svg class="i"><use href="#i-ticket"/></svg>Bons plans</span><span class=""><svg class="i"><use href="#i-user"/></svg>Profil</span></div><div class="home"></div></div></div>
+        <div class="phone"><div class="scr"><div class="island"></div><div class="sb"><b>18:02</b><span class="sbi"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="pv"><div class="ios"><span class="app">f.</span><div><b>Dernières places −20 %</b><small>Afterwork modelage demain 18:00, à 800 m</small></div><em>maintenant</em></div><div style="height:54px"></div><div class="acard"><div class="im" style="background-image:url('../../app/img/9768b1af83e0b4b5cf9b3cbd5a57533b.jpg')"><span class="badge">Créatif</span><span class="promo" id="pv-promo">−20 %</span><div class="ov"><b>Afterwork modelage</b><small>Verre offert, tous niveaux</small></div></div><div class="ab"><div class="ar"><b><s>30 €</s> <span id="pv-pp">24 €</span></b><small>Atelier · 1 h 30 · 800 m</small></div><div class="pl"><span>Plus que 3 places</span><small>sur 10</small></div><div class="plb"><i style="width:70%"></i></div></div></div></div><div class="tabbar"><span class="on"><svg class="i"><use href="#i-compass"/></svg>Sorties</span><span class=""><svg class="i"><use href="#i-bolt"/></svg>Maintenant</span><span class=""><svg class="i"><use href="#i-users"/></svg>Ensemble</span><span class=""><svg class="i"><use href="#i-ticket"/></svg>Bons plans</span><span class=""><svg class="i"><use href="#i-user"/></svg>Profil</span></div><div class="home"></div></div></div>
       </div>
       <div class="card"><h3>En cours et passées</h3>
         <div class="slot"><div class="n"><b>−20 % dernière minute</b><small>Afterwork · 4 réservations</small></div><span class="tag ok">Active</span></div>
@@ -1297,7 +1305,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     <div class="card kpi"><span class="ic c-green"><svg class="i"><use href="#i-star"/></svg></span><small>Recommandent</small><strong>93 %</strong><em>similaires : 90 %</em></div>
   </div>
   <div class="sp"></div>
-  <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h3>Les conseils de Vamo</h3><p class="cap">Mis à jour chaque lundi, à partir de vos chiffres et de ceux d'activités similaires</p></div><span class="tag violet">5 conseils cette semaine</span></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h3>Les conseils de Flano</h3><p class="cap">Mis à jour chaque lundi, à partir de vos chiffres et de ceux d'activités similaires</p></div><span class="tag violet">5 conseils cette semaine</span></div>
     <div class="tips">
       <div class="tip"><span class="ic c-amber"><svg class="i"><use href="#i-bulb"/></svg></span><div><b>Ouvrez vos créneaux de janvier dès maintenant</b><p>En janvier, les ateliers créatifs à Paris font 28 % de réservations de plus que la moyenne de l'année. Vos créneaux de janvier ne sont remplis qu'à 35 %.</p><a class="btn sm coral" href="#agenda">Ajouter des créneaux</a></div></div>
       <div class="tip"><span class="ic c-blue"><svg class="i"><use href="#i-bulb"/></svg></span><div><b>Plus de soirées en semaine</b><p>55 % des réservations d'activités similaires se font après 18 h, contre 41 % chez vous. Un second afterwork le mardi ou le jeudi est votre meilleur levier.</p><a class="btn sm light" href="#activite-new" onclick="newItem('act')">Créer une séance</a></div></div>
@@ -1349,11 +1357,21 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 </section>
 
 <!-- AVIS -->
+<section class="view" id="v-outils">
+  <div class="head"><div><h1>Outils connectés</h1><div class="why"><span class="q">?</span><span>Notre objectif : que Flano s’ajoute à vos outils, sans rien remplacer ni vous faire saisir deux fois.</span></div></div></div>
+  <div class="grid g4 kstrip"><div class="card kpi"><span class="ic c-green"><svg class="i"><use href="#i-check"/></svg></span><small>Prévus au lancement</small><strong>6</strong><em class="n">agendas et comptabilité</em></div><div class="card kpi"><span class="ic c-amber"><svg class="i"><use href="#i-clock"/></svg></span><small>Prévus en 2028</small><strong>13</strong><em class="n">billetterie, réservation, caisse</em></div><div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-search"/></svg></span><small>À l’étude</small><strong>12</strong><em class="n">selon vos demandes</em></div><div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-users"/></svg></span><small>Vos votes comptent</small><strong id="tv-n">0</strong><em class="n">outils qui vous intéressent</em></div></div>
+  <div class="sp"></div>
+  <div class="card sync"><div><h3>Comment ça marchera avec votre agenda</h3><ol><li><b>Vous connectez votre agenda</b> en deux clics, sans mot de passe partagé.</li><li><b>Vos créneaux Flano s’y ajoutent</b> automatiquement, avec le nombre de réservations.</li><li><b>Un rendez-vous dans votre agenda</b> ferme le créneau sur Flano : jamais de double réservation.</li></ol></div><div class="syncb"><span class="tag ok" style="position:static">Au lancement</span><b>Google Agenda · Outlook · Apple · iCal</b><small>Lecture seule par défaut. Vous choisissez quels agendas Flano peut lire.</small></div></div>
+  <div class="sp"></div>
+  <div class="tgrid"><div class="card"><div class="tcat"><span class="ic c-blue"><svg class="i"><use href="#i-cal"/></svg></span><div><h3>Agendas</h3><small>Vos créneaux Flano dans votre agenda, vos absences bloquent les créneaux Flano.</small></div></div><div class="tool"><span class="tini">GA</span><span class="tn"><b>Google Agenda</b><small>Synchronisation dans les deux sens</small></span><span class="tag ok" style="position:static">Au lancement</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Google Agenda')">Ça m’intéresse</button></div><div class="tool"><span class="tini">OM</span><span class="tn"><b>Outlook / Microsoft 365</b><small>Synchronisation dans les deux sens</small></span><span class="tag ok" style="position:static">Au lancement</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Outlook / Microsoft 365')">Ça m’intéresse</button></div><div class="tool"><span class="tini">AC</span><span class="tn"><b>Apple Calendrier</b><small>Abonnement iCal</small></span><span class="tag ok" style="position:static">Au lancement</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Apple Calendrier')">Ça m’intéresse</button></div><div class="tool"><span class="tini">LI</span><span class="tn"><b>Lien iCal universel</b><small>Pour tout autre agenda</small></span><span class="tag ok" style="position:static">Au lancement</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Lien iCal universel')">Ça m’intéresse</button></div></div><div class="card"><div class="tcat"><span class="ic c-coral"><svg class="i"><use href="#i-ticket"/></svg></span><div><h3>Billetterie et inscriptions</h3><small>Vos billets déjà en vente apparaissent sur Flano, sans double saisie.</small></div></div><div class="tool"><span class="tini">W</span><span class="tn"><b>Weezevent</b><small>Concerts, festivals, soirées</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Weezevent')">Ça m’intéresse</button></div><div class="tool"><span class="tini">B</span><span class="tn"><b>Billetweb</b><small>Événements et spectacles</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Billetweb')">Ça m’intéresse</button></div><div class="tool"><span class="tini">H</span><span class="tn"><b>HelloAsso</b><small>Associations : adhésions et événements</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'HelloAsso')">Ça m’intéresse</button></div><div class="tool"><span class="tini">S</span><span class="tn"><b>Shotgun</b><small>Soirées et musique</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Shotgun')">Ça m’intéresse</button></div><div class="tool"><span class="tini">E</span><span class="tn"><b>Eventbrite</b><small>Événements tous formats</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Eventbrite')">Ça m’intéresse</button></div></div><div class="card"><div class="tcat"><span class="ic c-violet"><svg class="i"><use href="#i-clock"/></svg></span><div><h3>Réservation d’activités</h3><small>Un seul planning : une place réservée ici est retirée partout.</small></div></div><div class="tool"><span class="tini">B</span><span class="tn"><b>Bookeo</b><small>Ateliers, visites, escape games</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Bookeo')">Ça m’intéresse</button></div><div class="tool"><span class="tini">R</span><span class="tn"><b>Regiondo</b><small>Activités de loisirs et visites</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Regiondo')">Ça m’intéresse</button></div><div class="tool"><span class="tini">E</span><span class="tn"><b>elloha</b><small>Loisirs et hébergements</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'elloha')">Ça m’intéresse</button></div><div class="tool"><span class="tini">F</span><span class="tn"><b>FareHarbor</b><small>Activités et visites guidées</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'FareHarbor')">Ça m’intéresse</button></div><div class="tool"><span class="tini">C</span><span class="tn"><b>Calendly</b><small>Cours particuliers et rendez-vous</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Calendly')">Ça m’intéresse</button></div></div><div class="card"><div class="tcat"><span class="ic c-green"><svg class="i"><use href="#i-users"/></svg></span><div><h3>Sport, danse et bien-être</h3><small>Vos cours collectifs et vos abonnés, synchronisés.</small></div></div><div class="tool"><span class="tini">D</span><span class="tn"><b>Deciplus</b><small>Salles de sport et studios</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Deciplus')">Ça m’intéresse</button></div><div class="tool"><span class="tini">R</span><span class="tn"><b>Resamania</b><small>Clubs de sport</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Resamania')">Ça m’intéresse</button></div><div class="tool"><span class="tini">B</span><span class="tn"><b>bsport</b><small>Yoga, pilates, danse</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'bsport')">Ça m’intéresse</button></div><div class="tool"><span class="tini">M</span><span class="tn"><b>Mindbody</b><small>Studios bien-être</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Mindbody')">Ça m’intéresse</button></div></div><div class="card"><div class="tcat"><span class="ic c-amber"><svg class="i"><use href="#i-chat"/></svg></span><div><h3>Bars, cafés et restaurants</h3><small>Vos soirées et ateliers dégustation, avec vos tables.</small></div></div><div class="tool"><span class="tini">Z</span><span class="tn"><b>Zenchef</b><small>Réservations de table</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Zenchef')">Ça m’intéresse</button></div><div class="tool"><span class="tini">TM</span><span class="tn"><b>TheFork Manager</b><small>Réservations de table</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'TheFork Manager')">Ça m’intéresse</button></div></div><div class="card"><div class="tcat"><span class="ic c-blue"><svg class="i"><use href="#i-euro"/></svg></span><div><h3>Caisse et paiement sur place</h3><small>Les ventes sur place et sur Flano dans le même bilan.</small></div></div><div class="tool"><span class="tini">S</span><span class="tn"><b>SumUp</b><small>Terminal et caisse</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'SumUp')">Ça m’intéresse</button></div><div class="tool"><span class="tini">Z</span><span class="tn"><b>Zettle</b><small>Terminal et caisse</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Zettle')">Ça m’intéresse</button></div><div class="tool"><span class="tini">L</span><span class="tn"><b>Lightspeed</b><small>Caisse pour la restauration et le commerce</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Lightspeed')">Ça m’intéresse</button></div><div class="tool"><span class="tini">S</span><span class="tn"><b>Square</b><small>Terminal et caisse</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Square')">Ça m’intéresse</button></div></div><div class="card"><div class="tcat"><span class="ic c-violet"><svg class="i"><use href="#i-chart"/></svg></span><div><h3>Comptabilité et banque</h3><small>Factures Flano envoyées automatiquement à votre comptable.</small></div></div><div class="tool"><span class="tini">P</span><span class="tn"><b>Pennylane</b><small>Comptabilité</small></span><span class="tag ok" style="position:static">Au lancement</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Pennylane')">Ça m’intéresse</button></div><div class="tool"><span class="tini">Q</span><span class="tn"><b>Qonto</b><small>Compte pro</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Qonto')">Ça m’intéresse</button></div><div class="tool"><span class="tini">EC</span><span class="tn"><b>Export comptable (CSV, FEC)</b><small>Pour tout logiciel</small></span><span class="tag ok" style="position:static">Au lancement</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Export comptable (CSV, FEC)')">Ça m’intéresse</button></div></div><div class="card"><div class="tcat"><span class="ic c-coral"><svg class="i"><use href="#i-bell"/></svg></span><div><h3>Visibilité et clients</h3><small>Vos fiches et vos clients à jour partout.</small></div></div><div class="tool"><span class="tini">FG</span><span class="tn"><b>Fiche Google (Google Business Profile)</b><small>Bouton « Réserver » sur votre fiche</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Fiche Google (Google Business Profile)')">Ça m’intéresse</button></div><div class="tool"><span class="tini">I</span><span class="tn"><b>Instagram</b><small>Bouton « Réserver » dans votre profil</small></span><span class="tag amber" style="position:static">2028</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Instagram')">Ça m’intéresse</button></div><div class="tool"><span class="tini">B</span><span class="tn"><b>Brevo</b><small>E-mails à vos clients (avec leur accord)</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Brevo')">Ça m’intéresse</button></div><div class="tool"><span class="tini">M</span><span class="tn"><b>Mailchimp</b><small>E-mails à vos clients (avec leur accord)</small></span><span class="tag mute" style="position:static">À l’étude</span><button type="button" class="btn sm light tv" onclick="toolVote(this,'Mailchimp')">Ça m’intéresse</button></div></div></div>
+  <div class="sp"></div>
+  <div class="card task"><div><h3>Votre outil n’est pas dans la liste ?</h3><small>Dites-nous lequel : les intégrations les plus demandées passent en priorité.</small></div><div class="tform"><input id="tool-ask" type="text" placeholder="Nom de votre logiciel" aria-label="Nom de votre logiciel"><button class="btn coral" type="button" onclick="toolAsk()">Envoyer</button></div></div>
+</section>
 <section class="view" id="v-avis">
   <div class="head"><div><h1>Avis</h1><div class="why"><span class="q">?</span><span>Seuls les clients venus peuvent noter. Répondez en un clic avec une réponse prête.</span></div></div></div>
   <div class="grid g4 kstrip" data-view="all bastille montmartre"><div class="card kpi"><span class="ic c-green"><svg class="i"><use href="#i-star"/></svg></span><small>Recommandent</small><strong data-k="rec">93 %</strong><em class="n" data-k="recE">61 avis</em></div><div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-chat"/></svg></span><small>En attente de réponse</small><strong data-k="avWait">2</strong><em class="n" data-k="avWaitE">à traiter cette semaine</em></div><div class="card kpi"><span class="ic c-blue"><svg class="i"><use href="#i-check"/></svg></span><small>Ce qui plaît le plus</small><strong>Accueil · 97 %</strong><em class="n">d’après les tags clients</em></div><div class="card kpi"><span class="ic c-amber"><svg class="i"><use href="#i-bulb"/></svg></span><small>À améliorer</small><strong data-k="avLow">Place · 61 %</strong><em class="n" data-k="avLowE">le point le moins bien noté</em></div></div>
   <div class="sp"></div>
-  <div class="emptyst" data-view="denfert"><span class="ic c-green"><svg class="i"><use href="#i-chat"/></svg></span><b>Pas encore d'avis</b><p>Vamo demande automatiquement leur avis aux clients le lendemain de leur venue. Rien à faire de votre côté.</p><button class="btn light" type="button" onclick="openTab('auto')">Voir les automatisations</button></div>
+  <div class="emptyst" data-view="denfert"><span class="ic c-green"><svg class="i"><use href="#i-chat"/></svg></span><b>Pas encore d'avis</b><p>Flano demande automatiquement leur avis aux clients le lendemain de leur venue. Rien à faire de votre côté.</p><button class="btn light" type="button" onclick="openTab('auto')">Voir les automatisations</button></div>
   <div class="editor">
     <div class="card">
       <div class="review" data-site="bastille"><div class="top"><span class="av c-coral">S</span><div><b>Sarah</b><br><small style="color:var(--grey)">Tournage débutant · il y a 2 jours</small></div><span class="tag ok" style="margin-left:auto">Recommande</span></div><p>« Super accueil, Marie est hyper pédagogue. On revient pour le tricot ! »</p><div class="reply"><div class="tpl"><span style="font-size:12px;color:var(--grey);align-self:center">Réponses prêtes :</span><button type="button" onclick="tplUse(this,'Merci Sarah, ça nous fait très plaisir ! À très vite à l’atelier.')">Merci</button><button type="button" onclick="tplUse(this,'Merci Sarah ! Le prochain atelier a lieu samedi : on vous garde une place si vous voulez.')">Invitation</button><button type="button" onclick="tplUse(this,'Merci Sarah, je transmets à toute l’équipe, ils vont être ravis.')">Équipe</button></div><textarea aria-label="Répondre à Sarah" placeholder="Répondre publiquement…"></textarea><div style="margin-top:8px"><button class="btn sm coral" type="button" onclick="var r=this.closest('.reply'),v=r.querySelector('textarea').value.trim();if(!v){toast('Écrivez ou choisissez une réponse');return;}r.innerHTML='<b>Votre réponse :</b> '+v.replace(/</g,'&lt;');toast('Réponse publiée')">Publier la réponse</button></div></div></div>
@@ -1425,7 +1443,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div class="f"><label for="inv-role">Rôle</label><select id="inv-role"><option>Accueil · scanner les billets</option><option>Gestion · activités et réservations</option><option>Finance · argent et factures</option><option>Consultation · lecture seule</option><option>Admin · tout sauf la banque</option></select></div>
         <div class="f"><span class="lab">Lieux</span><div class="checks"><label><input type="checkbox" checked>Atelier Bastille</label><label><input type="checkbox">Atelier Montmartre</label><label><input type="checkbox">Atelier Denfert</label></div></div>
         <button class="btn coral" type="button" onclick="toast('Invitation envoyée')" style="align-self:flex-start">Envoyer l'invitation</button>
-        <ol class="steps-s"><li>La personne reçoit un e-mail.</li><li>Elle crée son propre compte Vamo Pro avec cette adresse (ou se connecte) et active la double authentification si son rôle le demande.</li><li>Son compte est rattaché à Terre &amp; Fil, avec ce rôle et ces lieux. Vous pouvez tout changer ou retirer l'accès à tout moment ; l'historique reste.</li></ol>
+        <ol class="steps-s"><li>La personne reçoit un e-mail.</li><li>Elle crée son propre compte Flano Pro avec cette adresse (ou se connecte) et active la double authentification si son rôle le demande.</li><li>Son compte est rattaché à Terre &amp; Fil, avec ce rôle et ces lieux. Vous pouvez tout changer ou retirer l'accès à tout moment ; l'historique reste.</li></ol>
       </div>
     </div>
     <div class="sp"></div>
@@ -1441,7 +1459,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       </div>
       <div class="card formcard"><h3>Virements et factures</h3>
         <div class="f"><label for="pay-freq">Rythme des virements</label><select id="pay-freq"><option>2 jours après chaque activité</option><option>Chaque lundi</option><option>Une fois par mois</option></select></div>
-        <div class="f"><label for="pay-acc">E-mail de votre comptable</label><input id="pay-acc" value="compta@cabinet-b.fr"><span class="hint">Factures Vamo et relevés envoyés automatiquement chaque début de mois.</span></div>
+        <div class="f"><label for="pay-acc">E-mail de votre comptable</label><input id="pay-acc" value="compta@cabinet-b.fr"><span class="hint">Factures Flano et relevés envoyés automatiquement chaque début de mois.</span></div>
         <div class="f"><label for="pay-addr">Adresse de facturation</label><input id="pay-addr" value="Terre et Fil SAS, 12 rue Saint-Maur, 75011 Paris"></div>
         <div class="f"><label for="pay-exp">Format de l'export comptable</label><select id="pay-exp"><option>Tableur (CSV)</option><option>Format pour logiciel comptable</option></select></div>
         <button class="btn coral" type="button" onclick="toast('Enregistré')" style="align-self:flex-start">Enregistrer</button>
@@ -1461,7 +1479,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
 
   <div class="ptab" data-p="auto" hidden>
     <div class="grid g2" style="align-items:start">
-      <div class="card"><h3>Avec vos clients</h3><p class="cap">Envoyés par Vamo, à votre nom</p>
+      <div class="card"><h3>Avec vos clients</h3><p class="cap">Envoyés par Flano, à votre nom</p>
         <div class="switch"><div><b>Rappel la veille</b><small>Heure, adresse, point de rendez-vous et règle d’annulation</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Rappel la veille"></button></div><div class="switch"><div><b>Demande d’avis</b><small>Le lendemain, seulement si le billet a été scanné</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Demande d’avis"></button></div><div class="switch"><div><b>Liste d’attente</b><small>Une place annulée est proposée aux suivants, sans action de votre part</small></div><button class="sw" type="button" aria-pressed="true" aria-label="Liste d’attente"></button></div><div class="switch"><div><b>Message de bienvenue</b><small>Aux nouveaux clients, avec vos infos pratiques</small></div><button class="sw" type="button" aria-pressed="false" aria-label="Message de bienvenue"></button></div>
       </div>
       <div class="card"><h3 style="margin-bottom:14px">Pour vous</h3>
@@ -1477,14 +1495,14 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
       </div>
       <div class="card"><h3>Appareils connectés</h3>
         <div class="slot"><div class="n"><b>MacBook · Paris</b><small>Cet appareil · maintenant</small></div><span class="tag ok">Actif</span></div>
-        <div class="slot"><div class="n"><b>iPhone · Paris</b><small>App Vamo Pro · il y a 2 h</small></div><button class="btn sm light" type="button" onclick="toast('Appareil déconnecté')">Déconnecter</button></div>
+        <div class="slot"><div class="n"><b>iPhone · Paris</b><small>App Flano Pro · il y a 2 h</small></div><button class="btn sm light" type="button" onclick="toast('Appareil déconnecté')">Déconnecter</button></div>
       </div>
       <div class="card"><h3>Journal d'activité</h3><p class="cap">Qui a fait quoi, gardé 12 mois</p>
         <div class="slot"><div class="n"><b>Hugo L. a modifié « Tricot du samedi »</b><small>Hier 18:10 · Atelier Montmartre</small></div></div>
         <div class="slot"><div class="n"><b>Karim B. a téléchargé la facture de novembre</b><small>Lun. 7 déc. 09:32</small></div></div>
         <div class="slot"><div class="n"><b>Marie Dupont a invité Inès T. (Gestion · Denfert)</b><small>Ven. 4 déc. 14:05</small></div></div>
       </div>
-      <div class="card"><h3>Données personnelles</h3><p class="cap">Vamo est responsable des données des clients ; vous n'en voyez que le nécessaire</p>
+      <div class="card"><h3>Données personnelles</h3><p class="cap">Flano est responsable des données des clients ; vous n'en voyez que le nécessaire</p>
         <div class="slot"><div class="n"><b>Contrat de traitement des données (RGPD)</b><small>Accepté le 12 sept. 2027</small></div><button class="btn sm light" type="button" onclick="toast('PDF téléchargé (démo)')">PDF</button></div>
         <div class="slot"><div class="n"><b>Exporter les données de la structure</b><small>Activités, réservations anonymisées, factures</small></div><button class="btn sm light" type="button" onclick="toast('Export préparé, lien envoyé par e-mail')">Exporter</button></div>
         <div class="slot" style="background:var(--red-l)"><div class="n"><b>Fermer la structure</b><small>Propriétaire uniquement · les réservations à venir doivent être honorées ou remboursées</small></div><button class="btn sm light" type="button" onclick="toast('Démarche protégée par un code envoyé par e-mail')">Fermer</button></div>
@@ -1495,7 +1513,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div class="ptab" data-p="formule" hidden>
     <div class="grid g2" style="align-items:start">
       <div class="card"><h3>Formule</h3>
-        <div class="slot"><div class="n"><b>Vamo Pro · partenaire fondateur</b><small>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par lieu · 78 € pour Bastille et Montmartre, Denfert offert tant qu'il est en préparation</small></div><span class="tag ok">Active</span></div>
+        <div class="slot"><div class="n"><b>Flano Pro · partenaire fondateur</b><small>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par lieu · 78 € pour Bastille et Montmartre, Denfert offert tant qu'il est en préparation</small></div><span class="tag ok">Active</span></div>
         <div class="slot"><div class="n"><b>Commission</b><small>7 % jusqu'au 1er sept. 2028, puis 10 %</small></div></div>
         <div class="slot"><div class="n"><b>Campagnes événement</b><small>1re campagne offerte · grille publique dans Événements</small></div><a class="btn sm light" href="#evenements">Voir</a></div>
       </div>
@@ -1543,7 +1561,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     '#Au quotidien', ['agenda', 'Agenda', 'cal'], ['reservations', 'Réservations', 'ticket', 3],
     '#Attirer des clients', ['promotions', 'Promotions', 'tag'], ['visibilite', 'Mise en avant', 'eye'],
     '#Piloter', ['finances', 'Finances', 'euro'], ['stats', 'Statistiques', 'chart'], ['avis', 'Avis', 'chat', 2],
-    '#Compte', ['parametres', 'Paramètres', 'gear']
+    '#Compte', ['outils', 'Outils connectés', 'link'], ['parametres', 'Paramètres', 'gear']
   ];
   var ic = function (n) { return '<svg class="i"><use href="#i-' + n + '"/></svg>'; };
   document.getElementById('nav').innerHTML = NAV.map(function (n) {
@@ -1698,15 +1716,16 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     ['tableau', 'Votre tableau de bord', 'En haut, ce qu’il faut faire maintenant. En dessous, vos chiffres clés, les créneaux du jour et votre fiche telle que la voient les clients.'],
     ['lieux', 'Tous vos lieux', 'Une chaîne de salles ou plusieurs ateliers ? Chaque lieu a sa fiche, ses activités, son équipe et son compte de virement. Le sélecteur en haut de page passe d’un lieu à l’autre.'],
     ['activites', 'Vos activités', 'Chaque activité a sa carte : photo, prix, remplissage et vues. Le bouton + en crée une nouvelle.'],
-    ['activite-new', 'Publier en 4 blocs', 'Titre, prix, dates, options. À droite, l’aperçu se met à jour pendant que vous écrivez. L’équipe Vamo relit avant la mise en ligne.'],
+    ['activite-new', 'Publier en 4 blocs', 'Titre, prix, dates, options. À droite, l’aperçu se met à jour pendant que vous écrivez. L’équipe Flano relit avant la mise en ligne.'],
     ['evenements', 'Vos événements', 'Un concert, un marché, des portes ouvertes : une date, une fiche. Le calculateur affiche le prix d’une campagne tout de suite, sans devis.'],
     ['agenda', 'L’agenda de la semaine', 'Vos créneaux en couleur selon le remplissage. En jaune : ceux à remplir en priorité.'],
     ['reservations', 'Qui vient', 'La liste des participants, déjà payés. Pas d’argent à gérer sur place.'],
     ['scan', 'Le jour J', 'À l’entrée, scannez le QR code du client avec le bouton orange « Scanner un QR code ». Le mode Accueil simplifie tout pour la personne à l’entrée.'],
     ['finances', 'Votre argent', 'Ventes, commission, virement 2 jours après l’activité et factures prêtes pour votre comptable.'],
-    ['promotions', 'Remplir les créneaux vides', 'Choisissez la réduction et le public : Vamo envoie une notification aux bonnes personnes au bon moment.'],
-    ['visibilite', 'Être vu en premier', 'Avec Vamo Pro, vos activités passent en tête chez les habitants qui vous correspondent.'],
+    ['promotions', 'Remplir les créneaux vides', 'Choisissez la réduction et le public : Flano envoie une notification aux bonnes personnes au bon moment.'],
+    ['visibilite', 'Être vu en premier', 'Avec Flano Pro, vos activités passent en tête chez les habitants qui vous correspondent.'],
     ['stats', 'Comprendre et progresser', 'Fidélité, promos, saisonnalité, comparaison avec les activités similaires, et des conseils chaque lundi.'],
+    ['outils', 'Vos outils connectés', 'Votre agenda, votre billetterie, votre caisse : Flano s’y branchera pour éviter toute double saisie. Votez pour les outils que vous utilisez.'],
     ['parametres', 'Votre équipe', 'Chacun son compte et son rôle, limité à ses lieux. La cloche, la recherche (Ctrl K) et le bouton Créer sont toujours en haut de page.']
   ];
   var ti = -1, tour = document.getElementById('tour'), pill = document.getElementById('tour-pill');
@@ -1721,6 +1740,10 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     document.getElementById('tour-next').textContent = ti === TOUR.length - 1 ? 'Terminer' : 'Suivant';
   }
   window.tourStart = function () { ti = 0; tour.classList.add('on'); pill.classList.remove('on'); paint(); if ((location.hash || '#tableau') !== '#tableau') go('tableau'); };
+  document.addEventListener('keydown', function (e) { if (ti < 0 || !tour.classList.contains('on') || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return; if (e.key === 'ArrowRight') { e.preventDefault(); tourGo(1); } else if (e.key === 'ArrowLeft' && ti > 0) { e.preventDefault(); tourGo(-1); } });
+  var tvn = 0;
+  window.toolVote = function (b, n) { var on = !b.classList.contains('on'); b.classList.toggle('on', on); b.textContent = on ? 'Noté ✓' : 'Ça m\u2019intéresse'; tvn += on ? 1 : -1; document.getElementById('tv-n').textContent = tvn; if (on) toast('Noté : on vous prévient dès que ' + n + ' est disponible.'); };
+  window.toolAsk = function () { var i = document.getElementById('tool-ask'); var v = (i.value || '').trim(); if (!v) { i.focus(); return; } toast('Merci ! ' + v + ' est ajouté aux demandes.'); i.value = ''; };
   window.tourClose = function () { ti = -1; tour.classList.remove('on'); pill.classList.toggle('on', !shell.hidden); };
   window.tourGo = function (d) {
     if (ti + d >= TOUR.length) { tourClose(); toast('Bonne visite ! Tout est cliquable.'); return; }
@@ -1795,7 +1818,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   // recherche globale et raccourcis
   var IDX = [
     ['Clients', 'Camille R.', 'Tournage débutant · sam. 12 · 2 places', 'reservations'], ['Clients', 'Yanis B.', 'Tricot du samedi · sam. 12', 'reservations'], ['Clients', 'Léa M.', 'Afterwork modelage · ven. 18', 'reservations'], ['Clients', 'Sofiane K.', 'Tournage débutant · sam. 19', 'reservations'], ['Clients', 'Julien P.', 'Annulée · remboursée', 'reservations'],
-    ['Billets', 'VAMO-7F3K', 'Camille R. · valide', 'scan'], ['Billets', 'VAMO-2Q9A', 'Léa M. · à scanner', 'scan'],
+    ['Billets', 'FLANO-7F3K', 'Camille R. · valide', 'scan'], ['Billets', 'FLANO-2Q9A', 'Léa M. · à scanner', 'scan'],
     ['Activités', 'Tournage débutant', 'Bastille · Montmartre', 'activites'], ['Activités', 'Afterwork modelage', 'Bastille', 'activites'], ['Activités', 'Initiation émaillage', 'Montmartre', 'activites'], ['Activités', 'Tricot du samedi', 'Montmartre', 'activites'],
     ['Événements', 'Marché des créateurs', 'Dim. 20 déc.', 'evenements'], ['Événements', 'Soirée cuisson raku', 'Ven. 15 janv.', 'evenements'], ['Événements', 'Portes ouvertes Denfert', 'Sam. 9 janv.', 'evenements'],
     ['Pages', 'Tableau de bord', '', 'tableau'], ['Pages', 'Lieux', '', 'lieux'], ['Pages', 'Agenda', '', 'agenda'], ['Pages', 'Finances', '', 'finances'], ['Pages', 'Statistiques', '', 'stats'], ['Pages', 'Promotions', '', 'promotions'], ['Pages', 'Avis', '', 'avis'], ['Pages', 'Paramètres', '', 'parametres'], ['Pages', 'Calculer le prix d’une campagne', '', 'evenements'], ['Pages', 'Mode Accueil', '', '!accueil']
@@ -1843,7 +1866,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     document.querySelectorAll('#v-accueil .who').forEach(function (w) { w.style.display = !q || w.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
   };
   window.accCoupon = function () {
-    var c = (document.getElementById('acc-c').value || '').trim().toUpperCase(), ok = c === 'VAMO-T327';
+    var c = (document.getElementById('acc-c').value || '').trim().toUpperCase(), ok = c === 'FLANO-T327';
     var r = document.getElementById('acc-res'); r.className = 'res on ' + (ok ? 'ok' : 'warn');
     document.getElementById('acc-ic').textContent = ok ? '✓' : '!';
     document.getElementById('acc-t').textContent = ok ? 'Coupon valide · −20 % sur un atelier' : 'Code inconnu, expiré ou déjà utilisé';
@@ -1894,11 +1917,11 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   };
   var NOTES = { promotions: 'Une promotion s’applique aux activités du lieu affiché.', visibilite: 'La mise en avant se règle lieu par lieu.', stats: 'Chiffres de l’ensemble du réseau. La comparaison par lieu est dans Lieux.', 'lieu-new': '' };
   var site = 'all';
-  try { site = localStorage.getItem('vamo-pro-site') || 'all'; } catch (e) {}
+  try { site = localStorage.getItem('flano-pro-site') || 'all'; } catch (e) {}
   if (!SITES[site]) site = 'all';
   window.setSite = function (v) {
     site = SITES[v] ? v : 'all';
-    try { localStorage.setItem('vamo-pro-site', site); } catch (e) {}
+    try { localStorage.setItem('flano-pro-site', site); } catch (e) {}
     var d = SITES[site];
     document.getElementById('site-sel').value = site;
     document.querySelectorAll('.spills button').forEach(function (b) { var on = b.getAttribute('data-s') === site; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
@@ -1969,7 +1992,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   setSite(site);
 
   show();
-  var seenTour = false; try { seenTour = sessionStorage.getItem('vamo-pro-tour') === '1'; sessionStorage.setItem('vamo-pro-tour', '1'); } catch (e) {}
+  var seenTour = false; try { seenTour = sessionStorage.getItem('flano-pro-tour') === '1'; sessionStorage.setItem('flano-pro-tour', '1'); } catch (e) {}
   if (!seenTour && window.innerWidth > 880 && (!location.hash || location.hash === '#tableau')) setTimeout(tourStart, 500);
 })();
 </script>

@@ -1,7 +1,7 @@
 {
-  "name": "Vamo · sorties autour de toi",
-  "short_name": "Vamo",
-  "description": "Prototype de Vamo, l'app de sorties personnalisées à Paris.",
+  "name": "Flano · sorties autour de toi",
+  "short_name": "Flano",
+  "description": "Prototype de Flano, l'app de sorties personnalisées à Paris.",
   "lang": "fr",
   "start_url": "./app/Bienvenue.html",
   "scope": "./",
