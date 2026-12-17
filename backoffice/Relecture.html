@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flano · Back-office · Relecture d&#x27;une activité</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#C23A14}a:hover{color:#16161A}
+button{font:inherit;cursor:pointer}
+</style>
+<style>.demo-bar{background:#16161A;color:#C9C9CF;font:13px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 14px;flex-wrap:wrap;border-bottom:1px solid #33333B}.demo-bar b{color:#fff}.demo-bar a{color:#FF8A66;font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<div class="demo-bar"><span><b>Maquette du back-office</b> · outil interne de l’équipe Flano · données fictives</span><a href="index.html">Tous les écrans</a><a href="../index.html">← Présentation</a></div>
+<div id="dc-root"></div>
+<template id="dc-page">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F6F5F1; font-family: Figtree, system-ui, sans-serif; color: #16161A">
+<dc-import name="Nav" active="relecture" hint-size="232px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<a href="Main.html" style="font-size: 13px; font-weight: 600; text-decoration: none">← File de travail</a>
+<h1 style="margin: 6px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.5px">Relecture · « Soirée cuisson raku »</h1>
+<div style="font-size: 14px; color: #5E5E66; margin-top: 4px">Activité · Terre &amp; Fil · Atelier Montmartre · envoyée il y a 17 h par Hugo L.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="font-size: 12px; font-weight: 700; border-radius: 8px; padding: 4px 10px; background: #E8F0FE; color: #1849A9">Normale · reste 31 h</span><span style="font-size: 13px; color: #5E5E66">5 sur 6 relectures</span><button type="button" onClick="{{toggleRafale}}" aria-pressed="{{rafale}}" style="{{rafaleStyle}}"><span style="{{knob}}"><span style="width: 14px; height: 14px; border-radius: 7px; background: #FFFFFF"></span></span>Mode rafale : enchaîner</button></div>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section aria-label="La demande" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px">La demande</h2>
+<div style="border: 1px solid #E4E2DB; border-radius: 16px; overflow: hidden">
+<div style="height: 150px; background: linear-gradient(135deg, #C9A27E, #7A4E33); display: flex; align-items: flex-end; padding: 12px"><span style="font-size: 12px; font-weight: 700; background: #FFFFFF; border-radius: 8px; padding: 3px 8px">Créatif</span></div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 16px; font-weight: 700">Soirée cuisson raku</div>
+<div style="font-size: 13px; color: #5E5E66">Sortir les pièces du four à 1 000 °C, les plonger dans la sciure : magique.</div>
+<div style="font-size: 13px; font-weight: 600">45 € · 3 h 30 · 20 places · ven. 15 janv. 19:00</div>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 12px; font-size: 13px">
+<dt style="color: #5E5E66">Catégorie</dt><dd style="margin: 0">Créatif</dd>
+<dt style="color: #5E5E66">Public</dt><dd style="margin: 0">Adultes · Tous niveaux</dd>
+<dt style="color: #5E5E66">Prix</dt><dd style="margin: 0">45 € TTC · tarif réduit 38 €</dd>
+<dt style="color: #5E5E66">TVA</dt><dd style="margin: 0">20 %</dd>
+<dt style="color: #5E5E66">Annulation</dt><dd style="margin: 0">Standard (48 h)</dd>
+<dt style="color: #5E5E66">Photos</dt><dd style="margin: 0">4, dont 1 couverture</dd>
+<dt style="color: #5E5E66">Inclus</dt><dd style="margin: 0">Terre, émaux, cuisson, verre offert</dd>
+</dl>
+<div style="background: #FFF4EF; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5"><b>Description :</b> « … chaque participant émaille deux pièces faites lors d'un atelier précédent. <mark style="background: #FDE8E6; color: #B42318">Infos : 06 12 34 56 78</mark> »</div>
+</section>
+<section aria-label="Les contrôles" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px">Contrôles automatiques</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<li style="display: flex; gap: 10px; align-items: center"><span style="font-weight: 700; color: #05603A; background: #E6F6EF; border-radius: 6px; padding: 2px 7px">OK</span>4 photos analysées par Sightengine</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="font-weight: 700; color: #05603A; background: #E6F6EF; border-radius: 6px; padding: 2px 7px">OK</span>Prix dans la fourchette « Créatif » (15 à 90 €)</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="font-weight: 700; color: #B42318; background: #FDE8E6; border-radius: 6px; padding: 2px 7px">Alerte</span>Numéro de téléphone dans la description</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="font-weight: 700; color: #93370D; background: #FEF0C7; border-radius: 6px; padding: 2px 7px">À voir</span>TVA 20 % : vérifier la nature de l'activité</li>
+</ul>
+<h2 style="margin: 4px 0 0; font-size: 16px">À vérifier par vous</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="{{c.style}}"><span style="{{c.boxStyle}}">{{c.mark}}</span><span style="flex: 1; text-align: left">{{c.label}}</span></button>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #5E5E66">{{done}} sur 5 vérifiés</div>
+</section>
+<section aria-label="Le contexte" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px">La structure</h2>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FFD9CC; display: flex; align-items: center; justify-content: center; font-weight: 800">TF</span><div><div style="font-weight: 700">Terre &amp; Fil</div><div style="font-size: 13px; color: #5E5E66">Vérifiée le 3 sept. 2027 · fondateur</div></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="background: #F6F5F1; border-radius: 12px; padding: 10px"><div style="font-size: 12px; color: #5E5E66">Activités en ligne</div><div style="font-size: 18px; font-weight: 700">4</div></div>
+<div style="background: #F6F5F1; border-radius: 12px; padding: 10px"><div style="font-size: 12px; color: #5E5E66">Recommandent</div><div style="font-size: 18px; font-weight: 700">93 %</div></div>
+<div style="background: #F6F5F1; border-radius: 12px; padding: 10px"><div style="font-size: 12px; color: #5E5E66">Signalements</div><div style="font-size: 18px; font-weight: 700">0</div></div>
+<div style="background: #F6F5F1; border-radius: 12px; padding: 10px"><div style="font-size: 12px; color: #5E5E66">Santé</div><div style="font-size: 18px; font-weight: 700; color: #05603A">Bonne</div></div>
+</div>
+<div style="background: #FEF0C7; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5"><b>Note interne</b> (Nicolas, 12 nov.) : très bons retours, propose de faire un atelier pour la soirée de lancement.</div>
+<h2 style="margin: 4px 0 0; font-size: 16px">Historique de relecture</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 13px; color: #3A3A42; line-height: 1.6"><li>Première version de cette activité</li><li>3 activités validées sans correction</li><li>1 correction en octobre (photo avec du texte)</li></ul>
+<a href="Partenaire.html" style="font-size: 13px; font-weight: 700">Ouvrir la fiche partenaire →</a>
+</section>
+</div>
+<sc-if value="{{pending}}" hint-placeholder-val="{{false}}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid #16161A; border-radius: 14px; padding: 12px 16px; font-size: 14px"><span style="width: 34px; height: 34px; border-radius: 17px; border: 3px solid #FF5B2E; display: flex; align-items: center; justify-content: center; font-weight: 800">10</span><span style="flex: 1 1 240px"><b>{{pendingText}}</b> Envoi au pro dans 10 secondes.</span><button type="button" onClick="{{undo}}" style="min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #16161A; background: #FFFFFF; font-weight: 700">Annuler</button><sc-if value="{{rafale}}" hint-placeholder-val="{{true}}"><a href="#" style="min-height: 40px; display: flex; align-items: center; padding: 0 16px; border-radius: 10px; background: #16161A; color: #FFFFFF; font-weight: 700; text-decoration: none">Suivante : Studio Pilates Canal →</a></sc-if></div></sc-if>
+<section aria-label="Décision" style="background: #16161A; color: #F2F1EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<sc-if value="{{showMotifs}}" hint-placeholder-val="{{false}}">
+<div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 13px; color: #A3A3AD">Motifs :</span>
+<sc-for list="{{motifs}}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{m.toggle}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button></sc-for>
+</div>
+</sc-if>
+<div style="flex: 1 1 260px; font-size: 14px">{{status}}</div>
+<button type="button" onClick="{{reject}}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #5E5E66; background: transparent; color: #F2F1EC; font-weight: 700">Refuser <span style="opacity: 0.6">R</span></button>
+<button type="button" onClick="{{ask}}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #FFD9CC; color: #16161A; font-weight: 700">Demander une correction <span style="opacity: 0.6">C</span></button>
+<button type="button" onClick="{{approve}}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #FF5B2E; color: #16161A; font-weight: 700">Valider <span style="opacity: 0.6">V</span></button>
+</section>
+</main>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { checks: {}, motifs: { 0: true }, mode: '', rafale: true }; }
+  renderVals() {
+    const labels = ['Titre clair et concret', 'Catégorie juste', 'Description honnête, sans coordonnées', 'Photos réelles, sans texte ajouté', 'Taux de TVA cohérent'];
+    const ml = ['Coordonnées dans la description', 'Catégorie à revoir', 'Photo floue ou avec du texte', 'Taux de TVA à vérifier'];
+    const st = this.state;
+    const checks = labels.map((l, i) => { const on = !!st.checks[i]; return { label: l, on, mark: on ? '✓' : '', toggle: () => this.setState({ checks: { ...st.checks, [i]: !on } }), style: 'display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #E4E2DB;background:' + (on ? '#E6F6EF' : '#FFFFFF') + ';color:#16161A;font-size:13px', boxStyle: 'width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;' + (on ? 'background:#05603A;color:#FFFFFF' : 'border:1.5px solid #8C8C96') }; });
+    const motifs = ml.map((l, i) => { const on = !!st.motifs[i]; return { label: l, on, toggle: () => this.setState({ motifs: { ...st.motifs, [i]: !on } }), style: 'min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;border:1px solid ' + (on ? '#FF5B2E;background:#FF5B2E;color:#16161A' : '#5E5E66;background:transparent;color:#F2F1EC') }; });
+    const nm = Object.values(st.motifs).filter(Boolean).length;
+    const status = st.mode === 'ask' ? 'Correction demandée à Terre & Fil (' + nm + ' motif' + (nm > 1 ? 's' : '') + '). L’activité repasse en brouillon, le délai s’arrête.' : st.mode === 'ok' ? 'Validée : en ligne et dans la recommandation d’ici 5 minutes. Terre & Fil est prévenu.' : st.mode === 'ko' ? 'Refus : motif définitif obligatoire, avant envoi au pro.' : 'Une alerte bloque la validation directe : le numéro de téléphone doit être retiré.';
+    const pending = st.mode === 'ok' || st.mode === 'ask' || st.mode === 'ko';
+    return { pending, pendingText: st.mode === 'ok' ? 'Activité validée.' : st.mode === 'ask' ? 'Correction demandée.' : 'Refus enregistré.', undo: () => this.setState({ mode: '' }), rafale: st.rafale, toggleRafale: () => this.setState({ rafale: !st.rafale }), rafaleStyle: 'display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 6px;border-radius:18px;border:1px solid #E4E2DB;background:#FFFFFF;font-size:13px;font-weight:600;color:#16161A', knob: 'width:32px;height:18px;border-radius:9px;display:flex;align-items:center;padding:2px;box-sizing:border-box;justify-content:' + (st.rafale ? 'flex-end' : 'flex-start') + ';background:' + (st.rafale ? '#C23A14' : '#8C8C96'), checks, done: checks.filter((c) => c.on).length, motifs, showMotifs: st.mode === 'ask' || st.mode === '', status, ask: () => this.setState({ mode: 'ask' }), approve: () => this.setState({ mode: 'ok' }), reject: () => this.setState({ mode: 'ko' }) };
+  }
+}
+</script>
+<script src="nav.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>

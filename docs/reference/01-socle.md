@@ -2,12 +2,23 @@
 
 Dec 16, 2026 · @Nico
 
+## Historique des changements
+
+Une ligne par mise à jour, la plus récente en haut. Quand une ligne est ajoutée, Claude Code relit les sections citées et adapte le code.
+
+| Date | Sections | Ce qui change pour le code |
+| --- | --- | --- |
+| 17 déc. 2026 | Hors V1, Données sensibles, Pile technique, Événements, Qualité et pannes | Deux contrôles indépendants ; statistiques détaillées offertes au lancement ; outils de test Vitest, Playwright, Maestro ; e-mails authentifiés ; événements et tables du site Pro |
+| 16 déc. 2026 (soir) | Schéma des données, Référentiel, Notifications, Conformité, Qualité et pannes | Nouveau schéma ; paramètres, événements et notifications regroupés ici ; seuils de qualité et modes dégradés ; Météo-France après la V1 |
+| 16 déc. 2026 | Rôles, Paiement, Points et bons plans, Partenaires, TVA | Précisions des documents 03 et 04 : remboursement par Propriétaire et Admin, bons plans à deux types, TVA par activité, prix barré légal, Flano Pro après la V1 |
+| 16 déc. 2026 | Tout le document | Projet renommé Flano (ex-Vamo) |
+
 ## Mode d'emploi
 
 Ce socle fixe une seule fois les règles communes à l'app, à l'espace partenaire et au site Flano Pro : vocabulaire, rôles, données, règles métier, sécurité, charte et choix techniques. Les documents par produit s'appuient dessus et ne répètent rien.
 
 - **Pour Claude Code :** ce document sera copié dans le dépôt GitHub (`docs/socle.md`) et référencé par le fichier `CLAUDE.md` à la racine, que Claude Code lit à chaque session. Une règle écrite ici fait foi sur la maquette.
-- **La maquette** montre les écrans ; ce socle dit ce qui se passe derrière. En cas de contradiction, on corrige l'un des deux, jamais on ne laisse les deux.
+- **La maquette** montre les écrans ; ce socle dit ce qui se passe derrière. La maquette montre la version finale de Flano telle que Nicolas la voit ; elle ne sera pas modifiée pour suivre les documents. Ces documents décrivent la V1 à mettre en production : ce que la maquette montre et qu’ils ne décrivent pas vient après la V1 ; quand les deux diffèrent sur un même point, la V1 suit le document.
 - **Statuts :** chaque règle est **Validée** (décidée par Nicolas, ou reprise du plan de lancement) ou **À trancher** (une question ouverte, listée en fin de document avec sa recommandation).
 - **Langue :** le produit est en français ; le code, les noms de tables et de champs sont en anglais, avec les termes du glossaire (colonne « Nom technique »).
 
@@ -24,7 +35,7 @@ Trois produits partagent un seul back-end, une seule base de données et les mê
 
 **Dans la V1** (statut Validé, plan de lancement) : swipe de 18 cartes et profil en un mot, Sorties avec filtres, Maintenant (moins de 2 h, moins de 15 min à pied), Ensemble avec identité vérifiée et messages limités dans le temps, points au scan et 10 bons plans par jour, Story à partager, balades sans points, paiement dans l'app, espace partenaire v1.
 
-**Hors V1 :** recommandations par IA, vidéo Reel, trophées et défis, organisateurs certifiés, abonnement Flano Pro (ouvert après la V1 ; les statistiques détaillées et les conseils du lundi sont en V1, voir document 03), import d'agenda (v1.1), campagnes événement et mise en avant payante (v2), assistante Lou (remplacée en bêta par une FAQ et un formulaire de contact), intégrations de la page Outils connectés autres que les agendas et l'export comptable, autres villes.
+**Hors V1 :** recommandations par IA, vidéo Reel, trophées et défis, organisateurs certifiés, abonnement Flano Pro (ouvert après la V1 ; les statistiques détaillées et les conseils du lundi sont en V1, offerts pendant le lancement puis inclus dans Flano Pro à son ouverture ; les fondateurs les gardent 6 mois de plus, voir documents 03 et 05), import d'agenda (v1.1), campagnes événement et mise en avant payante (v2), assistante Lou (remplacée en bêta par une FAQ et un formulaire de contact), intégrations de la page Outils connectés autres que les agendas et l'export comptable, autres villes.
 
 ## Glossaire
 
@@ -77,7 +88,7 @@ Chaque personne a son propre compte ; personne ne partage de mot de passe. Les d
 | Gérer l'équipe et les lieux | Oui | Oui | Non | Non | Non | Non |
 | Coordonnées bancaires, abonnement, fermeture du compte | Oui (seul) | Non | Non | Non | Non | Non |
 
-Dans l'accès pro de l'app, le profil « Responsable » correspond aux rôles Propriétaire, Admin et Gestion (onglet Pilotage) ; le profil « Accueil » au rôle Accueil. Précisions du document 03 : Admin gère l’équipe sauf les rôles Propriétaire et Admin ; Finance rembourse et voit les 4 derniers chiffres des comptes ; Gestion peut annuler un créneau de ses lieux.
+Dans l'accès pro de l'app, le profil « Responsable » correspond aux rôles Propriétaire, Admin et Gestion (onglet Pilotage) ; le profil « Accueil » au rôle Accueil. Précisions du document 03 : Admin gère l’équipe sauf les rôles Propriétaire et Admin ; Finance voit les 4 derniers chiffres des comptes mais ne rembourse pas ; Gestion peut annuler un créneau de ses lieux.
 
 **Côté Flano (back-office)**
 
@@ -117,6 +128,14 @@ Une base PostgreSQL unique ; chaque table a un identifiant UUID, `created_at`, `
 | `audit_log` | acteur, action, cible, date | toutes les actions sensibles |
 
 Le solde de points et les places réservées se recalculent toujours depuis les mouvements et les réservations : on ne modifie jamais un compteur à la main.
+
+### Schéma des données
+
+*Diagram: Tout passe par la réservation : un membre, un créneau, un paiement (schéma des données · 12 tables principales)*
+
+Le cœur du modèle : une structure a des lieux et des activités ; un créneau relie une activité à un lieu ; une réservation relie un profil à un créneau et porte ses billets et son paiement. Ce schéma est relu par Nicolas avant que Claude Code écrive la première migration.
+
+**Tables ajoutées par les documents 03 et 04** (détail dans chacun) : `organization_document`, `terms_acceptance`, `activity_price_history`, `team_invitation`, `venue_message`, `review_reply`, `notification_pref`, `draft` ; côté back-office `admin_task`, `admin_note`, `config_version`, `pending_action`, `scheduled_decision`, `moderation_decision`, `contact_reveal`, `daily_deal_selection`, `support_template`, `support_request` ; côté site Pro (document 05) notify\_me, letter\_of\_intent ; pour la bêta (documents 02, 03, 04 et 06) invite\_code et le réglage beta\_invite\_only ; plus organization.founder\_since et signup\_source ; et la vue `timeline_event`.
 
 ## Règles métier
 
@@ -183,14 +202,14 @@ Toutes ces règles s'exécutent côté serveur. Les valeurs chiffrées (commissi
 ### Partenaires
 
 - Structure vérifiée sous 48 h (SIRET ou RNA, justificatifs, Stripe) avant toute publication. Chaque activité est relue par l'équipe Flano avant sa mise en ligne. Validé.
-- Un responsable de lieu ne voit que ses lieux. États de la structure : draft, submitted, verified, changes\_requested, rejected ; un lieu suit les états d’une activité. Promotions V1 : dernière minute et prix barré. Le lieu peut envoyer un message d’information sans réponse aux inscrits d’un créneau (table venue\_message), 3 par créneau au plus. Validé.
+- Un responsable de lieu ne voit que ses lieux. États de la structure : draft, submitted, verified, changes\_requested, rejected ; un lieu suit les états d’une activité. Promotions V1 : dernière minute et prix barré ; le prix de référence d’un prix barré est le prix le plus bas des 30 jours précédents, calculé par le serveur (Code de la consommation). Le lieu peut envoyer un message d’information sans réponse aux inscrits d’un créneau (table venue\_message), 3 par créneau au plus. Validé.
 
 ### Échecs de paiement et litiges
 
 - **Carte refusée** pendant le blocage de 10 min : la place reste bloquée, le membre peut réessayer ou changer de carte jusqu'à la fin des 10 min. Ensuite la réservation passe à « expirée ».
 - **Double paiement** : empêché par conception, avec une clé d'unicité par réservation envoyée à Stripe. S'il arrive malgré tout, le second paiement est remboursé automatiquement et l'équipe Flano est alertée.
 - **Annulation dans les délais** : remboursement intégral. Les frais bancaires sont absorbés par Flano.
-- **Remboursement partiel** : fait par le lieu depuis son espace (rôles qui gèrent l'argent), plafonné au montant encore remboursable, motif obligatoire, membre prévenu par e-mail. Les points ne changent pas.
+- **Remboursement partiel** : fait par le lieu depuis son espace (Propriétaire et Admin ; double authentification redemandée au-delà de 200 € cumulés sur une réservation), plafonné au montant encore remboursable, motif obligatoire, membre prévenu par e-mail. Les points ne changent pas.
 - **Contestation bancaire** : Flano répond avec les preuves (billet, scan, conditions acceptées). Si elle est perdue, le montant et les frais sont à la charge du lieu quand l'activité n'a pas eu lieu (pas de scan ou annulation par le lieu), et à la charge de Flano sinon. Les points de la réservation sont retirés.
 - **Remboursement après virement au lieu** : déduit du virement suivant. Un solde négatif est possible ; il est affiché au lieu et jamais prélevé sans prévenir.
 
@@ -202,7 +221,7 @@ Toutes ces règles s'exécutent côté serveur. Les valeurs chiffrées (commissi
 - **TVA** : Flano est soumise à la TVA dès le départ. Commission de 10 % HT plus 20 % de TVA, facturée chaque mois au lieu.
 - **Facture du membre** : émise par Flano au nom du lieu, grâce au mandat de facturation accepté à l'inscription du lieu. Numérotation continue par lieu et par année (code du lieu-2027-00001), sans trou ni réutilisation. Un remboursement produit un avoir, jamais une modification.
 - **Factures de commission** : série propre à Flano (FLANO-2027-000001).
-- **Lieux non soumis à la TVA** (associations, micro-entreprises) : acceptés en V1. Prix sans TVA et mention légale adaptée, choisie à l'inscription. Le statut TVA est un champ obligatoire de la structure. La commission reste soumise à la TVA.
+- **Lieux non soumis à la TVA** (associations, micro-entreprises) : acceptés en V1. Prix sans TVA et mention légale adaptée, choisie à l'inscription. Le statut TVA est un champ obligatoire de la structure. Chaque activité d’une structure assujettie porte son taux de TVA (20 %, 10 %, 5,5 % ou 2,1 %), choisi par le lieu et repris sur la facture du client. La commission reste soumise à la TVA.
 - Une facture émise ne change plus jamais. Les PDF sont conservés 10 ans.
 
 ### Recommandation « Pour toi » (v1)
@@ -257,6 +276,13 @@ Chaque message a un déclencheur, un canal et un réglage pour le couper, sauf l
 | Virement envoyé, facture | Propriétaire, Finance | Virement, début de mois | E-mail | Non |
 | Activité validée ou refusée | Structure | Décision de l'équipe Flano | Espace + e-mail | Non |
 | Connexion depuis un nouvel appareil | Tous | Nouvel appareil | E-mail | Non |
+| Message d’information du lieu | Inscrits d’un créneau | Le lieu l’envoie (3 par créneau) | Push + e-mail, encart sur le billet | Non |
+| Coupon bientôt expiré | Client | 3 jours avant la date limite | Push | Oui |
+| Réponse du support | Membre ou pro | Réponse de l’équipe Flano | E-mail | Non |
+| Compte Stripe à compléter ou restreint | Propriétaire | Webhook Stripe, 7 jours avant l’échéance | Espace + e-mail | Non |
+| Créneau peu rempli | Équipe du lieu | 48 h avant, moins de 50 % | Espace + e-mail | Oui |
+| Signalement urgent | Astreinte Flano | report.created (Ensemble), de 9 h à 2 h | Push + SMS | Non |
+| Récap du matin | Équipe Flano | Chaque jour à 9 h | E-mail + notification | Oui |
 
 Les textes suivent le ton Flano (tu pour les habitants, vous pour les pros) et sont stockés dans des fichiers de traduction, jamais écrits en dur dans le code.
 
@@ -291,7 +317,7 @@ Règle de base : ne stocker que le strict nécessaire, et ne jamais faire confia
 
 ### Obligations
 
-Hébergement dans l'Union européenne (Supabase région Paris au départ) ; analyse d'impact (AIPD) avant la bêta ; contrats de sous-traitance signés avec chaque prestataire ; page « Tes données » avec export et suppression du compte dans l'app ; consentement aux traceurs ; bouton de signalement et motif de chaque retrait (règlement européen sur les services numériques) ; aucune vente de données personnelles, écrit dans les CGU. Revue du code par un développeur indépendant à la fin de chaque phase, test d'intrusion avant le lancement public.
+Hébergement dans l'Union européenne (Supabase région Paris au départ) ; analyse d'impact (AIPD) avant la bêta ; contrats de sous-traitance signés avec chaque prestataire ; page « Tes données » avec export et suppression du compte dans l'app ; consentement aux traceurs ; bouton de signalement et motif de chaque retrait (règlement européen sur les services numériques) ; aucune vente de données personnelles, écrit dans les CGU. Deux contrôles par un spécialiste indépendant : audit de sécurité avant tout paiement réel, puis test d'intrusion avant d’ouvrir Ensemble et avant le lancement public (document 06) ; entre les deux, revue de chaque fusion par une 2e session Claude.
 
 ### Conservation et suppression de compte
 
@@ -304,6 +330,103 @@ Hébergement dans l'Union européenne (Supabase région Paris au départ) ; anal
 - **Vérification d'identité** : Flano garde seulement le résultat et sa date ; les documents restent chez Stripe.
 - **Journaux techniques** : 12 mois.
 - **Lieu qui quitte Flano** : activités archivées, factures conservées 10 ans, accès de l'équipe retirés.
+
+## Référentiel commun
+
+La seule liste des valeurs et des événements. Les documents 02 à 04 y renvoient ; en cas d’écart, ce tableau fait foi. Les paramètres vivent en configuration versionnée (back-office, Réglages), jamais en dur dans le code.
+
+### Paramètres
+
+| Domaine | Paramètre | Valeur V1 |
+| --- | --- | --- |
+| Argent | Commission | 10 % HT, 7 % HT pour les fondateurs, plus 20 % de TVA |
+| Argent | Versement au lieu | 2 jours après la fin du créneau |
+| Argent | Flano Pro | 39 € HT par mois et par lieu, ouvert après la V1 |
+| Argent | Double authentification pour un remboursement du lieu | au-delà de 200 € cumulés sur une réservation |
+| Argent | Quatre yeux pour un remboursement payé par Flano | au-delà de 100 € ; tant que Nicolas est seul : attente 1 h et confirmation par e-mail |
+| Réservation | Blocage d’une place pendant le paiement | 10 minutes |
+| Réservation | Places par réservation | 6, 1 en Ensemble |
+| Réservation | Liste d’attente | 15 minutes, 5 si le créneau commence dans moins de 2 h |
+| Réservation | Fenêtre de scan | 1 h avant le début à 1 h après la fin |
+| Réservation | Règles d’annulation | Souple 24 h, Standard 48 h (défaut), Stricte 7 jours |
+| Points | Sortie payante | 2 par euro, entre 40 et 150 ; gratuite 20 au plus ; balade 0 |
+| Points | Bonus | avis +30, photo +10, éco +20, Découverte ×1,5, organiser Ensemble +80, participer +50, parrainage +100 |
+| Bons plans | Nombre par jour, coûts, validité | 10 ; 150, 300, 600 ou 1 000 points ; 30 jours par défaut, de 7 à 90 |
+| Promotions | Types, réductions | Dernière minute et prix barré ; −10, −20 ou −30 % ; prix de référence = plus bas des 30 jours |
+| Lieux | Limites | 20 lieux, 50 membres d’équipe, 200 activités, 3 promos et 5 bons plans par lieu (document 03) |
+| Lieux | Relecture | 48 h ouvrées affichées |
+| Ensemble | Taille, conversation | 6 personnes ; ouverte 48 h avant, fermée 24 h après, messages supprimés 30 jours après |
+| Sécurité | Signalement Ensemble | 1 h de 9 h à 2 h ; pause automatique du compte sans prise en charge en 30 min |
+| Sécurité | « Bien rentré ? » | 2 h après la fin ; contact prévenu après 1 h sans réponse |
+| Notifications | Heures calmes | 22 h – 8 h, sauf urgence |
+
+### Événements
+
+Chaque changement d’état publie un événement (table d’événements, traitée une seule fois par chaque abonné). Ils déclenchent les notifications, les tâches du back-office et les statistiques.
+
+| Événement | Émis quand | Abonnés |
+| --- | --- | --- |
+| `organization.submitted`, `.verified`, `.rejected` | Structure envoyée, décidée | File du back-office, e-mail au pro |
+| `venue.submitted`, `activity.submitted`, `deal.submitted` | Envoi en relecture | File du back-office |
+| `activity.published`, `.changes_requested`, `.rejected` | Décision de relecture | Recommandation, e-mail au pro |
+| `booking.confirmed`, `.cancelled_by_member`, `.cancelled_by_venue` | Réservation | Billet, e-mails, notifications du lieu, statistiques, liste d’attente |
+| `booking.checked_in`, `booking.no_show` | Scan, fin du créneau + 1 h | Points, demande d’avis, statistiques |
+| `payment.succeeded`, `.failed`, `.refunded` | Webhook Stripe | Réservation, facture ou avoir |
+| `dispute.created`, `.closed` | Webhook Stripe | File du back-office (Argent) |
+| `payout.paid`, `.failed` ; `account.restricted` | Webhook Stripe | Espace partenaire, file du back-office |
+| `review.created`, `photo.flagged`, `report.created` | Avis, Sightengine, signalement | Lieu, file de modération, astreinte |
+| `safety.alert_sent` | « Bien rentré ? » sans réponse | Contact, file du back-office (critique) |
+| `support.requested` | Formulaire « Contacter Flano » | File du back-office |
+| `slot.low_fill` | 48 h avant, moins de 50 % | Alerte promo au lieu |
+| `loi.signed, pro.signed_up` | Lettre d’intention, inscription sur le site Pro | File du back-office, statistiques du parcours (document 05) |
+
+## Conformité légale : suivi
+
+| Obligation | Où dans le produit | Validé par |
+| --- | --- | --- |
+| RGPD : registre, analyse d’impact, contrats de sous-traitance | Socle, Données sensibles ; page « Tes données » | Avocat : non |
+| RGPD : minimisation, coordonnées masquées aux lieux | Socle ; documents 03 et 04 | Avocat : non |
+| Services numériques : signalement, motif de chaque retrait, contestation, rapport annuel | Documents 02 et 04 (modération) | Avocat : non |
+| Procédure « Situation grave » | Document 04 | Avocat : non |
+| Prix barré : plus bas des 30 jours | Documents 02 et 03 | Avocat : non |
+| Mandat de facturation au nom des lieux, numérotation continue, avoirs | Socle, Dates, argent et factures ; document 03 | Expert-comptable : non |
+| TVA de Flano, taux par activité, mentions sans TVA | Socle ; document 03 | Expert-comptable : non |
+| CGU, CGV partenaires, confidentialité, mentions légales | Site Pro, app | Avocat : non |
+| Consentement aux traceurs | App, sites | Avocat : non |
+| Majorité (18 ans) et contrôle d’identité pour Ensemble | Document 02 | Avocat : non |
+
+La colonne « Validé par » passe à « oui, date » après chaque relecture. Aucun lancement public tant qu’une ligne reste à « non ».
+
+## Qualité et pannes
+
+### Seuils vérifiés automatiquement
+
+| Mesure | Seuil |
+| --- | --- |
+| Affichage d’un écran (app et web) | moins de 2 s en 4G |
+| Réponse du serveur | moins de 0,5 s dans 95 % des cas |
+| Score d’accessibilité (Lighthouse, pages web clés) | 90 au moins |
+| Failles graves ou critiques, secrets dans le code | zéro |
+| Erreurs serveur | moins de 1 % sur une heure (alerte à 5 %) |
+
+Une demande de fusion qui fait passer un seuil au rouge n’est pas fusionnée.
+
+### Modes dégradés
+
+| Service en panne | Ce que fait le produit |
+| --- | --- |
+| Stripe | Réservations gratuites et billetterie continuent ; le paiement affiche « Momentanément indisponible, réessaie dans quelques minutes » ; aucune place n’est bloquée. Les webhooks manqués sont rejoués au retour |
+| Brevo (e-mails, SMS) | Envois mis en file et rejoués ; les billets restent dans l’app |
+| Mapbox | Liste seule, sans carte ; distances toujours calculées |
+| Sightengine | Photos en attente de modération, publiées après analyse |
+| Notifications push | E-mail de secours pour les messages obligatoires |
+| API Adresse ou registre des entreprises | Saisie acceptée, vérification refaite plus tard et signalée au back-office |
+
+Un bandeau sobre informe l’utilisateur quand une fonction est touchée ; la page d’état du back-office l’affiche en rouge.
+
+### E-mails qui arrivent
+
+Tous les e-mails de Flano (app, espace, site Pro, back-office) partent de `flano.app` via Brevo, avec un domaine authentifié : **SPF**, **DKIM** (clé fournie par Brevo) et **DMARC** (d’abord en observation `p=none` avec rapports, puis `p=quarantine` après 30 jours sans anomalie). Deux adresses d’envoi : `bonjour@flano.app` pour les e-mails de service, `nouveautes@flano.app` pour les envois marketing (séparés pour qu’un souci sur l’un ne bloque pas l’autre). Réglage à faire une fois, dès l’achat du domaine. Test : chaque modèle d’e-mail obtient au moins 9/10 sur un outil de test de délivrabilité avant la bêta.
 
 ## Charte, composants et ton d'écriture
 
@@ -342,6 +465,8 @@ Un seul dépôt, un seul langage (TypeScript), un seul back-end : c'est ce qui r
 | Base, comptes, fichiers, temps réel | Supabase, région Paris : PostgreSQL + PostGIS, Auth (e-mail, Apple, Google), Storage, Realtime, Edge Functions | Validé |
 | Paiement | Stripe Connect (comptes Express), Apple Pay, Google Pay | Validé |
 | Hébergement du web | Vercel, région Paris | Validé |
+
+**Tests** : Vitest pour la logique et les règles d’accès (avec une base Supabase locale), **Playwright** pour les parcours web (espace partenaire, back-office, sites), **Maestro** pour les parcours de l’app mobile. Tous lancés par l’intégration continue à chaque envoi de code ; aucune fusion avec un test rouge (document 06).
 
 ### Règles pour Claude Code
 
@@ -433,7 +558,7 @@ Ce que Nicolas doit créer ou brancher en parallèle, dans l'ordre où Claude Co
 | Expo Push + Firebase Cloud Messaging | Notifications | Validé |
 | Mapbox | Cartes | Validé |
 | API Adresse (État) | Adresses et géocodage | Validé, gratuit, sans compte |
-| Météo-France | Météo | Validé |
+| Météo-France (après la V1) | Météo | Validé |
 | OpenAgenda et « Que faire à Paris » | Catalogue de départ | Validé |
 | PostHog (Europe) | Mesure d'audience | Validé |
 | Sentry | Suivi des plantages, avec serveur MCP pour que Claude Code lise les erreurs | Validé |

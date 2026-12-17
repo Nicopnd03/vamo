@@ -2,11 +2,20 @@
 
 Dec 16, 2026 · @Nico
 
+## Historique des changements
+
+| Date | Sections | Ce qui change pour le code |
+| --- | --- | --- |
+| 17 déc. 2026 | La page web flano.app, Bêta sur invitation | Page membres flano.app ; codes d’invitation pendant la bêta (table invite\_code) |
+| 16 déc. 2026 (soir) | Ajouts pour la cohérence avec les documents 03 et 04 | « Avec qui » à la réservation, tarif réduit, coupon au paiement, prix barré, message d’un lieu, Contacter Flano, réservations fermées, billetterie du lieu, tags d’avis, modes dégradés |
+| 16 déc. 2026 | Référence visuelle | La maquette montre la version finale ; ce document décrit la V1 |
+| 16 déc. 2026 | Tout le document | Première version ; projet renommé Flano |
+
 ## Mode d'emploi
 
 Ce document décrit l'app mobile des membres (`apps/mobile`, Expo), écran par écran. Il complète le **socle**, qui fait foi pour les règles métier, les rôles, les données et la sécurité : ici, on ne répète pas une règle, on la cite (« voir socle, Réservation »). En cas de contradiction, le socle gagne et on corrige ce document.
 
-**Référence visuelle** : la maquette (18 écrans) et le prototype. Les numéros d'écran ci-dessous sont ceux de la maquette. Ce qui est marqué **Hors V1** existe dans la maquette mais ne doit pas être codé, ni affiché.
+**Référence visuelle** : la maquette (18 écrans) et le prototype. Les numéros d'écran ci-dessous sont ceux de la maquette. Ce qui est marqué **Hors V1** existe dans la maquette mais ne doit pas être codé, ni affiché en V1. La maquette montre la version finale de Flano telle que Nicolas la voit et ne sera pas modifiée ; ce document décrit la V1. Quand les deux diffèrent sur un même point, la V1 suit ce document.
 
 Chaque écran suit le même format :
 
@@ -408,6 +417,44 @@ Un **quartier** est un des 80 quartiers administratifs de Paris, déterminé par
 - **Ensemble, première fois** : 3 conseils à lire et cocher une seule fois avant de rejoindre (lieu public, prévenir un proche, partir quand on veut).
 - **Ensemble, demande** : l'organisateur voit pseudo, niveau, badge vérifié, goûts en commun et nombre de sorties ; jamais de photo de visage.
 - **Retour** : « Je suis bien rentré » rappelé 1 h après la fin ; sans réponse 1 h plus tard, le contact à prévenir est alerté (socle).
+
+## Ajouts pour la cohérence avec l’espace partenaire et le back-office
+
+Ce que l’app montre au membre pour les règles décidées dans les documents 03 et 04. Valeurs : socle, Référentiel commun.
+
+### Pendant la réservation
+
+- **Avec qui** : une ligne de choix (Seul, En couple, Entre potes, En famille), facultative, pré-sélectionnée selon le nombre de places (1 → Seul, 2 → En couple), jamais bloquante. Sert aux statistiques des lieux, jamais montrée au lieu individuellement.
+- **Tarif réduit** : quand l’activité en propose un, le membre choisit le tarif pour chaque place (Plein, Réduit). Avertissement : « Justificatif demandé à l’entrée (étudiant, demandeur d’emploi). Sans lui, le lieu peut demander la différence. » Rappel sur le billet.
+- **Coupon** : si le membre a un coupon valable pour cette activité, l’app le propose au moment de payer (« Tu as un coupon −20 % pour cette activité. L’utiliser ? »), un seul par réservation, sur une place. Annulation dans les délais : le coupon est rendu s’il est encore valable.
+- **Prix barré** : ancien prix barré et nouveau prix sur la carte et la fiche ; un toucher sur le prix ouvre « Prix le plus bas des 30 derniers jours : X € ». Dernière minute : badge « −20 % ce soir » et « Plus que N places ».
+- **Réservations momentanément fermées** (compte Stripe du lieu restreint) : la fiche reste visible, le bouton est remplacé par ce message et « M’avertir quand c’est rouvert » (mise en favori).
+- **Billetterie du lieu** : le bouton « Voir sur le site du lieu » ouvre d’abord une page de passage : « Tu vas sur le site de \[lieu\]. La réservation se fait chez eux : pas de billet Flano ni de points. » Boutons Continuer et Rester. La sortie passe par l’adresse Flano qui compte le clic.
+
+### Après la réservation
+
+- **Message d’un lieu** : notification et e-mail, puis un encart sur le billet concerné (« Message de \[lieu\] · il y a 2 h »). Pas de réponse possible ; un lien « Une question ? Contacter Flano ».
+- **Contacter Flano** : sur chaque billet (la réservation est jointe automatiquement) et dans Profil, Aide. Formulaire : sujet dans une liste (billet, remboursement, lieu, compte, Ensemble, autre), message de 1 000 caractères, photo facultative. Accusé de réception immédiat, réponse par e-mail sous 1 jour ouvré.
+- **Avis** : après le « Je recommande / Je ne recommande pas », des tags à toucher, positifs ou négatifs : Accueil, Ambiance, Qualité-prix, Place, Contenu. La réponse du lieu s’affiche sous l’avis et le membre en est prévenu.
+- **Coupon bientôt expiré** : notification 3 jours avant la date limite.
+
+### Quand un service est en panne
+
+Modes dégradés du socle (Qualité et pannes) : paiement « momentanément indisponible » sans bloquer de place, sorties gratuites toujours possibles, liste sans carte si les cartes ne chargent pas, billets toujours disponibles hors ligne. Un bandeau sobre l’explique.
+
+## La page web flano.app
+
+Une seule page publique pour les habitants, sur `flano.app` (le site des lieux est `pro.flano.app`, document 05). Contenu : le principe en une phrase (« Les sorties qui te ressemblent, près de chez toi »), 3 captures de l’app, les boutons App Store et Google Play (sur téléphone, un seul bouton selon le système), un lien « Vous êtes un lieu ? » vers le site Pro, et en pied de page CGU, confidentialité, mentions légales et contact. Tutoiement, comme l’app. Les liens partagés `flano.app/s/…` ouvrent l’app si elle est installée, sinon cette page avec l’activité en aperçu. Mêmes règles de performance, de référencement et de mesure (sans cookie) que le site Pro.
+
+## Bêta sur invitation
+
+Tant que la bêta est fermée (réglage `beta_invite_only` du back-office, document 06) :
+
+- **Inscription** : un champ « Code d’invitation » obligatoire avant le formulaire, avec « Pas de code ? Laisse ton e-mail, on te prévient à l’ouverture » (liste d’attente, un seul e-mail à l’ouverture). Un code invalide ou déjà utilisé affiche un message simple ; 5 essais par heure.
+- **Profil, Inviter des amis** : 5 codes personnels à partager (lien `flano.app/i/CODE`), avec l’état de chacun (libre, utilisé par tel pseudo). Le parrainage (+100 points chacun au premier scan) s’applique.
+- **Codes des lieux** : chaque lieu de la bêta a un code réutilisable (50 inscriptions au plus) à donner à ses clients, visible dans son espace.
+- À l’ouverture publique, le champ disparaît ; les codes personnels deviennent de simples liens de parrainage.
+- **Données** : table `invite_code` (code, propriétaire membre ou lieu, utilisations max, utilisées, créé le), le code utilisé est enregistré sur le profil.
 
 ## Décisions et services
 

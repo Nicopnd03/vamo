@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flano · Back-office · File de travail</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#C23A14}a:hover{color:#16161A}
+button{font:inherit;cursor:pointer}
+</style>
+<style>.demo-bar{background:#16161A;color:#C9C9CF;font:13px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 14px;flex-wrap:wrap;border-bottom:1px solid #33333B}.demo-bar b{color:#fff}.demo-bar a{color:#FF8A66;font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<div class="demo-bar"><span><b>Maquette du back-office</b> · outil interne de l’équipe Flano · données fictives</span><a href="index.html">Tous les écrans</a><a href="../index.html">← Présentation</a></div>
+<div id="dc-root"></div>
+<template id="dc-page">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F6F5F1; font-family: Figtree, system-ui, sans-serif; color: #16161A">
+<dc-import name="Nav" active="file" hint-size="232px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #5E5E66">Mercredi 16 décembre · 23:22</div>
+<h1 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.5px">File de travail</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 14px; padding: 10px 16px"><div style="font-size: 12px; color: #5E5E66">Ouvertes</div><div style="font-size: 22px; font-weight: 700">14</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 14px; padding: 10px 16px"><div style="font-size: 12px; color: #5E5E66">Critiques</div><div style="font-size: 22px; font-weight: 700; color: #B42318">2</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 14px; padding: 10px 16px"><div style="font-size: 12px; color: #5E5E66">En retard</div><div style="font-size: 22px; font-weight: 700">0</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 14px; padding: 10px 16px"><div style="font-size: 12px; color: #5E5E66">Traitées aujourd'hui</div><div style="font-size: 22px; font-weight: 700">23</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 14px; padding: 10px 16px"><div style="font-size: 12px; color: #5E5E66">Délai médian (7 j)</div><div style="font-size: 22px; font-weight: 700">3 h 10</div></div>
+</div>
+</header>
+<a href="Recap.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 14px; padding: 10px 14px; text-decoration: none; color: #16161A; font-size: 14px"><b>Récap du matin</b><span style="color: #5E5E66">envoyé à 9:00 · 3 tâches dépassent leur délai aujourd'hui si rien ne bouge · 1 signalement cette nuit</span><span style="margin-left: auto; font-weight: 700; color: #C23A14">Voir le récap →</span></a>
+<div role="tablist" aria-label="Vues enregistrées" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}} <span style="opacity: 0.7">{{t.count}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Tâches" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; overflow-x: auto">
+<sc-if value="{{hasBulk}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 18px; background: #16161A; color: #F2F1EC; font-size: 14px"><b>{{bulkCount}}</b><span style="color: #A3A3AD">Seules les tâches sans alerte se valident en lot</span><button type="button" onClick="{{bulkClear}}" style="margin-left: auto; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #5E5E66; background: transparent; color: #F2F1EC; font-weight: 600">Tout désélectionner</button><button type="button" onClick="{{bulkClear}}" style="min-height: 36px; padding: 0 14px; border-radius: 10px; border: 0; background: #FF5B2E; color: #16161A; font-weight: 700">Valider la sélection</button></div></sc-if>
+<div style="display: grid; grid-template-columns: 28px 110px minmax(220px, 1fr) 150px 96px 56px; gap: 12px; padding: 12px 18px; font-size: 12px; font-weight: 700; color: #5E5E66; border-bottom: 1px solid #E4E2DB; min-width: 720px">
+<span></span><span>Urgence</span><span>Tâche</span><span>Contrôles</span><span>Reste</span><span>Qui</span>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div style="{{r.wrapStyle}}">
+<input type="checkbox" aria-label="Sélectionner : {{r.title}}" checked="{{r.checked}}" onChange="{{r.toggle}}" style="width: 18px; height: 18px; margin: 0 0 0 18px; accent-color: #16161A; flex-shrink: 0">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="{{r.style}}">
+<span><span style="{{r.urgStyle}}">{{r.urg}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 3px; text-align: left; min-width: 0">
+<span style="font-size: 12px; font-weight: 700; color: #5E5E66">{{r.type}}</span>
+<span style="font-size: 14px; font-weight: 600">{{r.title}}</span>
+<span style="font-size: 13px; color: #5E5E66">{{r.sub}}</span>
+</span>
+<span style="display: flex; gap: 4px; flex-wrap: wrap">
+<sc-for list="{{r.checks}}" as="c" hint-placeholder-count="2"><span style="{{c.style}}">{{c.label}}</span></sc-for>
+</span>
+<span style="{{r.leftStyle}}">{{r.left}}</span>
+<span style="{{r.whoStyle}}">{{r.who}}</span>
+</button>
+</div>
+</sc-for>
+</section>
+<aside aria-label="Tâche sélectionnée" style="flex: 1 1 320px; max-width: 400px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="{{sel.urgStyle}}">{{sel.urg}}</span><span style="font-size: 13px; color: #5E5E66">Reste <b style="color: #16161A">{{sel.left}}</b></span></div>
+<div style="font-size: 12px; font-weight: 700; color: #5E5E66">{{sel.type}}</div>
+<h2 style="margin: 0; font-size: 20px; line-height: 1.25">{{sel.title}}</h2>
+<p style="margin: 0; font-size: 14px; color: #3A3A42; line-height: 1.5">{{sel.detail}}</p>
+<sc-if value="{{sel.boost}}" hint-placeholder-val="{{false}}"><div style="background: #FFF4EF; border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.5"><b>Priorité relevée :</b> {{sel.boost}}</div></sc-if>
+<div style="background: #F6F5F1; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.5"><b>Déclenché par</b> <code style="font-size: 12px">{{sel.event}}</code><br>Délai de ce type : {{sel.sla}}</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="{{sel.href}}" style="display: flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 12px; background: #16161A; color: #FFFFFF; font-weight: 700; text-decoration: none">Ouvrir et décider</a>
+<button type="button" onClick="{{claim}}" style="min-height: 44px; border-radius: 12px; border: 1px solid #16161A; background: #FFFFFF; color: #16161A; font-weight: 700">{{claimLabel}}</button>
+<div style="display: flex; gap: 8px"><button type="button" style="flex: 1; min-height: 40px; border-radius: 12px; border: 1px solid #E4E2DB; background: #FFFFFF; color: #16161A; font-weight: 600">Mettre en attente…</button><button type="button" onClick="{{copy}}" style="flex: 1; min-height: 40px; border-radius: 12px; border: 1px solid #E4E2DB; background: #FFFFFF; color: #16161A; font-weight: 600">{{copyLabel}}</button></div>
+</div>
+<div style="font-size: 12px; color: #5E5E66; border-top: 1px solid #E4E2DB; padding-top: 12px">Raccourcis : J / K tâche suivante ou précédente · X sélectionner · Entrée ouvrir · M je m'en occupe</div>
+</aside>
+</div>
+</main>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'all', sel: 0, claimed: {}, bulk: {}, copied: false }; }
+  renderVals() {
+    const U = {
+      c: ['Critique', 'background:#FDE8E6;color:#B42318'],
+      h: ['Haute', 'background:#FEF0C7;color:#93370D'],
+      n: ['Normale', 'background:#E8F0FE;color:#1849A9'],
+      b: ['Basse', 'background:#EFEFEC;color:#4A4A52']
+    };
+    const ok = (l) => ({ label: l, style: 'font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#E6F6EF;color:#05603A' });
+    const ko = (l) => ({ label: l, style: 'font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#FDE8E6;color:#B42318' });
+    const wa = (l) => ({ label: l, style: 'font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#FEF0C7;color:#93370D' });
+    const all = [
+      { u: 'c', cat: 'secu', type: 'Signalement Ensemble', title: 'Propos insistants dans une conversation', sub: 'Apéro jazz · Léa M. signale Karim D.', checks: [ko('2e signalement'), wa('Filtre déclenché')], left: '38 min', lc: '#B42318', who: 'NP', href: 'Signalement.html', event: 'report.created', sla: '1 h, de 9 h à 2 h', detail: 'Léa M. signale des messages insistants après un refus. Karim D. a déjà reçu un signalement il y a 3 semaines (classé sans suite). La sortie a lieu demain à 19 h.' },
+      { u: 'c', cat: 'secu', type: '« Bien rentré ? » sans réponse', title: 'Contact de Sofiane K. prévenu à 00:40', sub: 'Sortie Ensemble · Bowling Mouffetard', checks: [wa('Sans réponse 1 h')], left: '12 min', lc: '#B42318', who: '', href: '#', event: 'safety.alert_sent', sla: 'Immédiat', detail: 'Sofiane K. n’a pas répondu à « Bien rentré ? » 1 h après la fin. Son contact a été prévenu automatiquement. La tâche reste ouverte jusqu’à une réponse.' },
+      { u: 'h', cat: 'argent', type: 'Contestation bancaire', title: 'Réservation FL-8K2Q · 70 €', sub: 'Tournage débutant · Terre & Fil', checks: [ok('Billet scanné'), ok('Conditions v3')], left: '5 j', lc: '#93370D', who: 'NP', href: 'Litige.html', event: 'charge.dispute.created', sla: 'Date limite Stripe moins 2 jours', detail: 'La banque du membre conteste un paiement « non reconnu ». Le billet a été scanné à 10:04 : dossier de preuves prêt, à relire avant envoi.' },
+      { u: 'h', cat: 'argent', type: 'Versement en échec', title: 'Atelier Lumen · 312 €', sub: 'IBAN fermé selon Stripe', checks: [ko('Compte restreint')], left: '19 h', lc: '#93370D', who: '', href: '#', event: 'payout.failed', sla: '24 h', detail: 'Le versement du 14 décembre a été rejeté. Le Propriétaire a été prévenu ; l’argent reste chez Stripe jusqu’à la correction du compte.' },
+      { u: 'n', cat: 'relecture', type: 'Activité à relire', title: '« Soirée cuisson raku »', sub: 'Terre & Fil · 45 € · 3 membres en liste d\u2019attente', boost: '3 membres attendent déjà cette activité en liste d\u2019attente : elle passe devant les autres relectures du même délai.', checks: [ok('Photos'), wa('Taux TVA')], left: '31 h', lc: '#3A3A42', who: '', href: 'Relecture.html', event: 'activity.submitted', sla: '48 h ouvrées', detail: 'Nouvelle activité d’une structure vérifiée (3 activités en ligne, 93 % recommandent). Un contrôle demande un œil humain : taux de TVA de 20 % pour une activité classée « Créatif ».' },
+      { u: 'n', cat: 'relecture', type: 'Structure à vérifier', title: 'Studio Pilates Canal', sub: 'SAS · Paris 10e · inscrite il y a 2 j', checks: [ok('SIRET'), ok('Stripe'), wa('Assurance')], left: '40 h', lc: '#3A3A42', who: '', href: '#', event: 'organization.submitted', sla: '48 h ouvrées', detail: 'SIRET actif et concordant, compte Stripe vérifié. L’attestation d’assurance est une photo à lire par un humain.' },
+      { u: 'n', cat: 'relecture', type: 'Bon plan à relire', title: '−20 % sur l’atelier dégustation', sub: 'Brûlerie Oberkampf · 300 points', checks: [ok('Paliers'), ok('Validité 30 j')], left: '44 h', lc: '#3A3A42', who: '', href: '#', event: 'deal.submitted', sla: '48 h ouvrées', detail: 'Réduction sur une activité payée dans Flano, stock de 10 par jour.' },
+      { u: 'n', cat: 'secu', type: 'Photo signalée', title: 'Photo d’avis avec du texte', sub: 'Avis sur « Escape game Le Cercle »', checks: [wa('Sightengine : texte')], left: '2 j', lc: '#3A3A42', who: '', href: '#', event: 'photo.flagged', sla: '72 h', detail: 'Sightengine détecte du texte sur la photo : peut-être un numéro de téléphone. Non publiée avant décision.' },
+      { u: 'n', cat: 'relecture', type: 'Demande de rappel', title: 'La Petite Scène', sub: '« Question sur la commission »', checks: [], left: '1 j', lc: '#3A3A42', who: '', href: '#', event: 'callback.requested', sla: '1 jour ouvré', detail: 'Demande envoyée depuis l’inscription. Créneau souhaité : jeudi matin.' },
+      { u: 'b', cat: 'relecture', type: 'Document expiré', title: 'Assurance d’Arkose Montmartre', sub: 'Expirée le 15 décembre', checks: [wa('Publications bloquées')], left: '4 j', lc: '#3A3A42', who: '', href: '#', event: 'organization_document.expired', sla: '5 jours', detail: 'Les nouvelles publications sont bloquées ; l’existant reste en ligne 15 jours.' }
+    ];
+    const tabsDef = [['all', 'Tout'], ['me', 'À moi'], ['urgent', 'Urgent'], ['relecture', 'Relectures'], ['argent', 'Argent'], ['secu', 'Sécurité']];
+    const claimed = this.state.claimed;
+    const match = (t, x, i) => t === 'all' || (t === 'me' && (x.who || claimed[i])) || (t === 'urgent' && (x.u === 'c' || x.u === 'h')) || x.cat === t;
+    const tab = this.state.tab;
+    const idx = all.map((x, i) => i).filter((i) => match(tab, all[i], i));
+    const selIdx = idx.includes(this.state.sel) ? this.state.sel : (idx[0] ?? 0);
+    const s = all[selIdx];
+    return {
+      tabs: tabsDef.map(([k, l]) => ({ label: l, on: k === tab, count: all.filter((x, i) => match(k, x, i)).length, pick: () => this.setState({ tab: k }), style: 'min-height:40px;padding:0 14px;border-radius:20px;font-size:14px;font-weight:600;border:1px solid ' + (k === tab ? '#16161A;background:#16161A;color:#FFFFFF' : '#E4E2DB;background:#FFFFFF;color:#16161A') })),
+      rows: idx.map((i) => { const x = all[i]; const on = i === selIdx; const who = claimed[i] ? 'NP' : x.who; return { ...x, on, urg: U[x.u][0], urgStyle: 'display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;' + U[x.u][1], left: x.left, leftStyle: 'font-size:14px;font-weight:700;color:' + x.lc, who: who || '—', whoStyle: who ? 'width:28px;height:28px;border-radius:14px;background:#FFD9CC;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center' : 'color:#8C8C96;font-size:13px', pick: () => this.setState({ sel: i }), checked: !!this.state.bulk[i], toggle: () => this.setState({ bulk: { ...this.state.bulk, [i]: !this.state.bulk[i] } }), wrapStyle: 'display:flex;align-items:center;gap:12px;min-width:720px;border-bottom:1px solid #EFEDE7;background:' + (on ? '#FFF4EF' : '#FFFFFF'), style: 'flex:1;display:grid;grid-template-columns:110px minmax(220px,1fr) 150px 96px 56px;gap:12px;align-items:center;padding:14px 18px 14px 0;border:0;text-align:left;color:#16161A;background:transparent' }; }),
+      sel: { ...s, urg: U[s.u][0], urgStyle: 'font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;' + U[s.u][1] },
+      claimLabel: (claimed[selIdx] || s.who) ? 'Assignée à moi · libérer' : 'Je m’en occupe',
+      claim: () => this.setState({ claimed: { ...claimed, [selIdx]: !claimed[selIdx] } }),
+      hasBulk: Object.values(this.state.bulk).some(Boolean),
+      bulkCount: Object.values(this.state.bulk).filter(Boolean).length + ' sélectionnée(s)',
+      bulkClear: () => this.setState({ bulk: {} }),
+      copy: () => this.setState({ copied: true }),
+      copyLabel: this.state.copied ? 'Lien copié ✓' : 'Copier le lien'
+    };
+  }
+}
+</script>
+<script src="nav.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>

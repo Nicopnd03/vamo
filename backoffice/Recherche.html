@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flano · Back-office · Recherche qui agit (Ctrl K)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;background:#3B3B40}
+button{font:inherit;cursor:pointer}
+</style>
+<style>.demo-bar{background:#16161A;color:#C9C9CF;font:13px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 14px;flex-wrap:wrap;border-bottom:1px solid #33333B}.demo-bar b{color:#fff}.demo-bar a{color:#FF8A66;font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<div class="demo-bar"><span><b>Maquette du back-office</b> · outil interne de l’équipe Flano · données fictives</span><a href="index.html">Tous les écrans</a><a href="../index.html">← Présentation</a></div>
+<div id="dc-root"></div>
+<template id="dc-page">
+<div style="min-height: 100vh; background: #3B3B40; font-family: Figtree, system-ui, sans-serif; color: #16161A; display: flex; justify-content: center; align-items: flex-start; padding: 96px 20px; box-sizing: border-box">
+<div role="dialog" aria-label="Recherche" style="width: 100%; max-width: 720px; background: #FFFFFF; border-radius: 20px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #E4E2DB">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E5E66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input aria-label="Rechercher" value="FL-8K2Q" readOnly="{{true}}" style="flex: 1; border: 0; font: inherit; font-size: 18px; font-weight: 600; outline: none">
+<span style="font-size: 12px; border: 1px solid #E4E2DB; border-radius: 6px; padding: 2px 6px; color: #5E5E66">Échap</span>
+</div>
+<div style="padding: 10px 0">
+<div style="font-size: 12px; font-weight: 700; color: #5E5E66; padding: 8px 20px">RÉSERVATION</div>
+<div style="padding: 10px 20px; background: #FFF4EF; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><b>FL-8K2Q · Tournage débutant · 70 €</b><span style="font-size: 13px; color: #5E5E66">Camille R. · sam. 12 déc. · contestation en cours</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="5"><button type="button" onClick="{{a.pick}}" style="{{a.style}}">{{a.label}} <span style="opacity: 0.6; font-size: 12px">{{a.key}}</span></button></sc-for>
+</div>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}"><div role="status" style="font-size: 13px; font-weight: 600; color: #05603A">{{done}}</div></sc-if>
+</div>
+<div style="font-size: 12px; font-weight: 700; color: #5E5E66; padding: 14px 20px 8px">MEMBRE</div>
+<div style="padding: 8px 20px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span><b>Camille R.</b> · niveau 4 · 9 sorties</span><span style="color: #5E5E66">Ouvrir la fiche ↵</span></div>
+<div style="font-size: 12px; font-weight: 700; color: #5E5E66; padding: 14px 20px 8px">STRUCTURE</div>
+<div style="padding: 8px 20px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span><b>Terre &amp; Fil</b> · Atelier Bastille</span><span style="color: #5E5E66">Ouvrir la fiche</span></div>
+<div style="font-size: 12px; font-weight: 700; color: #5E5E66; padding: 14px 20px 8px">TÂCHE</div>
+<div style="padding: 8px 20px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span><b>Contestation bancaire</b> · reste 5 j</span><span style="color: #5E5E66">Ouvrir</span></div>
+</div>
+<div style="border-top: 1px solid #E4E2DB; padding: 10px 20px; font-size: 12px; color: #5E5E66">↑ ↓ choisir · ↵ ouvrir · les actions sur l'argent redemandent la double authentification</div>
+</div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: '' }; }
+  renderVals() {
+    const A = [['Ouvrir', '↵', ''], ['Renvoyer le billet', 'B', 'Billet renvoyé à Camille R.'], ['Rembourser…', 'R', 'Remboursement préparé : double authentification demandée'], ['Ouvrir dans Stripe', 'S', 'Stripe ouvert dans un nouvel onglet'], ['Copier le lien', 'L', 'Lien copié']];
+    return {
+      actions: A.map(([label, key, msg], i) => ({ label, key, pick: () => this.setState({ done: msg }), style: 'min-height:38px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid ' + (i === 0 ? '#16161A;background:#16161A;color:#FFFFFF' : '#E4E2DB;background:#FFFFFF;color:#16161A') })),
+      done: this.state.done
+    };
+  }
+}
+</script>
+<script src="nav.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>

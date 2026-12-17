@@ -1062,7 +1062,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
         <div class="f"><span class="lab">Réservation</span><div class="segc" data-seg><button type="button" aria-pressed="true">Paiement dans Flano</button><button type="button" aria-pressed="false">Ma billetterie</button><button type="button" aria-pressed="false">Gratuite</button></div></div>
         <div class="row3"><div class="f"><label for="a-price">Prix par personne (€)</label><input id="a-price" value="30" inputmode="decimal" oninput="pv()"></div><div class="f"><label for="a-dur">Durée</label><input id="a-dur" value="1 h 30" oninput="pv()"></div><div class="f"><label for="a-places">Places par créneau</label><input id="a-places" value="10" inputmode="numeric" oninput="pv()"></div></div>
         <div class="row2"><div class="f"><label for="a-red">Tarif réduit (étudiants, chômeurs)</label><input id="a-red" value="24" inputmode="decimal"></div><div class="f"><label for="a-grp">Tarif groupe Ensemble (dès 4)</label><input id="a-grp" value="27" inputmode="decimal"></div></div>
-        <div class="net" id="a-net">Vous recevez 27,90 € par place (commission fondateur 7 %)</div>
+        <div class="net" id="a-net">Vous recevez 27,48 € par place (commission fondateur 7 % HT + TVA)</div>
       </div>
       <div class="card formcard">
         <h3><span class="n">5</span>Dates et horaires</h3>
@@ -1178,16 +1178,16 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div class="grid g21">
     <div class="money">
       <small>Prochain virement · lundi 14 décembre</small>
-      <div class="big" data-k="nextv">680 €</div>
-      <div class="flow"><span>Ventes<b data-k="fv">731 €</b></span><em>−</em><span>Commission 7 %<b data-k="fc">51 €</b></span><em>=</em><span style="background:var(--coral);color:var(--ink)">Pour vous<b data-k="nextv">680 €</b></span></div>
+      <div class="big" data-k="nextv">670 €</div>
+      <div class="flow"><span>Ventes<b data-k="fv">731 €</b></span><em>−</em><span>Commission 7 % + TVA<b data-k="fc">61 €</b></span><em>=</em><span style="background:var(--coral);color:var(--ink)">Pour vous<b data-k="nextv">670 €</b></span></div>
       <small>Vers <span data-k="iban">2 comptes : un par lieu</span> · via Stripe · 2 jours après l'activité</small>
       <div class="mcols">
         <div><h4>Ce que Flano vous coûte en décembre</h4>
-          <div class="ml"><span>Commission 7 % sur vos ventes</span><b data-k="comm">162 €</b></div>
+          <div class="ml"><span>Commission 7 % HT + TVA sur vos ventes</span><b data-k="comm">194 €</b></div>
           <div class="ml"><span>Frais bancaires</span><b>inclus</b></div>
           <div class="ml"><span>Abonnement Flano Pro</span><b>0 € <i>offert, puis 78 €/mois</i></b></div>
           <div class="ml"><span>Campagnes événement</span><b>0 €</b></div>
-          <div class="ml tot"><span>Total</span><b data-k="comm">162 €</b></div>
+          <div class="ml tot"><span>Total</span><b data-k="comm">194 €</b></div>
         </div>
         <div><h4>Ce que Flano vous rapporte</h4>
           <div class="ml"><span>Ventes passées par Flano</span><b data-k="ventes">2 310 €</b></div>
@@ -1197,7 +1197,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
           <div class="ml"><span>Temps gagné (rappels, factures, scan)</span><b data-k="time">≈ 6 h</b></div>
         </div>
       </div>
-      <div class="roi"><b data-k="roi">14 €</b><span>de ventes pour 1 € versé à Flano ce mois-ci. Pas de frais fixes cachés : vous ne payez que sur ce qui est vendu.</span></div>
+      <div class="roi"><b data-k="roi">12 €</b><span>de ventes pour 1 € versé à Flano ce mois-ci. Pas de frais fixes cachés : vous ne payez que sur ce qui est vendu.</span></div>
     </div>
     <div class="grid">
       <div class="card kpi"><span class="ic c-coral"><svg class="i"><use href="#i-euro"/></svg></span><small>Ventes de décembre</small><strong data-k="ventes">2 310 €</strong><em data-k="billets">87 billets</em></div>
@@ -1207,7 +1207,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   <div class="sp"></div>
   <div class="card tablebox"><h3 style="margin-bottom:14px">Les coûts Flano, sans surprise</h3><table>
     <thead><tr><th>Coût</th><th>Montant</th><th>Quand</th><th>Ce que vous évitez</th></tr></thead><tbody>
-    <tr><td><b>Commission sur les billets vendus</b></td><td>7 % fondateur jusqu'au 1er sept. 2028, puis 10 %</td><td>Retenue sur chaque virement</td><td>Frais bancaires (inclus), terminal de paiement, billetterie</td></tr>
+    <tr><td><b>Commission sur les billets vendus</b></td><td>7 % HT fondateur jusqu'au 1er sept. 2028, puis 10 % HT, plus 20 % de TVA (récupérable si vous êtes assujetti)</td><td>Retenue sur chaque virement</td><td>Frais bancaires (inclus), terminal de paiement, billetterie</td></tr>
     <tr><td><b>Réservations gratuites ou sur votre billetterie</b></td><td>0 €</td><td>Jamais</td><td>—</td></tr>
     <tr><td><b>Abonnement Flano Pro</b> (facultatif)</td><td>Offert jusqu'au 1er mars 2028, puis 39 € HT par mois et par lieu en ligne (un lieu en préparation n'est pas facturé)</td><td>Prélevé chaque mois, sans engagement</td><td>Agence de communication, outil de statistiques</td></tr>
     <tr><td><b>Campagne événement</b> (facultative)</td><td>Dès 17 € HT, prix affiché avant de payer</td><td>Au lancement, ou au résultat</td><td>Publicité sans ciblage</td></tr>
@@ -1218,12 +1218,12 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     <div class="card tablebox"><h3 style="margin-bottom:14px">Virements</h3><table>
       <thead><tr><th>Date</th><th>Lieu</th><th>Détail</th><th>Ventes</th><th>Commission</th><th>Reçu</th><th></th></tr></thead>
       <tbody>
-        <tr data-site="bastille"><td>14 déc.</td><td>Bastille</td><td>2 créneaux du 12 déc.</td><td>443 €</td><td>−31 €</td><td><b>412 €</b></td><td><span class="tag amber">Prévu</span></td></tr>
-        <tr data-site="montmartre"><td>14 déc.</td><td>Montmartre</td><td>2 créneaux du 12 déc.</td><td>288 €</td><td>−20 €</td><td><b>268 €</b></td><td><span class="tag amber">Prévu</span></td></tr>
-        <tr data-site="bastille"><td>9 déc.</td><td>Bastille</td><td>2 créneaux du 7 déc.</td><td>325 €</td><td>−23 €</td><td><b>302 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
-        <tr data-site="montmartre"><td>9 déc.</td><td>Montmartre</td><td>3 créneaux du 7 déc.</td><td>356 €</td><td>−25 €</td><td><b>331 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
-        <tr data-site="bastille"><td>2 déc.</td><td>Bastille</td><td>3 créneaux du 30 nov.</td><td>472 €</td><td>−33 €</td><td><b>439 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
-        <tr data-site="montmartre"><td>28 nov.</td><td>Montmartre</td><td>Remboursement Julien P.</td><td>−44 €</td><td>+3 €</td><td><b>−41 €</b></td><td><span class="tag mute">Déduit</span></td></tr>
+        <tr data-site="bastille"><td>14 déc.</td><td>Bastille</td><td>2 créneaux du 12 déc.</td><td>443 €</td><td>−37 €</td><td><b>406 €</b></td><td><span class="tag amber">Prévu</span></td></tr>
+        <tr data-site="montmartre"><td>14 déc.</td><td>Montmartre</td><td>2 créneaux du 12 déc.</td><td>288 €</td><td>−24 €</td><td><b>264 €</b></td><td><span class="tag amber">Prévu</span></td></tr>
+        <tr data-site="bastille"><td>9 déc.</td><td>Bastille</td><td>2 créneaux du 7 déc.</td><td>325 €</td><td>−27 €</td><td><b>298 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
+        <tr data-site="montmartre"><td>9 déc.</td><td>Montmartre</td><td>3 créneaux du 7 déc.</td><td>356 €</td><td>−30 €</td><td><b>326 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
+        <tr data-site="bastille"><td>2 déc.</td><td>Bastille</td><td>3 créneaux du 30 nov.</td><td>472 €</td><td>−40 €</td><td><b>432 €</b></td><td><span class="tag ok">Reçu</span></td></tr>
+        <tr data-site="montmartre"><td>28 nov.</td><td>Montmartre</td><td>Remboursement Julien P.</td><td>−44 €</td><td>+4 €</td><td><b>−40 €</b></td><td><span class="tag mute">Déduit</span></td></tr>
       </tbody></table></div>
     <div class="card"><h3 style="margin-bottom:14px">Factures Flano</h3>
       <div class="slot" style="background:var(--cream)"><span class="ic c-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"><svg class="i"><use href="#i-down"/></svg></span><div class="n"><b>Novembre 2027</b><small>Commission · 87 € TTC</small></div><button class="btn sm light" type="button">PDF</button></div>
@@ -1634,7 +1634,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     $('pv-pl').textContent = $('a-places').value;
     var p = parseFloat(($('a-price').value || '0').replace(',', '.')) || 0;
     $('pv-price').textContent = p ? eur(p) : 'Gratuit';
-    $('a-net').textContent = p ? 'Vous recevez ' + eur(Math.round(p * 93) / 100) + ' par place (commission fondateur 7 %)' : 'Activité gratuite : aucune commission';
+    $('a-net').textContent = p ? 'Vous recevez ' + eur(Math.round(p * 91.6) / 100) + ' par place (commission fondateur 7 % HT + TVA)' : 'Activité gratuite : aucune commission';
     var k = [].slice.call(document.querySelectorAll('#a-know input:checked')).map(function (c) { return c.value; });
     $('pv-know').innerHTML = k.slice(0, 3).map(function (x) { return '<span>' + x + '</span>'; }).join('');
     $('a-cnt').textContent = '· ' + $('a-desc').value.length + '/140';
@@ -1910,9 +1910,9 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
   };
   // lieux
   var SITES = {
-    all: { name: 'Tous les lieux', comm: '162 €', newv: '1 480 €', promov: '640 €', waitv: '105 €', time: '≈ 6 h', roi: '14 €', slots: '4 créneaux', people: '41 personnes', ventes: '2 310 €', ventesE: '+15 % vs novembre', resa: '41', resaE: '+9 vs semaine passée', fill: '81 %', fillE: '+3 points', rec: '93 %', recE: '61 avis', nextv: '680 €', fv: '731 €', fc: '51 €', iban: '2 comptes, un par lieu', billets: '87 billets', recu: '1 396 €', recuE: '4 virements', actsN: '4', actsE: 'dont 1 dans 2 lieux', evN: '3', evE: '1 en ligne · 1 brouillon · 1 à venir', evIns: '86', evInsE: 'personnes intéressées', todayN: '23', todayE: '4 créneaux aujourd’hui', cancel: '1', cancelE: 'remboursée automatiquement', promoN: '2', promoE: 'en cours', promoPl: '22', promoPlE: 'places remplies en 3 mois', avWait: '2', avWaitE: 'à traiter cette semaine', avLow: 'Place · 61 %', avLowE: 'le point le moins bien noté' },
-    bastille: { name: 'Atelier Bastille', comm: '87 €', newv: '740 €', promov: '280 €', waitv: '70 €', time: '≈ 3 h 30', roi: '14 €', slots: '2 créneaux', people: '24 personnes', ventes: '1 240 €', ventesE: '+18 % vs novembre', resa: '24', resaE: '+6 vs semaine passée', fill: '86 %', fillE: '+4 points', rec: '94 %', recE: '38 avis', nextv: '412 €', fv: '443 €', fc: '31 €', iban: 'FR76 •••• 4021', billets: '48 billets', recu: '741 €', recuE: '2 virements', actsN: '2', actsE: 'dont 1 partagée avec Montmartre', evN: '1', evE: 'en ligne', evIns: '86', evInsE: 'personnes intéressées', todayN: '14', todayE: '2 créneaux aujourd’hui', cancel: '0', cancelE: 'aucune cette semaine', promoN: '1', promoE: 'en cours', promoPl: '10', promoPlE: 'places remplies en 3 mois', avWait: '1', avWaitE: 'à traiter cette semaine', avLow: 'Place · 58 %', avLowE: 'le point le moins bien noté' },
-    montmartre: { name: 'Atelier Montmartre', comm: '75 €', newv: '740 €', promov: '360 €', waitv: '35 €', time: '≈ 2 h 30', roi: '14 €', slots: '2 créneaux', people: '17 personnes', ventes: '1 070 €', ventesE: '+11 % vs novembre', resa: '17', resaE: '+3 vs semaine passée', fill: '74 %', fillE: '+1 point', rec: '91 %', recE: '23 avis', nextv: '268 €', fv: '288 €', fc: '20 €', iban: 'FR76 •••• 7730 (compte du lieu)', billets: '39 billets', recu: '655 €', recuE: '2 virements', actsN: '3', actsE: 'dont 1 partagée avec Bastille', evN: '1', evE: 'brouillon', evIns: '0', evInsE: 'publiez pour être vu', todayN: '9', todayE: '2 créneaux aujourd’hui', cancel: '1', cancelE: 'remboursée automatiquement', promoN: '1', promoE: 'en cours', promoPl: '12', promoPlE: 'places remplies en 3 mois', avWait: '1', avWaitE: 'à traiter cette semaine', avLow: 'Place · 66 %', avLowE: 'le point le moins bien noté' },
+    all: { name: 'Tous les lieux', comm: '194 €', newv: '1 480 €', promov: '640 €', waitv: '105 €', time: '≈ 6 h', roi: '12 €', slots: '4 créneaux', people: '41 personnes', ventes: '2 310 €', ventesE: '+15 % vs novembre', resa: '41', resaE: '+9 vs semaine passée', fill: '81 %', fillE: '+3 points', rec: '93 %', recE: '61 avis', nextv: '670 €', fv: '731 €', fc: '61 €', iban: '2 comptes, un par lieu', billets: '87 billets', recu: '1 396 €', recuE: '4 virements', actsN: '4', actsE: 'dont 1 dans 2 lieux', evN: '3', evE: '1 en ligne · 1 brouillon · 1 à venir', evIns: '86', evInsE: 'personnes intéressées', todayN: '23', todayE: '4 créneaux aujourd’hui', cancel: '1', cancelE: 'remboursée automatiquement', promoN: '2', promoE: 'en cours', promoPl: '22', promoPlE: 'places remplies en 3 mois', avWait: '2', avWaitE: 'à traiter cette semaine', avLow: 'Place · 61 %', avLowE: 'le point le moins bien noté' },
+    bastille: { name: 'Atelier Bastille', comm: '104 €', newv: '740 €', promov: '280 €', waitv: '70 €', time: '≈ 3 h 30', roi: '12 €', slots: '2 créneaux', people: '24 personnes', ventes: '1 240 €', ventesE: '+18 % vs novembre', resa: '24', resaE: '+6 vs semaine passée', fill: '86 %', fillE: '+4 points', rec: '94 %', recE: '38 avis', nextv: '406 €', fv: '443 €', fc: '37 €', iban: 'FR76 •••• 4021', billets: '48 billets', recu: '741 €', recuE: '2 virements', actsN: '2', actsE: 'dont 1 partagée avec Montmartre', evN: '1', evE: 'en ligne', evIns: '86', evInsE: 'personnes intéressées', todayN: '14', todayE: '2 créneaux aujourd’hui', cancel: '0', cancelE: 'aucune cette semaine', promoN: '1', promoE: 'en cours', promoPl: '10', promoPlE: 'places remplies en 3 mois', avWait: '1', avWaitE: 'à traiter cette semaine', avLow: 'Place · 58 %', avLowE: 'le point le moins bien noté' },
+    montmartre: { name: 'Atelier Montmartre', comm: '90 €', newv: '740 €', promov: '360 €', waitv: '35 €', time: '≈ 2 h 30', roi: '12 €', slots: '2 créneaux', people: '17 personnes', ventes: '1 070 €', ventesE: '+11 % vs novembre', resa: '17', resaE: '+3 vs semaine passée', fill: '74 %', fillE: '+1 point', rec: '91 %', recE: '23 avis', nextv: '264 €', fv: '288 €', fc: '24 €', iban: 'FR76 •••• 7730 (compte du lieu)', billets: '39 billets', recu: '655 €', recuE: '2 virements', actsN: '3', actsE: 'dont 1 partagée avec Bastille', evN: '1', evE: 'brouillon', evIns: '0', evInsE: 'publiez pour être vu', todayN: '9', todayE: '2 créneaux aujourd’hui', cancel: '1', cancelE: 'remboursée automatiquement', promoN: '1', promoE: 'en cours', promoPl: '12', promoPlE: 'places remplies en 3 mois', avWait: '1', avWaitE: 'à traiter cette semaine', avLow: 'Place · 66 %', avLowE: 'le point le moins bien noté' },
     denfert: { name: 'Atelier Denfert', comm: '0 €', newv: '0 €', promov: '0 €', waitv: '0 €', time: '—', roi: '—', slots: '0 créneau', people: '0 personne', ventes: '0 €', ventesE: 'Ouverture le 9 janvier', resa: '0', resaE: 'Ouverture le 9 janvier', fill: '—', fillE: 'Pas encore de créneau', rec: '—', recE: 'Pas encore d’avis', nextv: '0 €', fv: '0 €', fc: '0 €', iban: 'compte principal', billets: '0 billet', recu: '0 €', recuE: 'Aucun virement', actsN: '0', actsE: 'ouverture le 9 janvier', evN: '1', evE: 'portes ouvertes le 9 janvier', evIns: '0', evInsE: 'en préparation', todayN: '0', todayE: 'pas encore ouvert', cancel: '0', cancelE: '—', promoN: '0', promoE: '—', promoPl: '0', promoPlE: '—', avWait: '0', avWaitE: '—', avLow: '—', avLowE: 'pas encore d’avis' }
   };
   var NOTES = { promotions: 'Une promotion s’applique aux activités du lieu affiché.', visibilite: 'La mise en avant se règle lieu par lieu.', stats: 'Chiffres de l’ensemble du réseau. La comparaison par lieu est dans Lieux.', 'lieu-new': '' };
@@ -1941,7 +1941,7 @@ body.mode-accueil .main{max-width:640px;margin:0 auto;padding:16px}
     { t: 'resa', site: 'bastille', when: 'Il y a 4 min', title: 'Nouvelle réservation', text: 'Léa M. · Afterwork modelage, ven. 18:00 · 1 place · 24 €', go: 'reservations', u: 1 },
     { t: 'resa', site: 'montmartre', when: 'Il y a 22 min', title: 'Groupe Ensemble', text: '4 membres pour Initiation émaillage, sam. 19 · 112 €', go: 'reservations', u: 1 },
     { t: 'avis', site: 'bastille', when: 'Il y a 1 h', title: 'Nouvel avis', text: 'Sarah recommande Tournage débutant : « Super accueil… »', go: 'avis', u: 1 },
-    { t: 'pay', site: 'all', when: "Aujourd'hui 08:00", title: 'Virement programmé', text: '680 € versés lundi 14 décembre sur vos 2 comptes', go: 'finances', u: 1 },
+    { t: 'pay', site: 'all', when: "Aujourd'hui 08:00", title: 'Virement programmé', text: '670 € versés lundi 14 décembre sur vos 2 comptes', go: 'finances', u: 1 },
     { t: 'cancel', site: 'montmartre', when: 'Hier 19:40', title: 'Annulation', text: 'Julien P. a annulé Tricot du samedi · 44 € remboursés', go: 'reservations', u: 0 },
     { t: 'ok', site: 'bastille', when: 'Hier 11:02', title: 'Activité validée', text: 'Marché des créateurs est en ligne dans l’app', go: 'evenements', u: 0 },
     { t: 'avis', site: 'bastille', when: 'Mar. 8 déc.', title: 'Avis mitigé sans réponse', text: 'Thomas trouve l’atelier « un peu serré ». Une réponse rassure les futurs clients.', go: 'avis', u: 0 },

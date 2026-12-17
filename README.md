@@ -2,7 +2,7 @@
 
 **Sors de ta routine, pas de ta ville.** Flano est un concept d'application qui propose à chaque habitant les sorties qui lui correspondent, près de chez lui, selon ses passions, la météo, son budget et les personnes avec qui il sort. Elle donne aussi de la visibilité aux activités de niche. Paris d'abord (lancement visé à la rentrée 2027), puis d'autres grandes villes de France et d'Europe : tout repose sur la géolocalisation.
 
-## Les 5 liens
+## Les 6 liens
 
 | | Lien |
 | --- | --- |
@@ -11,6 +11,7 @@
 | **Prototype du site Flano Pro** | https://nicopnd03.github.io/vamo/pro/ |
 | **Prototype de la plateforme Flano Pro** | https://nicopnd03.github.io/vamo/pro/espace/ |
 | **Plan de lancement** | https://nicopnd03.github.io/vamo/docs/plan-de-lancement.html |
+| **Back-office (outil interne)** | https://nicopnd03.github.io/vamo/backoffice/ |
 
 La démo guidée se lance depuis le prototype de l'application.
 
@@ -89,11 +90,16 @@ fonts/, icons/             polices et icônes
 
 Le dossier `docs/reference/` contient les documents qui préparent le vrai développement avec Claude Code :
 
-- `01-socle.md` : socle technique et fonctionnel (vocabulaire, rôles, données, règles métier, sécurité)
-- `02-app.md` : l'application, écran par écran
+- `01-socle.md` : socle technique et fonctionnel (rôles, données, règles métier, sécurité, référentiel des paramètres, conformité légale). En cas d'écart entre documents, c'est lui qui fait foi
+- `02-app.md` : l'application, écran par écran, et la page flano.app
 - `03-espace-partenaire.md` : l'espace partenaire, écran par écran
+- `04-back-office.md` : l'outil interne de l'équipe Flano
+- `05-site-pro.md` : le site Flano Pro, page par page
+- `06-ordre-de-construction.md` : l'ordre de construction de la V1, étape par étape
 
-Ils décrivent la V1 à construire. **Le prototype de ce dépôt ne les suit pas encore** : c'est une maquette de présentation, volontairement laissée telle quelle. Quand un document et le prototype diffèrent, c'est le document qui décrit le produit final.
+Le code de la V1 sera écrit dans un dépôt séparé, `flano-app`, avec son propre fichier `CLAUDE.md` (les règles que suit Claude Code). Ce dépôt-ci reste le prototype de référence.
+
+**Le prototype montre la version finale de Flano**, telle que je la vois. **Les documents de référence décrivent la V1**, la première version à mettre en production. Ce que le prototype montre et que les documents ne décrivent pas viendra après la V1 ; quand les deux diffèrent sur un même point, la V1 suit le document.
 
 ## Recevoir les formulaires
 

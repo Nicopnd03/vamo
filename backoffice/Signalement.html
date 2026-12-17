@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flano · Back-office · Signalement Ensemble</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#C23A14}a:hover{color:#16161A}
+button{font:inherit;cursor:pointer}
+</style>
+<style>.demo-bar{background:#16161A;color:#C9C9CF;font:13px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 14px;flex-wrap:wrap;border-bottom:1px solid #33333B}.demo-bar b{color:#fff}.demo-bar a{color:#FF8A66;font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<div class="demo-bar"><span><b>Maquette du back-office</b> · outil interne de l’équipe Flano · données fictives</span><a href="index.html">Tous les écrans</a><a href="../index.html">← Présentation</a></div>
+<div id="dc-root"></div>
+<template id="dc-page">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F6F5F1; font-family: Figtree, system-ui, sans-serif; color: #16161A">
+<dc-import name="Nav" active="moderation" hint-size="232px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<a href="Main.html" style="font-size: 13px; font-weight: 600; text-decoration: none">← File de travail</a>
+<h1 style="margin: 6px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.5px">Signalement · propos insistants</h1>
+<div style="font-size: 14px; color: #5E5E66; margin-top: 4px">Sortie Ensemble « Apéro jazz au Duc des Lombards » · demain 19:00 · 4 participants</div>
+</div>
+<span style="font-size: 13px; font-weight: 700; border-radius: 8px; padding: 6px 12px; background: #FDE8E6; color: #B42318">Critique · reste 38 min</span>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section aria-label="Conversation" style="flex: 999 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Conversation de la sortie</h2><span style="font-size: 12px; color: #5E5E66">10 messages avant et après · lecture inscrite au journal</span></div>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="6">
+<div style="{{m.wrap}}">
+<div style="font-size: 12px; color: #5E5E66">{{m.who}} · {{m.at}}</div>
+<div style="{{m.bubble}}">{{m.text}}</div>
+<sc-if value="{{m.flag}}" hint-placeholder-val="{{false}}"><div style="font-size: 12px; font-weight: 700; color: #B42318">{{m.flag}}</div></sc-if>
+</div>
+</sc-for>
+</section>
+<aside aria-label="Les personnes" style="flex: 1 1 300px; max-width: 400px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<div style="font-size: 12px; font-weight: 700; color: #5E5E66">SIGNALÉ</div>
+<div style="font-size: 16px; font-weight: 700">Karim D. · vérifié</div>
+<div>Membre depuis 8 mois · 14 sorties · 3 organisées</div>
+<div style="color: #B42318; font-weight: 600">1 signalement il y a 3 semaines (classé sans suite)</div>
+<div>Aucune exclusion passée</div>
+<a href="#" style="font-weight: 700">Ouvrir la fiche membre →</a>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<div style="font-size: 12px; font-weight: 700; color: #5E5E66">A SIGNALÉ</div>
+<div style="font-size: 16px; font-weight: 700">Léa M. · vérifiée</div>
+<div>Membre depuis 2 mois · 4 sorties</div>
+<div>Motif choisi : « Insistance après un refus »</div>
+<div>A bloqué Karim D. après le signalement</div>
+</div>
+</aside>
+</div>
+<section aria-label="Décision" style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px">Décision</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{decisions}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+<sc-if value="{{needsDuration}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 13px; color: #5E5E66">Durée :</span>
+<sc-for list="{{durations}}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+</sc-if>
+<div style="background: #F6F5F1; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5">{{summary}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #B42318; background: #FFFFFF; color: #B42318; font-weight: 700">Situation grave : bloquer et préserver les messages</button>
+<button type="button" style="min-height: 44px; padding: 0 22px; border-radius: 12px; border: 0; background: #16161A; color: #FFFFFF; font-weight: 700">Appliquer et prévenir les deux personnes</button>
+</div>
+</section>
+</main>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { d: 3, dur: 1 }; }
+  renderVals() {
+    const M = [
+      ['Karim D.', '18:02', 'Hâte d’être demain, quelqu’un connaît le groupe ?', 0, ''],
+      ['Paul R.', '18:05', 'Oui, super quartet, on sera bien placés vers 19 h', 0, ''],
+      ['Léa M.', '18:10', 'Trop bien ! Je viens directement du travail', 0, ''],
+      ['Karim D.', '18:11', 'Léa on peut se retrouver avant, juste nous deux ?', 1, ''],
+      ['Léa M.', '18:12', 'Non merci, on se voit tous sur place', 0, ''],
+      ['Karim D.', '18:20', 'Allez, un verre avant, donne-moi ton numéro', 1, 'Envoi bloqué par le filtre : demande de numéro'],
+      ['Karim D.', '18:31', 'Tu réponds plus ? Je passerai te chercher', 1, 'Message signalé par Léa M.']
+    ];
+    const D = ['Classer sans suite', 'Avertir', 'Retirer les messages', 'Exclure d’Ensemble', 'Bloquer le compte', 'Annuler la sortie'];
+    const U = ['7 jours', '30 jours', 'Définitif'];
+    const st = this.state;
+    const pill = (on) => 'min-height:40px;padding:0 14px;border-radius:20px;font-size:14px;font-weight:600;border:1px solid ' + (on ? '#16161A;background:#16161A;color:#FFFFFF' : '#E4E2DB;background:#FFFFFF;color:#16161A');
+    const needsDuration = st.d === 3 || st.d === 4;
+    const summary = st.d === 0 ? 'Aucune action. Léa M. est prévenue que le signalement a été examiné.' : (D[st.d] + (needsDuration ? ' pendant ' + U[st.dur].toLowerCase() : '') + ' pour Karim D. Il reçoit un message motivé (« insistance après un refus, demande de coordonnées ») avec la possibilité de contester. Léa M. est prévenue de la décision. Karim D. est retiré de la sortie de demain.');
+    return {
+      msgs: M.map(([who, at, text, mine, flag]) => ({ who, at, text, flag, wrap: 'display:flex;flex-direction:column;gap:4px;max-width:78%;align-self:' + (who === 'Karim D.' ? 'flex-start' : 'flex-end'), bubble: 'font-size:14px;line-height:1.45;border-radius:14px;padding:9px 12px;' + (mine ? 'background:#FDE8E6;color:#16161A' : 'background:#F6F5F1;color:#16161A') })),
+      decisions: D.map((l, i) => ({ label: l, on: i === st.d, pick: () => this.setState({ d: i }), style: pill(i === st.d) })),
+      durations: U.map((l, i) => ({ label: l, on: i === st.dur, pick: () => this.setState({ dur: i }), style: pill(i === st.dur) })),
+      needsDuration, summary
+    };
+  }
+}
+</script>
+<script src="nav.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>

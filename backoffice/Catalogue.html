@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flano · Back-office · Catalogue et bons plans du jour</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#C23A14}a:hover{color:#16161A}
+button{font:inherit;cursor:pointer}
+</style>
+<style>.demo-bar{background:#16161A;color:#C9C9CF;font:13px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 14px;flex-wrap:wrap;border-bottom:1px solid #33333B}.demo-bar b{color:#fff}.demo-bar a{color:#FF8A66;font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<div class="demo-bar"><span><b>Maquette du back-office</b> · outil interne de l’équipe Flano · données fictives</span><a href="index.html">Tous les écrans</a><a href="../index.html">← Présentation</a></div>
+<div id="dc-root"></div>
+<template id="dc-page">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F6F5F1; font-family: Figtree, system-ui, sans-serif; color: #16161A">
+<dc-import name="Nav" active="catalogue" hint-size="232px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.5px">Catalogue et bons plans du jour</h1>
+<div style="font-size: 14px; color: #5E5E66; margin-top: 4px">Sélection de demain, jeudi 17 déc. · proposée à 18:00 · part toute seule à minuit si rien ne change</div>
+</div>
+<div role="tablist" aria-label="Sections" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+</header>
+<sc-if value="{{isDeals}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section aria-label="Les 10 de demain" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #E4E2DB"><b>Les 10 de demain</b><span style="font-size: 13px; color: #5E5E66">7 catégories · 9 arrondissements · aucun lieu deux fois</span></div>
+<sc-for list="{{deals}}" as="d" hint-placeholder-count="10">
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr) 110px 90px 110px; gap: 12px; align-items: center; padding: 10px 18px; border-bottom: 1px solid #EFEDE7; font-size: 14px">
+<span style="font-weight: 700; color: #5E5E66">{{d.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b>{{d.title}}</b><span style="font-size: 13px; color: #5E5E66">{{d.place}}</span></span>
+<span style="font-size: 13px">{{d.cost}}</span>
+<span style="font-size: 13px; color: #5E5E66">{{d.stock}}</span>
+<span style="display: flex; gap: 6px; justify-content: flex-end"><button type="button" onClick="{{d.pin}}" aria-pressed="{{d.pinned}}" style="{{d.pinStyle}}">{{d.pinLabel}}</button><button type="button" aria-label="Échanger" onClick="{{d.swap}}" style="min-height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid #E4E2DB; background: #FFFFFF; font-size: 13px; font-weight: 600">⇄</button></span>
+</div>
+</sc-for>
+</section>
+<aside aria-label="Réserve et règles" style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<h2 style="margin: 0 0 4px; font-size: 16px">Réserve</h2>
+<div style="display: flex; justify-content: space-between"><span>Atelier bougies · Le Marais</span><span style="color: #5E5E66">300 pts</span></div>
+<div style="display: flex; justify-content: space-between"><span>Initiation padel · Paris 15e</span><span style="color: #5E5E66">600 pts</span></div>
+<div style="display: flex; justify-content: space-between"><span>Café offert · Brûlerie 11e</span><span style="color: #5E5E66">150 pts</span></div>
+<div style="font-size: 13px; color: #5E5E66">{{swapMsg}}</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; font-size: 13px; line-height: 1.6">
+<h2 style="margin: 0 0 6px; font-size: 16px">Règles de la sélection</h2>
+Diversité de catégories et d'arrondissements · stock disponible · jamais deux fois le même lieu · rotation sur 7 jours · les sponsorisés portent l'étiquette.
+</div>
+<button type="button" style="min-height: 48px; border-radius: 12px; border: 0; background: #16161A; color: #FFFFFF; font-weight: 700">Valider la sélection maintenant</button>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{isImport}}" hint-placeholder-val="{{false}}">
+<section aria-label="Import à trier" style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #E4E2DB"><b>Import OpenAgenda et « Que faire à Paris » · 48 à trier</b><span style="font-size: 13px; color: #5E5E66">Publiés sans réservation Flano, avec un lien et la licence de la source</span></div>
+<sc-for list="{{imports}}" as="e" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 140px 260px; gap: 12px; align-items: center; padding: 12px 18px; border-bottom: 1px solid #EFEDE7; font-size: 14px">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b>{{e.title}}</b><span style="font-size: 13px; color: #5E5E66">{{e.meta}}</span></span>
+<span style="{{e.stStyle}}">{{e.state}}</span>
+<span style="display: flex; gap: 6px; justify-content: flex-end"><button type="button" onClick="{{e.keep}}" style="min-height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: #16161A; color: #FFFFFF; font-weight: 700; font-size: 13px">Garder</button><button type="button" onClick="{{e.skip}}" style="min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #E4E2DB; background: #FFFFFF; font-weight: 600; font-size: 13px">Ignorer</button><button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #E4E2DB; background: #FFFFFF; font-weight: 600; font-size: 13px">Fusionner</button></span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+</main>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 0, pins: { 0: true }, swapped: '', imp: {} }; }
+  renderVals() {
+    const D = [['−20 % atelier dégustation', 'Brûlerie Oberkampf · 11e', '300 pts', '10 / jour'], ['Boisson offerte au concert', 'Le Petit Bain · 13e', '150 pts', '20 / jour'], ['−15 % tournage débutant', 'Terre & Fil · 11e', '300 pts', '6 / jour'], ['Séance d’escalade offerte', 'Arkose · 18e', '1 000 pts', '3 / jour'], ['−30 % escape game', 'Le Cercle · 3e', '600 pts', '8 / jour'], ['Visite guidée à −50 %', 'Paris Insolite · 4e', '600 pts', '10 / jour'], ['Cours de salsa offert', 'Studio Cuba · 20e', '300 pts', '12 / jour'], ['−20 % atelier cuisine', 'L’Atelier des Chefs · 8e', '600 pts', '6 / jour'], ['Partie de bowling offerte', 'Bowling Mouffetard · 5e', '300 pts', '15 / jour'], ['−25 % yoga en plein air · Sponsorisé', 'Parc de la Villette · 19e', '150 pts', '25 / jour']];
+    const I = [['Jazz au Sunset · Quartet Pierre B.', 'OpenAgenda · ven. 18 déc. · 1er · 25 €'], ['Marché de Noël des créateurs', 'Que faire à Paris · sam. 19 déc. · 11e · gratuit'], ['Exposition « Lumières de l’hiver »', 'OpenAgenda · jusqu’au 4 janv. · 7e · 12 €'], ['Conférence astronomie', 'Que faire à Paris · mar. 22 déc. · 14e · gratuit'], ['Bal folk de fin d’année', 'OpenAgenda · dim. 20 déc. · 20e · 8 €'], ['Marché de Noël des créateurs (doublon ?)', 'OpenAgenda · même date, même adresse']];
+    const st = this.state;
+    const pill = (on) => 'min-height:40px;padding:0 14px;border-radius:20px;font-size:14px;font-weight:600;border:1px solid ' + (on ? '#16161A;background:#16161A;color:#FFFFFF' : '#E4E2DB;background:#FFFFFF;color:#16161A');
+    return {
+      tabs: ['Bons plans du jour', 'Import à trier'].map((l, i) => ({ label: l, on: i === st.tab, pick: () => this.setState({ tab: i }), style: pill(i === st.tab) })),
+      isDeals: st.tab === 0, isImport: st.tab === 1,
+      deals: D.map(([title, place, cost, stock], i) => { const pinned = !!st.pins[i]; return { n: i + 1, title, place, cost, stock, pinned, pinLabel: pinned ? 'Épinglé' : 'Épingler', pin: () => this.setState({ pins: { ...st.pins, [i]: !pinned } }), swap: () => this.setState({ swapped: 'Échange proposé pour la ligne ' + (i + 1) + ' : choisissez dans la réserve.' }), pinStyle: 'min-height:34px;padding:0 10px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid ' + (pinned ? '#FF5B2E;background:#FFF4EF;color:#C23A14' : '#E4E2DB;background:#FFFFFF;color:#16161A') }; }),
+      swapMsg: st.swapped || 'Touchez ⇄ sur une ligne pour la remplacer.',
+      imports: I.map(([title, meta], i) => { const s = st.imp[i]; return { title, meta, state: s === 'k' ? 'Gardé' : s === 's' ? 'Ignoré' : 'À trier', stStyle: 'font-size:13px;font-weight:700;color:' + (s === 'k' ? '#05603A' : s === 's' ? '#5E5E66' : '#93370D'), keep: () => this.setState({ imp: { ...st.imp, [i]: 'k' } }), skip: () => this.setState({ imp: { ...st.imp, [i]: 's' } }) }; })
+    };
+  }
+}
+</script>
+<script src="nav.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>

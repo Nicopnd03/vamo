@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flano · Back-office · Pilotage</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#C23A14}a:hover{color:#16161A}
+button{font:inherit;cursor:pointer}
+</style>
+<style>.demo-bar{background:#16161A;color:#C9C9CF;font:13px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 14px;flex-wrap:wrap;border-bottom:1px solid #33333B}.demo-bar b{color:#fff}.demo-bar a{color:#FF8A66;font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<div class="demo-bar"><span><b>Maquette du back-office</b> · outil interne de l’équipe Flano · données fictives</span><a href="index.html">Tous les écrans</a><a href="../index.html">← Présentation</a></div>
+<div id="dc-root"></div>
+<template id="dc-page">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F6F5F1; font-family: Figtree, system-ui, sans-serif; color: #16161A">
+<dc-import name="Nav" active="pilotage" hint-size="232px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.5px">Pilotage</h1>
+<div style="font-size: 14px; color: #5E5E66; margin-top: 4px">La santé de la place de marché · données de démonstration · courbes sur 12 semaines</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; font-weight: 600; border: 1px solid #E4E2DB; background: #FFFFFF">Tous les arrondissements</button>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; font-weight: 600; border: 1px solid #E4E2DB; background: #FFFFFF">Toutes catégories</button>
+</div>
+</header>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px">
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="6">
+<section aria-label="{{b.title}}" style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 16px">{{b.title}}</h2><span style="font-size: 12px; color: #5E5E66">{{b.hint}}</span></div>
+<div style="display: flex; align-items: flex-end; gap: 4px; height: 64px" aria-hidden="true">
+<sc-for list="{{b.bars}}" as="v" hint-placeholder-count="12"><span style="{{v.style}}"></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{b.kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: #F6F5F1; border-radius: 12px; padding: 10px 12px"><div style="font-size: 12px; color: #5E5E66">{{k.label}}</div><div style="font-size: 20px; font-weight: 700">{{k.value}}</div><div style="{{k.dStyle}}">{{k.delta}}</div></div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { per: 0 }; }
+  renderVals() {
+    const up = 'font-size:12px;font-weight:700;color:#05603A', dn = 'font-size:12px;font-weight:700;color:#B42318', eq = 'font-size:12px;color:#5E5E66';
+    const B = [
+      ['Demande · membres', 'courbe : actifs par semaine', [22, 25, 27, 30, 31, 35, 38, 41, 44, 47, 52, 58], [['Inscrits', '6 840', '+412 en 7 j', up], ['Actifs (7 j)', '2 310', '+9 %', up], ['Ont déjà réservé', '41 %', '+2 points', up], ['Réservations / actif', '0,42', 'stable', eq]]],
+      ['Offre · lieux', 'courbe : activités en ligne', [40, 44, 46, 50, 55, 58, 61, 63, 66, 70, 72, 75], [['Structures vérifiées', '86', '+5 en 7 j', up], ['Lieux en ligne', '104', '+6', up], ['Créneaux sem. prochaine', '1 120', '+8 %', up], ['Lieux sans résa 30 j', '9 %', '+1 point', dn]]],
+      ['Rencontre · liquidité', 'courbe : remplissage moyen', [52, 55, 54, 58, 60, 61, 63, 62, 65, 67, 68, 71], [['Remplissage moyen', '71 %', '+3 points', up], ['Recherches sans résultat proche', '6 %', '−1 point', up], ['Publication → 1re résa', '2,4 j', '−0,3 j', up], ['Part via « Pour toi »', '48 %', 'stable', eq]]],
+      ['Argent', 'courbe : volume d’affaires', [30, 33, 35, 34, 39, 42, 45, 47, 52, 55, 60, 66], [['Volume (mois)', '48 300 €', '+18 %', up], ['Commissions HT', '4 120 €', '+16 %', up], ['Taux réel', '8,5 %', 'fondateurs à 7 %', eq], ['Panier moyen', '31 €', '+1 €', up]]],
+      ['Confiance', 'courbe : signalements / 1 000 résa', [9, 8, 8, 7, 7, 6, 6, 6, 5, 5, 5, 4], [['Recommandent', '92 %', 'stable', eq], ['Annulations par les lieux', '1,8 %', '−0,4 point', up], ['Absents', '5 %', '+1 point', dn], ['Contestations', '2', 'sur 1 560 paiements', eq]]],
+      ['Opérations', 'courbe : tâches traitées par jour', [12, 15, 14, 18, 17, 20, 19, 22, 21, 24, 23, 23], [['Ouvertes', '14', '0 en retard', up], ['Délai médian', '3 h 10', '−40 min', up], ['Dans le délai', '97 %', '+2 points', up], ['Signalement → décision', '24 min', 'objectif 1 h', up]]]
+    ];
+    const per = this.state.per;
+    return {
+      periods: ['7 jours', '30 jours', '12 mois'].map((l, i) => ({ label: l, on: i === per, pick: () => this.setState({ per: i }), style: 'min-height:40px;padding:0 14px;border-radius:20px;font-size:14px;font-weight:600;border:1px solid ' + (i === per ? '#16161A;background:#16161A;color:#FFFFFF' : '#E4E2DB;background:#FFFFFF;color:#16161A') })),
+      blocks: B.map(([title, hint, bars, kpis]) => { const mx = Math.max.apply(null, bars); return { title, hint, bars: bars.map((v, i) => ({ style: 'flex:1;border-radius:4px;height:' + Math.round(v / mx * 100) + '%;background:' + (i === bars.length - 1 ? '#FF5B2E' : '#FFD9CC') })), kpis: kpis.map(([label, value, delta, dStyle]) => ({ label, value, delta, dStyle })) }; })
+    };
+  }
+}
+</script>
+<script src="nav.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>

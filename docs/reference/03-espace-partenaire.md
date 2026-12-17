@@ -2,6 +2,15 @@
 
 Dec 16, 2026 · @Nico
 
+## Historique des changements
+
+| Date | Sections | Ce qui change pour le code |
+| --- | --- | --- |
+| 17 déc. 2026 | La V1 en une page, Pendant la bêta | Statistiques détaillées offertes au lancement ; code d’invitation du lieu pendant la bêta |
+| 16 déc. 2026 (soir) | Renvois au socle | Paramètres, événements et notifications regroupés dans le socle (Référentiel commun), qui fait foi en cas d’écart |
+| 16 déc. 2026 | TVA, Finances, Carte technique, Sécurité, Tests, Cas particuliers, Écarts maquette / V1 | TVA par activité, commission HT + TVA, remboursement partiel par Propriétaire et Admin, carte technique, 9 tests, données de démo |
+| 16 déc. 2026 | Tout le document | Première version ; projet renommé Flano |
+
 ## Mode d’emploi
 
 Ce document décrit l’espace partenaire écran par écran : ce que voit chaque rôle, ce qui se passe à chaque clic, les règles et les états. Il s’appuie sur le **socle** (vocabulaire, rôles, données, règles d’argent, sécurité), qu’il ne répète pas, et sur le **document de l’app** pour tout ce que voient les membres.
@@ -11,6 +20,18 @@ Ce document décrit l’espace partenaire écran par écran : ce que voit chaque
 - **Code :** l’espace vit dans `apps/web` (Next.js), sous `/pro`. Toute action passe par une fonction serveur qui vérifie le rôle et les lieux autorisés ; l’interface ne fait qu’afficher et appeler.
 - **Support :** ordinateur d’abord (1 280 px et plus), utilisable sur téléphone (une colonne, menu replié). L’accueil du lieu scanne plutôt avec l’accès pro de l’app (document 02, écran 18) ; le mode Accueil web sert de secours sur tablette ou ordinateur.
 - **Ton :** vous, phrases courtes, des chiffres plutôt que des adjectifs. Tous les textes dans les fichiers de traduction.
+
+### La V1 en une page
+
+| Partie | En V1 | Après la V1 |
+| --- | --- | --- |
+| Arriver | Connexion, inscription en 4 étapes, vérification sous 48 h, premiers pas | — |
+| Piloter | Tableau de bord, statistiques complètes, conseils du lundi (règles écrites, sans IA) | Statistiques détaillées réservées à Flano Pro à son ouverture (offertes pendant le lancement, 6 mois de plus pour les fondateurs) |
+| Publier | Lieux, activités, événements, créneaux, agenda, lien iCal | Synchronisation d’agenda dans les deux sens |
+| Accueillir | Réservations, scan web, mode Accueil hors ligne, message aux inscrits | Messagerie à deux sens |
+| Remplir | Promos dernière minute et prix barré, bons plans | Code promo, 1re visite, mise en avant, campagnes événement |
+| Être payé | Finances, virements 2 jours après, factures, export CSV et FEC | Choix du rythme des virements, Pennylane |
+| Régler | Paramètres (8 onglets), équipe et 6 rôles | Abonnement Flano Pro, page Outils connectés |
 
 ## Qui utilise l’espace
 
@@ -28,7 +49,7 @@ Le tableau du socle fait foi ; il est précisé ici écran par écran. Aucun rô
 | Activités, événements, créneaux | Oui | Oui | Ses lieux | Non | Lecture | Non |
 | Réservations | Oui | Oui | Ses lieux | Lecture | Lecture | Du jour, son lieu |
 | Scanner, vérifier un coupon | Oui | Oui | Oui | Non | Non | Oui (son lieu, le jour même) |
-| Annuler un créneau, rembourser | Oui | Oui | Annuler un créneau | Rembourser | Non | Non |
+| Annuler un créneau, rembourser | Oui | Oui | Annuler un créneau (Propriétaire et Admin alertés) | Non | Non | Non |
 | Promotions, bons plans | Oui | Oui | Ses lieux | Non | Non | Non |
 | Avis : répondre | Oui | Oui | Ses lieux | Non | Non | Non |
 | Message d’information aux inscrits | Oui | Oui | Ses lieux | Non | Non | Non |
@@ -78,6 +99,61 @@ Le tableau du socle fait foi ; il est précisé ici écran par écran. Aucun rô
 3. **Accueillir** : le jour J, l’accueil scanne (app ou mode Accueil) → le client reçoit ses points → demande d’avis le lendemain.
 4. **Remplir** : un créneau sous 50 % → alerte 48 h avant → promo en un clic.
 5. **Être payé** : virement 2 jours après l’activité → facture de commission le 1er du mois → export comptable.
+
+## Carte technique
+
+Ce que Claude Code doit créer, avec des noms fixes. Chaque fonction serveur vérifie session, structure, rôle et lieu autorisé (voir Sécurité), valide ses entrées avec un schéma Zod partagé et écrit au journal d’activité quand elle touche l’argent, l’équipe ou une banque.
+
+### Écrans, adresses et fonctions
+
+| Écran | Adresse | Rôles | Fonctions serveur |
+| --- | --- | --- | --- |
+| Connexion, inscription | `/pro/connexion`, `/pro/inscription` | Tous | `signUpPro`, `createOrganization`, `verifySiret`, `uploadProof`, `startStripeOnboarding`, `acceptTerms`, `submitOrganization`, `acceptInvitation` |
+| Premiers pas, tableau de bord | `/pro`, `/pro/premiers-pas` | Tous sauf Accueil | `getDashboard`, `getOnboardingChecklist` |
+| Lieux | `/pro/lieux`, `/pro/lieux/[id]` | Propriétaire, Admin, Gestion (ses lieux) | `createVenue`, `updateVenue`, `submitVenue`, `pauseVenue`, `copyActivitiesFromVenue` |
+| Activités, événements | `/pro/activites`, `/pro/activites/[id]`, `/pro/evenements` | Propriétaire, Admin, Gestion | `saveActivityDraft`, `submitActivity`, `pauseActivity`, `archiveActivity`, `uploadActivityPhoto` |
+| Agenda | `/pro/agenda` | Tous sauf Accueil | `createSlot`, `updateSlotCapacity`, `duplicateSlots`, `closeDate`, `cancelSlot`, `sendVenueMessage` |
+| Réservations | `/pro/reservations` | Tous sauf Accueil (lecture pour Finance, Consultation) | `listBookings`, `cancelBookingForMember`, `refundBookingPartially`, `markArrival`, `exportBookings` |
+| Scan, mode Accueil | `/pro/scan`, `/pro/accueil` | Propriétaire, Admin, Gestion, Accueil | `getDayManifest`, `checkInTicket`, `syncOfflineScans`, `verifyCoupon`, `redeemCoupon` |
+| Promotions, bons plans | `/pro/promotions` | Propriétaire, Admin, Gestion | `estimatePromotionReach`, `createPromotion`, `stopPromotion`, `saveDealDraft`, `submitDeal`, `pauseDeal` |
+| Avis | `/pro/avis` | Propriétaire, Admin, Gestion | `replyToReview`, `reportReview` |
+| Statistiques | `/pro/statistiques` | Tous sauf Accueil | `getStats`, `getVenueComparison`, `getMondayTips` |
+| Finances | `/pro/finances` | Propriétaire, Admin, Finance | `getFinances`, `listPayouts`, `listInvoices`, `exportAccounting` |
+| Paramètres | `/pro/parametres/[onglet]` | Selon l’onglet | `updateProfile`, `updateOrganization`, `inviteMember`, `changeMemberRole`, `removeMember`, `transferOwnership`, `updateNotificationPrefs`, `updateAutomations`, `addBankAccount`, `regenerateIcalLink`, `exportOrganizationData`, `closeOrganization` |
+
+### États
+
+| Objet | États | Qui les change |
+| --- | --- | --- |
+| Structure | `draft` → `submitted` → `verified`, ou `changes_requested`, `rejected` | Le lieu envoie ; le back-office décide |
+| Lieu | `draft` → `in_review` → `published` ↔ `paused` → `archived` | Le lieu envoie, met en pause, archive ; le back-office publie |
+| Activité, bon plan | `draft` → `in_review` → `published` ↔ `paused` → `archived` ; refus = retour à `draft` avec motif | Idem |
+| Créneau | `open`, `cancelled` | Le lieu |
+| Promotion | `scheduled` → `active` → `ended`, ou `stopped` | Automatique (dates), ou le lieu pour l’arrêter |
+| Invitation | `pending` → `accepted`, `expired` ou `revoked` | La personne invitée, le temps, ou un Propriétaire ou Admin |
+
+Réservations, paiements et coupons : états du socle.
+
+### Données propres à l’espace
+
+En plus du modèle du socle. Montants en centimes, dates en `timestamptz`, règles d’accès sur chaque table.
+
+| Table | Champs à ajouter ou créer |
+| --- | --- |
+| `organization` | statut juridique, statut TVA, numéro de TVA, type d’activité, état de vérification et motif, partenaire fondateur et dates de l’avantage, e-mail du comptable, format d’export |
+| `organization_document` | type (justificatif du lieu, assurance, accord d’un lieu d’accueil), fichier privé, date d’expiration, résultat antivirus, état de relecture |
+| `terms_acceptance` | document (conditions partenaires, mandat de facturation, contrat de traitement), version, accepté par, date, adresse IP |
+| `venue` | téléphone d’accueil, point de rendez-vous, transports, code d’entrée chiffré, consignes d’accueil, équipements, compte de virement, jeton iCal |
+| `activity` | taux de TVA, prix réduit, mode de réservation et lien de billetterie, réservation possible jusqu’à, niveau, public, âge minimum, étiquettes, badge éco demandé ou accordé |
+| `activity_price_history` | activité, prix, du, au (sert au prix de référence du prix barré) |
+| `booking` | type de tarif (plein, réduit), avec qui (déclaré), première venue dans la structure |
+| `team_invitation` | e-mail, rôle, lieux, jeton haché, expiration, état |
+| `promotion` | type, activité ou créneau, réduction, public, début, fin, état, résultats |
+| `deal` | type, réduction ou offre, coût en points, stock par jour, validité du coupon, période, état, financeur |
+| `venue_message` | créneau, texte, auteur, date, nombre de destinataires |
+| `review_reply` | avis, texte, auteur, date, modifiable jusqu’à |
+| `notification_pref` | membre d’équipe, événement, canaux, lieux suivis, heures calmes, regroupement |
+| `draft` | auteur, formulaire, contenu, mis à jour le (brouillons enregistrés sur le serveur) |
 
 ## Premiers pas
 
@@ -148,7 +224,7 @@ Boutons « Annuler » et « Envoyer en validation » ; indicateur « Fiche compl
   1. **L’essentiel** : type (Activité régulière, Événement), titre (60 caractères), catégorie (les 11 de la liste fermée du document 02), niveau (Tous niveaux, Débutant, Intermédiaire, Confirmé), public (Adultes, Tout public, En famille avec âge minimum des enfants), intérieur ou extérieur.
   2. **Photos** : 1 à 10, la première en couverture (ordre par glisser-déposer), conseils de prise de vue. Modérées automatiquement (Sightengine) à l’envoi.
   3. **Description** : accroche (140 caractères, affichée sur la carte), description complète (2 000 caractères), programme (une étape par ligne), inclus, à apporter, étiquettes « Bon à savoir » (Matériel fourni, Boisson offerte, Tous niveaux, Enfants bienvenus, Aussi en anglais).
-  4. **Prix et places** : mode de réservation (Paiement dans Flano, Ma billetterie avec lien, Gratuite) ; prix par personne TTC ; tarif réduit facultatif (étudiants, demandeurs d’emploi, justificatif vérifié à l’accueil) ; durée ; places par créneau. Ligne calculée : « Vous recevez X € par place » (prix moins commission du lieu).
+  4. **Prix et places** : mode de réservation (Paiement dans Flano, Ma billetterie avec lien, Gratuite) ; prix par personne TTC ; tarif réduit facultatif (étudiants, demandeurs d’emploi, justificatif vérifié à l’accueil) ; taux de TVA de l’activité (20 %, 10 %, 5,5 % ou 2,1 %, choisi par le lieu sous sa responsabilité, masqué si la structure n’est pas assujettie) ; durée ; places par créneau. Ligne calculée : « Vous recevez X € par place » = prix payé moins la commission TVA comprise, avec le détail au survol (ex. 30 € − 2,10 € HT − 0,42 € de TVA = 27,48 €).
   5. **Dates et horaires** : rythme (Quelques dates, Chaque semaine) ; une ligne par créneau type (jour, début, fin, places, lieu) ; période (du, au) ; fermetures ; réservation possible jusqu’à (2 h avant, la veille à 18 h, le début) ; règle d’annulation (Souple 24 h, Standard 48 h par défaut, Stricte 7 jours, voir socle).
   6. **Où** : un ou plusieurs lieux de la structure, avec adresse, horaires, point de rendez-vous et équipements repris de la fiche du lieu ; options « Ouverte à Ensemble » et « Demander le badge Éco-responsable » (accordé par l’équipe Flano).
 - Boutons : « Annuler », « Enregistrer le brouillon », « Envoyer en validation » (actif quand les champs obligatoires sont remplis et qu’il y a au moins une photo et un créneau).
@@ -164,8 +240,8 @@ Même formulaire avec le type Événement : une seule date, début et fin. La pa
 
 - Vue semaine (semaine précédente, suivante), un créneau par bloc : noir complet, corail plus de la moitié, jaune moins de la moitié (avec la légende).
 - **Clic sur un créneau** : panneau avec activité, lieu, places réservées et présents, liste des participants (prénom, initiale, places, état), et les actions : modifier les places, envoyer un message d’information, annuler le créneau.
-- **Ajouter un créneau** : activité, lieu, date, début, fin, places.
-- **Annuler un créneau** : motif obligatoire, aperçu « N personnes seront remboursées intégralement », confirmation. Les réservations passent en `cancelled_by_venue`, remboursements automatiques, message aux clients avec le motif, commission non facturée (socle).
+- **Ajouter un créneau** : activité, lieu, date, début, fin, places. Actions en lot : dupliquer une semaine de créneaux sur la suivante ou sur une période ; fermer une date pour un ou tous les lieux (les créneaux réservés sont listés, jamais annulés sans confirmation).
+- **Annuler un créneau** : motif obligatoire, aperçu « N personnes seront remboursées intégralement », confirmation. Les réservations passent en `cancelled_by_venue`, remboursements automatiques, message aux clients avec le motif, commission non facturée (socle). Le rôle Gestion peut annuler ; Propriétaire et Admin reçoivent aussitôt une alerte avec le motif et le nombre de personnes remboursées.
 - **Lien iCal** (Paramètres) : abonnement en lecture seule à l’agenda d’un lieu, pour l’afficher dans Google Agenda, Outlook ou Apple. La synchronisation dans les deux sens vient après la V1.
 
 ## Réservations, scan et mode Accueil
@@ -173,12 +249,12 @@ Même formulaire avec le type Événement : une seule date, début et fin. La pa
 ### Réservations
 
 - **En tête** : réservations de la semaine, personnes à accueillir aujourd’hui, remplissage moyen, annulations (avec « remboursées automatiquement »). Rappel : « Tout est payé à la réservation : rien à encaisser sur place. »
-- **Onglets** : À venir, Passées, Annulées (avec leur nombre). Filtres : lieu, activité, date. Recherche par prénom.
+- **Onglets** : À venir, Passées, Annulées (avec leur nombre). Filtres : lieu, activité, date. Recherche par prénom. Pages de 50 lignes ; filtres et tri gardés en mémoire (comme sur toutes les listes de l’espace).
 - **Colonnes** : participant (prénom, initiale, étiquette « Nouveau » pour une première venue dans la structure, ou « Groupe Ensemble »), activité, lieu, créneau, places, montant, état, « Détails ».
 - **États affichés** (depuis le socle) : `confirmed` → « Payé · à scanner » (ou « Gratuit · à scanner », avec « promo » ou « tarif réduit » si c’est le cas) ; `checked_in` → « Arrivé » ; `cancelled_by_member` et `cancelled_by_venue` → « Annulée · remboursée » ou « Annulée · non remboursée » ; `no_show` → « Absent ». `pending_payment` et `expired` ne sont jamais montrés au lieu.
 - **Détails** (panneau) : numéro de réservation, créneau, places et tarif, montant payé, commission, ce qui sera versé, historique des états (qui, quand), billets et leur état. Actions selon le rôle :
   - **Annuler pour le client** (Propriétaire, Admin, Gestion) : remboursement intégral, motif envoyé au client.
-  - **Rembourser une partie** (Propriétaire, Admin, Finance) : montant plafonné à ce qui reste remboursable, motif obligatoire, client prévenu par e-mail, avoir créé (socle).
+  - **Rembourser une partie** (Propriétaire, Admin) : montant plafonné à ce qui reste remboursable, motif obligatoire, client prévenu par e-mail, avoir créé (socle). Au-delà de 200 € (cumul sur la réservation), la double authentification est redemandée et le Propriétaire reçoit un e-mail.
   - **Valider l’arrivée à la main** (rôles qui scannent), le jour du créneau seulement : pour un client sans téléphone.
 - **Absents** : une réservation non scannée passe seule à `no_show` 1 h après la fin du créneau (tâche automatique rejouable). La place reste payée et versée au lieu.
 - **Exporter** (Propriétaire, Admin) : CSV des réservations de la période filtrée, avec prénom et initiale seulement.
@@ -218,7 +294,7 @@ Une seule page, deux outils : la **promo** remplit un créneau (le lieu baisse s
 
 - **En tête** : promos en cours, places remplies grâce aux promos (3 mois), ventes générées, créneaux à remplir cette semaine (sous 50 %).
 - **Créer une promo**, en 3 choix :
-  1. **Type** : Dernière minute (un créneau précis, jusqu’à son début) ou Prix barré (une activité, tous ses créneaux sur une période de 30 jours au plus). Code promo et 1re visite : après la V1.
+  1. **Type** : Dernière minute (un créneau précis, jusqu’à son début) ou Prix barré (une activité, tous ses créneaux sur une période de 30 jours au plus). Code promo et 1re visite : après la V1. Règle légale (Code de la consommation) : le prix barré affiché est le prix le plus bas pratiqué sur les 30 jours précédant la promo, calculé par le serveur à partir de l’historique des prix ; le lieu ne le saisit jamais. Une activité dont le prix a changé depuis moins de 30 jours affiche ce prix le plus bas.
   2. **Quoi** : l’activité et le créneau ; réduction −10 %, −20 % ou −30 %. Le prix réduit est arrondi à l’euro inférieur, 1 € au moins.
   3. **À qui et quand** (dernière minute) : profils de la catégorie à moins de 3 km, tous les profils à moins de 5 km, ou membres qui ont l’activité en favori ; début la veille à 18 h, 2 jours avant, ou le jour même. Le prix barré est montré à tous.
 - **Estimation** avant de valider : « ≈ N personnes verront la promo · environ M places remplies » (N arrondi à la centaine, jamais affiché sous 100 pour garder l’anonymat).
@@ -240,7 +316,7 @@ Une seule page, deux outils : la **promo** remplit un créneau (le lieu baisse s
 
 ## Avis
 
-- **Règles du socle** : seul un client dont le billet a été scanné note, une fois par réservation, à partir du lendemain. Deux valeurs seulement : **Recommande** ou **Ne recommande pas** (la mention « Mitigé » de la maquette est remplacée). Le lieu répond, il ne supprime jamais.
+- **Règles du socle** : seul un client dont le billet a été scanné note, une fois par réservation, à partir du lendemain. Deux valeurs seulement : **Recommande** ou **Ne recommande pas** (la mention « Mitigé » de la maquette est remplacée). Le lieu répond, il ne supprime jamais, et ne peut ni bloquer ni refuser un client à cause d’un avis (aucune fonction de blocage de client n’existe côté lieu).
 - **Tags** choisis par le client, liste fermée : Accueil, Ambiance, Qualité-prix, Place, Contenu. Chacun est noté positif ou négatif.
 - **En tête** : part de clients qui recommandent et nombre d’avis ; avis en attente de réponse ; ce qui plaît le plus et le point à améliorer (tags avec leur pourcentage, dès 10 avis).
 - **Liste** : prénom et initiale, activité, ancienneté (« il y a 2 jours »), Recommande ou Ne recommande pas, texte, photos modérées. Les avis « Ne recommande pas » sans réponse en premier.
@@ -288,8 +364,8 @@ Propriétaire, Admin et Finance. Tous les montants viennent de Stripe et de la b
 
 ### La page
 
-- **Prochain virement** : date, montant, calcul en clair (ventes − commission = pour vous), comptes de destination (4 derniers chiffres), « via Stripe · 2 jours après l’activité ».
-- **Ce que Flano vous coûte ce mois-ci** : commission (taux du lieu, frais bancaires inclus), abonnement Flano Pro (« pas encore ouvert » en V1, puis offert ou facturé), campagnes (hors V1), total.
+- **Prochain virement** : date, montant, calcul en clair (ventes − commission HT − TVA sur la commission = pour vous), comptes de destination (4 derniers chiffres), « via Stripe · 2 jours après l’activité ».
+- **Ce que Flano vous coûte ce mois-ci** : commission HT (taux du lieu, frais bancaires inclus) et sa TVA à 20 %, récupérable par une structure assujettie, abonnement Flano Pro (« pas encore ouvert » en V1, puis offert ou facturé), campagnes (hors V1), total.
 - **Ce que Flano vous rapporte** : ventes passées par Flano, dont nouveaux clients, créneaux remplis par une promo, places annulées revendues par la liste d’attente, et la phrase « N € de ventes pour 1 € versé à Flano ce mois-ci ». Le « temps gagné » de la maquette est retiré : il n’est pas mesurable.
 - **Ventes du mois** (nombre de billets) et **déjà reçu** (nombre de virements).
 - **Les coûts Flano, sans surprise** : tableau Coût, Montant, Quand, Ce que vous évitez. Lignes V1 : commission sur les billets vendus ; réservations gratuites ou sur votre billetterie (0 €) ; annulation par vous (0 € : client remboursé, commission non facturée).
@@ -303,7 +379,7 @@ Propriétaire, Admin et Finance. Tous les montants viennent de Stripe et de la b
 ### Comment l’argent circule (Stripe Connect)
 
 - Un compte Stripe Connect Express par **entité qui reçoit l’argent** : la structure, et un compte de plus pour un lieu qui est une société distincte (le « compte propre à ce lieu »). Un simple second IBAN de la même société est un compte bancaire de plus sur le même compte Stripe.
-- Paiement en** « destination charge » : l’argent va directement sur le compte Stripe du lieu, la commission Flano est prélevée au passage (application fee). Flano ne détient jamais l’argent (socle). Les versements bancaires du compte du lieu sont en mode manuel : une tâche automatique quotidienne (rejouable, clé d’unicité par créneau et par compte) déclenche le versement 2 jours après la fin du créneau. À faire valider par Stripe et l’avocat avant la bêta**.
+- Paiement en « destination charge » : l’argent va directement sur le compte Stripe du lieu, la commission Flano TVA comprise est prélevée au passage (application fee). Flano ne détient jamais l’argent (socle). Les versements bancaires du compte du lieu sont en mode manuel : une tâche automatique quotidienne (rejouable, clé d’unicité par créneau et par compte) déclenche le versement 2 jours après la fin du créneau. À faire valider par Stripe et l’avocat avant la bêta.
 - Un créneau annulé par le lieu n’est jamais transféré. Une contestation bancaire en cours bloque le montant concerné jusqu’à sa fin.
 - Un virement en échec (IBAN fermé) alerte le Propriétaire et Nicolas ; l’argent reste chez Stripe jusqu’à la correction.
 
@@ -331,7 +407,7 @@ Huit onglets. Chacun n’apparaît que si le rôle y a accès ; Mon compte et No
 
 - **Vide** : une phrase qui dit pourquoi et un bouton qui fait avancer (la maquette les montre pour un lieu en préparation). Jamais de tableau vide.
 - **Chargement** : squelettes gris à la place des cartes, pas de roue au milieu de l’écran.
-- **Erreur** : « Impossible de charger \[quoi\]. Réessayer » ; le formulaire en cours n’est jamais perdu (brouillon gardé dans le navigateur).
+- **Erreur** : « Impossible de charger \[quoi\]. Réessayer » ; le formulaire en cours n’est jamais perdu (brouillon enregistré sur le serveur toutes les 10 secondes, repris sur n’importe quel appareil).
 - **Sans droit** : une entrée de menu interdite n’est pas affichée ; une adresse ouverte directement renvoie « Vous n’avez pas accès à cette page » (et le serveur refuse quand même).
 - **Confirmation** : toute action irréversible ou qui touche l’argent (annuler un créneau, rembourser, retirer un membre, fermer) passe par une fenêtre qui dit les conséquences en chiffres. Les autres actions s’annulent pendant 5 secondes (« Annuler » dans le message de confirmation).
 - **Messages** : un bandeau bref en bas à droite (« Promotion programmée »), jamais de fenêtre bloquante du navigateur.
@@ -344,6 +420,18 @@ Huit onglets. Chacun n’apparaît que si le rôle y a accès ; Mon compte et No
 - Exports et téléchargements inscrits au journal. Limite : 20 exports par jour et par structure.
 - Les numéros affichés (réservations, factures) ne sont jamais des identifiants de base devinables.
 - Aucune donnée de client au-delà du prénom, de l’initiale, du nombre de places et des statistiques anonymes, nulle part : écran, export, e-mail, API.
+
+**Actions sensibles : double authentification redemandée** (code de moins de 5 minutes, même si la session est ouverte) pour : ajouter ou changer un compte bancaire, changer un rôle ou retirer un membre, transférer la propriété, exporter des données, rembourser au-delà de 200 €, fermer la structure. Chacune est inscrite au journal et notifiée au Propriétaire par e-mail.
+
+**Données et fichiers**
+
+- **Code d’entrée du lieu** : chiffré en base, déchiffré seulement pour l’affichage en mode Accueil, le jour d’un créneau du lieu, pour les comptes autorisés sur ce lieu. Jamais dans un export, un e-mail ou une notification.
+- **Exports CSV** : toute cellule qui commence par `=`, `+`, `-`, `@`, une tabulation ou un retour à la ligne est préfixée d’une apostrophe, pour qu’un prénom piégé ne lance pas de formule dans Excel.
+- **Justificatifs** : type réel du fichier vérifié, analyse antivirus avant toute ouverture par l’équipe Flano, PDF aplatis en images pour la consultation dans le back-office ; fichier refusé en cas de doute.
+- **Invitations** : jeton aléatoire long, stocké seulement sous forme hachée, utilisable une fois, 7 jours, lié à l’adresse invitée ; 20 invitations par jour et par structure au plus.
+- **Journal d’activité** : en ajout seul (aucune modification ni suppression possible, y compris par Flano), gardé 12 mois.
+
+**Perte d’accès du Propriétaire** (téléphone et codes de secours perdus) : demande au support Flano, contrôle d’identité par Stripe Identity, délai de 72 h pendant lequel les Admin sont prévenus et peuvent s’opposer, puis réinitialisation de la double authentification. Aucune récupération par simple e-mail.
 
 ### Accessibilité et confort
 
@@ -381,12 +469,82 @@ Les listes communes (catégories, accessibilité, pour qui, moments) sont celles
 
 ### Calculs à tester un par un
 
-- **« Vous recevez X € par place »** = prix payé − commission TTC, où commission HT = taux du lieu × prix payé, plus 20 % de TVA (socle), arrondi au centime. Exemple fondateur : 30 € → 2,10 € HT + 0,42 € de TVA = 2,52 € → 27,48 €. La maquette affiche 27,90 € (TVA oubliée) : à corriger.
+- **« Vous recevez X € par place »** = prix payé − commission TTC, où commission HT = taux du lieu × prix payé, plus 20 % de TVA (socle), arrondi au centime. Exemple fondateur : 30 € → 2,10 € HT + 0,42 € de TVA = 2,52 € → 27,48 €. La maquette affiche ce même calcul (corrigé le 16 décembre).
 - **Remplissage** = places réservées (confirmées, arrivées, absents) / places ouvertes, sur les créneaux passés non annulés.
 - **À remplir** = créneau à venir rempli à moins de 50 %. **Complet** = plus aucune place.
 - **Client nouveau** = première réservation de ce membre dans la structure.
 - **Absents** = réservations `no_show` / réservations dont le créneau est passé.
 - **Ventes du mois** = montants payés des réservations dont le créneau tombe dans le mois, moins les remboursements.
+
+## Cas particuliers et limites
+
+### Compte Stripe d’un lieu bloqué
+
+- Stripe peut restreindre un compte (pièce d’identité expirée, vérification demandée, activité suspecte). Le serveur l’apprend par le webhook `account.updated` et enregistre ce que Stripe demande et pour quand.
+- **7 jours avant l’échéance** donnée par Stripe : bandeau orange dans l’espace (« Stripe demande \[document\] avant le \[date\] »), e-mail au Propriétaire, bouton « Compléter chez Stripe ».
+- **Compte restreint** : bandeau rouge, e-mail au Propriétaire et tâche « Argent » dans la file du back-office. Les créneaux payants de ce compte ne se réservent plus (la fiche reste visible avec « Réservations momentanément fermées ») ; les réservations déjà faites restent valables ; les versements attendent chez Stripe. Les activités gratuites ou sur billetterie continuent.
+- Tout repart automatiquement dès que Stripe lève la restriction. Au bout de 14 jours sans correction, le back-office décide (relance, pause du lieu).
+
+### Mode « Ma billetterie »
+
+- Le lien est vérifié à l’enregistrement puis chaque semaine : https obligatoire, pas de raccourcisseur de lien, la page répond. Un lien cassé affiche un bandeau au lieu et masque le bouton dans l’app jusqu’à correction.
+- Le membre passe par une adresse de sortie Flano (`/go/[id]`), qui ajoute `utm_source=flano` et compte le clic. Le lieu voit les clics par activité dans Statistiques.
+- Pas de billet Flano, pas de scan, pas de points, pas d’avis, pas de commission. Ces ventes n’apparaissent pas dans Finances : la page le dit (« Les ventes sur votre billetterie ne passent pas par Flano »).
+
+### Cas de bord sur l’équipe et les lieux
+
+- **Un lieu a toujours un responsable** : le Propriétaire et les Admin couvrent tous les lieux, donc retirer un compte Gestion ne laisse jamais un lieu sans personne.
+- **Une personne dans deux structures** : un seul compte, un rôle par structure, sélecteur de structure ; les notifications, réglages et exports sont séparés par structure ; une session ne mélange jamais les données des deux.
+- **Le Propriétaire veut supprimer son compte** : il doit d’abord transférer la propriété ou fermer la structure.
+- **Lieu en pause avec des bons plans** : les bons plans passent en pause ; les coupons déjà échangés voient leur date limite prolongée de la durée de la pause, et le membre est prévenu.
+- **Événement dans un lieu prêté** : l’accord écrit du lieu d’accueil est joint à chaque événement (`organization_document` de type accord, lié à l’événement) et vérifié à la relecture ; sans lui, pas de publication.
+
+### Limites chiffrées
+
+Modifiables dans les réglages du back-office (une structure peut demander plus).
+
+| Élément | Limite |
+| --- | --- |
+| Lieux par structure | 20 |
+| Membres d’équipe par structure | 50 |
+| Activités en ligne par structure | 200 |
+| Créneaux générés par activité | 12 semaines à l’avance, 500 au plus |
+| Promotions actives par lieu | 3 |
+| Bons plans en ligne par lieu | 5 |
+| Photos | 10 par activité, 20 par lieu |
+| Invitations | 20 par jour et par structure |
+| Exports | 20 par jour et par structure |
+| Messages d’information | 3 par créneau |
+
+### Structures non assujetties à la TVA
+
+- Statut choisi à l’inscription (franchise en base de la micro-entreprise, association exonérée), avec la mention légale correspondante ; texte exact à faire valider par l’expert-comptable.
+- Le champ « Taux de TVA » des activités n’apparaît pas ; les prix sont sans TVA.
+- Factures des clients : sans TVA, avec la mention légale de la structure.
+- La commission Flano reste facturée avec 20 % de TVA. Finances l’indique : « TVA non récupérable pour votre structure » ; « Vous recevez » déduit donc la commission TVA comprise.
+- L’export comptable n’a pas de colonnes de TVA sur les ventes.
+
+## Critères de validation et tests
+
+Une fonctionnalité n’est terminée que si ses critères passent en test automatique (définition de « terminé » du socle). Format : étant donné, quand, alors.
+
+1. **Cloisonnement des lieux** : étant donné un compte Gestion limité à Bastille, quand il appelle n’importe quelle fonction ou adresse avec l’identifiant d’un créneau, d’une réservation ou d’un chiffre de Montmartre, alors il reçoit un refus et rien n’apparaît, ni dans les totaux ni dans les exports.
+2. **Aucune coordonnée client** : quel que soit le rôle, aucune réponse du serveur ni aucun export ne contient l’e-mail, le téléphone ou le nom complet d’un membre.
+3. **Annuler un créneau** : étant donné un créneau de 5 réservations payées, quand Gestion l’annule avec un motif, alors les 5 réservations passent en `cancelled_by_venue`, 5 remboursements intégraux partent une seule fois (même si la tâche est rejouée), les clients reçoivent le motif, aucune commission n’est facturée et le Propriétaire est alerté.
+4. **Remboursement partiel** : étant donné une réservation de 70 €, quand l’Admin rembourse 30 € puis tente 50 €, alors le premier réussit avec un avoir et le second est refusé (40 € restants) ; un remboursement cumulé au-delà de 200 € redemande la double authentification ; Finance n’a pas le bouton et le serveur le refuse.
+5. **Scan hors ligne** : étant donné un mode Accueil qui a chargé la liste du jour puis perdu le réseau, quand il scanne un billet valide, un billet déjà scanné sur cet appareil et un billet d’un autre créneau, alors il affiche vert, orange, rouge, puis synchronise au retour du réseau ; un même billet scanné sur deux appareils compte une fois et alerte le lieu.
+6. **Invitation** : un lien d’invitation fonctionne une fois, pendant 7 jours, seulement pour l’adresse invitée ; un rôle retiré coupe les sessions en cours dans la minute.
+7. **Prix barré** : étant donné une activité passée de 25 € à 30 € il y a 10 jours, quand le lieu crée un prix barré −20 %, alors le prix de référence affiché est 25 € et le prix réduit 20 €.
+8. **Commission** : pour chaque taux (7 %, 10 %) et une série de prix, « Vous recevez », le virement et la facture donnent le même montant au centime près (30 € à 7 % → 27,48 €).
+9. **Export CSV** : un prénom saisi « =1+1 » ressort « ‘=1+1 » dans le fichier.
+
+### Données de démo en pré-production
+
+Une structure fictive « Terre & Fil » reprend la maquette : 3 lieux (Bastille, Montmartre, Denfert en préparation), un compte par rôle, 4 activités, des créneaux sur 8 semaines, des réservations, avis, promos et virements générés. Elle est créée par un script rejouable (`seed:demo`), jamais en production, et permet à Nicolas de tester chaque rôle à la main.
+
+## Pendant la bêta
+
+Tant que la bêta est fermée (document 06), le tableau de bord affiche une carte **« Votre code d’invitation »** : un code réutilisable (50 inscriptions au plus) à donner aux clients, avec le nombre d’inscriptions obtenues et un bouton Copier. Les clients qui s’inscrivent avec ce code voient le lieu en premier dans leurs suggestions pendant 30 jours. La carte disparaît à l’ouverture publique.
 
 ## Décisions et services
 
@@ -405,12 +563,17 @@ Questions tranchées par Nicolas le 16 décembre 2026.
 | Coupon d’un bon plan | Au paiement dans l’app pour une réduction sur une activité payée dans Flano ; à l’accueil pour une offre sur place |
 | Création des bons plans | Par le lieu, relus par Flano ; Flano choisit les 10 du jour |
 | Coût d’un bon plan | 150, 300, 600 ou 1 000 points |
+| Remboursement partiel | Propriétaire et Admin seulement ; au-delà de 200 € cumulés sur une réservation, double authentification redemandée et e-mail au Propriétaire |
+| Annulation d’un créneau par Gestion | Autorisée, Propriétaire et Admin alertés aussitôt avec le motif |
+| Recommandations du 16 décembre | Toutes appliquées : carte technique, critères de validation, V1 en une page, sécurité renforcée, prix barré légal, actions en lot, brouillons sur le serveur, données de démo |
 
-### Corrections à faire dans la maquette de l’espace
+### Écarts entre la maquette et la V1 à construire
+
+La maquette montre la version finale de Flano telle que Nicolas la voit ; elle ne sera pas modifiée. Ce document décrit la V1. Ce que la maquette montre et que ce document ne décrit pas vient après la V1 ; quand les deux diffèrent sur un même point, la V1 suit ce document. Les écarts à connaître :
 
 - Catégories : les 11 du document 02 (au lieu de Créatif, Sport, Musique, Culture, Loisir, Visite, Balade, Food, Soirée).
 - Règles d’annulation : Souple, Standard, Stricte (au lieu de 48 h, 24 h, non remboursable).
-- Commission : TVA incluse dans « Vous recevez » (27,48 € au lieu de 27,90 €) et dans le prochain virement de Finances.
+- Taux de TVA par activité : champ absent de la maquette, obligatoire en V1 pour les structures assujetties (il figure sur la facture du client).
 - Avis : « Ne recommande pas » au lieu de « Mitigé » ; tag Contenu ajouté.
 - Masquer Mise en avant, Outils connectés et « Booster » ; Formule : Flano Pro « bientôt ».
 - Rythme des virements : affiché, sans choix. Tarif groupe Ensemble retiré. Promotions : seulement Dernière minute et Prix barré.
@@ -420,7 +583,7 @@ Questions tranchées par Nicolas le 16 décembre 2026.
 
 ### À reporter dans le socle
 
-- Tableau des rôles : Admin gère l’équipe sauf Propriétaire et Admin ; Finance rembourse et voit les 4 derniers chiffres ; Gestion annule un créneau.
+- Tableau des rôles : Admin gère l’équipe sauf Propriétaire et Admin ; Finance voit les 4 derniers chiffres et ne rembourse pas ; Gestion annule un créneau (Propriétaire et Admin alertés). Reporté dans le socle le 16 décembre, avec le taux de TVA par activité et la règle du prix barré.
 - Bon plan : deux types, coûts en 4 paliers, création par le lieu avec relecture.
 - Promotions V1 et message d’information aux inscrits (nouvelle table `venue_message`).
 - États de la structure et du lieu (`draft`, `submitted`, `verified`, `changes_requested`, `rejected` ; lieu comme une activité).
@@ -443,8 +606,10 @@ Tous via leur adaptateur (socle).
 | Génération de PDF | Factures et avoirs | V1 | Bibliothèque côté serveur, modèle relu par l’expert-comptable |
 | Format FEC | Export comptable | V1 | Faire valider un fichier d’exemple par l’expert-comptable |
 | Google Agenda, Outlook, Pennylane | Synchronisations | Après la V1 | Rien pour l’instant |
+| Antivirus des justificatifs | Analyser les PDF et photos envoyés par les lieux | Avant la bêta | Choisir entre ClamAV (gratuit, sur un petit serveur) et un service d’analyse hébergé en Europe ; ne jamais envoyer les documents à un service qui les conserve |
+| Stripe Identity | Contrôle d’identité si le Propriétaire perd sa double authentification | Déjà prévu (Ensemble) | Rien de plus |
 
-### Ordre de construction conseillé (détail dans le document 05)
+### Ordre de construction conseillé (détail dans le document 06)
 
 1. Comptes pro, structures, rôles, invitations, double authentification.
 2. Inscription, justificatifs, vérification (avec le back-office).
